@@ -64,6 +64,11 @@ tests/unit · tests/e2e · docs/specs · scripts/check-tokens.mjs
 - **Toda copy em `src/landing/content/site.ts`.** O teste de limites falha se um texto exceder o máximo.
 - **Zero rede em runtime, zero raster.** Mockups, ícones e avatares são React + SVG.
 
+## Deploy (Cloudflare Workers)
+
+Worker `polis-landing` (só assets estáticos, `wrangler.jsonc`). Workers Builds roda a cada push:
+build `pnpm run build` · deploy `npx wrangler deploy`.
+
 ## Roadmap
 
 | Entrega | Conteúdo | Estado |

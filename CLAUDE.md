@@ -343,3 +343,4 @@ Vazio (antes da pauta): grade em skeleton + CTA "Carregar pauta" · Erro de ativ
 - Sem `any`, `@ts-ignore`, TODO/FIXME, `Math.random()`/`Date.now()` no render, requisições externas em runtime.
 - Rotas: `/` landing · `/design-system` catálogo · `/app` workspace (entrega 2).
 - Para e2e: `pnpm e2e` faz build + preview na porta 4173. Mate um preview antigo antes (servidor reaproveitado serve build velho).
+- Deploy: Worker `polis-landing` via Workers Builds (`wrangler.jsonc`, assets em `dist/`, SPA). Build `pnpm run build`, deploy `npx wrangler deploy`.
