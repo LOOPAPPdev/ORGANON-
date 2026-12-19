@@ -1,0 +1,66 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "text": "A PL trata de mobilidade urbana sustentável no município.",
+      "kind": "fato",
+      "method": "extração literal",
+      "source": {
+        "document_id": "doc-pl-123",
+        "start": 124,
+        "end": 166,
+        "quote": "mobilidade urbana sustentável no município"
+      }
+    },
+    {
+      "id": "c2",
+      "text": "A justificativa declara o objetivo de reduzir emissões de carbono.",
+      "kind": "fato",
+      "method": "extração literal",
+      "source": {
+        "document_id": "doc-pl-123",
+        "start": 210,
+        "end": 240,
+        "quote": "reduzir as emissões de carbono"
+      }
+    },
+    {
+      "id": "c3",
+      "text": "A justificativa declara o objetivo de melhorar a qualidade do transporte público.",
+      "kind": "fato",
+      "method": "extração literal",
+      "source": {
+        "document_id": "doc-pl-123",
+        "start": 242,
+        "end": 284,
+        "quote": "melhorar a qualidade do transporte público"
+      }
+    },
+    {
+      "id": "c4",
+      "text": "A justificativa cita bicicleta e transporte coletivo como modais sustentáveis.",
+      "kind": "fato",
+      "method": "extração literal",
+      "source": {
+        "document_id": "doc-pl-123",
+        "start": 298,
+        "end": 355,
+        "quote": "modais sustentáveis, como bicicleta e transporte coletivo"
+      }
+    },
+    {
+      "id": "c5",
+      "text": "Mais uso de modais sustentáveis reduziria emissões no município.",
+      "kind": "inferencia",
+      "method": "inferência a partir de c2 e c4",
+      "source": null
+    },
+    {
+      "id": "c6",
+      "text": "A PL não informa a linha de base das emissões municipais.",
+      "kind": "hipotese",
+      "method": "ausência verificada no texto",
+      "source": null
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+# Workflow executável do harness (fonte: harness/contract.yaml → handoffs e gates).
+# A skill polis-orchestrator lê este arquivo e executa os passos em ordem.
+# Cada passo: um subagente, artefatos de entrada/saída (JSON em harness/runs/<caso>/),
+# o gate que precisa passar antes do próximo passo e para onde voltar se falhar.
+version: "0.1"
+id: committee-intelligence
+nome: Análise de matéria até relatório de comissão
+run_dir: harness/runs/{caso}
+
+passos:
+  - id: s0-intake
+    agente: intake-steward
+    entradas: [matter_record, committee_context, analysis_question]
+    saidas: [case_brief, source_register]
+    gate: G0-intake
+    humano: true
+    se_falhar: s0-intake
+
+  - id: s1-ingestao
+    agente: document-ingestor
+    entradas: [case_brief, source_register]
+    saidas: [provenance_manifest, claim_register]
+    gate: G1-provenance
+    humano: false
+    se_falhar: s1-ingestao
+
+  - id: s2-ontologia
+    agente: ontology-mapper
+    entradas: [provenance_manifest, claim_register]
+    saidas: [ontology_instances]
+    gate: G2-ontology
+    humano: false
+    se_falhar: s2-ontologia
+
+  - id: s3-evidencias
+    agente: evidence-analyst
+    entradas: [provenance_manifest, ontology_instances, claim_register]
+    saidas: [evidence_matrix, claim_register]
+    gate: G3-evidence
+    humano: false
+    se_falhar: s3-evidencias
+
+  - id: s4-sistemico
+    agente: systems-mapper
+    entradas: [evidence_matrix, case_brief]
+    saidas: [stock_flow_spec, leverage_register, constraint_register]
+    gate: null
+    humano: false
+    se_falhar: s4-sistemico
+
+  - id: s5-critica
+    agente: model-reviewer
+    entradas: [stock_flow_spec, evidence_matrix]
+    saidas: [model_critique]
+    gate: G4-model
+    humano: true
+    se_falhar: s4-sistemico
+
+  - id: s6-simulacao
+    agente: scenario-simulator
+    entradas: [stock_flow_spec, signoff_record]
+    saidas: [scenario_runs]
+    gate: G5-simulation
+    humano: false
+    opcional: true
+    se_falhar: s5-critica
+
+  - id: s7-auditoria
+    agente: governance-auditor
+    entradas: [case_brief, provenance_manifest, claim_register, ontology_instances, evidence_matrix, stock_flow_spec, signoff_record]
+    saidas: [audit_report]
+    gate: null
+    humano: false
+    se_falhar: s3-evidencias
+
+  - id: s8-relatorio
+    agente: decision-briefing
+    entradas: [case_brief, claim_register, evidence_matrix, stock_flow_spec, audit_report, signoff_record]
+    saidas: [committee_report]
+    gate: G6-release
+    humano: true
+    se_falhar: s3-evidencias
+
+# Gates com "humano: true" exigem um registro em signoff_record.json, escrito pelo
+# human-review-coordinator com a decisão que o orquestrador obteve de uma pessoa nomeada.

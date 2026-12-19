@@ -1,0 +1,92 @@
+# Mapa de skills do harness POLIS Committee Intelligence.
+# Fonte das regras: harness/contract.yaml (não editar aqui o que está lá).
+# Validado por tests/unit/harness.test.ts:
+#   - cada agente do contrato tem arquivo em .claude/agents/<id>.md
+#   - cada skill "local" existe em .claude/skills/<id>/SKILL.md
+#   - cada agente do app (src/workflow/polis.workflow.yaml) aponta para ≥1 agente do harness
+version: "0.1"
+contract: harness/contract.yaml
+workflow: harness/workflows/committee-intelligence.yaml
+orchestrator: polis-orchestrator
+
+skills:
+  # ── Projeto (autoria POLIS) ──────────────────────────────────────────
+  polis-orchestrator: { origem: polis, licenca: proprietaria, status: local, uso: "Executa o workflow, despacha subagentes, aplica gates e coleta signoff humano" }
+  polis-gate-review: { origem: polis, licenca: proprietaria, status: local, uso: "Roda um gate isolado (checagem automática + decisão humana)" }
+  cld-fluxo-integro: { origem: polis, licenca: proprietaria, status: local, uso: "Renderiza todo diagrama sistêmico (paleta branco)" }
+  # ── BayramAnnakov/systems-thinking-skills (MIT) ───────────────────────
+  ai-systems-coach: { origem: systems-thinking-skills, licenca: MIT, status: local, uso: "Critica estoque/fluxo/loops e identifica arquétipo" }
+  ai-stockflow-builder: { origem: systems-thinking-skills, licenca: MIT, status: local, uso: "Transforma modelo aprovado em simulação com sliders" }
+  leverage-finder: { origem: systems-thinking-skills, licenca: MIT, status: local, uso: "Ranqueia alavancas de Meadows contra uma meta mensurável" }
+  constraint-finder: { origem: systems-thinking-skills, licenca: MIT, status: local, uso: "Acha a restrição única (TOC) e os 5 passos de foco" }
+  triz-dissolve: { origem: systems-thinking-skills, licenca: MIT, status: local, uso: "Dissolve trade-offs com TRIZ" }
+  why-tree: { origem: systems-thinking-skills, licenca: MIT, status: local, uso: "Árvore de realidade atual com evidência graduada (custo alto)" }
+  # ── ponomr/thinking-toolkit (MIT) ─────────────────────────────────────
+  thinking-toolkit: { origem: thinking-toolkit, licenca: MIT, status: local, uso: "Modelos nomeados (iceberg, minto-pyramid, issue-trees, ladder-of-inference) e /logic" }
+  # ── danielmiessler/LifeOS (MIT) — nomes convertidos para kebab-case ───
+  lifeos-systems-thinking: { origem: lifeos, licenca: MIT, status: local, uso: "Iceberg, CausalLoop, FindArchetype, FindLeverage, ConceptMap" }
+  lifeos-root-cause-analysis: { origem: lifeos, licenca: MIT, status: local, uso: "Five Whys, Fishbone, Fault Tree, Kepner-Tregoe" }
+  lifeos-first-principles: { origem: lifeos, licenca: MIT, status: local, uso: "Separa restrição dura, restrição branda e premissa" }
+  lifeos-bias-check: { origem: lifeos, licenca: MIT, status: local, uso: "Auditoria de viés em estudos e fontes citadas" }
+  # ── TerminalSkills/skills (Apache-2.0) ────────────────────────────────
+  pdf-analyzer: { origem: terminalskills, licenca: Apache-2.0, status: local, uso: "Texto, tabelas e metadados de PDF" }
+  pdf-ocr: { origem: terminalskills, licenca: Apache-2.0, status: local, uso: "OCR de PDF digitalizado" }
+  table-extractor: { origem: terminalskills, licenca: Apache-2.0, status: local, uso: "Tabelas complexas de PDF (camelot)" }
+  # ── refoundai/lenny-skills (MIT) ──────────────────────────────────────
+  ai-evals: { origem: lenny-skills, licenca: MIT, status: local, uso: "Avaliação dos próprios agentes (human, code, LLM-judge)" }
+  # ── Não vendorizadas ──────────────────────────────────────────────────
+  systems-thinking-d-wwei: { origem: "github.com/d-wwei/systems-thinking", licenca: ausente, status: referencia, uso: "Sem arquivo de licença no clone: só referência, não copiar" }
+  graphrag: { origem: terminalskills, licenca: Apache-2.0, status: referencia, uso: "Opção futura para knowledge_graph_store; exige API externa" }
+
+# Referências de simulação: não vendorizadas (116 MB). Pins em harness/references.lock.tsv.
+# Baixar com scripts/fetch-references.sh → harness/references/ (ignorado pelo git).
+referencias:
+  pysd: { papel: "Compilar e executar modelos SD (Vensim/XMILE)", usada_por: [model-reviewer, scenario-simulator] }
+  bptk-py: { papel: "Modelagem e cenários em Python", usada_por: [model-reviewer, scenario-simulator] }
+  sd-ai: { papel: "Referência experimental de SD + IA (avaliações de CLD)", usada_por: [systems-mapper, model-reviewer] }
+
+# Agente do harness → skills, agentes equivalentes do app e gate que fecha a etapa.
+agents:
+  intake-steward:
+    skills: [lifeos-first-principles, thinking-toolkit]
+    app_agentes: []
+    gate: G0-intake
+  document-ingestor:
+    skills: [pdf-analyzer, pdf-ocr, table-extractor]
+    app_agentes: [extrator]
+    gate: G1-provenance
+  ontology-mapper:
+    skills: [lifeos-systems-thinking, thinking-toolkit]
+    app_agentes: [ontologo, atores]
+    gate: G2-ontology
+  evidence-analyst:
+    skills: [lifeos-bias-check, thinking-toolkit, why-tree]
+    app_agentes: [pesquisador, validador]
+    gate: G3-evidence
+  systems-mapper:
+    skills: [lifeos-systems-thinking, cld-fluxo-integro, leverage-finder, constraint-finder, triz-dissolve]
+    app_agentes: [sistemico, causal, modelador]
+    gate: null
+  model-reviewer:
+    skills: [ai-systems-coach, lifeos-first-principles, lifeos-root-cause-analysis]
+    app_agentes: [modelador]
+    gate: G4-model
+  scenario-simulator:
+    skills: [ai-stockflow-builder]
+    app_agentes: [simulador, analista]
+    gate: G5-simulation
+  governance-auditor:
+    skills: [ai-evals, lifeos-bias-check]
+    app_agentes: [validador]
+    gate: null
+  human-review-coordinator:
+    skills: []
+    app_agentes: []
+    gate: null
+  decision-briefing:
+    skills: [thinking-toolkit, cld-fluxo-integro]
+    app_agentes: [narrador, analista]
+    gate: G6-release
+
+# O orquestrador do app (agente "orquestrador") é a skill polis-orchestrator.
+app_orquestrador: orquestrador

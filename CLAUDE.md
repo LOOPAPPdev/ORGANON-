@@ -49,6 +49,9 @@ React + Vite + TypeScript · Tailwind (mapeado para CSS variables) · **XState v
 /tests/unit        vitest (limites de copy, lorem, format, primitives)
 /tests/e2e         playwright (overflow 320–1440, axe, teclado, formulários)
 /docs/specs        especificações originais (Muse DS + Guidelines da landing)
+/src/harness       artifacts.ts (zod) · gates.ts (G0–G6 + handoffs) · structure.ts (coerência)
+/harness           contract.yaml · skills-map.yaml · workflows/ · runs/ · licenses/ (ver §16)
+/.claude           agents/ (10 subagentes) · skills/ (orquestrador, gates, diagramas, 15 vendorizadas)
 ```
 
 ## 4. Design System (fonte: página Muse)
@@ -365,3 +368,14 @@ Vazio (antes da pauta): grade em skeleton + CTA "Carregar pauta" · Erro de ativ
 - Viz medem o contêiner (`useSize`) e usam texto em `--font-label`; layout de nós em 0–100 × 0–60.
 - Parâmetros de demo: `?speed=0.5|1|2|4` · `?falha=<atividade>` (simula erro + retry).
 - Layout: ≥1280 canvas 70% | documento 30% em altura da janela; <1280 documento abaixo (regiões ficariam com ~200px); <768 uma região por vez com chips.
+
+## 16. Harness de agentes (Committee Intelligence)
+- Fonte das regras: `harness/contract.yaml` (do pacote `polis-harness`). Não editar sem decisão registrada.
+- Mapa agente → skills → agente do app → gate: `harness/skills-map.yaml`. Workflow: `harness/workflows/committee-intelligence.yaml`.
+- Orquestrador = skill `polis-orchestrator` (conversa principal). Subagentes não despacham subagentes.
+- Gates: `node scripts/harness-gate.ts harness/runs/<caso> <gate|all>`. G0, G4 e G6 exigem signoff de pessoa nomeada; agente nunca aprova.
+- Artefatos de caso em `harness/runs/<caso>/*.json`, validados por `src/harness/artifacts.ts`. Só `exemplo-pl-123-2025` (fictício) entra no git.
+- `tests/unit/harness.test.ts` falha se contrato, mapa, workflow, agentes, skills e agentes do app divergirem.
+- Skills de terceiros: só com licença (MIT/Apache-2.0) e com o arquivo em `harness/licenses/`. Repositório sem licença = só referência.
+- Referências de simulação (PySD, BPTK-Py, SD-AI) fixadas em `harness/references.lock.tsv`; baixar com `pnpm harness:refs`.
+- Comandos: `pnpm harness:check` · `pnpm harness:gate <caso> <gate>` · `pnpm harness:refs [nome]`.

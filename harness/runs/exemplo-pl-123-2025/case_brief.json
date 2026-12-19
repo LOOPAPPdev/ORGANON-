@@ -1,0 +1,23 @@
+{
+  "case_id": "exemplo-pl-123-2025",
+  "matter": {
+    "id": "PL-123-2025",
+    "titulo": "Institui o Programa Municipal de Mobilidade Sustentável (fictício)"
+  },
+  "decision_question": "Quais evidências faltam para a comissão emitir parecer sobre a PL 123/2025?",
+  "committee": {
+    "nome": "Comissão de Mobilidade (exemplo)",
+    "owner": "Pessoa Responsável (exemplo)"
+  },
+  "scope_boundary": {
+    "status": "approved",
+    "incluido": [
+      "texto da PL",
+      "justificativa"
+    ],
+    "excluido": [
+      "orçamento detalhado",
+      "outras matérias"
+    ]
+  }
+}

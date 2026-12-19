@@ -1,0 +1,49 @@
+{
+  "review_status": "ready",
+  "rows": [
+    {
+      "claim_id": "c1",
+      "supports": [],
+      "contradicts": []
+    },
+    {
+      "claim_id": "c2",
+      "supports": [],
+      "contradicts": []
+    },
+    {
+      "claim_id": "c3",
+      "supports": [],
+      "contradicts": []
+    },
+    {
+      "claim_id": "c4",
+      "supports": [],
+      "contradicts": []
+    },
+    {
+      "claim_id": "c5",
+      "supports": [
+        "c2",
+        "c4"
+      ],
+      "contradicts": []
+    },
+    {
+      "claim_id": "c6",
+      "supports": [],
+      "contradicts": []
+    }
+  ],
+  "contradictions": [],
+  "gaps": [
+    {
+      "id": "g1",
+      "question": "Qual é a linha de base das emissões do transporte em Santos?"
+    },
+    {
+      "id": "g2",
+      "question": "Qual órgão municipal executará o programa?"
+    }
+  ]
+}

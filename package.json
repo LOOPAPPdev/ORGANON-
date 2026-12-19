@@ -11,7 +11,10 @@
     "lint": "eslint . && node scripts/check-tokens.mjs",
     "test": "vitest run",
     "e2e": "playwright test --trace off",
-    "a11y": "playwright test tests/e2e/a11y.spec.ts --trace off"
+    "a11y": "playwright test tests/e2e/a11y.spec.ts --trace off",
+    "harness:check": "vitest run tests/unit/harness.test.ts",
+    "harness:gate": "node scripts/harness-gate.ts",
+    "harness:refs": "bash scripts/fetch-references.sh"
   },
   "dependencies": {
     "@xstate/react": "^6.1.0",

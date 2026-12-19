@@ -1,0 +1,12 @@
+{
+  "constraints": [
+    {
+      "id": "k1",
+      "tipo": "politica",
+      "descricao": "Sem órgão executor definido, o programa não tem quem o implemente",
+      "evidence": [
+        "c1"
+      ]
+    }
+  ]
+}
