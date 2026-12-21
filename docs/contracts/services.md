@@ -148,6 +148,7 @@ Decisão do dono, registrada em `docs/decisions/ADR-0002-done-verified-requires-
 | Config | `env.production` em `apps/web/wrangler.jsonc`: `ENVIRONMENT=production`, D1 `organon` sem `database_id` (provisionado e ligado pelo Wrangler; nenhum ID no Git) |
 | Migrações | Aplicadas no D1 remoto em 2026-12-21 (0000…0007), registradas em `d1_migrations` no formato do Wrangler |
 
-- O D1 de produção é **novo e vazio**. Nenhum dado do ABAP foi copiado. Reaproveitar os D1 antigos continua sendo a decisão P-1, da pessoa dona.
+- O D1 de produção é **novo**. Nenhum dado do ABAP foi copiado. Em 2026-12-21 recebeu só o projeto de plataforma `default` e as 14 atividades-modelo (`pnpm --filter web db:seed-sql`, `INSERT OR IGNORE`), sem dado de cliente.
+- Segredos do Worker (só nomes; valores fora do Git): `ABAP_ACCESS_USER`, `ABAP_ACCESS_PASSWORD`, `ALLOW_WEAK_PASSWORD` (temporário, risco aceito pelo dono), `SESSION_SECRET` (aleatório, 64 caracteres). Reaproveitar os D1 antigos continua sendo a decisão P-1, da pessoa dona.
 - Sem os segredos (`ABAP_ACCESS_PASSWORD`, `SESSION_SECRET` etc.), o gate fica em `misconfigured` e falha fechado. Quem cadastra os segredos no Worker é a pessoa dona, nunca o Git.
 - Uma migração nova precisa ser aplicada no D1 remoto antes do deploy que depende dela.
