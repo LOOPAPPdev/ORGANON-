@@ -57,3 +57,15 @@ O services-engineer **substitui** o arquivo pela ordem do contrato de serviços 
 
 ## Comandos (`pnpm --filter web …`)
 `dev` (react-router dev + workerd) · `build` · `preview` · `check-types` (wrangler types + typegen + `tsc -b`) · `test` (vitest: mapa de rotas + layout)
+
+## Acesso público (decisão do dono, 2026-12-21)
+Com o login configurado, só estas páginas abrem sem sessão (`PUBLIC` em `packages/auth/src/middleware.ts`):
+
+| Rota | Motivo |
+|---|---|
+| `/` | Só redireciona para `/polis` |
+| `/polis` | Landing POLIS |
+| `/apresentacao`, `/apresentacao/roteiro`, `/apresentacao/app` | Apresentação CLEMA (dados simulados, `noindex`) |
+| `/login`, `/health`, `/auth/*`, `/assets/*` | Como no ABAP |
+
+`/polis/dashboard`, `/polis/app`, `/polis/design-system` e todas as outras áreas continuam protegidos. Evidência: `packages/auth/tests/auth.test.ts` (rotas públicas e protegidas) e o e2e "abre sem login".

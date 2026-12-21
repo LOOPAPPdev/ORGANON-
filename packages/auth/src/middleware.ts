@@ -14,7 +14,10 @@ export type AuthVariables = { user: AppUser | null; cfg: AppConfig };
 /** Paths reachable without a session. Everything else requires login. */
 export const MCP_PATH = "/mcp";
 // ORGANON: `/health` (Worker liveness probe) is public, like `/api/v1/health`.
-const PUBLIC = [/^\/health$/, /^\/studio\/raw\//, /^\/login\/?$/, /^\/auth\//, /^\/api\/v1\/health$/, /^\/assets\//, /^\/favicon\.ico$/, /^\/__manifest/];
+// ORGANON (owner decision, 2026-12-21): the POLIS landing (`/polis`) and the presentation
+// (`/apresentacao`, `/apresentacao/roteiro`, `/apresentacao/app`) open without login, as does `/`
+// (it only redirects to `/polis`). `.data` = React Router single-fetch. Dashboard and the rest stay protected.
+const PUBLIC = [/^\/$/, /^\/_root\.data$/, /^\/polis(\.data)?\/?$/, /^\/apresentacao(\/(roteiro|app))?(\.data)?\/?$/, /^\/health$/, /^\/studio\/raw\//, /^\/login\/?$/, /^\/auth\//, /^\/api\/v1\/health$/, /^\/assets\//, /^\/favicon\.ico$/, /^\/__manifest/];
 export const isPublicPath = (path: string) => PUBLIC.some((r) => r.test(path));
 
 export async function resolveUser(cfg: AppConfig, cookieHeader: string | undefined | null, db?: D1Database): Promise<AppUser | null> {

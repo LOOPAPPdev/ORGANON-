@@ -11,7 +11,7 @@ export const VIEWPORTS: Viewport[] = [
 export type RouteCase = {
   path: string;
   /**
-   * public    = abre sem sessão (lista PUBLIC do authGate: /login, /health).
+   * public    = abre sem sessão (lista PUBLIC do authGate: /, /login, /health, /polis e /apresentacao/*).
    * protected = com login configurado, sem sessão redireciona para /login; o harness visita
    *             logado como admin (E2E_ADMIN_PASSWORD) para testar a tela real.
    */
@@ -22,14 +22,14 @@ export type RouteCase = {
 const DEFAULT_ROUTES: RouteCase[] = [
   { path: '/health', access: 'public', area: 'raiz' },
   { path: '/login', access: 'public', area: '_auth' },
-  { path: '/', access: 'protected', area: 'raiz' },
-  { path: '/polis', access: 'protected', area: 'polis' },
+  { path: '/', access: 'public', area: 'raiz' },
+  { path: '/polis', access: 'public', area: 'polis' },
   { path: '/polis/dashboard', access: 'protected', area: 'polis' },
   { path: '/polis/app', access: 'protected', area: 'polis' },
   { path: '/polis/design-system', access: 'protected', area: 'polis' },
-  { path: '/apresentacao', access: 'protected', area: 'apresentacao' },
-  { path: '/apresentacao/roteiro', access: 'protected', area: 'apresentacao' },
-  { path: '/apresentacao/app', access: 'protected', area: 'apresentacao' },
+  { path: '/apresentacao', access: 'public', area: 'apresentacao' },
+  { path: '/apresentacao/roteiro', access: 'public', area: 'apresentacao' },
+  { path: '/apresentacao/app', access: 'public', area: 'apresentacao' },
   { path: '/projects', access: 'protected', area: 'projects' },
   { path: '/projects/default', access: 'protected', area: 'projects' },
   { path: '/projects/default/activities', access: 'protected', area: 'projects' },

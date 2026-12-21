@@ -58,3 +58,15 @@ test.describe('sem sessão', () => {
     });
   }
 });
+
+// Público (decisão do dono, 2026-12-21): abre sem sessão mesmo com login configurado.
+test.describe('público sem sessão', () => {
+  test.skip(!authRequired, 'E2E_AUTH != required (dev-bypass)');
+  for (const r of PAGE_ROUTES.filter((x) => x.access === 'public' && x.path !== '/login')) {
+    test(`abre sem login: ${r.path}`, async ({ page }) => {
+      const res = await page.goto(r.path, { waitUntil: 'domcontentloaded' });
+      expect(res!.status()).toBeLessThan(400);
+      expect(new URL(page.url()).pathname).not.toBe('/login');
+    });
+  }
+});
