@@ -1,4 +1,12 @@
-// PLACEHOLDER (shell, T1.6). The area owner replaces this file; paths are relative to `app/`.
-import { type RouteConfigEntry, route } from '@react-router/dev/routes';
+import { route, type RouteConfigEntry } from '@react-router/dev/routes';
 
-export default [route('login', 'routes/_auth/login.tsx')] satisfies RouteConfigEntry[];
+/**
+ * Área `_auth` (abap-screens #1, A-R02). Caminhos relativos a `app/`.
+ * Montada pelo shell SEM prefixo: `/login` e `/logout`.
+ * As rotas HTTP (`POST /auth/password/login`, `POST /auth/logout`, `/auth/google/callback`,
+ * `/auth/sheets/connect`) continuam no Worker (`@organon/auth` → `createAuthRoutes()`).
+ */
+export default [
+  route('login', 'routes/_auth/login.tsx'),
+  route('logout', 'routes/_auth/logout.tsx'),
+] satisfies RouteConfigEntry[];
