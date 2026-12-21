@@ -16,7 +16,7 @@ const RULES = [
   { re: /["']@abap\//, why: 'pacotes do ABAP não são dependência; migre para packages/*' },
   { re: /["']@fontsource(-variable)?\/dm-(sans|mono)/, why: 'tipografia do DS do ABAP está fora (ADR-0001)' },
 ];
-const ALLOW = new Set(['packages/cleansea-tokens/build.mjs', 'scripts/legacy-guard.mjs']); // transitório, registrado no BUILD-PLAN
+const ALLOW = new Set(['scripts/legacy-guard.mjs']);
 
 function walk(dir, out = []) {
   if (!existsSync(dir)) return out;

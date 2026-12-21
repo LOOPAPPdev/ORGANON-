@@ -205,8 +205,6 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@22.20.8)(jsdom@31.3.0)(vite@8.4.4(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16))
 
-  packages/cleansea-tokens: {}
-
   packages/database:
     dependencies:
       drizzle-orm:

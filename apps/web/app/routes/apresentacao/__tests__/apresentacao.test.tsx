@@ -29,7 +29,7 @@ function renderAt(url: string) {
 }
 
 /** Toque ≥ 44: cada alvo usa um token de alvo/controle ou a escala Tailwind ≥ 11 (44). */
-const TOUCH_RE = /(min-h-\[var\(--hit-min\)\]|h-\[var\(--hit-min\)\]|h-\[var\(--control-h-(md|lg)\)\]|min-h-\[var\(--control-h-(md|lg)\)\]|\b(min-h|h|size)-(11|12|13|14)\b|size-\[var\(--mobile-fab\)\])/;
+const TOUCH_RE = /(min-h-\[var\(--hit-min\)\]|h-\[var\(--hit-min\)\]|h-\[var\(--control-h-(md|lg)\)\]|min-h-\[var\(--control-h-(md|lg)\)\]|\b(min-h|h|size)-(11|12|13|14)\b|(min-h|h|size)-\[var\(--mobile-(fab|touch)\)\])/;
 function expectTouch(root: HTMLElement) {
   const els = [...root.querySelectorAll<HTMLElement>('button, a[href], select')];
   expect(els.length).toBeGreaterThan(0);
