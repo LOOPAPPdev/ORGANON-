@@ -1,6 +1,7 @@
 // A-R17 · /abap/showcase — catalog of @organon/ui (ADR-0001: the single component source).
 // Replaces the ABAP showcase, which rendered the old ABAP design-system registry (now out).
 // Every example is a live component from @organon/ui; no local styles.
+import { Inbox } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import {
   Accordion,
@@ -15,7 +16,7 @@ import {
   Field,
   Heading,
   Input,
-  SegmentedControl,
+  ListRow,
   Select,
   Skeleton,
   StatusPill,
@@ -122,9 +123,19 @@ export default function AbapShowcase() {
             <Textarea />
           </Field>
         </Entry>
-        <Entry id="switch" name="Switch · SegmentedControl · Tabs" family="Forms">
+        <Entry id="switch" name="Switch · Tabs" family="Forms">
           <Switch checked={on} onCheckedChange={setOn} label="Leitura automática da planilha" />
-          <SegmentedControl items={[{ id: 'a', label: 'Infográfico' }, { id: 'b', label: 'BPMN' }, { id: 'c', label: 'Organograma' }]} value={seg} onChange={setSeg} label="Exemplo de visão" />
+          {/* Tabs (not a bare SegmentedControl): every tab controls a panel that exists (axe aria-valid-attr-value). */}
+          <Tabs
+            items={[
+              { id: 'a', label: 'Infográfico', content: <p className="text-cta text-text">Visão Infográfico.</p> },
+              { id: 'b', label: 'BPMN', content: <p className="text-cta text-text">Visão BPMN.</p> },
+              { id: 'c', label: 'Organograma', content: <p className="text-cta text-text">Visão Organograma.</p> },
+            ]}
+            value={seg}
+            onChange={setSeg}
+            label="Exemplo de visão"
+          />
           <Tabs
             items={[
               { id: 'data', label: 'Dados', content: <p className="text-cta text-text">Conteúdo da aba Dados.</p> },
@@ -163,7 +174,8 @@ export default function AbapShowcase() {
           <ErrorState title="Não foi possível carregar" description="Estado de erro: forma + ícone + texto." />
           <Skeleton shape="line" />
         </Entry>
-        <Entry id="accordion" name="Accordion" family="Composites">
+        <Entry id="list-row" name="ListRow · Accordion" family="Composites">
+          <ListRow icon={Inbox} title="Item de lista" desc="Ícone, título, descrição e chevron." href="#ui-list-row" />
           <Accordion items={[{ q: 'Pergunta', a: 'Resposta curta.' }]} defaultOpen={null} />
         </Entry>
       </ul>

@@ -66,7 +66,7 @@ export function ArrowDefs() {
 
 /** Same square geometry for every type; type = label + icon, validation = dashed border. */
 export function NodeShape({ node, box, selected, dimmed, onSelect }: { node: DiagramNode; box: Box; selected: boolean; dimmed: boolean; onSelect: (id: string) => void }) {
-  const { label: typeLabel, glyph } = TYPE_META[node.type];
+  const { label: typeLabel, Icon } = TYPE_META[node.type];
   const footer = [node.status, node.flag ? `⚑ ${node.flag}` : null, node.unvalidated ? 'Lacuna / não validado' : null].filter(Boolean).join(' · ');
   const onKey = (e: KeyboardEvent) => {
     if (e.key === 'Enter' || e.key === ' ') {
@@ -79,7 +79,8 @@ export function NodeShape({ node, box, selected, dimmed, onSelect }: { node: Dia
       role="button"
       tabIndex={0}
       aria-pressed={selected}
-      aria-label={`${typeLabel}: ${node.subtitle ? node.subtitle + ' — ' : ''}${node.label}${footer ? '. ' + footer : ''}`}
+      // No aria-label: the visible texts (type · id, label, status) name the node, so the
+      // accessible name always contains what is on screen (WCAG 2.5.3, axe label-content-name-mismatch).
       data-node-id={node.id}
       data-component-id="diagram-node"
       transform={`translate(${box.x},${box.y})`}
@@ -99,9 +100,7 @@ export function NodeShape({ node, box, selected, dimmed, onSelect }: { node: Dia
         strokeDasharray={node.unvalidated ? '6 4' : undefined}
       />
       {node.status && <rect width={5} height={box.h} rx={2} fill={STRIPE[node.status] ?? 'var(--color-border)'} />}
-      <text x={12} y={21} aria-hidden className="fill-muted text-label">
-        {glyph}
-      </text>
+      <Icon x={12} y={9} width={14} height={14} aria-hidden color="var(--color-text-muted)" />
       <text x={30} y={20} className="fill-muted text-label font-[var(--weight-title)]">
         {truncate(`${typeLabel}${node.subtitle ? ` · ${node.subtitle}` : ''}`, 26)}
       </text>
@@ -153,7 +152,7 @@ export function DiagramView({ graph, projection: p, selectedId, highlight, zoom,
             </g>
           );
         return (
-          <g key={d.id} data-component-id="bpmn-event" aria-label={d.label}>
+          <g key={d.id} data-component-id="bpmn-event">
             <rect x={d.x} y={d.y} width={d.w} height={d.h} rx={8} fill="var(--color-surface)" stroke="var(--color-text)" strokeWidth={d.kind === 'end' ? 3 : 1.5} />
             <text x={d.x + d.w / 2} y={d.y + d.h / 2 + 4} textAnchor="middle" className="fill-text text-label font-[var(--weight-title)]">
               {d.kind === 'start' ? 'INÍCIO' : 'FIM'}

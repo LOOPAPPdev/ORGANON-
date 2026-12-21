@@ -1,17 +1,16 @@
+import { CircleDot, CircleStop, FileText, GitFork, Square, User, Users, type LucideIcon } from 'lucide-react';
+
 import type { EdgeKind, NodeType } from '../../lib/diagram';
 
-/**
- * Node type → label + text glyph. Type is never shown by colour or shape alone (ABAP diagramming
- * system). ABAP drew lucide icons; apps/web has no icon dependency, so a text glyph stands in.
- */
-export const TYPE_META: Record<NodeType, { label: string; glyph: string }> = {
-  start: { label: 'INÍCIO', glyph: '◉' },
-  end: { label: 'FIM', glyph: '◼' },
-  process: { label: 'ATIVIDADE', glyph: '□' },
-  decision: { label: 'DECISÃO', glyph: '◇' },
-  document: { label: 'DOCUMENTO', glyph: '▤' },
-  person: { label: 'PESSOA', glyph: '○' },
-  group: { label: 'GRUPO', glyph: '◎' },
+/** Node type → label + icon. Type is never shown by colour or shape alone (ABAP diagramming system). */
+export const TYPE_META: Record<NodeType, { label: string; Icon: LucideIcon }> = {
+  start: { label: 'INÍCIO', Icon: CircleDot },
+  end: { label: 'FIM', Icon: CircleStop },
+  process: { label: 'ATIVIDADE', Icon: Square },
+  decision: { label: 'DECISÃO', Icon: GitFork },
+  document: { label: 'DOCUMENTO', Icon: FileText },
+  person: { label: 'PESSOA', Icon: User },
+  group: { label: 'GRUPO', Icon: Users },
 };
 
 /**

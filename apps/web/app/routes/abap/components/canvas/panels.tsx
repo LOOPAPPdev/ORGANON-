@@ -35,11 +35,11 @@ export function Library({ graph, projection, selectedId, highlight, onHighlight,
         <h3 id={`${ids}-legend`} className={H3}>Tipos de nó</h3>
         <ul className="flex flex-col gap-1 text-cta text-text">
           {present.map((t) => {
-            const { label, glyph } = TYPE_META[t];
+            const { label, Icon } = TYPE_META[t];
             return (
               <li key={t} className="flex items-center gap-2">
                 <span className="inline-flex size-6 items-center justify-center rounded-hair border border-line bg-surface">
-                  <span aria-hidden className="text-label">{glyph}</span>
+                  <Icon aria-hidden className="size-3.5" />
                 </span>
                 {label} <span className="text-muted">({graph.nodes.filter((n) => n.type === t).length})</span>
               </li>
