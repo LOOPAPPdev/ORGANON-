@@ -1,0 +1,7 @@
+// Test-only config for getPlatformProxy (in-memory local D1). Not deployed; placeholder id, no secrets.
+{
+  "name": "organon-abap-core-test",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [{ "binding": "DB", "database_name": "governance", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }]
+}

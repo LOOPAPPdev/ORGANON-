@@ -1,0 +1,21 @@
+{
+  "name": "@organon/permissions",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Papéis (derivados dos modos/permissões que já existem no ABAP) e isolamento por projeto do ORGANON.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@organon/types": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}
