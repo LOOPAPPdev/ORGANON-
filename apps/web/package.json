@@ -12,7 +12,12 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@organon/abap-core": "workspace:*",
+    "@organon/auth": "workspace:*",
+    "@organon/database": "workspace:*",
     "@organon/design-system": "workspace:*",
+    "@organon/permissions": "workspace:*",
+    "@organon/types": "workspace:*",
     "@organon/ui": "workspace:*",
     "hono": "^4.13.27",
     "isbot": "^5.2.6",
