@@ -219,7 +219,7 @@ export function ScenePersonal() {
       </div>
       <Bubble from="user" style={at(g.user)}>{d.user}</Bubble>
       <TypingDots style={at(g.typing)} />
-      <Composer label={d.composer} send style={at(g.composer, { height: 44 })} />
+      <Composer label={d.composer} send style={at(g.composer)} />
     </div>
   );
 }

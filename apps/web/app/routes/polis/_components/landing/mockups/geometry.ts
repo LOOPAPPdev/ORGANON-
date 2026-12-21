@@ -42,7 +42,7 @@ export const G = {
       doc: { x: 74, y: 166, w: 222 },
       user: { x: 236, y: 342 },
       typing: { x: 124, y: 346 },
-      composer: { x: 80, y: 392, w: 244 },
+      composer: { x: 80, y: 392, w: 244, h: 44 },
       backBubbleW: 112,
     },
     control: {

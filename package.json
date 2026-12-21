@@ -10,9 +10,15 @@
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
     "guard": "node scripts/legacy-guard.mjs",
-    "ds:audit": "node scripts/ds-audit.mjs --json docs/design-system/audit.json"
+    "ds:audit": "node scripts/ds-audit.mjs --json docs/design-system/audit.json",
+    "ds:gate": "node scripts/ds-audit.mjs --gate",
+    "propagation": "node scripts/propagation-check.mjs",
+    "test:infra": "node --test 'tests/ds-audit/*.test.mjs' 'tests/propagation/*.test.mjs'",
+    "e2e": "playwright test -c tests/e2e/playwright.config.ts --trace off"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "1.63.0",
     "prettier": "3.9.6",
     "turbo": "2.10.12",
     "typescript": "7.0.2"
