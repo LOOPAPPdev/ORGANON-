@@ -1,0 +1,71 @@
+# CI do ORGANON (T1.9). Sem segredos: só build, testes e gates locais.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TURBO_TELEMETRY_DISABLED: '1'
+  NEXT_TELEMETRY_DISABLED: '1'
+  WRANGLER_SEND_METRICS: 'false'
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4 # versão lida de packageManager
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      # Gates estáticos primeiro (rápidos e independentes do build).
+      - name: guard (ADR-0001, sem legacy/@polis/@abap)
+        run: pnpm guard
+      - name: ds gate (hex · style px · --* fora do DS)
+        run: node scripts/ds-audit.mjs --gate
+      - name: testes da infra de verificação (ds-audit, propagação)
+        run: node --test 'tests/ds-audit/*.test.mjs' 'tests/propagation/*.test.mjs'
+
+      - run: pnpm build
+      - run: pnpm test
+      - run: pnpm check-types
+
+      # T2.7: mudar color.action muda o CSS de todos os consumidores sem editar apps.
+      # --allow-missing só tolera "nenhum consumidor"; falha real sai 1.
+      - name: propagação do design system
+        run: node scripts/propagation-check.mjs --allow-missing --json "$RUNNER_TEMP/propagation.json"
+      - name: fonte do DS intacta após a propagação
+        run: git diff --exit-code -- packages/design-system apps
+
+  e2e:
+    # Regressão por viewport + axe (T1.9/T4.1). Exige @playwright/test e @axe-core/playwright
+    # nas devDependencies da raiz.
+    runs-on: ubuntu-latest
+    needs: verify
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: migrações D1 locais
+        run: pnpm --filter web db:migrate:local
+      - name: playwright (1440×900 · 1024×768 · 390×844)
+        run: pnpm exec playwright test -c tests/e2e/playwright.config.ts --trace off
