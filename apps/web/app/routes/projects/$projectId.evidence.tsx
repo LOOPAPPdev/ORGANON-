@@ -1,0 +1,67 @@
+import { Link, useLoaderData, type LoaderFunctionArgs } from 'react-router';
+import { EmptyState, PageHeader, Table, type TableColumn } from '@organon/ui';
+import { serviceFrom } from '@organon/abap-core/server';
+import { ProjectRouteError } from './components/feedback';
+import { requireCan, requireProject } from './lib/access.server';
+import { projectPath } from './lib/labels';
+
+export function meta() {
+  return [{ title: 'Evidências · ORGANON' }];
+}
+
+export interface EvidenceRow {
+  id: number | string;
+  activityId: string;
+  kind: string;
+  ref: string;
+  note: string | null;
+  createdBy: string;
+  createdAt: string;
+}
+
+/** Evidências do projeto, mais recentes primeiro (só deste projeto: `serviceFrom` é escopado por id). */
+export async function loader({ context, params }: LoaderFunctionArgs) {
+  const project = await requireProject(context, params.projectId);
+  requireCan(context, 'activity.read', project.id);
+  const evidence: EvidenceRow[] = (await serviceFrom(context, project).listEvidence()).map((e) => ({
+    id: e.id,
+    activityId: e.activityId,
+    kind: e.kind,
+    ref: e.ref,
+    note: e.note ?? null,
+    createdBy: e.createdBy,
+    createdAt: e.createdAt,
+  }));
+  return { projectId: project.id, evidence };
+}
+
+export default function Evidence() {
+  const d = useLoaderData<typeof loader>();
+  const columns: TableColumn<EvidenceRow>[] = [
+    { id: 'activity', header: 'Atividade', rowHeader: true, cell: (e) => <Link className="font-mono text-action underline" to={projectPath(d.projectId, `activities/${e.activityId}`)}>{e.activityId}</Link> },
+    { id: 'kind', header: 'Tipo', cell: (e) => e.kind },
+    { id: 'ref', header: 'Referência', cell: (e) => (
+      <span className="break-all">
+        {e.ref}
+        {e.note && <span className="text-muted"> — {e.note}</span>}
+      </span>
+    ) },
+    { id: 'by', header: 'Registrada por', cell: (e) => <span className="text-label text-muted">{e.createdBy} · {e.createdAt}</span> },
+  ];
+  return (
+    <div className="flex flex-col gap-6">
+      <PageHeader title="Evidências" subtitle="Todos os registros deste projeto, mais recentes primeiro. Adicione evidência na página da atividade." />
+      {d.evidence.length === 0 ? (
+        <EmptyState
+          title="Nenhuma evidência registrada"
+          description="DONE e VERIFIED só ficam disponíveis numa atividade depois da primeira evidência."
+          action={<Link className="text-cta text-action underline" to={projectPath(d.projectId, 'activities')}>Ir para Atividades</Link>}
+        />
+      ) : (
+        <Table caption="Evidências do projeto" columns={columns} rows={d.evidence} rowKey={(e) => String(e.id)} />
+      )}
+    </div>
+  );
+}
+
+export { ProjectRouteError as ErrorBoundary };
