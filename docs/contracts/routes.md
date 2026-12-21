@@ -52,7 +52,8 @@ O services-engineer **substitui** o arquivo pela ordem do contrato de serviços 
 - `app/layouts/app-layout.tsx` envolve todas as áreas (`layout()` no `routes.ts` raiz). Header com marca, navegação por área (`NavLink` → `aria-current="page"`), "Entrar" e link "Pular para o conteúdo" (`#conteudo`, o `<main>`).
 - Itens da navegação em `app/layouts/nav.ts` (`NAV`). Filtro por papel: T3.6.
 - Uma rota pede tela cheia, sem o header, com `export const handle = { chrome: 'none' } satisfies ShellHandle` (`import type { ShellHandle } from '../../layouts/nav'`; não há alias `~`).
-- Composto com primitivas de `@organon/ui` (`Container`, `Button`, `cn`) até o ui-builder entregar `AppShell`; então o layout troca para `AppShell` sem mudar as rotas.
+- Renderizado com `AppShell` de `@organon/ui` (`header` = marca + Entrar, `nav` = áreas, `navLabel="Principal"`, `mainId="conteudo"`). Com `chrome: 'none'` o `AppShell` recebe só o conteúdo (mantém skip link e `<main id="conteudo">`).
+- `ToastProvider` montado em `root.tsx`: `useToast()` funciona em qualquer rota.
 
 ## Comandos (`pnpm --filter web …`)
 `dev` (react-router dev + workerd) · `build` · `preview` · `check-types` (wrangler types + typegen + `tsc -b`) · `test` (vitest: mapa de rotas + layout)
