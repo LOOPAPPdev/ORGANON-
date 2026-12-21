@@ -134,13 +134,13 @@
   --color-text-muted: rgba(252, 252, 252, 0.59); /* [der] */
   --color-field: color-mix(in srgb, #FCFCFC 8%, #17171A); /* [der] */
   --color-surface: color-mix(in srgb, #FCFCFC 4%, #17171A); /* [der] */
-  --color-action: color-mix(in srgb, #005AC0 64%, #FCFCFC); /* [pro] */
-  --color-on-action: #17171A; /* [pro] */
-  --color-action-hover: color-mix(in srgb, var(--color-action) 88%, #FCFCFC); /* [pro] */
-  --color-action-pressed: color-mix(in srgb, var(--color-action) 76%, #FCFCFC); /* [pro] */
-  --color-danger: color-mix(in srgb, #D70015 58%, #FCFCFC); /* [pro] */
-  --color-on-danger: #17171A; /* [pro] */
-  --color-warning: color-mix(in srgb, #B25000 72%, #FCFCFC); /* [pro] */
+  --color-action: color-mix(in srgb, #005AC0 64%, #FCFCFC); /* [apr] */
+  --color-on-action: #17171A; /* [apr] */
+  --color-action-hover: color-mix(in srgb, var(--color-action) 88%, #FCFCFC); /* [apr] */
+  --color-action-pressed: color-mix(in srgb, var(--color-action) 76%, #FCFCFC); /* [apr] */
+  --color-danger: color-mix(in srgb, #D70015 58%, #FCFCFC); /* [apr] */
+  --color-on-danger: #17171A; /* [apr] */
+  --color-warning: color-mix(in srgb, #B25000 72%, #FCFCFC); /* [apr] */
   --viz-ink: #FCFCFC; /* [der] */
 }
 

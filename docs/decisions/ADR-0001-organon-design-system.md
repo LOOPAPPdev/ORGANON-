@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Estado | **Aceito** · revisão 3 (2026-12-21, decisão do dono) · DS-1, DS-2 e DS-3 aprovados |
+| Estado | **Aceito** · revisão 4 (2026-12-21, decisão do dono) · DS-1, DS-2, DS-3 e DS-4 aprovados |
 | Autoridade | Fonte de autoridade do design system no ORGANON. Prevalece sobre os `CLAUDE.md` de `legacy/**` |
 | Substitui | ABAP ADR-007, POLIS CLAUDE.md R1, revisões 1 e 2 deste ADR, decisão D1 de [ORGANON-UNIFICATION-001](../unification/ORGANON-UNIFICATION-001.md) |
 | Evidência | [DESIGN-SYSTEM-CONSOLIDATION.md](../design-system/DESIGN-SYSTEM-CONSOLIDATION.md) · `pnpm ds:audit` · `pnpm guard` |
@@ -41,6 +41,7 @@
 | DS-1 | O SOT não tem vermelho. A operação móvel precisa de "falha". | `status.danger` = `#d70015` (5,25:1) |
 | DS-2 | O SOT proíbe verde e laranja. | `status.warning` = `#B25000` (5,07:1); sucesso = ação + ✓ |
 | DS-3 | Optimistic é proprietária. | `system-ui` até haver licença |
+| DS-4 | No dark (`#17171A`), ação, perigo e aviso do SOT ficam abaixo de AA (2,75 · 3,32 · 3,44:1). | Clarear a própria cor do SOT com `#FCFCFC`, sem matiz novo: ação `#5B94D6` (5,68:1), perigo `#E76A76` (5,71:1), aviso `#C78047` (5,63:1). `on-action`/`on-danger` = `#17171A`; hover e pressed clareiam |
 
 ## Consequências
 
