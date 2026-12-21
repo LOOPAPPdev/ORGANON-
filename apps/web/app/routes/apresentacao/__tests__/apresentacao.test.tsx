@@ -75,9 +75,9 @@ describe('/apresentacao (12 passos)', () => {
     expect(stepLabel()).toMatch(/^Etapa 11 de 12/);
     const tl = screen.getByRole('navigation', { name: 'Etapas' });
     expect(within(tl).getAllByRole('button')).toHaveLength(12);
-    fireEvent.click(within(tl).getByRole('button', { name: 'Etapa 3: Medições' }));
+    fireEvent.click(within(tl).getByRole('button', { name: /Etapa\s*3\s*:\s*Medições/ }));
     expect(stepLabel()).toMatch(/^Etapa 3 de 12/);
-    expect(within(tl).getByRole('button', { name: 'Etapa 3: Medições' }).getAttribute('aria-current')).toBe('step');
+    expect(within(tl).getByRole('button', { name: /Etapa\s*3\s*:\s*Medições/ }).getAttribute('aria-current')).toBe('step');
     fireEvent.keyDown(window, { key: 'ArrowRight' });
     for (let i = 4; i <= 12; i++) fireEvent.keyDown(window, { key: 'ArrowRight' });
     expect(screen.getByRole('heading', { name: 'Uma operação, um só lugar' })).toBeTruthy();
@@ -144,12 +144,12 @@ describe('/apresentacao/app (protótipo 390×844)', () => {
     expectTouch(phone);
   });
 
-  it('denies the painel to the driver and lists pending screens', async () => {
+  it('opens the driver home (M10) and has no pending screens left', async () => {
     renderAt('/apresentacao/app');
     fireEvent.click(await screen.findByRole('button', { name: 'Paulo · Motorista' }));
     const phone = screen.getByRole('region', { name: /Protótipo CLEMA/ });
-    expect(within(phone).getByText(/Tela pendente/)).toBeTruthy(); // M10 é a home do Paulo (pendente)
-    const pend = screen.getByRole('list', { name: 'Telas pendentes' });
-    expect(within(pend).getAllByRole('listitem').length).toBe(10);
+    expect(within(phone).getByText('Sem convocações')).toBeTruthy();
+    expect(screen.queryByRole('list', { name: 'Telas pendentes' })).toBeNull();
+    expect(within(phone).queryByText(/Tela pendente/)).toBeNull();
   });
 });

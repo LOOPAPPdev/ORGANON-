@@ -1,9 +1,12 @@
 // Estado do protótipo móvel CLEMA (comportamento do handoff, reescrito).
 // Puro: o reducer não lê relógio nem aleatório (timestamps e protocolo são simulados).
 import {
-  can, CAN, DOCS, OPERATION, PHASES, roleOf, SEED_OP, SIM_PROTOCOL, STEPS,
-  type DocId, type Measure, type OpState, type RoleKey, type ScreenId,
+  can, CAN, canMore, CHAT_SEED, DOCS, OPERATION, PHASES, roleOf, SEED_OP, SIM_PROTOCOL, STEPS,
+  type ChatMessage, type DocId, type DriverKey, type DriverStatus, type Measure, type OpState, type RoleKey, type ScreenId,
 } from '../data';
+
+export interface NewOp { name: string; imo: string; agency: string; terminal: string; etb: string; etc: string; sludge: number }
+export interface Notification { when: string; text: string }
 
 export type MeasureKind = 'pre' | 'dur' | 'pos';
 
@@ -14,6 +17,14 @@ export interface ProtoState {
   offline: boolean;
   queue: string[];
   toast: string | null;
+  eta: { v: string; who: string } | null;
+  weatherDelay: boolean;
+  rescheduled: boolean;
+  dispatch: Record<DriverKey, DriverStatus>;
+  messages: ChatMessage[];
+  notifications: Notification[];
+  seen: number;
+  newOps: NewOp[];
 }
 
 export type ProtoEvent =
@@ -30,13 +41,23 @@ export type ProtoEvent =
   | { type: 'SUBMIT' }
   | { type: 'CLOSE' }
   | { type: 'SET_OFFLINE'; offline: boolean }
-  | { type: 'DISMISS_TOAST' };
+  | { type: 'DISMISS_TOAST' }
+  | { type: 'NEW_OP'; op: NewOp }
+  | { type: 'SET_ETA'; value: string }
+  | { type: 'SET_WEATHER_DELAY'; delay: boolean }
+  | { type: 'RESCHEDULE' }
+  | { type: 'DISPATCH'; drivers: DriverKey[] }
+  | { type: 'DRIVER_RESPOND'; ok: boolean }
+  | { type: 'SEND_MESSAGE'; text: string }
+  | { type: 'SEE_NOTIFICATIONS' };
 
 export interface ProtoInit {
   role?: RoleKey | null;
   screen?: ScreenId;
   op?: Partial<OpState>;
   offline?: boolean;
+  weatherDelay?: boolean;
+  dispatch?: Partial<Record<DriverKey, DriverStatus>>;
 }
 
 export const homeOf = (role: RoleKey): ScreenId => (role === 'paulo' ? 'mob' : 'painel');
@@ -52,8 +73,24 @@ export function initState(init: ProtoInit = {}): ProtoState {
     offline: init.offline ?? false,
     queue: [],
     toast: null,
+    eta: null,
+    weatherDelay: init.weatherDelay ?? false,
+    rescheduled: false,
+    dispatch: { paulo: 'nao_convocado', helio: 'nao_convocado', ...init.dispatch },
+    messages: [...CHAT_SEED],
+    notifications: [{ when: '14/11 08:10', text: 'João: navio fundeado (ANADOLU S).' }],
+    seen: 0,
+    newOps: [],
   };
 }
+
+export const unread = (s: ProtoState) => s.notifications.length - s.seen;
+
+/** Valida dd/mm e dd/mm hh:mm. */
+export const isDate = (v: string) => /^(0[1-9]|[12]\d|3[01])\/(0[1-9]|1[0-2])$/.test(v.trim());
+export const isDateTime = (v: string) => /^(0[1-9]|[12]\d|3[01])\/(0[1-9]|1[0-2]) ([01]\d|2[0-3]):[0-5]\d$/.test(v.trim());
+/** dd/mm → número comparável (mesmo ano). */
+export const dayKey = (v: string) => { const [d, m] = v.trim().split('/').map(Number); return (m ?? 0) * 100 + (d ?? 0); };
 
 export const current = (s: ProtoState): ScreenId => s.stack[s.stack.length - 1] ?? 'login';
 
@@ -109,8 +146,9 @@ export function parseMeasure(raw: string): number | null {
 const SIM_WHEN = '14/11 · agora';
 
 function withToast(s: ProtoState, msg: string, queued?: string): ProtoState {
-  if (s.offline && queued) return { ...s, queue: [...s.queue, queued], toast: `${msg} Pendente de envio.` };
-  return { ...s, toast: msg };
+  const n = { ...s, notifications: [{ when: SIM_WHEN, text: msg }, ...s.notifications], seen: s.seen };
+  if (s.offline && queued) return { ...n, queue: [...s.queue, queued], toast: `${msg} Pendente de envio.` };
+  return { ...n, toast: msg };
 }
 
 export function reducer(s: ProtoState, e: ProtoEvent): ProtoState {
@@ -158,10 +196,47 @@ export function reducer(s: ProtoState, e: ProtoEvent): ProtoState {
       return { ...s, op: { ...s.op, done: 17, closed: true }, toast: `${OPERATION.name}: operação fechada, só leitura.` };
     case 'SET_OFFLINE':
       if (!e.offline && s.queue.length) {
-        return { ...s, offline: false, queue: [], toast: `Sinal voltou. Enviado ${s.queue.length} de ${s.queue.length}.` };
+        return {
+          ...s, offline: false, queue: [], messages: s.messages.map((m) => ({ ...m, pending: false })),
+          toast: `Sinal voltou. Enviado ${s.queue.length} de ${s.queue.length}.`,
+        };
       }
       return { ...s, offline: e.offline };
     case 'DISMISS_TOAST':
       return { ...s, toast: null };
+    case 'NEW_OP':
+      if (!canMore('nova', s.role)) return { ...s, toast: 'Seu papel não abre operações.' };
+      return withToast(
+        { ...s, newOps: [e.op, ...s.newOps], stack: s.role ? [homeOf(s.role), 'ops'] : s.stack },
+        `Operação ${e.op.name} aberta em S05 (S01–S04 concluídas). Equipe avisada.`,
+        `Nova operação ${e.op.name}`,
+      );
+    case 'SET_ETA':
+      if (!canMore('eta', s.role)) return { ...s, toast: 'Seu papel não lança ETA.' };
+      return withToast({ ...s, eta: { v: e.value, who: roleOf(s.role as RoleKey).name } }, `ETA manual ${e.value} lançado por ${roleOf(s.role as RoleKey).name}.`, `ETA ${e.value}`);
+    case 'SET_WEATHER_DELAY':
+      return { ...s, weatherDelay: e.delay };
+    case 'RESCHEDULE': {
+      const dispatch = Object.fromEntries(Object.entries(s.dispatch).map(([k, v]) => [k, v === 'nao_convocado' ? v : 'reconfirmar'])) as ProtoState['dispatch'];
+      return withToast({ ...s, rescheduled: true, dispatch }, `${OPERATION.name} reprogramada por clima. Motoristas a reconfirmar.`, 'Reprogramar operação');
+    }
+    case 'DISPATCH': {
+      if (!canMore('dispatch', s.role) || e.drivers.length === 0) return { ...s, toast: 'Escolha ao menos um motorista.' };
+      const dispatch = { ...s.dispatch };
+      for (const d of e.drivers) dispatch[d] = 'aguardando';
+      return withToast({ ...s, dispatch }, `Convocação enviada a ${e.drivers.length} motorista(s).`, 'Enviar convocação');
+    }
+    case 'DRIVER_RESPOND':
+      if (s.role !== 'paulo' || s.dispatch.paulo === 'nao_convocado') return s;
+      return withToast({ ...s, dispatch: { ...s.dispatch, paulo: e.ok ? 'confirmou' : 'recusou' } }, e.ok ? 'Paulo confirmou a disponibilidade.' : 'Paulo não pode nesta operação.', 'Resposta do motorista');
+    case 'SEND_MESSAGE': {
+      const text = e.text.trim();
+      if (!text || !s.role) return s;
+      const r = roleOf(s.role);
+      const m: ChatMessage = { who: r.name, role: r.role, when: SIM_WHEN, text, pending: s.offline };
+      return { ...s, messages: [...s.messages, m], queue: s.offline ? [...s.queue, 'Mensagem no chat'] : s.queue };
+    }
+    case 'SEE_NOTIFICATIONS':
+      return { ...s, seen: s.notifications.length };
   }
 }

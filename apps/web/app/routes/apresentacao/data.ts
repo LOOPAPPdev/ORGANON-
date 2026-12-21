@@ -166,16 +166,16 @@ export const SCREENS: Record<ScreenId, { code: string; title: string; built: boo
   med: { code: 'M05', title: 'Medições', built: true },
   docs: { code: 'M07', title: 'Documentos', built: true },
   fechar: { code: 'M12', title: 'Fechamento', built: true },
-  nova: { code: 'M03', title: 'Nova operação', built: false },
-  fluxo: { code: 'M04', title: 'Fluxo', built: false },
-  navio: { code: 'M06', title: 'Navio', built: false },
-  chat: { code: 'M08', title: 'Chat', built: false },
-  ai: { code: 'M09', title: 'Ask AI', built: false },
-  mob: { code: 'M10', title: 'Mobilização', built: false },
-  cliente: { code: 'M11', title: 'Cliente recorrente', built: false },
-  fila: { code: 'M13', title: 'Fila de envio', built: false },
-  notif: { code: 'M14', title: 'Notificações', built: false },
-  ops: { code: 'M15', title: 'Operações', built: false },
+  nova: { code: 'M03', title: 'Nova operação', built: true },
+  fluxo: { code: 'M04', title: 'Fluxo', built: true },
+  navio: { code: 'M06', title: 'Navio', built: true },
+  chat: { code: 'M08', title: 'Chat', built: true },
+  ai: { code: 'M09', title: 'Ask AI', built: true },
+  mob: { code: 'M10', title: 'Mobilização', built: true },
+  cliente: { code: 'M11', title: 'Navios e clientes', built: true },
+  fila: { code: 'M13', title: 'Fila de envio', built: true },
+  notif: { code: 'M14', title: 'Notificações', built: true },
+  ops: { code: 'M15', title: 'Operações', built: true },
 };
 
 export const PENDING_SCREENS = (Object.keys(SCREENS) as ScreenId[]).filter((k) => !SCREENS[k].built);
@@ -249,7 +249,7 @@ export const DEMO: readonly DemoStep[] = [
     title: 'Navio', who: 'Felipe · Gestor', act: 'Operação em curso', screen: 'navio', role: 'felipe', minutes: 3, screens: 'M06',
     key: 'Clima e chegada do navio deixam de depender de consulta manual.',
     ask: 'Que fontes usam hoje para o ETA? Praticagem, Semafórico, APS?',
-    show: 'Posição AIS, ETA e clima em 4 indicadores. Tela pendente nesta entrega.',
+    show: 'Posição AIS, ETA e clima em 4 indicadores.',
     beats: [
       'Posição AIS e ETA do navio, com a hora da última atualização.',
       'O clima resume vento, rajada, chuva e onda. Com frente fria, o app sugere reprogramar.',
@@ -259,7 +259,7 @@ export const DEMO: readonly DemoStep[] = [
     title: 'Fluxo', who: 'Felipe · Gestor', act: 'Operação em curso', screen: 'fluxo', role: 'felipe', minutes: 4, screens: 'M04',
     key: 'O processo da CleanSea virou o motor do app.',
     ask: 'Quem é dono das etapas S03, S05, S08 e S12? Se a chegada falhar, volta mesmo a S07?',
-    show: '17 etapas em 5 fases e a decisão G-01. Tela pendente nesta entrega.',
+    show: '17 etapas em 5 fases e a decisão G-01.',
     beats: [
       'O fluxo é o processo da CleanSea: 17 etapas em 5 fases.',
       'Na fase 2, a decisão G-01: a chegada foi confirmada? Sim libera a mobilização. Não volta ao monitoramento.',
@@ -281,7 +281,7 @@ export const DEMO: readonly DemoStep[] = [
     title: 'Mobilização', who: 'Felipe → Paulo', act: 'Operação em curso', screen: 'mob', role: 'felipe', minutes: 3, screens: 'M10',
     key: 'A convocação dos motoristas fica registrada, com hora.',
     ask: 'Os motoristas usam smartphone próprio?',
-    show: 'Convocar Paulo e Hélio; Paulo confirma. Tela pendente nesta entrega.',
+    show: 'Convocar Paulo e Hélio. Mostrar o estado de cada motorista. Trocar para Paulo e “Confirmo”.',
     beats: [
       'Felipe escolhe os motoristas e envia a convocação.',
       'No celular de Paulo, motorista, chega o pedido. Ele confirma com um toque.',
@@ -291,7 +291,7 @@ export const DEMO: readonly DemoStep[] = [
     title: 'Nova operação', who: 'Cecília · Comercial', act: 'Campo', screen: 'nova', role: 'cecilia', minutes: 4, screens: 'M03',
     key: 'O histórico da planilha trabalha a favor do comercial.',
     ask: 'Estes campos bastam para abrir uma operação?',
-    show: 'Buscar “STAR”: navio recorrente preenche agência e terminal. Tela pendente nesta entrega.',
+    show: 'Buscar “STAR”: navio recorrente preenche agência e terminal.',
     beats: [
       'Cecília, do comercial, abre uma nova operação.',
       'Ela escreve STAR. O navio recorrente aparece, com histórico, e preenche agência e terminal.',
@@ -312,14 +312,14 @@ export const DEMO: readonly DemoStep[] = [
     title: 'Chat', who: 'Cecília · Comercial', act: 'Campo', screen: 'chat', role: 'cecilia', minutes: 2, screens: 'M08',
     key: 'A conversa fica junto da operação.',
     ask: 'O chat substitui ou complementa o WhatsApp?',
-    show: 'Conversa por operação. Tela pendente nesta entrega.',
+    show: 'Conversa por operação.',
     beats: ['Cada operação tem a sua conversa: toda a equipe, num só lugar.'],
   },
   {
     title: 'Ask AI', who: 'Felipe · Gestor', act: 'Inteligência e fechamento', screen: 'ai', role: 'felipe', minutes: 2, screens: 'M09',
     key: 'Só leitura: a IA consulta e cita, não decide nem altera.',
     ask: 'Que perguntas fariam ao histórico?',
-    show: 'Perguntas prontas com fontes citadas. Tela pendente nesta entrega.',
+    show: 'Perguntas prontas com fontes citadas.',
     beats: ['O Ask AI responde sobre o histórico das operações. Só lê, nunca altera. Cada resposta cita as fontes.'],
   },
   {
@@ -401,3 +401,104 @@ export const CLOSING = {
 export const ROBOTS = 'noindex, nofollow';
 /** `meta` de cada página (o meta da rota mais funda substitui o do layout no React Router). */
 export const pageMeta = (title: string) => [{ title: `${title} · Apresentação CLEMA · ORGANON` }, { name: 'robots', content: ROBOTS }];
+
+// ---------- Navios e clientes (planilha "Controle Operacional de Navios") ----------
+export interface Vessel {
+  name: string;
+  imo: string;
+  agency: string;
+  terminal: string;
+  times: number;
+  note?: string;
+  noSludge?: boolean;
+  history: readonly [string, string][];
+}
+
+export const VESSELS: readonly Vessel[] = [
+  { name: 'STAR GENESIS', imo: '9457464', agency: 'CARGONAVE', terminal: '12A', times: 2, history: [['26/08', 'CARGONAVE · berço 12A · PRE sludge 15 m³, garbage 5'], ['04/09', 'CARGONAVE-CLEAN SEA · berço 12A · PRE sludge 15 m³'], ['05/09', 'DURANTE · berço 13/14 · sludge 16 m³ · TAIFA 6 m³']] },
+  { name: 'ANADOLU S', imo: '9667758', agency: 'ORION', terminal: 'Saboo III', times: 2, history: [['06/07', 'WORLDSHIPPING · berço 32 · PRE 11 m³ · DURANTE 14 m³'], ['05/11', 'ORION · Saboo III · PRE 15 m³ · DURANTE 18 m³']] },
+  { name: 'ILENAO', imo: '9524683', agency: 'MARTIN SHIPPING', terminal: 'TEAG', times: 2, history: [['25/08', 'MARTIN/WILSON · Ilha Barnabé · PRE sludge 12 m³'], ['09/09', 'MARTIN SHIPPING · TEAG · sem sludge, só garbage']] },
+  { name: 'PERSEAS', imo: '9650638', agency: 'MARTIN SHIPPING', terminal: 'TGG', times: 1, noSludge: true, note: 'Restrição de terminal: TGG não permite a coleta de sludge.', history: [['20/10', 'MARTIN SHIPPING · TGG · só garbage · cobrança USD 700']] },
+  { name: 'LMZ ATLAS', imo: '9741293', agency: 'ALPHAMAR', terminal: '20/21', times: 1, note: 'IMO 9741293 também aparece como LEMESSOS NAPA no PRE. Confirme o vínculo antes de salvar.', history: [['29/06', 'ALPHAMAR · 20/21 · sem sludge, só garbage · USD 500 a bordo']] },
+  { name: 'ULUSOY-17', imo: '9734733', agency: 'CARGILL', terminal: '38', times: 1, history: [['01/07', 'CARGILL · berço 38 · PRE 20 · DURANTE 25 · POS 14 m³']] },
+  { name: 'LEADER', imo: '9591973', agency: 'WILSON SONS', terminal: '20/21', times: 1, history: [['25/06', 'WILSON SONS · 20/21 · PRE 12 · DURANTE 12 · POS 15 m³']] },
+];
+
+export const findVessels = (q: string): Vessel[] => {
+  const t = q.trim().toUpperCase();
+  if (t.length < 3) return [];
+  return VESSELS.filter((v) => v.name.includes(t) || v.imo.includes(t));
+};
+
+// ---------- Operações (M15) ----------
+export type OpFilter = 'todas' | 'ativas' | 'fechadas';
+export const OTHER_OPS: readonly { name: string; date: string; terminal: string; closed: boolean }[] = [
+  { name: 'LEADER', date: '25/06', terminal: '20/21', closed: true },
+  { name: 'ULUSOY-17', date: '01/07', terminal: '38', closed: true },
+];
+
+// ---------- Navio (M06) ----------
+export const AIS = { position: 'Fundeadouro 3 · 4,2 mn da barra', speed: '0,4 kn', eta: '14/11 15:30', updated: '14/11 10:05' } as const;
+export const WEATHER = {
+  normal: [['Vento', '12 kn'], ['Rajada', '18 kn'], ['Chuva', '10%'], ['Onda', '0,8 m']],
+  delay: [['Vento', '28 kn'], ['Rajada', '41 kn'], ['Chuva', '80%'], ['Onda', '2,6 m']],
+} as const satisfies Record<string, readonly (readonly [string, string])[]>;
+export const NO_API_SOURCES = ['Praticagem SP', 'Semafórico', 'APS', 'Ventusky'] as const;
+/** "Atualizar" simulado (README: 900 ms), em segundos. */
+export const REFRESH_S = 0.9;
+
+// ---------- Mobilização (M10) ----------
+export type DriverKey = 'paulo' | 'helio';
+export type DriverStatus = 'nao_convocado' | 'aguardando' | 'confirmou' | 'recusou' | 'reconfirmar';
+export const DRIVERS: readonly { key: DriverKey; name: string }[] = [
+  { key: 'paulo', name: 'Paulo' },
+  { key: 'helio', name: 'Hélio' },
+];
+export const DRIVER_LABEL: Record<DriverStatus, string> = {
+  nao_convocado: 'não convocado',
+  aguardando: 'aguardando',
+  confirmou: 'confirmou',
+  recusou: 'recusou',
+  reconfirmar: 'a reconfirmar',
+};
+
+// ---------- Chat (M08) ----------
+export interface ChatMessage { who: string; role: string; when: string; text: string; pending?: boolean }
+export const CHAT_SEED: readonly ChatMessage[] = [
+  { who: 'Cecília', role: 'Gerente comercial', when: '05/11 09:14', text: 'ANADOLU S, agência ORION, Saboo III. Sludge 15 m³ e garbage 5 previstos. Sem cobrança.' },
+  { who: 'Marcos', role: 'Gerente operacional', when: '13/11 17:40', text: 'Documentação pronta. Sobreaviso para amanhã.' },
+  { who: 'João', role: 'Visitador de bordo', when: '14/11 08:10', text: 'Navio fundeado. ETC informado pelo navio é 12/11; confirmo a bordo.' },
+];
+
+// ---------- Ask AI (M09) — respostas derivadas dos dados acima (SIMULADO) ----------
+export interface AiAnswer { q: string; a: string; sources: readonly { label: string; to: ScreenId }[] }
+export const AIQ: readonly AiAnswer[] = [
+  {
+    q: 'Quanto sludge está previsto para novembro?',
+    a: '133 m³ (PRE) em 7 operações com ETB em novembro, entre elas ANADOLU S com 15 m³.',
+    sources: [{ label: 'Painel · novembro', to: 'painel' }, { label: 'ANADOLU S', to: 'cliente' }],
+  },
+  {
+    q: 'ANADOLU S já operou com a gente?',
+    a: 'Sim, 2 vezes: 06/07 (WORLDSHIPPING, PRE 11 m³, DURANTE 14 m³) e 05/11 (ORION, PRE 15 m³, DURANTE 18 m³).',
+    sources: [{ label: 'ANADOLU S · histórico', to: 'cliente' }],
+  },
+  {
+    q: 'Que terminais não permitem coleta de sludge?',
+    a: 'TGG: registrado na operação do PERSEAS (20/10), que teve só garbage.',
+    sources: [{ label: 'PERSEAS', to: 'cliente' }],
+  },
+];
+export const AI_UNKNOWN = 'Não encontrei registros que respondam a essa pergunta.';
+/** "Respondendo…" simulado (README: 700 ms), em segundos. */
+export const AI_THINK_S = 0.7;
+
+export const CAN_MORE = {
+  nova: ['felipe', 'cecilia'],
+  ai: ['felipe', 'cecilia'],
+  eta: ['felipe', 'marcos', 'joao'],
+  dispatch: ['felipe'],
+  mobView: ['felipe', 'marcos'],
+} as const satisfies Record<string, readonly RoleKey[]>;
+export const canMore = (action: keyof typeof CAN_MORE, role: RoleKey | null): boolean =>
+  role !== null && (CAN_MORE[action] as readonly RoleKey[]).includes(role);
