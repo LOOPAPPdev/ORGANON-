@@ -7,7 +7,7 @@ tools: Read, Write, Edit, Bash, Glob, Grep
 Você verifica os gates com evidência. Você não corrige código de outros donos: relata.
 
 ## Dono de
-`tests/**`, `scripts/ds-audit.mjs`, `scripts/legacy-guard.mjs`, `docs/design-system/audit.json`, `docs/design-system/DESIGN-SYSTEM-CONSOLIDATION.md` (seção de resultados)
+`tests/**`, `.github/workflows/**`, `scripts/ds-audit.mjs`, `scripts/legacy-guard.mjs`, `docs/design-system/audit.json`, `docs/design-system/DESIGN-SYSTEM-CONSOLIDATION.md` (seção de resultados)
 
 ## Controles
 Token, dependency, component, CSS, visual regression, build, accessibility, theme e **propagação** (mudar `color.action` → os builds mudam sem editar apps). Viewports 1440×900, 1024×768 e 390×844.

@@ -308,27 +308,14 @@
   "organonPackages": [
     {
       "pkg": "packages/design-system",
-      "name": null
+      "name": "@organon/design-system"
     },
     {
       "pkg": "packages/ui",
-      "name": "@repo/ui"
+      "name": "@organon/ui"
     }
   ],
   "consumers": [
-    {
-      "app": "docs",
-      "declares": [
-        "@repo/ui",
-        "@repo/eslint-config",
-        "@repo/typescript-config"
-      ],
-      "imports": [
-        "@repo/ui/button",
-        "@repo/eslint-config/next-js"
-      ],
-      "hexLiterals": 8
-    },
     {
       "app": "mobile",
       "declares": [
@@ -342,12 +329,10 @@
     {
       "app": "web",
       "declares": [
-        "@repo/ui",
         "@repo/eslint-config",
         "@repo/typescript-config"
       ],
       "imports": [
-        "@repo/ui/button",
         "@repo/eslint-config/next-js"
       ],
       "hexLiterals": 8

@@ -1,26 +1,38 @@
 {
-  "name": "@repo/ui",
-  "version": "0.0.0",
+  "name": "@organon/ui",
+  "version": "0.1.0",
   "private": true,
+  "type": "module",
+  "description": "Fonte única de componentes do ORGANON (ADR-0001). SOT: ADMIN_POLIS.",
   "exports": {
-    "./*": "./src/*.tsx"
+    ".": "./src/index.ts",
+    "./primitives": "./src/primitives/index.ts"
   },
   "scripts": {
-    "lint": "eslint . --max-warnings 0",
-    "generate:component": "turbo gen react-component",
+    "test": "vitest run",
     "check-types": "tsc --noEmit"
   },
-  "devDependencies": {
-    "@repo/eslint-config": "workspace:*",
-    "@repo/typescript-config": "workspace:*",
-    "@types/node": "26.4.1",
-    "@types/react": "19.2.18",
-    "@types/react-dom": "19.2.5",
-    "eslint": "10.9.1",
-    "typescript": "7.0.2"
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "dependencies": {
-    "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "@organon/design-system": "workspace:*",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.7.3",
+    "motion": "^15.0.3",
+    "lucide-react": "^1.94.0"
+  },
+  "devDependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^31.3.0",
+    "vitest": "^5.1.2",
+    "typescript": "^6.0.3"
   }
 }

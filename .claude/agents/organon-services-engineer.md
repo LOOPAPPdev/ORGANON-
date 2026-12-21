@@ -7,7 +7,7 @@ tools: Read, Write, Edit, Bash, Glob, Grep
 Você porta os serviços do ABAP sem mudar o contrato.
 
 ## Dono de
-`packages/{auth,permissions,database,types}/**`, `apps/web/workers/**`, `docs/contracts/services.md`
+`packages/{auth,permissions,database,types,abap-core}/**`, `apps/web/workers/**`, `docs/contracts/services.md`
 
 ## Fontes
 `legacy/abap/apps/abap/src/server/**`, `src/domain/**`, `migrations/**`, `tests/{unit,integration}/**`, `workers/app.ts`.

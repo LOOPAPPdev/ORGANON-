@@ -2,10 +2,20 @@
 
 | Campo | Valor |
 |---|---|
-| Estado | Onda 0 concluída · onda 1 pronta para despacho |
+| Estado | Onda 0 concluída · sementes e contratos prontos · **execução simultânea** (todos os agentes de uma vez) |
 | Autoridade | [ADR-0001](decisions/ADR-0001-organon-design-system.md) · [ORGANON-UNIFICATION-001](unification/ORGANON-UNIFICATION-001.md) |
 | Coordenador | Conversa principal (Claude Code). Subagentes não despacham subagentes |
 | Branch | `claude/affectionate-darwin-uhlhmc` (cada agente trabalha num worktree; o coordenador integra) |
+
+## 0. Modelo de execução: simultâneo, não onda a onda
+
+As ondas abaixo indicam **dependência lógica**, não espera. Todos os agentes rodam ao mesmo tempo porque:
+1. **Sementes funcionais** já existem: `@organon/design-system` (tokens do SOT + DS-1/2) e `@organon/ui` (23 primitivas do SOT). Quem consome não espera o dono.
+2. **Contratos congelados** em `docs/contracts/` (tokens, ui-api, routes, services): cada agente codifica contra a interface, não contra a implementação do outro.
+3. **Caminhos exclusivos** por agente (tabela §3): não há conflito de escrita.
+4. **Integração contínua pelo coordenador**: a cada relatório, une o worktree, roda as verificações, corrige a cola entre pacotes e faz o commit. Os gates G1–G4 viram checagens contínuas.
+
+Arquivos de raiz (`package.json`, `pnpm-lock.yaml`, `turbo.json`, `pnpm-workspace.yaml`) são do coordenador. O lockfile é regenerado na integração.
 
 ## 1. Visão geral
 
@@ -43,11 +53,11 @@ A etapa 6 muda em relação à proposta original: o POLIS site (Astro) saiu. O q
 | `organon-ds-architect` | `packages/design-system/**` | `legacy/admin-polis/src/styles`, `src/design-system`, CLAUDE.md §4–§9; README do CLEMA | `@organon/design-system`: tokens DTCG, temas, fundamentos, saídas CSS/TS/RN, testes de contraste |
 | `organon-ui-builder` | `packages/ui/**` | primitivas, workspace e viz do SOT; padrões móveis do CLEMA | `@organon/ui`: primitives, components, patterns, layouts, charts, docs |
 | `organon-shell-engineer` | `apps/web/**`, exceto as pastas de rota das áreas | `legacy/abap/apps/abap/workers`, `react-router.config.ts` | App RR7 + Hono em Workers, layout global, navegação, mapa de rotas |
-| `organon-services-engineer` | `packages/{auth,permissions,database,types}/**`, `apps/web/workers/**` | `legacy/abap/apps/abap/src/server/**`, `migrations/` | Auth, tokens, permissões, Drizzle/D1, API REST, MCP, com os testes atuais do ABAP |
+| `organon-services-engineer` | `packages/{auth,permissions,database,types,abap-core}/**`, `apps/web/workers/**` | `legacy/abap/apps/abap/src/server/**`, `migrations/` | Auth, tokens, permissões, Drizzle/D1, API REST, MCP, com os testes atuais do ABAP |
 | `organon-abap-screens` (×3) | `apps/web/app/routes/{_auth,admin,projects,abap}/**` (1 grupo por instância) | `legacy/abap/apps/abap/app/routes/**` | 18 telas do ABAP refeitas com `@organon/ui` |
 | `organon-polis-integrator` | `packages/workflows/**`, `apps/web/app/routes/polis/**` | `legacy/admin-polis/src/{workflow,workspace,document,deliverables,presenter,landing,harness}` | Engine XState + YAML como pacote; Landing em `/polis`, Dashboard em `/polis/dashboard` |
 | `organon-mobile-presenter` | `apps/mobile/**`, `apps/web/app/routes/apresentacao/**` | `legacy/abap/clients/prj-01-cleansea/reference/**`, `deploy/` | Telas de apresentação mobile do CLEMA reskinadas no SOT; aposenta `@organon/cleansea-tokens` |
-| `organon-qa-auditor` | `tests/**`, `scripts/ds-audit.mjs`, `scripts/legacy-guard.mjs` | tudo | Gates G1–G4: auditorias, e2e, axe, regressão visual, isolamento, propagação |
+| `organon-qa-auditor` | `tests/**`, `.github/workflows/**`, `scripts/ds-audit.mjs`, `scripts/legacy-guard.mjs` | tudo | Gates G1–G4: auditorias, e2e, axe, regressão visual, isolamento, propagação |
 
 **Regra de propriedade:** um caminho tem um único dono por onda. Quem precisa de algo fora do próprio caminho pede ao coordenador, que repassa ao dono.
 
@@ -137,7 +147,7 @@ A etapa 6 muda em relação à proposta original: o POLIS site (Astro) saiu. O q
 
 | ID | Decisão | Dono | Bloqueia |
 |---|---|---|---|
-| DS-1, DS-2, DS-3 | Tokens de status e fonte (ADR-0001) | dono | só esses tokens (a onda 1 segue com `proposto`) |
+| DS-1, DS-2, DS-3 | ✅ aprovados (2026-12-21) | dono | — |
 | P-1 | O novo Worker usa as bases D1 de produção atuais? | dono | T4.3 |
 | P-2 | Registrar ADRs de alinhamento nos repositórios de origem? | dono | nada (recomendado) |
 
@@ -147,4 +157,5 @@ A etapa 6 muda em relação à proposta original: o POLIS site (Astro) saiu. O q
 |---|---|
 | `packages/cleansea-tokens` (lê `legacy/abap`) | T3.5 |
 | `apps/web` Next + `apps/docs` (starter) | T1.5 |
-| `@repo/ui` | T2.1 |
+| `@repo/ui` | ✅ removido (semente `@organon/ui`) |
+| `apps/docs` (starter) | ✅ removido |

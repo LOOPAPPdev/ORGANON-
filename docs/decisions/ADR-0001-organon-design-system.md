@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Estado | **Aceito** · revisão 3 (2026-12-21, decisão do dono) · valores marcados `proposto` aguardam aprovação |
+| Estado | **Aceito** · revisão 3 (2026-12-21, decisão do dono) · DS-1, DS-2 e DS-3 aprovados |
 | Autoridade | Fonte de autoridade do design system no ORGANON. Prevalece sobre os `CLAUDE.md` de `legacy/**` |
 | Substitui | ABAP ADR-007, POLIS CLAUDE.md R1, revisões 1 e 2 deste ADR, decisão D1 de [ORGANON-UNIFICATION-001](../unification/ORGANON-UNIFICATION-001.md) |
 | Evidência | [DESIGN-SYSTEM-CONSOLIDATION.md](../design-system/DESIGN-SYSTEM-CONSOLIDATION.md) · `pnpm ds:audit` · `pnpm guard` |
@@ -34,7 +34,7 @@
 | Motion | 150/300/500 · `cubic-bezier(.2,0,0,1)` | igual | — |
 | Toque / viewport | 48 (mín. 44) · 390×844 | igual | — |
 
-### Decisões de valor abertas (bloqueiam só o token citado)
+### Decisões de valor — **aprovadas pelo dono em 2026-12-21**
 
 | ID | Conflito | Proposta |
 |---|---|---|
