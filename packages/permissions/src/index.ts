@@ -128,19 +128,25 @@ export function assertCan(user: AppUser | null | undefined, action: Action, reso
     throw new ForbiddenError(resource.projectId !== undefined && ROLE_MATRIX[roleOf(user)].has(action) ? "forbidden_project" : "forbidden_action");
 }
 
-// ---------- Studio guest rules (ported verbatim from ABAP src/domain/studio) ----------
+// ---------- Studio guest rules (from ABAP src/domain/studio, adapted to the ORGANON routes) ----------
 
-const GUEST_PUBLIC = [/^\/auth\/logout\/?$/, /^\/login\/?$/];
+/** Studio page of a project in the ORGANON (routes.md: `/projects/:projectId/studio`; the ABAP used `/studio/:id`). */
+export const studioPath = (projectId: string) => `/projects/${projectId}/studio`;
+
+const GUEST_PUBLIC = [/^\/auth\/logout\/?$/, /^\/login(?:\.data|\/)?$/, /^\/logout(?:\.data|\/)?$/];
+/** Studio page (with React Router's single-fetch `.data` request) and studio REST API of one project. */
+const GUEST_STUDIO = [/^\/projects\/([a-z0-9-]+)\/studio(?:\.data|\/)?$/, /^\/api\/v1\/studio\/([a-z0-9-]+)(?:\/|$)/];
 
 /**
- * Paths a guest may open: the studio pages and studio API of their own projects, logout.
- * Everything else (governance, models, Drive, settings, tokens, other projects) is denied.
+ * Paths a guest may open: the studio page and studio API of their own projects, login/logout.
+ * Everything else (governance, models, Drive, settings, tokens, other projects, the project list) is denied.
+ * `/studio/raw/*` (signed artifact files) is public in the gate and does not reach this rule.
  */
 export function guestMayAccess(method: string, path: string, projects: readonly string[]): boolean {
   if (GUEST_PUBLIC.some((r) => r.test(path))) return true;
-  if (path === "/" || path === "/studio" || path === "/studio/") return method === "GET";
-  const m = path.match(/^\/(?:api\/v1\/)?studio\/([a-z0-9-]+)(?:\/|$)/);
-  if (!m || !projects.includes(m[1]!)) return false;
+  if (path === "/") return method === "GET";
+  const id = GUEST_STUDIO.map((r) => path.match(r)?.[1]).find(Boolean);
+  if (!id || !projects.includes(id)) return false;
   // Guests read only; member management and publishing are staff-only.
   return method === "GET" || method === "HEAD";
 }
@@ -150,8 +156,12 @@ export function guestMayAccess(method: string, path: string, projects: readonly 
  */
 export const STAFF_HOME = "/projects";
 
-/** First page for a signed-in person: staff → STAFF_HOME, guest → the studio of their first project. */
+/**
+ * First page for a signed-in person: staff → STAFF_HOME; guest → the studio of their first project (sorted).
+ * The ABAP sent guests of several projects to a `/studio` list; the ORGANON has no such page, so the guest
+ * starts in the first project and opens the others by URL.
+ */
 export function homeFor(access: Access): string {
-  if (access.kind === "guest") return access.projects.length === 1 ? `/studio/${access.projects[0]}` : "/studio";
+  if (access.kind === "guest") return access.projects[0] ? studioPath(access.projects[0]) : "/login";
   return STAFF_HOME;
 }

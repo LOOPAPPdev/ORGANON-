@@ -15,17 +15,23 @@ describe("Feature: studio access rules (ADR-011)", () => {
   });
   it("GIVEN a guest WHEN they open governance, another project or write THEN access is denied", () => {
     const p = ["prj-01-a"];
-    expect(guestMayAccess("GET", "/studio/prj-01-a", p)).toBe(true);
+    expect(guestMayAccess("GET", "/projects/prj-01-a/studio", p)).toBe(true);
+    expect(guestMayAccess("GET", "/projects/prj-01-a/studio.data", p)).toBe(true);
     expect(guestMayAccess("GET", "/api/v1/studio/prj-01-a", p)).toBe(true);
     expect(guestMayAccess("POST", "/auth/logout", p)).toBe(true);
-    expect(guestMayAccess("GET", "/studio/prj-02-b", p)).toBe(false);
-    expect(guestMayAccess("POST", "/studio/prj-01-a", p)).toBe(false);
+    expect(guestMayAccess("GET", "/logout", p)).toBe(true);
+    expect(guestMayAccess("GET", "/projects/prj-02-b/studio", p)).toBe(false);
+    expect(guestMayAccess("POST", "/projects/prj-01-a/studio", p)).toBe(false);
+    // The ABAP page path does not exist in the ORGANON and is not a guest path any more.
+    expect(guestMayAccess("GET", "/studio/prj-01-a", p)).toBe(false);
+    for (const path of ["/projects/prj-01-a", "/projects/prj-01-a/activities", "/projects/prj-01-a/models", "/projects/prj-01-a/studio/x", "/projects/prj-01-a/studiox", "/studio"])
+      expect(guestMayAccess("GET", path, p), path).toBe(false);
     expect(guestMayAccess("POST", "/api/v1/studio/prj-01-a/members", p)).toBe(false);
     for (const path of ["/dashboard", "/activities", "/projects", "/settings", "/api/v1/projects", "/api/v1/activities", "/mcp", "/agent.zip", "/models"]) expect(guestMayAccess("GET", path, p), path).toBe(false);
   });
   it("sends a guest with one project straight to its studio", () => {
-    expect(homeFor({ kind: "guest", projects: ["prj-01-a"] })).toBe("/studio/prj-01-a");
-    expect(homeFor({ kind: "guest", projects: ["prj-01-a", "prj-02-b"] })).toBe("/studio");
+    expect(homeFor({ kind: "guest", projects: ["prj-01-a"] })).toBe("/projects/prj-01-a/studio");
+    expect(homeFor({ kind: "guest", projects: ["prj-01-a", "prj-02-b"] })).toBe("/projects/prj-01-a/studio");
     expect(homeFor({ kind: "staff" })).toBe("/projects");
   });
 });

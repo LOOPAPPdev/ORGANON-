@@ -67,6 +67,20 @@ describe("Feature: development-only guest login", () => {
     expect((await req(`/api/v1/activities?project=${E2E_OTHER_PROJECT}`, { headers: { cookie } })).status).toBe(403);
   });
 
+  it("the gate keeps the guest in the studio of their own project (/projects/:id/studio)", async () => {
+    const cookie = sessionOf(await login(E2E_GUEST_EMAIL, GUEST_PASSWORD))!;
+    const home = `/projects/${E2E_OWN_PROJECT}/studio`;
+    expect((await req(home, { headers: { cookie } })).status).toBe(200);
+    expect((await req(`${home}.data`, { headers: { cookie } })).status).toBe(200);
+    for (const path of ["/projects", `/projects/${E2E_OWN_PROJECT}`, `/projects/${E2E_OWN_PROJECT}/activities`, `/projects/${E2E_OTHER_PROJECT}/studio`, `/studio/${E2E_OWN_PROJECT}`]) {
+      const res = await req(path, { headers: { cookie } });
+      expect(res.status, path).toBe(302);
+      expect(res.headers.get("location"), path).toBe(home);
+    }
+    // Signed artifact files stay public in the gate (the sandboxed iframe sends no cookie).
+    expect((await req("/studio/raw/invalid-token/index.html")).status).not.toBe(302);
+  });
+
   it("without a session the API answers 401", async () => {
     expect((await req(`/api/v1/studio/${E2E_OWN_PROJECT}`)).status).toBe(401);
   });
