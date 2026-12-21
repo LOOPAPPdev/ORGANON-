@@ -1,6 +1,10 @@
-// @organon/ui — fonte única de componentes do ORGANON (ADR-0001).
-// SEMENTE: primitivas do SOT (legacy/admin-polis@3d4ae28). O ui-builder expande (components, patterns, layouts, charts).
+// @organon/ui — fonte única de componentes do ORGANON (ADR-0001). SOT: legacy/admin-polis@3d4ae28.
+// Subpaths: @organon/ui/primitives · @organon/ui/charts · @organon/ui/workspace.
 export * from './primitives';
+export * from './components';
+export * from './layouts';
 export { cn } from './lib/cn';
 export { useMedia, useReducedMotion } from './lib/use-media';
+export { useSize } from './lib/use-size';
+export { useFocusTrap } from './lib/focus-trap';
 export { LIMITS, type Limit, type LimitKey } from './lib/limits';
