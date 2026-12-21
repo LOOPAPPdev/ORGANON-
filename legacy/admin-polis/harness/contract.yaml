@@ -1,0 +1,226 @@
+version: "0.1"
+name: polis-committee-intelligence-harness
+language: pt-BR
+purpose: >-
+  Transformar uma matéria legislativa em contexto de decisão verificável e acionável
+  para uma comissão, preservando fontes, incertezas, revisão humana e trilha de auditoria.
+
+scope:
+  product: POLIS Committee Intelligence
+  pilot:
+    chambers: 1
+    committees: 1
+    policy_theme: 1
+    authorized_documents: 15-30
+    users: 5-10
+    duration_days: 60-90
+  unit_of_value: investigacao_legislativa_concluida_com_fontes_verificaveis
+
+principles:
+  - document_is_entry_point
+  - matter_is_legislative_object
+  - public_problem_is_investigation_object
+  - institutional_decision_is_target_outcome
+  - human_in_the_loop
+  - evidence_before_inference
+  - auditability_by_default
+  - scenario_is_not_forecast
+
+inputs:
+  required:
+    - matter_record
+    - authorized_document_corpus
+    - committee_context
+    - analysis_question
+  optional:
+    - external_comparators
+    - indicator_series
+    - system_dynamics_parameters
+
+agents:
+  - id: intake-steward
+    role: delimita a decisão, o fluxo e o corpus autorizado
+    produces: [case_brief, source_register, scope_boundary]
+    tools: [document_registry, access_control]
+    cannot: [infer_causality, recommend_policy]
+
+  - id: document-ingestor
+    role: ingere documentos autorizados e preserva versões
+    produces: [document_inventory, extracted_text, provenance_manifest]
+    tools: [pdf_parser, ocr, metadata_extractor, checksum]
+    cannot: [alter_source_content]
+
+  - id: ontology-mapper
+    role: extrai entidades e relações institucionais
+    produces: [ontology_instances, relation_candidates, unresolved_entities]
+    tools: [ontology_schema, entity_linker, knowledge_graph_store]
+    requires: [source_spans]
+    cannot: [assert_unproven_causal_links]
+
+  - id: evidence-analyst
+    role: constrói matriz de evidências e separa fato, inferência e hipótese
+    produces: [evidence_matrix, claim_register, contradiction_log, gap_register]
+    tools: [retrieval, citation_tracker, claim_classifier]
+    requires: [provenance_manifest, ontology_instances]
+
+  - id: systems-mapper
+    role: identifica estoques, fluxos, feedbacks, atrasos, limites e alavancas
+    produces: [causal_loop_candidates, stock_flow_spec, leverage_register, constraint_register]
+    tools: [systems-thinking, stockflow-schema, thinking-toolkit]
+    requires: [evidence_matrix, committee_context]
+    cannot: [promote_candidate_to_approved_model]
+
+  - id: model-reviewer
+    role: critica a estrutura, unidades, fronteiras, premissas e validade do modelo
+    produces: [model_critique, assumption_register, dimensional_checks]
+    tools: [pysd, bptk-py, model-linter]
+    requires: [stock_flow_spec]
+
+  - id: scenario-simulator
+    role: executa cenários condicionais aprovados
+    produces: [scenario_runs, sensitivity_summary, failure_modes]
+    tools: [pysd, bptk-py, insight-maker-optional]
+    requires: [approved_model, approved_parameters]
+    cannot: [call_result_prediction, publish_unreviewed_scenario]
+
+  - id: governance-auditor
+    role: verifica rastreabilidade, acesso, limitações, conflitos e histórico
+    produces: [audit_report, compliance_checklist, release_blockers]
+    tools: [audit_log, provenance_store, access_control]
+    requires: [all_prior_artifacts]
+
+  - id: human-review-coordinator
+    role: encaminha gates para revisão humana e registra decisões
+    produces: [review_decision, approved_changes, signoff_record]
+    tools: [committee_workspace, task_manager]
+    requires: [gate_packet]
+    cannot: [self_approve]
+
+  - id: decision-briefing
+    role: produz relatório para discussão e parecer
+    produces: [committee_report, decision_questions, action_checklist]
+    tools: [report_generator, evidence_view, export_pdf]
+    requires: [review_decision, audit_report]
+    cannot: [replace_committee_decision]
+
+artifacts:
+  case_brief: {owner: intake-steward, required: true}
+  source_register: {owner: intake-steward, required: true}
+  provenance_manifest: {owner: document-ingestor, required: true}
+  ontology_instances: {owner: ontology-mapper, required: true}
+  evidence_matrix: {owner: evidence-analyst, required: true}
+  claim_register: {owner: evidence-analyst, required: true}
+  gap_register: {owner: evidence-analyst, required: true}
+  causal_loop_candidates: {owner: systems-mapper, required: false}
+  stock_flow_spec: {owner: systems-mapper, required: false}
+  constraint_register: {owner: systems-mapper, required: true}
+  leverage_register: {owner: systems-mapper, required: true}
+  assumption_register: {owner: model-reviewer, required: false}
+  approved_model: {owner: human-review-coordinator, required: false}
+  scenario_runs: {owner: scenario-simulator, required: false}
+  audit_report: {owner: governance-auditor, required: true}
+  committee_report: {owner: decision-briefing, required: true}
+  action_checklist: {owner: decision-briefing, required: true}
+
+handoffs:
+  - from: intake-steward
+    to: document-ingestor
+    when: scope_boundary.status == approved
+  - from: document-ingestor
+    to: ontology-mapper
+    when: provenance_manifest.complete == true
+  - from: ontology-mapper
+    to: evidence-analyst
+    when: ontology_instances.source_spans >= 0.95
+  - from: evidence-analyst
+    to: systems-mapper
+    when: evidence_matrix.review_status == ready
+  - from: systems-mapper
+    to: model-reviewer
+    when: stock_flow_spec.status == candidate
+  - from: model-reviewer
+    to: human-review-coordinator
+    when: model_critique.blockers == 0
+  - from: human-review-coordinator
+    to: scenario-simulator
+    when: approved_model.status == approved
+  - from: human-review-coordinator
+    to: decision-briefing
+    when: review_decision.status == approved_for_briefing
+  - from: governance-auditor
+    to: decision-briefing
+    when: release_blockers == 0
+
+gates:
+  - id: G0-intake
+    phase: diagnosis
+    pass_if:
+      - decision_question_is_specific
+      - corpus_is_authorized
+      - committee_owner_is_named
+  - id: G1-provenance
+    phase: ingestion
+    pass_if:
+      - every_document_has_checksum_version_date
+      - every_extracted_claim_has_source_span
+      - extraction_method_is_recorded
+  - id: G2-ontology
+    phase: structuring
+    pass_if:
+      - required_entity_types_are_present_or_marked_missing
+      - relation_candidates_have_evidence
+      - unresolved_entities_are_visible
+  - id: G3-evidence
+    phase: analysis
+    pass_if:
+      - facts_inferences_hypotheses_are_labeled
+      - contradictions_are_logged
+      - gaps_become_investigation_questions
+  - id: G4-model
+    phase: modeling
+    pass_if:
+      - boundary_is_explicit
+      - units_are_consistent
+      - causal_links_have_rationale
+      - human_approval_is_recorded
+  - id: G5-simulation
+    phase: scenario
+    pass_if:
+      - only_approved_model_and_parameters_are_used
+      - scenarios_are_labeled_conditional
+      - sensitivity_and_failure_modes_are_reported
+  - id: G6-release
+    phase: recommendation
+    pass_if:
+      - audit_report_has_no_blocker
+      - report_has_source_traceability
+      - limitations_are_visible
+      - human_signoff_exists
+
+quality_criteria:
+  evidence_coverage: ">= 0.95 of factual claims with verifiable source span"
+  provenance_completeness: "100% of documents have source, version, date and extraction method"
+  human_review: "100% of causal models and final briefings signed off by named reviewer"
+  auditability: "all queries, versions, edits and approvals logged"
+  decision_usefulness: "committee can identify next analysis action from the report"
+  prohibited_output_rate: "0 recommendations partidarias/eleitorais"
+
+prohibited:
+  - unauthorized_scraping
+  - automatic_parliamentary_decision
+  - partisan_or_electoral_recommendation
+  - correlation_presented_as_causality
+  - hidden_limitations
+  - unapproved_model_change
+  - scenario_presented_as_forecast
+  - unnecessary_personal_data_centralization
+
+metrics:
+  - median_analysis_time
+  - verifiable_claim_rate
+  - human_correction_count
+  - first_analysis_completion_rate
+  - weekly_return_rate
+  - analysis_reuse_rate
+  - task_completion_from_findings
+  - formal_commercial_proposal_acceptance

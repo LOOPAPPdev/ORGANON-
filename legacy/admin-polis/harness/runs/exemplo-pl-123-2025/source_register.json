@@ -1,0 +1,10 @@
+{
+  "documents": [
+    {
+      "id": "doc-pl-123",
+      "titulo": "PL 123/2025 (fictício)",
+      "origem": "src/workflow/polis.workflow.yaml (pauta de demonstração)",
+      "authorized": true
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "entities": [
+    {
+      "id": "e-doc",
+      "type": "Documento",
+      "label": "PL 123/2025",
+      "source_spans": [
+        {
+          "document_id": "doc-pl-123",
+          "start": 0,
+          "end": 26,
+          "quote": "PROJETO DE LEI Nº 123/2025"
+        }
+      ]
+    },
+    {
+      "id": "e-mat",
+      "type": "Materia",
+      "label": "Projeto de lei de mobilidade",
+      "source_spans": [
+        {
+          "document_id": "doc-pl-123",
+          "start": 68,
+          "end": 107,
+          "quote": "Dispõe sobre a implementação de medidas"
+        }
+      ]
+    },
+    {
+      "id": "e-mun",
+      "type": "Territorio",
+      "label": "Município",
+      "source_spans": [
+        {
+          "document_id": "doc-pl-123",
+          "start": 154,
+          "end": 166,
+          "quote": "no município"
+        }
+      ]
+    },
+    {
+      "id": "e-prob",
+      "type": "Problema",
+      "label": "Emissões de carbono",
+      "source_spans": [
+        {
+          "document_id": "doc-pl-123",
+          "start": 221,
+          "end": 240,
+          "quote": "emissões de carbono"
+        }
+      ]
+    },
+    {
+      "id": "e-ind",
+      "type": "Indicador",
+      "label": "Qualidade do transporte público",
+      "source_spans": [
+        {
+          "document_id": "doc-pl-123",
+          "start": 253,
+          "end": 284,
+          "quote": "qualidade do transporte público"
+        }
+      ]
+    },
+    {
+      "id": "e-int",
+      "type": "Intervencao",
+      "label": "Incentivo a modais sustentáveis",
+      "source_spans": [
+        {
+          "document_id": "doc-pl-123",
+          "start": 287,
+          "end": 317,
+          "quote": "incentivar modais sustentáveis"
+        }
+      ]
+    },
+    {
+      "id": "e-arg",
+      "type": "Argumento",
+      "label": "Justificativa ambiental",
+      "source_spans": [
+        {
+          "document_id": "doc-pl-123",
+          "start": 183,
+          "end": 217,
+          "quote": "A presente proposição visa reduzir"
+        }
+      ]
+    },
+    {
+      "id": "e-res",
+      "type": "Resultado",
+      "label": "Redução de emissões (meta declarada)",
+      "source_spans": [
+        {
+          "document_id": "doc-pl-123",
+          "start": 210,
+          "end": 240,
+          "quote": "reduzir as emissões de carbono"
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "r1",
+      "from": "e-mat",
+      "to": "e-mun",
+      "type": "regula",
+      "evidence": [
+        "c1"
+      ]
+    },
+    {
+      "id": "r2",
+      "from": "e-int",
+      "to": "e-prob",
+      "type": "afeta",
+      "evidence": [
+        "c2",
+        "c4"
+      ]
+    },
+    {
+      "id": "r3",
+      "from": "e-ind",
+      "to": "e-int",
+      "type": "mede",
+      "evidence": [
+        "c3"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "label": "órgão executor",
+      "motivo": "o texto não nomeia quem implementa"
+    }
+  ],
+  "missing_types": [
+    "Ator",
+    "Evento",
+    "Evidencia"
+  ]
+}

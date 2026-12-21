@@ -1,0 +1,13 @@
+{
+  "complete": true,
+  "documents": [
+    {
+      "id": "doc-pl-123",
+      "path": "pl-123-2025.txt",
+      "sha256": "8b836ee2bb5e6f93c7c636c383508dc228f0ab0b720abc19fe45c19397aeab3c",
+      "version": "v1",
+      "date": "2025-04-14",
+      "extraction_method": "texto nativo (cópia literal)"
+    }
+  ]
+}

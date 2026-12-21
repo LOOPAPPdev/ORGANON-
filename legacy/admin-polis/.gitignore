@@ -1,0 +1,14 @@
+node_modules
+dist
+*.tsbuildinfo
+test-results
+playwright-report
+.vite
+.DS_Store
+screenshots
+.wrangler
+deploy
+# harness: referências baixadas e casos reais (só o exemplo fictício é versionado)
+harness/references/
+harness/runs/*
+!harness/runs/exemplo-pl-123-2025/

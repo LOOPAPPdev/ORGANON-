@@ -1,0 +1,53 @@
+{
+  "status": "candidate",
+  "version": "v1",
+  "boundary": {
+    "inside": [
+      "frota de transporte",
+      "uso de modais sustentáveis",
+      "emissões"
+    ],
+    "outside": [
+      "preço de combustível",
+      "política estadual"
+    ]
+  },
+  "variables": [
+    {
+      "id": "uso_modais",
+      "kind": "estoque",
+      "unit": "viagens/dia"
+    },
+    {
+      "id": "adocao",
+      "kind": "fluxo",
+      "unit": "viagens/dia/ano"
+    },
+    {
+      "id": "emissoes",
+      "kind": "auxiliar",
+      "unit": "tCO2e/ano"
+    }
+  ],
+  "links": [
+    {
+      "from": "adocao",
+      "to": "uso_modais",
+      "polarity": "+",
+      "rationale": "adoção acumula uso",
+      "evidence": [
+        "c4"
+      ]
+    },
+    {
+      "from": "uso_modais",
+      "to": "emissoes",
+      "polarity": "-",
+      "rationale": "objetivo declarado na justificativa (hipótese a testar)",
+      "evidence": [
+        "c2",
+        "c5"
+      ]
+    }
+  ]
+}

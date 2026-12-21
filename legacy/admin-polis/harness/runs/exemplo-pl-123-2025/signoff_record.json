@@ -1,0 +1,11 @@
+{
+  "signoffs": [
+    {
+      "gate": "G0-intake",
+      "reviewer": "Pessoa Responsável (exemplo)",
+      "date": "2025-04-15",
+      "decision": "approved",
+      "notes": "Escopo aprovado para demonstração."
+    }
+  ]
+}
