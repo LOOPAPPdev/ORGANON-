@@ -1,4 +1,6 @@
 import { MotionConfig } from 'motion/react';
+import { useState } from 'react';
+import { BrushProvider, createBrushStore } from '@organon/ui/charts';
 import { DeliverablesList } from './deliverables/DeliverablesList';
 import { DocumentPanel } from './document/DocumentPanel';
 import { useMedia } from '@organon/ui';
@@ -6,11 +8,8 @@ import { breakpoints } from '@organon/design-system/tokens';
 import { OperationLog } from './presenter/OperationLog';
 import { formatPautaId } from '../lib/format';
 import { useWorkspace } from './context';
-import { RegionChips, RegionGrid } from './RegionGrid';
-import { TechniqueHeader } from './TechniqueHeader';
 import { useShortcuts } from './useShortcuts';
-import { WorkspaceFooter } from './WorkspaceFooter';
-import { WorkspaceHeader } from './WorkspaceHeader';
+import { ConnectedFooter, ConnectedHeader, ConnectedRegionChips, ConnectedRegionGrid, ConnectedTechniqueHeader } from './connected';
 
 /** Anúncio aria-live da última operação relevante. */
 function LiveRegion() {
@@ -27,18 +26,21 @@ export function Workspace() {
   const { m } = useWorkspace();
   const mobile = useMedia(`(max-width: ${breakpoints.md - 1}px)`);
   useShortcuts();
+  // Um store de brushing por Workspace, compartilhado por canvas (viz) e DocumentPanel (SourceSpan).
+  const [brush] = useState(() => createBrushStore());
   return (
+    <BrushProvider store={brush}>
     <MotionConfig reducedMotion="user">
       <div className="flex min-h-dvh flex-col bg-bg text-text xl:h-dvh">
         <a href="#canvas" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[var(--z-modal)] focus:rounded-pill focus:bg-surface focus:px-4 focus:py-2">Pular para o canvas</a>
         <h1 className="sr-only">{`Workspace ${m.wf.meta.nome} · ${formatPautaId(m.wf.pauta.id)}`}</h1>
-        <WorkspaceHeader />
+        <ConnectedHeader />
         <main className="grid min-h-0 flex-1 grid-cols-1 xl:grid-cols-[minmax(0,70fr)_minmax(0,30fr)]">
           <div id="canvas" className="flex min-h-0 flex-col gap-4 px-[var(--gutter)] py-5 xl:px-6">
-            <TechniqueHeader />
-            {mobile && <RegionChips />}
+            <ConnectedTechniqueHeader />
+            {mobile && <ConnectedRegionChips />}
             <div className="flex min-h-[28rem] flex-1 flex-col md:min-h-[38rem] xl:min-h-0">
-              <RegionGrid layout={mobile ? 'focus' : 'grid3x2'} />
+              <ConnectedRegionGrid layout={mobile ? 'focus' : 'grid3x2'} />
             </div>
           </div>
           <aside aria-label="Documento, entregáveis e operações" className="grid min-h-0 content-start gap-8 border-line px-[var(--gutter)] pb-8 md:grid-cols-2 xl:flex xl:flex-col xl:overflow-y-auto xl:border-l xl:px-6 xl:py-5">
@@ -49,9 +51,10 @@ export function Workspace() {
             </div>
           </aside>
         </main>
-        <WorkspaceFooter />
+        <ConnectedFooter />
         <LiveRegion />
       </div>
     </MotionConfig>
+    </BrushProvider>
   );
 }

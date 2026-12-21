@@ -1,0 +1,155 @@
+{
+  "$description": "Tema dark ([data-theme='dark']). Só sobrescritas semânticas. Os derivados (action-soft, bg-subtle, border…) recalculam sozinhos.",
+  "color": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.palette.night}",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "ADMIN_POLIS src/styles/tokens.css [data-theme='dark']",
+          "css": "--color-bg"
+        }
+      }
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{color.palette.white}",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "ADMIN_POLIS src/styles/tokens.css [data-theme='dark']",
+          "css": "--color-text"
+        }
+      }
+    },
+    "textMuted": {
+      "$type": "color",
+      "$value": "rgba(252, 252, 252, 0.59)",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "ADMIN_POLIS src/styles/tokens.css [data-theme='dark']",
+          "css": "--color-text-muted"
+        }
+      }
+    },
+    "field": {
+      "$type": "color",
+      "$value": "color-mix(in srgb, {color.palette.white} 8%, {color.palette.night})",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "ADMIN_POLIS src/styles/tokens.css [data-theme='dark']",
+          "css": "--color-field"
+        }
+      }
+    },
+    "surface": {
+      "$type": "color",
+      "$value": "color-mix(in srgb, {color.palette.white} 4%, {color.palette.night})",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "ADMIN_POLIS src/styles/tokens.css [data-theme='dark']",
+          "css": "--color-surface"
+        }
+      }
+    },
+    "action": {
+      "$type": "color",
+      "$value": "color-mix(in srgb, {color.palette.blue} 64%, {color.palette.white})",
+      "$description": "#005AC0 dá 2,7:1 sobre #17171A; este tom dá ≥4,5:1 sobre bg e field",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ORGANON ds-architect (T1.3): ajuste para contraste AA no dark, derivado só de cores do SOT",
+          "css": "--color-action"
+        }
+      }
+    },
+    "onAction": {
+      "$type": "color",
+      "$value": "{color.palette.night}",
+      "$description": "Texto escuro sobre o azul claro do dark",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ORGANON ds-architect (T1.3): ajuste para contraste AA no dark, derivado só de cores do SOT",
+          "css": "--color-on-action"
+        }
+      }
+    },
+    "actionHover": {
+      "$type": "color",
+      "$value": "color-mix(in srgb, {color.action} 88%, {color.palette.white})",
+      "$description": "No dark o hover clareia",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ORGANON ds-architect (T1.3): ajuste para contraste AA no dark, derivado só de cores do SOT",
+          "css": "--color-action-hover"
+        }
+      }
+    },
+    "actionPressed": {
+      "$type": "color",
+      "$value": "color-mix(in srgb, {color.action} 76%, {color.palette.white})",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ORGANON ds-architect (T1.3): ajuste para contraste AA no dark, derivado só de cores do SOT",
+          "css": "--color-action-pressed"
+        }
+      }
+    },
+    "danger": {
+      "$type": "color",
+      "$value": "color-mix(in srgb, {color.palette.red} 58%, {color.palette.white})",
+      "$description": "#D70015 dá 3,3:1 sobre #17171A",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ORGANON ds-architect (T1.3): ajuste para contraste AA no dark, derivado só de cores do SOT",
+          "css": "--color-danger"
+        }
+      }
+    },
+    "onDanger": {
+      "$type": "color",
+      "$value": "{color.palette.night}",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ORGANON ds-architect (T1.3): ajuste para contraste AA no dark, derivado só de cores do SOT",
+          "css": "--color-on-danger"
+        }
+      }
+    },
+    "warning": {
+      "$type": "color",
+      "$value": "color-mix(in srgb, {color.palette.amber} 72%, {color.palette.white})",
+      "$description": "#B25000 dá 3,4:1 sobre #17171A",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ORGANON ds-architect (T1.3): ajuste para contraste AA no dark, derivado só de cores do SOT",
+          "css": "--color-warning"
+        }
+      }
+    }
+  },
+  "viz": {
+    "ink": {
+      "$type": "color",
+      "$value": "{color.palette.white}",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "ADMIN_POLIS src/styles/tokens.css [data-theme='dark']",
+          "css": "--viz-ink"
+        }
+      }
+    }
+  }
+}

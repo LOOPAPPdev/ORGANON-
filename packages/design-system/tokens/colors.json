@@ -1,0 +1,204 @@
+{
+  "$description": "Cores primitivas do SOT (paleta Muse) e pinturas compostas. Primitivos não viram CSS var: os semânticos (themes/*.json) apontam para eles.",
+  "color": {
+    "palette": {
+      "white": {
+        "$type": "color",
+        "$value": "#FCFCFC",
+        "$description": "Fundo Muse",
+        "$extensions": {
+          "organon": {
+            "level": "observado",
+            "source": "ADMIN_POLIS src/styles/tokens.css --color-bg"
+          }
+        }
+      },
+      "ink": {
+        "$type": "color",
+        "$value": "#111112",
+        "$description": "Texto primário Muse",
+        "$extensions": {
+          "organon": {
+            "level": "observado",
+            "source": "ADMIN_POLIS src/styles/tokens.css --color-text"
+          }
+        }
+      },
+      "blue": {
+        "$type": "color",
+        "$value": "#005AC0",
+        "$description": "Azul de ação Muse",
+        "$extensions": {
+          "organon": {
+            "level": "observado",
+            "source": "ADMIN_POLIS src/styles/tokens.css --color-action"
+          }
+        }
+      },
+      "gray": {
+        "$type": "color",
+        "$value": "#F0F0F0",
+        "$description": "Campo Muse",
+        "$extensions": {
+          "organon": {
+            "level": "observado",
+            "source": "ADMIN_POLIS src/styles/tokens.css --color-field"
+          }
+        }
+      },
+      "night": {
+        "$type": "color",
+        "$value": "#17171A",
+        "$description": "Fundo dark Muse",
+        "$extensions": {
+          "organon": {
+            "level": "observado",
+            "source": "ADMIN_POLIS src/styles/tokens.css --color-bg-dark"
+          }
+        }
+      },
+      "paper": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "$description": "Superfície de cards e mockups",
+        "$extensions": {
+          "organon": {
+            "level": "proposto",
+            "source": "ADMIN_POLIS src/styles/tokens.css --color-surface"
+          }
+        }
+      },
+      "black": {
+        "$type": "color",
+        "$value": "#000000",
+        "$description": "Base de escurecimento de hover/pressed",
+        "$extensions": {
+          "organon": {
+            "level": "derivado",
+            "source": "ADMIN_POLIS src/styles/tokens.css --color-action-hover"
+          }
+        }
+      },
+      "red": {
+        "$type": "color",
+        "$value": "#D70015",
+        "$description": "Perigo (DS-1)",
+        "$extensions": {
+          "organon": {
+            "level": "aprovado",
+            "source": "ORGANON docs/decisions/ADR-0001-organon-design-system.md",
+            "decision": "DS-1"
+          }
+        }
+      },
+      "amber": {
+        "$type": "color",
+        "$value": "#B25000",
+        "$description": "Aviso (DS-2)",
+        "$extensions": {
+          "organon": {
+            "level": "aprovado",
+            "source": "ORGANON docs/decisions/ADR-0001-organon-design-system.md",
+            "decision": "DS-2"
+          }
+        }
+      }
+    }
+  },
+  "gradient": {
+    "showcase": {
+      "$value": "radial-gradient(60% 70% at 95% 105%, color-mix(in srgb, {viz.3} 75%, {color.bg}) 0%, transparent 100%), linear-gradient(180deg, {color.bg} 30%, color-mix(in srgb, {viz.4} 70%, {color.bg}) 100%)",
+      "$description": "Painel do showcase: branco → azul-céu no canto inferior",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--gradient-showcase",
+          "format": "css"
+        }
+      }
+    },
+    "panel": {
+      "$value": "linear-gradient(180deg, {color.bg}, color-mix(in srgb, {color.action} 14%, {color.bg}))",
+      "$description": "Painéis de mídia e visualização",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--gradient-panel",
+          "format": "css"
+        }
+      }
+    },
+    "accent": {
+      "$value": "linear-gradient(135deg, {viz.3} 0%, {viz.1} 50%, {viz.4} 100%)",
+      "$description": "Borda do formulário",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--gradient-accent",
+          "format": "css"
+        }
+      }
+    },
+    "poster": {
+      "$value": "linear-gradient(160deg, {viz.4} 0%, {color.actionSoft} 55%, {viz.3} 100%)",
+      "$description": "Pôster de vídeo",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--gradient-poster",
+          "format": "css"
+        }
+      }
+    }
+  },
+  "mask": {
+    "fadeX": {
+      "$value": "linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%)",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--mask-fade-x",
+          "format": "css"
+        }
+      }
+    },
+    "fadeBottom": {
+      "$value": "linear-gradient(180deg, #000 60%, transparent 100%)",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--mask-fade-bottom",
+          "format": "css"
+        }
+      }
+    },
+    "fadeTop": {
+      "$value": "linear-gradient(0deg, #000 60%, transparent 100%)",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--mask-fade-top",
+          "format": "css"
+        }
+      }
+    },
+    "radial": {
+      "$value": "radial-gradient(closest-side, #000 55%, transparent 100%)",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--mask-radial",
+          "format": "css"
+        }
+      }
+    }
+  }
+}

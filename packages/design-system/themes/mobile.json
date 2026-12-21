@@ -1,0 +1,159 @@
+{
+  "$description": "Shell e densidade móvel (apresentação CLEMA). Só medidas: as cores vêm do SOT (ADR-0001 §2).",
+  "mobile": {
+    "frame": {
+      "width": {
+        "$type": "dimension",
+        "$value": "390px",
+        "$description": "Viewport de referência",
+        "$extensions": {
+          "organon": {
+            "level": "observado",
+            "source": "CLEMA design-handoff-cleansea-app/README.md §App shell",
+            "css": "--mobile-frame-w"
+          }
+        }
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": "844px",
+        "$extensions": {
+          "organon": {
+            "level": "observado",
+            "source": "CLEMA design-handoff-cleansea-app/README.md §App shell",
+            "css": "--mobile-frame-h"
+          }
+        }
+      }
+    },
+    "header": {
+      "height": {
+        "$type": "dimension",
+        "$value": "56px",
+        "$extensions": {
+          "organon": {
+            "level": "observado",
+            "source": "CLEMA design-handoff-cleansea-app/README.md §App shell",
+            "css": "--mobile-header-h"
+          }
+        }
+      }
+    },
+    "bottomBar": {
+      "height": {
+        "$type": "dimension",
+        "$value": "68px",
+        "$extensions": {
+          "organon": {
+            "level": "observado",
+            "source": "CLEMA design-handoff-cleansea-app/README.md §App shell",
+            "css": "--mobile-bottom-bar-h"
+          }
+        }
+      }
+    },
+    "drawer": {
+      "width": {
+        "$type": "dimension",
+        "$value": "296px",
+        "$extensions": {
+          "organon": {
+            "level": "observado",
+            "source": "CLEMA design-handoff-cleansea-app/README.md §App shell",
+            "css": "--mobile-drawer-w"
+          }
+        }
+      }
+    },
+    "fab": {
+      "size": {
+        "$type": "dimension",
+        "$value": "52px",
+        "$description": "Botão central “+” da barra inferior",
+        "$extensions": {
+          "organon": {
+            "level": "observado",
+            "source": "CLEMA design-handoff-cleansea-app/README.md §App shell",
+            "css": "--mobile-fab"
+          }
+        }
+      }
+    },
+    "touch": {
+      "min": {
+        "$type": "dimension",
+        "$value": "44px",
+        "$description": "Mínimo absoluto",
+        "$extensions": {
+          "organon": {
+            "level": "observado",
+            "source": "CLEMA design-handoff-cleansea-app/README.md §App shell",
+            "css": "--mobile-touch-min"
+          }
+        }
+      },
+      "default": {
+        "$type": "dimension",
+        "$value": "48px",
+        "$description": "Padrão (inputs, itens de lista, botões)",
+        "$extensions": {
+          "organon": {
+            "level": "observado",
+            "source": "CLEMA design-handoff-cleansea-app/README.md §App shell",
+            "css": "--mobile-touch"
+          }
+        }
+      },
+      "terminal": {
+        "$type": "dimension",
+        "$value": "52px",
+        "$description": "Ação terminal (confirmar, concluir)",
+        "$extensions": {
+          "organon": {
+            "level": "observado",
+            "source": "CLEMA design-handoff-cleansea-app/README.md §App shell",
+            "css": "--mobile-touch-terminal"
+          }
+        }
+      },
+      "large": {
+        "$type": "dimension",
+        "$value": "56px",
+        "$description": "Resposta grande (Confirmo / Não posso)",
+        "$extensions": {
+          "organon": {
+            "level": "observado",
+            "source": "CLEMA design-handoff-cleansea-app/README.md §App shell",
+            "css": "--mobile-touch-lg"
+          }
+        }
+      }
+    },
+    "content": {
+      "padding": {
+        "$type": "dimension",
+        "$value": "{space.4}",
+        "$description": "16px = space-4",
+        "$extensions": {
+          "organon": {
+            "level": "derivado",
+            "source": "CLEMA design-handoff-cleansea-app/README.md §App shell",
+            "css": "--mobile-content-pad"
+          }
+        }
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{space.3}",
+        "$description": "12px = space-3",
+        "$extensions": {
+          "organon": {
+            "level": "derivado",
+            "source": "CLEMA design-handoff-cleansea-app/README.md §App shell",
+            "css": "--mobile-content-gap"
+          }
+        }
+      }
+    }
+  }
+}

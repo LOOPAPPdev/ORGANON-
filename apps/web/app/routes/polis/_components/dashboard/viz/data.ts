@@ -1,24 +1,11 @@
-import type { EvidenceKind } from '@organon/workflows';
+import type { VizSpec } from '@organon/ui/charts';
 
+export type { VizSpec };
 /**
  * Dados FICTÍCIOS das visualizações (CLAUDE.md §13.4: PL 123/2025 em mock).
  * Uma entrada por atividade do YAML. `span` liga o elemento ao trecho de origem (linked brushing).
  * Coordenadas de rede em unidades do viewBox (0–100 × 0–60).
  */
-
-export interface Item { id: string; label: string; span?: string; kind?: EvidenceKind }
-export interface BarItem extends Item { value: number; low?: number }
-export interface Node extends Item { x: number; y: number; group?: 'ator' | 'conceito' | 'estoque' | 'fluxo' | 'agente'; /** Nó de resultado: o único com cor cheia. */ outcome?: boolean }
-export interface Edge { from: string; to: string; pol?: '+' | '-'; /** Ordem do cotovelo ortogonal. */ via?: 'hv' | 'vh' }
-export interface Series { id: string; label: string; values: number[]; tone: 1 | 2 | 3 | 'ink'; band?: number }
-
-export type VizSpec =
-  | { kind: 'bars'; unit?: string; items: BarItem[]; max: number; diverging?: boolean }
-  | { kind: 'lines'; from: number; to: number; unit: string; series: Series[] }
-  | { kind: 'network'; nodes: Node[]; edges: Edge[]; loops?: { x: number; y: number; label: string }[] }
-  | { kind: 'iceberg'; layers: { label: string; items: Item[] }[] }
-  | { kind: 'list'; items: (Item & { meta?: string })[] }
-  | { kind: 'matrix'; rows: string[]; cols: string[]; values: number[][]; legend: [string, string] };
 
 export const VIZ: Record<string, VizSpec> = {
   // ───────── Fase 01 · Systems Thinking ─────────
@@ -327,5 +314,3 @@ export const VIZ: Record<string, VizSpec> = {
   },
 };
 
-/** Nº de elementos revelados para uma fração de progresso (0–1). Sempre ≥1 quando há progresso. */
-export const revealCount = (n: number, fraction: number) => (fraction <= 0 ? 0 : Math.max(1, Math.ceil(n * Math.min(1, fraction))));

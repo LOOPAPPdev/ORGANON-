@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useSearchParams, type MetaFunction } from 'react-router';
 import { createModel } from '@organon/workflows/engine';
 import { bootResult } from '@organon/workflows/load';
-import { WorkspaceActor } from './_components/dashboard/context';
+import { WorkspaceProvider } from './_components/dashboard/context';
 import { Workspace } from './_components/dashboard/Workspace';
 import { WorkflowError } from './_components/dashboard/WorkflowError';
 import { parseDemoParams } from './_components/dashboard/demo-params';
@@ -19,8 +19,8 @@ export default function PolisDashboard() {
   const [input] = useState(() => (bootResult.ok ? { model: createModel(bootResult.workflow), ...parseDemoParams(params) } : null));
   if (!bootResult.ok || !input) return <WorkflowError errors={bootResult.ok ? [] : bootResult.errors} />;
   return (
-    <WorkspaceActor.Provider options={{ input }}>
+    <WorkspaceProvider input={input}>
       <Workspace />
-    </WorkspaceActor.Provider>
+    </WorkspaceProvider>
   );
 }

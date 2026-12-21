@@ -5,7 +5,7 @@ import { index, route, type RouteConfigEntry } from '@react-router/dev/routes';
  * /polis → Landing · /polis/dashboard (alias /polis/app) → Workspace · /polis/design-system → catálogo.
  */
 export default [
-  index('routes/polis/landing.tsx'),
+  index('routes/polis/index.tsx'),
   route('dashboard', 'routes/polis/dashboard.tsx'),
   route('app', 'routes/polis/dashboard.tsx', { id: 'routes/polis/app' }),
   route('design-system', 'routes/polis/design-system.tsx'),

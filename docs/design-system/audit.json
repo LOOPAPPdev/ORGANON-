@@ -321,21 +321,23 @@
       "declares": [
         "@organon/cleansea-tokens"
       ],
-      "imports": [
-        "@organon/cleansea-tokens/native"
-      ],
+      "imports": [],
       "hexLiterals": 0
     },
     {
       "app": "web",
       "declares": [
-        "@repo/eslint-config",
-        "@repo/typescript-config"
+        "@organon/abap-core",
+        "@organon/auth",
+        "@organon/database",
+        "@organon/design-system",
+        "@organon/permissions",
+        "@organon/types",
+        "@organon/ui",
+        "@organon/workflows"
       ],
-      "imports": [
-        "@repo/eslint-config/next-js"
-      ],
-      "hexLiterals": 8
+      "imports": [],
+      "hexLiterals": 0
     }
   ]
 }

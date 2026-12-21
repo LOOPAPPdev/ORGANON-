@@ -7,9 +7,10 @@ import {
 
 import { FEATURE_SCENES, FEATURE_SCENE_NAMES, G, MockupStage, VideoPlayerMock } from '../landing/mockups';
 import { Iceberg } from '@organon/ui/charts';
-import { VIZ, type VizSpec } from '../dashboard/viz/data';
+import type { IcebergSpec } from '@organon/ui/charts';
+import { VIZ } from '../dashboard/viz/data';
 
-const ICEBERG_SPEC = VIZ['p01.iceberg'] as Extract<VizSpec, { kind: 'iceberg' }>;
+const ICEBERG_SPEC = VIZ['p01.iceberg'] as IcebergSpec;
 
 
 /** Docs dos componentes: fonte única em @organon/ui (dono: ui-builder). Vazio até o ui publicar os docs. */

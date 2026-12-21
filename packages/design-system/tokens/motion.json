@@ -1,0 +1,102 @@
+{
+  "$description": "Motion só comunica mudança de estado. prefers-reduced-motion zera as durações.",
+  "motion": {
+    "duration": {
+      "fast": {
+        "$type": "duration",
+        "$value": "150ms",
+        "$extensions": {
+          "organon": {
+            "level": "proposto",
+            "source": "ADMIN_POLIS src/styles/tokens.css",
+            "css": "--dur-fast",
+            "reducedMotion": "0.01ms"
+          }
+        }
+      },
+      "base": {
+        "$type": "duration",
+        "$value": "300ms",
+        "$extensions": {
+          "organon": {
+            "level": "proposto",
+            "source": "ADMIN_POLIS src/styles/tokens.css",
+            "css": "--dur-base",
+            "reducedMotion": "0.01ms"
+          }
+        }
+      },
+      "slow": {
+        "$type": "duration",
+        "$value": "500ms",
+        "$extensions": {
+          "organon": {
+            "level": "proposto",
+            "source": "ADMIN_POLIS src/styles/tokens.css",
+            "css": "--dur-slow",
+            "reducedMotion": "0.01ms"
+          }
+        }
+      }
+    },
+    "easing": {
+      "standard": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.2,
+          0,
+          0,
+          1
+        ],
+        "$extensions": {
+          "organon": {
+            "level": "proposto",
+            "source": "ADMIN_POLIS src/styles/tokens.css",
+            "css": "--ease-standard",
+            "tw": [
+              "--ease-standard"
+            ]
+          }
+        }
+      },
+      "decel": {
+        "$type": "cubicBezier",
+        "$value": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "$extensions": {
+          "organon": {
+            "level": "proposto",
+            "source": "ADMIN_POLIS src/styles/tokens.css",
+            "css": "--ease-decel",
+            "tw": [
+              "--ease-decel"
+            ]
+          }
+        }
+      },
+      "emphasized": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.3,
+          0,
+          0,
+          1.15
+        ],
+        "$extensions": {
+          "organon": {
+            "level": "proposto",
+            "source": "ADMIN_POLIS src/styles/tokens.css",
+            "css": "--ease-emphasized",
+            "tw": [
+              "--ease-emphasized"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

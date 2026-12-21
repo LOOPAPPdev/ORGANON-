@@ -1,8 +1,13 @@
+import type { ReactNode } from 'react';
 import { createActorContext } from '@xstate/react';
-import { workspaceMachine } from '@organon/workflows/machine';
+import { workspaceMachine, type WorkspaceInput } from '@organon/workflows/machine';
 
 /** Ator único do Workspace; trocar de visão ou de tweak nunca recria o ator. */
-export const WorkspaceActor = createActorContext(workspaceMachine);
+const WorkspaceActor = createActorContext(workspaceMachine);
+
+export function WorkspaceProvider({ input, children }: { input: WorkspaceInput; children: ReactNode }): ReactNode {
+  return <WorkspaceActor.Provider options={{ input }}>{children}</WorkspaceActor.Provider>;
+}
 
 export function useWorkspace() {
   const c = WorkspaceActor.useSelector((s) => s.context);
