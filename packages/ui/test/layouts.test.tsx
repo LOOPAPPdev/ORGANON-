@@ -20,6 +20,17 @@ describe('AppShell', () => {
   });
 });
 
+describe('AppShell bleed', () => {
+  it('bleed tira o padding do main', () => {
+    const { rerender } = render(<AppShell><p>x</p></AppShell>);
+    expect(screen.getByRole('main').className).toMatch(/py-\[var\(--space-5\)\]/);
+    rerender(<AppShell bleed><p>x</p></AppShell>);
+    const main = screen.getByRole('main');
+    expect(main).toHaveAttribute('data-bleed', 'true');
+    expect(main.className).not.toMatch(/\bp[xy]-/);
+  });
+});
+
 describe('MobileShell', () => {
   it('raiz: menu abre drawer modal; Esc fecha e devolve foco', async () => {
     render(

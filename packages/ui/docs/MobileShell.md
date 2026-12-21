@@ -14,7 +14,7 @@ raiz (menu → drawer) · pilha > 1 (`onBack` → Voltar)
 drawer aberto/fechado · item ativo (`aria-current=page`)
 
 ## Acessibilidade
-Header 56 (`h-14`), bottom bar 68 (`h-17`), drawer 296 (`w-74`). Drawer = dialog modal, foco preso, Esc/scrim fecham, foco volta ao menu. Alvos ≥ 48.
+Header `--mobile-header-h` (56), bottom bar `--mobile-bottom-bar-h` (68), drawer `--mobile-drawer-w` (296), alvos `--mobile-touch` (48), padding `--mobile-content-pad`. Drawer = dialog modal, foco preso, Esc/scrim fecham, foco volta ao menu. Alvos ≥ 48.
 
 ## Do
 Ação central da bottom bar abre um `BottomSheet` de ações rápidas.
