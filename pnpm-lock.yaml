@@ -20,9 +20,9 @@ importers:
 
   apps/mobile:
     dependencies:
-      '@organon/cleansea-tokens':
+      '@organon/design-system':
         specifier: workspace:*
-        version: link:../../packages/cleansea-tokens
+        version: link:../../packages/design-system
       expo:
         specifier: 58.1.4
         version: 58.1.4(@babel/core@7.29.7(supports-color@10.2.2))(@expo/dom-webview@58.0.2)(react-dom@19.3.1(react@19.3.0))(react-native@0.88.2(@babel/core@7.29.7(supports-color@10.2.2))(@types/react@19.2.18)(react@19.3.0)(supports-color@10.2.2))(react@19.3.0)(supports-color@10.2.2)(typescript@5.9.3)
