@@ -18,5 +18,21 @@
       "database_id": "00000000-0000-0000-0000-000000000000",
       "migrations_dir": "../../packages/database/migrations"
     }
-  ]
+  ],
+  // Workers Builds (Cloudflare) builds with CLOUDFLARE_ENV=production.
+  // - ENVIRONMENT=production: the auth gate fails closed (no dev-bypass) until the secrets exist.
+  // - D1 without database_id: Wrangler provisions and links the database on deploy, so no ID is in Git.
+  "env": {
+    "production": {
+      "name": "organon",
+      "vars": { "ENVIRONMENT": "production" },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "organon",
+          "migrations_dir": "../../packages/database/migrations"
+        }
+      ]
+    }
+  }
 }

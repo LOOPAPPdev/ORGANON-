@@ -13,7 +13,11 @@
       "outputs": [
         "build/**",
         ".react-router/**",
-        "dist/**"
+        "dist/**",
+        "src/generated/**"
+      ],
+      "env": [
+        "CLOUDFLARE_ENV"
       ]
     },
     "lint": {

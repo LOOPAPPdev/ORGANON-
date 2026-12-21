@@ -14,7 +14,8 @@
     "ds:gate": "node scripts/ds-audit.mjs --gate",
     "propagation": "node scripts/propagation-check.mjs",
     "test:infra": "node --test 'tests/ds-audit/*.test.mjs' 'tests/propagation/*.test.mjs'",
-    "e2e": "playwright test -c tests/e2e/playwright.config.ts --trace off"
+    "e2e": "playwright test -c tests/e2e/playwright.config.ts --trace off",
+    "deploy": "pnpm --filter web run deploy"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
