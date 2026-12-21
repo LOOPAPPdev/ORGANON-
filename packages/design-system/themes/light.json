@@ -1,0 +1,299 @@
+{
+  "$description": "Tema claro (padrão, :root). Só tokens semânticos de cor; valores do SOT + status DS-1/DS-2.",
+  "color": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.palette.white}",
+      "$extensions": {
+        "organon": {
+          "level": "observado",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--color-bg",
+          "tw": [
+            "--color-bg"
+          ]
+        }
+      }
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{color.palette.ink}",
+      "$extensions": {
+        "organon": {
+          "level": "observado",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--color-text",
+          "tw": [
+            "--color-text"
+          ]
+        }
+      }
+    },
+    "action": {
+      "$type": "color",
+      "$value": "{color.palette.blue}",
+      "$description": "Ação primária, seleção, foco. Escasso.",
+      "$extensions": {
+        "organon": {
+          "level": "observado",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--color-action",
+          "tw": [
+            "--color-action"
+          ]
+        }
+      }
+    },
+    "textMuted": {
+      "$type": "color",
+      "$value": "rgba(0, 4, 9, 0.59)",
+      "$extensions": {
+        "organon": {
+          "level": "observado",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--color-text-muted",
+          "tw": [
+            "--color-muted"
+          ]
+        }
+      }
+    },
+    "field": {
+      "$type": "color",
+      "$value": "{color.palette.gray}",
+      "$extensions": {
+        "organon": {
+          "level": "observado",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--color-field",
+          "tw": [
+            "--color-field"
+          ]
+        }
+      }
+    },
+    "bgDark": {
+      "$type": "color",
+      "$value": "{color.palette.night}",
+      "$extensions": {
+        "organon": {
+          "level": "observado",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--color-bg-dark"
+        }
+      }
+    },
+    "onAction": {
+      "$type": "color",
+      "$value": "{color.palette.white}",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--color-on-action",
+          "tw": [
+            "--color-on-action"
+          ]
+        }
+      }
+    },
+    "surface": {
+      "$type": "color",
+      "$value": "{color.palette.paper}",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--color-surface",
+          "tw": [
+            "--color-surface"
+          ]
+        }
+      }
+    },
+    "actionSoft": {
+      "$type": "color",
+      "$value": "color-mix(in srgb, {color.action} 10%, {color.bg})",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--color-action-soft",
+          "tw": [
+            "--color-action-soft"
+          ]
+        }
+      }
+    },
+    "actionHover": {
+      "$type": "color",
+      "$value": "color-mix(in srgb, {color.action} 88%, {color.palette.black})",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--color-action-hover",
+          "tw": [
+            "--color-action-hover"
+          ]
+        }
+      }
+    },
+    "actionPressed": {
+      "$type": "color",
+      "$value": "color-mix(in srgb, {color.action} 76%, {color.palette.black})",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--color-action-pressed",
+          "tw": [
+            "--color-action-pressed"
+          ]
+        }
+      }
+    },
+    "fieldHover": {
+      "$type": "color",
+      "$value": "color-mix(in srgb, {color.text} 6%, {color.field})",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--color-field-hover",
+          "tw": [
+            "--color-field-hover"
+          ]
+        }
+      }
+    },
+    "border": {
+      "$type": "color",
+      "$value": "color-mix(in srgb, {color.text} 10%, transparent)",
+      "$description": "Hairline",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--color-border",
+          "tw": [
+            "--color-line"
+          ]
+        }
+      }
+    },
+    "borderStrong": {
+      "$type": "color",
+      "$value": "color-mix(in srgb, {color.text} 20%, transparent)",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--color-border-strong",
+          "tw": [
+            "--color-line-strong"
+          ]
+        }
+      }
+    },
+    "bgSubtle": {
+      "$type": "color",
+      "$value": "color-mix(in srgb, {color.field} 60%, {color.bg})",
+      "$description": "Seções alternadas",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--color-bg-subtle",
+          "tw": [
+            "--color-bg-subtle"
+          ]
+        }
+      }
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{color.action}",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--color-focus"
+        }
+      }
+    },
+    "overlay": {
+      "$type": "color",
+      "$value": "rgba(17, 17, 18, 0.4)",
+      "$description": "Scrim de modal",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--color-overlay"
+        }
+      }
+    },
+    "danger": {
+      "$type": "color",
+      "$value": "{color.palette.red}",
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "ORGANON docs/decisions/ADR-0001-organon-design-system.md",
+          "css": "--color-danger",
+          "tw": [
+            "--color-danger"
+          ],
+          "decision": "DS-1"
+        }
+      }
+    },
+    "warning": {
+      "$type": "color",
+      "$value": "{color.palette.amber}",
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "ORGANON docs/decisions/ADR-0001-organon-design-system.md",
+          "css": "--color-warning",
+          "tw": [
+            "--color-warning"
+          ],
+          "decision": "DS-2"
+        }
+      }
+    },
+    "success": {
+      "$type": "color",
+      "$value": "{color.action}",
+      "$description": "Sucesso = ação + ícone ✓",
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "ORGANON docs/decisions/ADR-0001-organon-design-system.md",
+          "css": "--color-success",
+          "tw": [
+            "--color-success"
+          ],
+          "decision": "DS-2"
+        }
+      }
+    },
+    "onDanger": {
+      "$type": "color",
+      "$value": "{color.palette.white}",
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "ORGANON docs/decisions/ADR-0001-organon-design-system.md",
+          "css": "--color-on-danger",
+          "tw": [
+            "--color-on-danger"
+          ],
+          "decision": "DS-1"
+        }
+      }
+    }
+  }
+}

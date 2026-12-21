@@ -1,0 +1,106 @@
+{
+  "$description": "Raios: pílula para ação/estado, raio grande para contêineres (DNA Muse §4.5). Conferir no site Muse (decisão aberta 1).",
+  "radius": {
+    "pill": {
+      "$type": "dimension",
+      "$value": "999px",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--radius-pill",
+          "tw": [
+            "--radius-pill"
+          ]
+        }
+      }
+    },
+    "hair": {
+      "$type": "dimension",
+      "$value": "3px",
+      "$description": "Células de grade e checkbox nos mockups",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--radius-hair",
+          "tw": [
+            "--radius-hair"
+          ]
+        }
+      }
+    },
+    "tile": {
+      "$type": "dimension",
+      "$value": "14px",
+      "$description": "Ícones de app/rede nos mockups",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--radius-tile",
+          "tw": [
+            "--radius-tile"
+          ]
+        }
+      }
+    },
+    "field": {
+      "$type": "dimension",
+      "$value": "12px",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--radius-field",
+          "tw": [
+            "--radius-field"
+          ]
+        }
+      }
+    },
+    "panel": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--radius-panel",
+          "tw": [
+            "--radius-panel"
+          ]
+        }
+      }
+    },
+    "media": {
+      "$type": "dimension",
+      "$value": "24px",
+      "$description": "Vídeo, mockup, grade",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--radius-media",
+          "tw": [
+            "--radius-media"
+          ]
+        }
+      }
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": "32px",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--radius-xl",
+          "tw": [
+            "--radius-xl"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,354 @@
+{
+  "$description": "Escala de espaço, contêineres, medidas de layout da landing e alvos de toque.",
+  "space": {
+    "1": {
+      "$type": "dimension",
+      "$value": "4px",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--space-1"
+        }
+      }
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": "8px",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--space-2"
+        }
+      }
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": "12px",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--space-3"
+        }
+      }
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--space-4"
+        }
+      }
+    },
+    "5": {
+      "$type": "dimension",
+      "$value": "24px",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--space-5"
+        }
+      }
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": "32px",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--space-6"
+        }
+      }
+    },
+    "7": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--space-7"
+        }
+      }
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": "64px",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--space-8"
+        }
+      }
+    },
+    "9": {
+      "$type": "dimension",
+      "$value": "96px",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--space-9"
+        }
+      }
+    }
+  },
+  "layout": {
+    "gutter": {
+      "$type": "dimension",
+      "$value": "{space.5}",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--gutter",
+          "responsive": [
+            {
+              "media": "(max-width: 639px)",
+              "value": "20px"
+            },
+            {
+              "media": "(min-width: 1024px)",
+              "value": "{space.8}"
+            }
+          ]
+        }
+      }
+    },
+    "sectionY": {
+      "$type": "dimension",
+      "$value": "{space.9}",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--section-y",
+          "responsive": [
+            {
+              "media": "(max-width: 767px)",
+              "value": "{space.8}"
+            }
+          ]
+        }
+      }
+    },
+    "gapCard": {
+      "$type": "dimension",
+      "$value": "{space.4}",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--gap-card"
+        }
+      }
+    },
+    "gapSplit": {
+      "$type": "dimension",
+      "$value": "{space.8}",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--gap-split",
+          "responsive": [
+            {
+              "media": "(max-width: 1023px)",
+              "value": "{space.6}"
+            }
+          ]
+        }
+      }
+    },
+    "container": {
+      "$type": "dimension",
+      "$value": "1200px",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--container"
+        }
+      }
+    },
+    "containerNarrow": {
+      "$type": "dimension",
+      "$value": "720px",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--container-narrow"
+        }
+      }
+    },
+    "containerWide": {
+      "$type": "dimension",
+      "$value": "1360px",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--container-wide"
+        }
+      }
+    },
+    "containerSite": {
+      "$type": "dimension",
+      "$value": "1440px",
+      "$description": "Largura de referência da página Muse",
+      "$extensions": {
+        "organon": {
+          "level": "observado",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--container-site"
+        }
+      }
+    },
+    "containerMedia": {
+      "$type": "dimension",
+      "$value": "1074px",
+      "$description": "Painel do showcase e card de vídeo",
+      "$extensions": {
+        "organon": {
+          "level": "observado",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--container-media"
+        }
+      }
+    },
+    "navH": {
+      "$type": "dimension",
+      "$value": "72px",
+      "$extensions": {
+        "organon": {
+          "level": "observado",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--nav-h",
+          "responsive": [
+            {
+              "media": "(max-width: 767px)",
+              "value": "56px"
+            }
+          ]
+        }
+      }
+    },
+    "heroMinH": {
+      "$type": "dimension",
+      "$value": "75.75rem",
+      "$description": "1284px de hero − nav (72), em 1440",
+      "$extensions": {
+        "organon": {
+          "level": "observado",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--hero-min-h"
+        }
+      }
+    },
+    "featureRowH": {
+      "$type": "dimension",
+      "$value": "46.75rem",
+      "$description": "748px por FeatureRow, em 1440",
+      "$extensions": {
+        "organon": {
+          "level": "observado",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--feature-row-h"
+        }
+      }
+    },
+    "featureMockH": {
+      "$type": "dimension",
+      "$value": "35.5rem",
+      "$description": "568px de cena por FeatureRow",
+      "$extensions": {
+        "organon": {
+          "level": "observado",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--feature-mock-h"
+        }
+      }
+    },
+    "showcasePanelH": {
+      "$type": "dimension",
+      "$value": "37.875rem",
+      "$description": "606px",
+      "$extensions": {
+        "organon": {
+          "level": "observado",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--showcase-panel-h"
+        }
+      }
+    },
+    "heroFieldW": {
+      "$type": "dimension",
+      "$value": "28.75rem",
+      "$description": "460px: campo e botão do hero",
+      "$extensions": {
+        "organon": {
+          "level": "observado",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--hero-field-w"
+        }
+      }
+    }
+  },
+  "control": {
+    "hitMin": {
+      "$type": "dimension",
+      "$value": "44px",
+      "$description": "Alvo mínimo (WCAG 2.5.8 / Apple 44pt)",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--hit-min"
+        }
+      }
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": "36px",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--control-h-sm"
+        }
+      }
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$description": "Alvo padrão (Material 48dp)",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--control-h-md"
+        }
+      }
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "56px",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--control-h-lg"
+        }
+      }
+    }
+  }
+}
