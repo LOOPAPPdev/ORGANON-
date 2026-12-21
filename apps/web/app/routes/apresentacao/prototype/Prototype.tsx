@@ -2,15 +2,16 @@
 import { useEffect, useReducer, useState } from 'react';
 import { BottomSheet, Button, cn, MobileNavItem, MobileShell, Toast } from '@organon/ui';
 import { can, OPERATION, roleOf, SCREENS, type ScreenId } from '../data';
-import { current, initState, reducer, type ProtoInit, type ProtoState } from './state';
+import { current, initState, reducer, unread, type ProtoInit, type ProtoState } from './state';
 import { Icon } from './icons';
 import { PhoneFrame, TOUCH } from './parts';
 import { Denied, Documentos, Fechamento, Login, Medicoes, Operacao, Painel, Pending, type ScreenProps } from './screens';
+import { AskAi, Chat, Clientes, Fila, Fluxo, Mobilizacao, Navio, Notificacoes, NovaOperacao, Operacoes } from './screens2';
 
 /** Auto-dismiss do toast (README do handoff: 3,2 s). */
 const TOAST_S = 3.2;
 
-const DRAWER: readonly ScreenId[] = ['painel', 'op', 'med', 'docs', 'fechar', 'ops', 'navio', 'fluxo', 'mob', 'chat', 'ai', 'fila'];
+const DRAWER: readonly ScreenId[] = ['painel', 'ops', 'op', 'fluxo', 'med', 'navio', 'docs', 'mob', 'fechar', 'cliente', 'chat', 'ai', 'fila', 'notif'];
 
 function Screen({ s, send }: ScreenProps) {
   const id = current(s);
@@ -21,6 +22,16 @@ function Screen({ s, send }: ScreenProps) {
     case 'med': return <Medicoes s={s} send={send} />;
     case 'docs': return <Documentos s={s} send={send} />;
     case 'fechar': return <Fechamento s={s} send={send} />;
+    case 'nova': return <NovaOperacao s={s} send={send} />;
+    case 'fluxo': return <Fluxo s={s} send={send} />;
+    case 'navio': return <Navio s={s} send={send} />;
+    case 'chat': return <Chat s={s} send={send} />;
+    case 'ai': return <AskAi s={s} send={send} />;
+    case 'mob': return <Mobilizacao s={s} send={send} />;
+    case 'cliente': return <Clientes s={s} send={send} />;
+    case 'fila': return <Fila s={s} send={send} />;
+    case 'notif': return <Notificacoes s={s} send={send} />;
+    case 'ops': return <Operacoes s={s} send={send} />;
     default: return <Pending screen={id} />;
   }
 }
@@ -55,13 +66,24 @@ export function Prototype({ onState, ...init }: PrototypeProps) {
           title={meta.title}
           subtitle={`${meta.code} · ${id === 'painel' ? roleOf(s.role).name : OPERATION.name}`}
           onBack={s.stack.length > 1 ? () => send({ type: 'BACK' }) : undefined}
+          actions={
+            <button
+              type="button"
+              onClick={() => send({ type: 'GO', screen: 'notif' })}
+              className={cn(TOUCH, 'relative inline-flex min-w-[var(--hit-min)] items-center justify-center gap-1 rounded-pill px-2 text-label hover:bg-field')}
+            >
+              <Icon name="bell" />
+              <span className="sr-only">Notificações</span>
+              {unread(s) > 0 && <span className="rounded-pill bg-action px-1.5 text-on-action tabular">{unread(s)}<span className="sr-only"> não lidas</span></span>}
+            </button>
+          }
           drawerTitle={`${roleOf(s.role).name} · ${roleOf(s.role).role}`}
           drawer={
             <div className="flex flex-col gap-1">
               {DRAWER.map((d) => (
                 <MobileNavItem
                   key={d}
-                  label={`${SCREENS[d].title}${SCREENS[d].built ? '' : ' (pendente)'}`}
+                  label={SCREENS[d].title}
                   active={d === id}
                   onClick={() => send({ type: 'RESET_TO', screen: d })}
                 />
@@ -88,6 +110,14 @@ export function Prototype({ onState, ...init }: PrototypeProps) {
             </div>
           }
         >
+          {s.offline && (
+            <div role="status" className="mb-3 flex items-center justify-between gap-2 rounded-field bg-ink px-3 text-cta text-bg">
+              <span className="py-2">Sem sinal. Você pode continuar; enviaremos depois.</span>
+              <button type="button" onClick={() => send({ type: 'GO', screen: 'fila' })} className={cn(TOUCH, 'shrink-0 rounded-pill px-3 underline underline-offset-2 tabular')}>
+                Fila ({s.queue.length})
+              </button>
+            </div>
+          )}
           <Screen s={s} send={send} />
         </MobileShell>
       )}

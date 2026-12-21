@@ -297,12 +297,6 @@ export function Medicoes({ s, send }: ScreenProps) {
   };
   return (
     <div data-screen-label="M05 Medições" className="flex flex-col gap-3">
-      {s.offline && (
-        <div role="status" className="flex items-center justify-between gap-2 rounded-field bg-ink px-3 py-2 text-cta text-bg">
-          <span>Sem sinal. Você pode continuar; enviaremos depois.</span>
-          <span className="tabular">Fila ({s.queue.length})</span>
-        </div>
-      )}
       <Panel label="Medições do sludge">
         <div className="flex items-center justify-between gap-2">
           <SectionLabel>Sludge · {OPERATION.name}</SectionLabel>

@@ -70,10 +70,14 @@ export default function ProtoLivre() {
               </li>
             ))}
           </ul>
-          <p className="text-label text-muted">Pendentes nesta entrega (refazer no SOT):</p>
-          <ul className="flex flex-wrap gap-2" aria-label="Telas pendentes">
-            {PENDING_SCREENS.map((k) => <li key={k}><StatusPill state="bloqueada" label={`${SCREENS[k].code} ${SCREENS[k].title}`} /></li>)}
-          </ul>
+          {PENDING_SCREENS.length > 0 && (
+            <>
+              <p className="text-label text-muted">Pendentes (refazer no SOT):</p>
+              <ul className="flex flex-wrap gap-2" aria-label="Telas pendentes">
+                {PENDING_SCREENS.map((k) => <li key={k}><StatusPill state="bloqueada" label={`${SCREENS[k].code} ${SCREENS[k].title}`} /></li>)}
+              </ul>
+            </>
+          )}
         </section>
 
         <nav aria-label="Outras páginas" className="flex flex-wrap gap-2">
