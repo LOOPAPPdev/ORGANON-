@@ -8,6 +8,7 @@ import {
   computeDashboard,
   evaluate,
   indexById,
+  assertStatusChangeAllowed,
   statusChangeWarnings,
   type ActivityState,
   type Area,
@@ -102,6 +103,7 @@ export class GovernanceService {
     const all = await this.listActivities();
     const current = all.find((a) => a.id === id);
     if (!current) throw new NotFoundError(`activity ${id} not found`);
+    assertStatusChangeAllowed(current, next); // ADR-0002: throws EvidenceRequiredError before any write
     const warnings = statusChangeWarnings(current, next, indexById(all));
     if (current.status !== next) {
       const at = this.clock().toISOString();

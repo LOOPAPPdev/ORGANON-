@@ -62,30 +62,49 @@ describe("Feature: API /api/v1", () => {
     expect(res.status).toBe(400);
   });
 
-  it("Scenario: DONE without evidence is flagged, evidence completes it, progress is recalculated", async () => {
-    // GIVEN ACT-01 is NOT STARTED WHEN set to DONE without evidence
-    let res = await call("/activities/ACT-01/status", json("PATCH", { status: "DONE" }, { "x-actor": "tester" }));
-    expect(res.status).toBe(200);
-    const body = (await res.json()) as { warnings: string[]; activity: { flag: string; effectivelyDone: boolean } };
-    // THEN it is flagged and not counted
-    expect(body.warnings).toEqual(["NO EVIDENCE"]);
-    expect(body.activity).toMatchObject({ flag: "NO EVIDENCE", effectivelyDone: false });
+  // ORGANON ADR-0002 replaces D-004 here: DONE/VERIFIED without evidence is refused (400), not flagged.
+  it("Scenario: DONE without evidence is refused (400, nothing written); with evidence it completes and progress is recalculated", async () => {
+    // GIVEN ACT-01 is NOT STARTED WHEN set to DONE or VERIFIED without evidence
+    for (const status of ["DONE", "VERIFIED"]) {
+      const res = await call("/activities/ACT-01/status", json("PATCH", { status }, { "x-actor": "tester" }));
+      // THEN 400 evidence_required and no write
+      expect(res.status).toBe(400);
+      expect(await res.json()).toMatchObject({ ok: false, error: "evidence_required", activityId: "ACT-01", status });
+    }
+    const before = (await (await call("/activities/ACT-01")).json()) as { activity: { status: string }; events: unknown[] };
+    expect(before.activity.status).toBe("NOT STARTED");
+    expect(before.events).toHaveLength(0);
     let dash = (await (await call("/dashboard")).json()) as { dashboard: { overall: { done: number } } };
     expect(dash.dashboard.overall.done).toBe(0);
 
-    // WHEN valid evidence is attached
-    res = await call(
+    // WHEN valid evidence is attached first
+    let res = await call(
       "/activities/ACT-01/evidence",
       json("POST", { kind: "file", ref: "docs/product/01_project-charter_v0.1.md" }, { "x-actor": "tester" }),
     );
     expect(res.status).toBe(201);
-    const after = (await res.json()) as { activity: { flag: string | null; effectivelyDone: boolean }; events: { actor: string; action: string; fromValue: string | null; toValue: string }[] };
+    // AND then the status is set to DONE
+    res = await call("/activities/ACT-01/status", json("PATCH", { status: "DONE" }, { "x-actor": "tester" }));
+    expect(res.status).toBe(200);
+    const after = (await res.json()) as { warnings: string[]; activity: { flag: string | null; effectivelyDone: boolean }; events: { actor: string; action: string; fromValue: string | null; toValue: string }[] };
     // THEN it is effectively done, the audit trail has both events, and progress is 1/14
+    expect(after.warnings).toEqual([]);
     expect(after.activity).toMatchObject({ flag: null, effectivelyDone: true });
-    expect(after.events.map((e) => e.action)).toEqual(["evidence.added", "status.changed"]);
-    expect(after.events[1]).toMatchObject({ actor: "tester", fromValue: "NOT STARTED", toValue: "DONE" });
+    expect(after.events.map((e) => e.action)).toEqual(["status.changed", "evidence.added"]);
+    expect(after.events[0]).toMatchObject({ actor: "tester", fromValue: "NOT STARTED", toValue: "DONE" });
     dash = (await (await call("/dashboard")).json()) as { dashboard: { overall: { done: number; total: number } } };
     expect(dash.dashboard.overall).toMatchObject({ done: 1, total: 14 });
+  });
+
+  it("ADR-0002 does not touch old data: an activity already DONE without evidence stays DONE and flagged", async () => {
+    await proxy.env.DB.prepare("UPDATE activities SET status = 'DONE' WHERE project_id = 'default' AND id = 'ACT-05'").run();
+    const res = await call("/activities/ACT-05/status", json("PATCH", { status: "DONE" }, { "x-actor": "tester" }));
+    expect(res.status).toBe(200); // same status: no change, no write
+    const body = (await res.json()) as { activity: { status: string; flag: string }; events: unknown[] };
+    expect(body.activity).toMatchObject({ status: "DONE", flag: "NO EVIDENCE" });
+    expect(body.events).toHaveLength(0);
+    expect((await call("/activities/ACT-05/status", json("PATCH", { status: "VERIFIED" }))).status).toBe(400);
+    expect((await call("/activities/ACT-05/status", json("PATCH", { status: "IN REVIEW" }))).status).toBe(200);
   });
 
   it("Scenario: starting a dependent before its predecessor is done raises DEP PENDING", async () => {

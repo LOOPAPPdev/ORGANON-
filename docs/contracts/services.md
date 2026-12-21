@@ -120,3 +120,21 @@ Decisão do coordenador: não há papel novo. No ORGANON o Studio fica em **`/pr
   - Páginas negadas respondem 302 para `homeFor`; a API negada responde 403 `forbidden_for_guest`.
 - `/studio/raw/*` (arquivos de artefato assinados) continua montado no Worker e é público no gate, porque o iframe sandbox não envia cookie.
 - Testes: `abap-core/tests/unit/studio.test.ts`, `permissions/tests/permissions.test.ts` e `abap-core/tests/integration/e2e-guest.test.ts`. Este último verifica, pelo gate real, o studio próprio 200 e os redirecionamentos 302.
+
+### DONE/VERIFIED exigem evidência (ADR-0002)
+Decisão do dono, registrada em `docs/decisions/ADR-0002-done-verified-requires-evidence.md`. Ela substitui o D-004 neste caso: o status sem evidência deixa de ser apenas sinalizado e passa a ser **recusado**.
+
+- **Domínio:** `@organon/abap-core/governance` traz `EVIDENCE_REQUIRED_STATUSES`, `requiresEvidence(status)` e `assertStatusChangeAllowed(activity, next)`.
+  - `assertStatusChangeAllowed` lança `EvidenceRequiredError` (`code: "evidence_required"`, `status: 400`, `activityId`, `next`).
+  - `GovernanceService.changeStatus` chama essa verificação **antes** de gravar, então nada é escrito e não há evento de auditoria.
+- **REST:** `PATCH /api/v1/activities/:id/status` responde `400 { ok: false, error: "evidence_required", message, activityId, status }`.
+- **Planilha:** um `DONE` ou `VERIFIED` vindo da planilha para uma atividade sem evidência não é aplicado.
+  - Conta como evidência a já guardada ou uma evidência válida importada na mesma sincronização.
+  - O valor recusado aparece em `plan.issues` (`field: "Status"`). O snapshot não o marca como visto, então ele volta a ser reportado até ganhar evidência.
+- **Dados antigos não mudam:** gravar de novo o mesmo status não é uma mudança e não grava nada. Uma atividade que já está `DONE` sem evidência continua `DONE`, com a sinalização "NO EVIDENCE". Mudar para outro status continua permitido.
+- **MCP:** inalterado. `abap_change_status` recusa `DONE` e `VERIFIED` em qualquer caso (`OWNER_ONLY_STATUSES`).
+- **Permissão:** `activity.complete` continua obrigatória nas telas.
+- **Testes:**
+  - `abap-core/tests/unit/rules.test.ts` ("DONE/VERIFIED require evidence").
+  - `abap-core/tests/integration/api.test.ts`: o cenário do D-004 foi reescrito para a ADR-0002, e há um caso novo para os dados antigos.
+  - `abap-core/tests/integration/sheets-auth.test.ts` ("ADR-0002: a DONE from the sheet…").

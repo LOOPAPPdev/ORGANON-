@@ -107,6 +107,19 @@ describe("Feature: Google Sheets → app sync (criterion G)", () => {
     expect((await svc().preview()).invalidEvidence).toHaveLength(1); // still reported until fixed
   });
 
+  it("ADR-0002: a DONE from the sheet without evidence is not applied, is reported and stays pending", async () => {
+    cells["ACT-07"] = { Status: "DONE" };
+    const r = await svc().sync({ mode: "manual", actor: "owner@example.com" });
+    expect(r.plan.issues).toContainEqual(expect.objectContaining({ id: "ACT-07", field: "Status", value: "DONE" }));
+    expect((await gov().getActivity("ACT-07")).activity.status).not.toBe("DONE");
+    // Reported again on the next read (the snapshot did not record it as seen).
+    expect((await svc().preview()).plan.issues.map((i) => `${i.id}:${i.field}`)).toContain("ACT-07:Status");
+    // WITH evidence in the sheet THEN the next sync applies DONE.
+    cells["ACT-07"] = { Status: "DONE", Evidence: "https://docs.example.org/act-07" };
+    await svc().sync({ mode: "manual", actor: "owner@example.com" });
+    expect((await gov().getActivity("ACT-07")).activity).toMatchObject({ status: "DONE", effectivelyDone: true });
+  });
+
   it("stores the sync mode", async () => {
     await svc().setMode("preview", "owner@example.com");
     expect(await svc().getMode()).toBe("preview");

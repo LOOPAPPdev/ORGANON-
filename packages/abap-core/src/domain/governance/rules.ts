@@ -125,9 +125,35 @@ export function computeDashboard(list: readonly ActivityState[], today: string):
   };
 }
 
+/** Statuses that need at least one evidence before they can be set (ORGANON ADR-0002). */
+export const EVIDENCE_REQUIRED_STATUSES: readonly Status[] = ["DONE", "VERIFIED"];
+export const requiresEvidence = (s: Status | string): boolean => (EVIDENCE_REQUIRED_STATUSES as readonly string[]).includes(s);
+
+/** A change to DONE/VERIFIED without evidence (ADR-0002). Maps to HTTP 400 `evidence_required`. */
+export class EvidenceRequiredError extends Error {
+  readonly code = "evidence_required" as const;
+  readonly status = 400 as const;
+  constructor(
+    readonly activityId: string,
+    readonly next: Status,
+  ) {
+    super(`${activityId}: ${next} exige evidência. Anexe a evidência antes de concluir.`);
+    this.name = "EvidenceRequiredError";
+  }
+}
+
 /**
- * Policy "flag, do not reject" (mirrors the workbook; see decision log D-004).
- * Returns the warnings a status change would raise so the UI/API can show them.
+ * ADR-0002 (replaces D-004 "flag, do not reject" for this case): moving an activity to DONE or VERIFIED
+ * without evidence is refused. Existing data is not touched: re-setting the current status is a no-op, not a change.
+ */
+export function assertStatusChangeAllowed(a: Pick<ActivityState, "id" | "status" | "evidenceCount">, next: Status): void {
+  if (a.status !== next && requiresEvidence(next) && a.evidenceCount === 0) throw new EvidenceRequiredError(a.id, next);
+}
+
+/**
+ * Warnings a status change raises so the UI/API can show them ("flag, do not reject" of the workbook, D-004).
+ * Since ADR-0002, "NO EVIDENCE" on DONE/VERIFIED is refused by `assertStatusChangeAllowed` before any write;
+ * the warning remains for previews and for data that was already DONE without evidence.
  */
 export function statusChangeWarnings(
   a: ActivityState,
