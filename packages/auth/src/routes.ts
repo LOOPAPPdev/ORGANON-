@@ -52,14 +52,14 @@ export function createAuthRoutes(deps: { fetch?: Fetch; now?: () => number } = {
   const start = () =>
     auth.get("/sheets/connect", async (c) => {
       const cfg = c.get("cfg");
-      if (!cfg.google || !cfg.sessionSecret || !cfg.tokenKey || cfg.auth !== "password") return c.redirect("/settings", 302);
+      if (!cfg.google || !cfg.sessionSecret || !cfg.tokenKey || cfg.auth !== "password") return c.redirect("/admin/settings", 302);
       if (!c.get("user") || c.get("user")?.access?.kind === "guest")
-        return c.redirect("/login?returnTo=%2Fsettings", 302);
+        return c.redirect("/login?returnTo=%2Fadmin%2Fsettings", 302);
       const st: OAuthState = {
         state: randomToken(),
         verifier: randomToken(48),
         purpose: "sheets",
-        returnTo: safeReturnTo(c.req.query("returnTo") ?? "/sheets"),
+        returnTo: safeReturnTo(c.req.query("returnTo") ?? "/admin/settings"),
         exp: Math.floor(now() / 1000) + STATE_TTL_S,
       };
       const url = await buildAuthUrl({

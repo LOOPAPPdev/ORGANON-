@@ -239,7 +239,7 @@ describe("Feature: access control (production)", () => {
     expect(googleUrl.origin).toBe("https://accounts.google.com");
     const callback = await req(app, `/auth/google/callback?code=c&state=${googleUrl.searchParams.get("state")}`,
       { headers: { cookie: `${session}; ${cookiesOf(begin)}` } }, env);
-    expect(callback.headers.get("location")).toBe("/sheets?connected=1");
+    expect(callback.headers.get("location")).toBe("/admin/settings?connected=1");
     expect(cookiesOf(callback)).not.toContain("gs_session=");
     const me = await req(app, "/api/v1/me", { headers: { cookie: session } }, env);
     expect(await me.json()).toMatchObject({ user: { email: "admin@abap.local", mode: "password" } });
@@ -259,7 +259,7 @@ describe("Feature: access control (production)", () => {
     const google = new URL(start.headers.get("location")!);
     expect(google.searchParams.get("access_type")).toBe("offline");
     const cb = await req(app, `/auth/google/callback?code=c&state=${google.searchParams.get("state")}`, { headers: { cookie: `${session}; ${cookiesOf(start)}` } });
-    expect(cb.headers.get("location")).toBe("/sheets?connected=1");
+    expect(cb.headers.get("location")).toBe("/admin/settings?connected=1");
     const row = await proxy.env.DB.prepare("SELECT ciphertext, email FROM google_credentials WHERE id = 'sheets'").first<{ ciphertext: string; email: string }>();
     expect(row?.email).toBe("owner@example.com");
     expect(row?.ciphertext).not.toContain("1//new");

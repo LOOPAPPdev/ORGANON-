@@ -8,7 +8,7 @@ import { join, relative, resolve, dirname, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const SKIP = new Set(['node_modules', 'dist', '.next', '.turbo', '.expo', '.git']);
+const SKIP = new Set(['node_modules', 'dist', '.next', '.turbo', '.expo', '.git', 'build', '.react-router', '.wrangler']);
 const EXT = new Set(['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs', '.css', '.json']);
 const RULES = [
   { re: /["'`][^"'`]*\blegacy\//, why: 'importa de legacy/ (use packages/*)' },
