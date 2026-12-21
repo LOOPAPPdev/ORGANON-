@@ -75,7 +75,7 @@ export function Table<T>({
   const cellPad = density === 'compact' ? 'px-3 py-2' : 'px-4 py-3';
 
   return (
-    <div className={cn('w-full overflow-x-auto rounded-panel ring-1 ring-line', className)}>
+    <div className={cn('relative w-full overflow-x-auto rounded-panel ring-1 ring-line', className)}>
       <table className="w-full border-collapse text-body" aria-busy={loading || undefined}>
         <caption className={cn('text-left text-label text-muted', hideCaption ? 'sr-only' : 'px-4 py-2')}>{caption}</caption>
         <thead className="bg-bg-subtle">
