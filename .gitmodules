@@ -1,3 +1,6 @@
 [submodule "POLIS"]
 	path = POLIS
 	url = https://github.com/LOOPAPPdev/POLIS.git
+[submodule "ABAP-MANEGEMENT"]
+	path = ABAP-MANEGEMENT
+	url = https://github.com/LOOPAPPdev/ABAP-MANEGEMENT.git

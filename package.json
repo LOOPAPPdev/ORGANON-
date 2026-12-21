@@ -8,7 +8,7 @@
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "check-types": "turbo run check-types",
     "typecheck": "turbo run typecheck",
-    "test": "turbo run test --filter=@polis/*"
+    "test": "turbo run test --filter=@polis/* --filter=@organon/*"
   },
   "devDependencies": {
     "prettier": "3.9.6",

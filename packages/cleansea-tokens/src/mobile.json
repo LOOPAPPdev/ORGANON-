@@ -1,0 +1,11 @@
+{
+  "_fonte": "ABAP-MANEGEMENT/clients/prj-01-cleansea/reference/design-handoff-cleansea-app/README.md (seções App shell, Shared patterns e Design Tokens)",
+  "frame": { "width": 390, "height": 844, "radius": 28 },
+  "shell": { "header": 56, "bottomBar": 68, "drawer": 296, "fab": 52, "toastBottom": 80, "toastMs": 3200 },
+  "touch": { "min": 44, "default": 48, "terminal": 52, "driver": 56 },
+  "type": { "scale": [34, 28, 26, 24, 22, 18, 17, 16, 15, 14, 13, 12, 11, 10], "inputMin": 16 },
+  "radius": { "tag": 4, "sm": 6, "field": 8, "button": 10, "card": 12, "sheet": 16, "frame": 28 },
+  "spacing": [4, 6, 8, 10, 12, 14, 16, 20, 24],
+  "motionMs": { "drawer": 240, "sheet": 200, "scrim": 200, "progress": 250, "switch": 150 },
+  "tones": { "ok": "success", "warn": "warning", "bad": "danger", "info": "accent", "mute": "text-muted" }
+}
