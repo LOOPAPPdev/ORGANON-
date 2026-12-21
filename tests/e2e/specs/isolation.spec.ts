@@ -1,48 +1,56 @@
-// Isolamento entre clientes (T2.5 · T4.2 · critério §6 "dados de clientes isolados (teste 403)").
-// Pendente de seed: precisa de dois projetos e um usuário com acesso a só um deles.
-// Variáveis esperadas quando o seed existir (sem segredos no Git; valores do seed local):
-//   E2E_USER_EMAIL, E2E_USER_PASSWORD  usuário de teste com acesso só a E2E_OWN_PROJECT
-//   E2E_OWN_PROJECT, E2E_OTHER_PROJECT  slugs dos projetos do seed
+// Isolamento entre clientes (T2.5 · T4.2 · §6 "dados de clientes isolados (teste 403)").
+// Modelo real (ABAP, ADR-011): o convidado só enxerga o studio dos projetos de que é membro.
+// Seed: pnpm --filter web db:seed:e2e (docs/contracts/services.md "Seed e2e local"); o
+// playwright.config.ts prepara .dev.vars fictício + seed quando sobe o servidor.
+//
+// O cookie de sessão é `Secure`. Em http://127.0.0.1 o Chromium o envia (contexto seguro), mas o
+// cookie jar do APIRequestContext do Playwright não. Por isso o login é por POST no contexto da
+// página e as chamadas à API saem de fetch() dentro da página (mesma origem).
 import { test, expect, type Page } from '@playwright/test';
+import { creds, login } from '../auth';
 
-const env = {
-  email: process.env.E2E_USER_EMAIL,
-  password: process.env.E2E_USER_PASSWORD,
-  own: process.env.E2E_OWN_PROJECT,
-  other: process.env.E2E_OTHER_PROJECT,
-};
-
-async function login(page: Page) {
-  await page.goto('/login');
-  await page.getByLabel(/e-?mail/i).fill(env.email ?? '');
-  await page.getByLabel(/senha|password/i).fill(env.password ?? '');
-  await page.getByRole('button', { name: /entrar|log ?in/i }).click();
-  await page.waitForURL((u) => !u.pathname.startsWith('/login'));
+async function apiStatus(page: Page, path: string) {
+  return page.evaluate((p) => fetch(p, { redirect: 'manual', credentials: 'same-origin' }).then((r) => r.status), path);
+}
+async function asGuest(page: Page, baseURL: string) {
+  await login(page.request, baseURL, { email: creds.guestEmail, password: creds.guestPassword! });
+  await page.goto('/login'); // origem carregada; o convidado logado pode ser redirecionado ao studio
 }
 
-test.describe('isolamento por projeto', () => {
-  test.fixme(true, 'aguarda seed de usuário + 2 projetos (services-engineer, T2.5)');
+test.describe('isolamento por projeto (API /api/v1)', () => {
+  // Não depende de viewport: roda uma vez.
+  test.beforeEach(({}, info) => test.skip(info.project.name !== 'desktop-1440', 'roda só em desktop-1440'));
+  test.skip(!creds.guestEmail || !creds.guestPassword || !creds.own || !creds.other, 'sem credenciais do seed e2e');
 
-  test('UI: projeto alheio → 403', async ({ page }) => {
-    await login(page);
-    const res = await page.goto(`/projects/${env.other}`);
-    expect(res?.status()).toBe(403);
+  test('sem sessão → 401', async ({ request }) => {
+    for (const path of [`/api/v1/studio/${creds.own}`, `/api/v1/studio/${creds.other}`, `/api/v1/activities?project=${creds.other}`]) {
+      const res = await request.get(path, { maxRedirects: 0 });
+      expect(res.status(), path).toBe(401);
+    }
   });
 
-  test('UI: projeto próprio → 200', async ({ page }) => {
-    await login(page);
-    const res = await page.goto(`/projects/${env.own}`);
-    expect(res?.status()).toBe(200);
+  test('convidado: studio próprio → 200', async ({ page, baseURL }) => {
+    await asGuest(page, baseURL!);
+    expect(await apiStatus(page, `/api/v1/studio/${creds.own}`)).toBe(200);
   });
 
-  test('API: projeto alheio → 403', async ({ page }) => {
-    await login(page);
-    const res = await page.request.get(`/api/projects/${env.other}`);
-    expect(res.status()).toBe(403);
+  test('convidado: studio alheio → 403', async ({ page, baseURL }) => {
+    await asGuest(page, baseURL!);
+    expect(await apiStatus(page, `/api/v1/studio/${creds.other}`)).toBe(403);
   });
 
-  test('API sem sessão → 401', async ({ request }) => {
-    const res = await request.get(`/api/projects/${env.own}`);
-    expect(res.status()).toBe(401);
+  test('convidado: atividades de projeto alheio → 403', async ({ page, baseURL }) => {
+    await asGuest(page, baseURL!);
+    expect(await apiStatus(page, `/api/v1/activities?project=${creds.other}`)).toBe(403);
+  });
+
+  test('convidado com senha errada não entra', async ({ request, baseURL }) => {
+    const res = await request.post('/auth/password/login', {
+      form: { email: creds.guestEmail!, password: 'senha-errada-000000000000000', returnTo: '/' },
+      headers: { origin: new URL(baseURL!).origin },
+      maxRedirects: 0,
+    });
+    expect(res.status()).toBe(303);
+    expect(res.headers()['location']).toContain('error=invalid_credentials');
   });
 });
