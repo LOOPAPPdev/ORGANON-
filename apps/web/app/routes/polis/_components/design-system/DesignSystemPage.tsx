@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { Star } from 'lucide-react';
 import {
   Accordion, AvatarStack, Button, Card, Chip, Container, Heading, IconTile, InlineGlyph, Input, ListRow, ScrollHint,
-  SegmentedControl, Skeleton, StatusPill, Text, type StatusState,
+  Skeleton, Tabs, StatusPill, Text, type StatusState,
 } from '@organon/ui';
 
 import { FEATURE_SCENES, FEATURE_SCENE_NAMES, G, MockupStage, VideoPlayerMock } from '../landing/mockups';
@@ -105,8 +105,19 @@ export function DesignSystemPage() {
           <div className="mt-6 grid max-w-sm gap-2"><Skeleton /><Skeleton className="w-2/3" /><Skeleton shape="block" className="h-20" /></div>
         </Block>
 
-        <Block title="SegmentedControl · Accordion · ListRow · Card">
-          <SegmentedControl items={[{ id: 'a', label: 'Um' }, { id: 'b', label: 'Dois' }, { id: 'c', label: 'Três' }]} value={tab} onChange={setTab} label="Exemplo" />
+        <Block title="Tabs (SegmentedControl) · Accordion · ListRow · Card">
+          <Tabs
+            idBase="ds-exemplo"
+            label="Exemplo"
+            value={tab}
+            onChange={setTab}
+            panelClassName="text-cta text-muted"
+            items={[
+              { id: 'a', label: 'Um', content: 'Painel da aba Um.' },
+              { id: 'b', label: 'Dois', content: 'Painel da aba Dois.' },
+              { id: 'c', label: 'Três', content: 'Painel da aba Três.' },
+            ]}
+          />
           <div className="mt-6 grid gap-6 lg:grid-cols-2">
             <Accordion items={[{ q: 'Pergunta de exemplo?', a: 'Resposta curta e direta.' }, { q: 'Outra pergunta?', a: 'Mais uma resposta.' }]} />
             <ul className="border-t border-line"><li><ListRow icon={Star} title="Título do item" desc="Descrição muted em até duas linhas." href="#" /></li></ul>
