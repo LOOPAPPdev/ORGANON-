@@ -1,0 +1,407 @@
+{
+  "generatedFrom": "scripts/ds-audit.mjs",
+  "adminPolisFound": true,
+  "tokens": [
+    {
+      "label": "POLIS Landing (@polis/tokens, DTCG)",
+      "files": [
+        "POLIS/packages/tokens/dist/tokens.css",
+        "POLIS/packages/tokens/dist/theme.css"
+      ],
+      "tokens": 266,
+      "fonts": [
+        "NeoDIN",
+        "Roboto Mono"
+      ],
+      "topPrefixes": [
+        [
+          "--polis-color",
+          70
+        ],
+        [
+          "--polis-text",
+          35
+        ],
+        [
+          "--polis-font",
+          20
+        ],
+        [
+          "--polis-button",
+          12
+        ],
+        [
+          "--polis-space",
+          12
+        ],
+        [
+          "--polis-layout",
+          6
+        ]
+      ]
+    },
+    {
+      "label": "POLIS Dashboard (ADMIN_POLIS, Muse)",
+      "files": [
+        "../ADMIN_POLIS/src/styles/tokens.css"
+      ],
+      "tokens": 85,
+      "fonts": [
+        "Optimistic",
+        "ui-monospace"
+      ],
+      "topPrefixes": [
+        [
+          "--color-action",
+          4
+        ],
+        [
+          "--color-bg",
+          3
+        ],
+        [
+          "--mask-fade",
+          3
+        ],
+        [
+          "--control-h",
+          3
+        ],
+        [
+          "--color-text",
+          2
+        ],
+        [
+          "--color-field",
+          2
+        ]
+      ]
+    },
+    {
+      "label": "CLEMA /app (_ds_bundle.css)",
+      "files": [
+        "ABAP-MANEGEMENT/clients/prj-01-cleansea/reference/design-handoff-cleansea-app/_ds/design-system-1a9a97b3-bb61-48b5-a87b-a875df63c762/_ds_bundle.css"
+      ],
+      "tokens": 441,
+      "fonts": [
+        "-apple-system",
+        "ui-monospace"
+      ],
+      "topPrefixes": [
+        [
+          "--tw-prose",
+          56
+        ],
+        [
+          "--color-neutral",
+          16
+        ],
+        [
+          "--tw-gradient",
+          15
+        ],
+        [
+          "--tw-ring",
+          11
+        ],
+        [
+          "--tw-backdrop",
+          11
+        ],
+        [
+          "--color-accent",
+          11
+        ]
+      ]
+    },
+    {
+      "label": "ABAP (app.css, shadcn)",
+      "files": [
+        "ABAP-MANEGEMENT/apps/abap/app/app.css"
+      ],
+      "tokens": 58,
+      "fonts": [
+        "DM Sans Variable",
+        "DM Mono"
+      ],
+      "topPrefixes": [
+        [
+          "--color-destructive",
+          3
+        ],
+        [
+          "--color-warn",
+          3
+        ],
+        [
+          "--color-card",
+          2
+        ],
+        [
+          "--color-popover",
+          2
+        ],
+        [
+          "--color-primary",
+          2
+        ],
+        [
+          "--color-secondary",
+          2
+        ]
+      ]
+    },
+    {
+      "label": "ORGANON @organon/cleansea-tokens",
+      "files": [
+        "packages/cleansea-tokens/dist/tokens.css"
+      ],
+      "tokens": 83,
+      "fonts": [
+        "-apple-system",
+        "ui-monospace"
+      ],
+      "topPrefixes": [
+        [
+          "--color-accent",
+          10
+        ],
+        [
+          "--color-neutral",
+          9
+        ],
+        [
+          "--color-section",
+          3
+        ],
+        [
+          "--action-primary",
+          3
+        ],
+        [
+          "--color-surface",
+          2
+        ],
+        [
+          "--color-text",
+          2
+        ]
+      ]
+    }
+  ],
+  "styles": [
+    {
+      "label": "POLIS Landing (packages/ui + apps/web)",
+      "files": 126,
+      "hexLiterals": 0,
+      "pxLiterals": 2,
+      "inlineStyleAttrs": 12,
+      "tokenRefs": 92,
+      "distinctTokenRefs": 49
+    },
+    {
+      "label": "POLIS Dashboard (ADMIN_POLIS/src)",
+      "files": 94,
+      "hexLiterals": 0,
+      "pxLiterals": 16,
+      "inlineStyleAttrs": 82,
+      "tokenRefs": 287,
+      "distinctTokenRefs": 83
+    },
+    {
+      "label": "CLEMA /app (Cleansea App.dc.html)",
+      "files": 1,
+      "hexLiterals": 36,
+      "pxLiterals": 954,
+      "inlineStyleAttrs": 409,
+      "tokenRefs": 449,
+      "distinctTokenRefs": 20
+    },
+    {
+      "label": "ABAP (app + src)",
+      "files": 39,
+      "hexLiterals": 0,
+      "pxLiterals": 10,
+      "inlineStyleAttrs": 2,
+      "tokenRefs": 37,
+      "distinctTokenRefs": 11
+    }
+  ],
+  "components": [
+    {
+      "label": "POLIS Landing @polis/ui",
+      "count": 47,
+      "names": [
+        "AnnouncementBar",
+        "BlockGrid",
+        "Button",
+        "CTASection",
+        "Card",
+        "Carousel",
+        "CausalMap",
+        "ChartPreview",
+        "Chip",
+        "ContentGallery",
+        "CookieConsent",
+        "CycleDiagram",
+        "EditorialBlock",
+        "FeatureBlock",
+        "FeatureSplit",
+        "Field",
+        "FilterChips",
+        "FullWidthHero",
+        "Grids",
+        "Hero",
+        "HorizontalCarousel",
+        "IconButton",
+        "ImageFeatureCard",
+        "LessonList",
+        "Link",
+        "Logo",
+        "LogoWall",
+        "OrbitHero",
+        "PromotionalCard",
+        "PromptBox",
+        "QuoteBlock",
+        "Section",
+        "SignupForm",
+        "SiteFooter",
+        "SiteHeader",
+        "Spinner",
+        "SplitFeatureBlock",
+        "StatsBand",
+        "SystemArt",
+        "Tabs",
+        "TextBlock",
+        "ThemeToggle",
+        "TopicRow",
+        "Typography",
+        "VideoEmbed",
+        "fixtures",
+        "shared"
+      ]
+    },
+    {
+      "label": "POLIS Dashboard primitives + workspace + viz",
+      "count": 39,
+      "names": [
+        "Accordion",
+        "Avatar",
+        "BarsViz",
+        "Button",
+        "Card",
+        "Chip",
+        "Container",
+        "Dialog",
+        "EvidenceTag",
+        "GradientBorderCard",
+        "Heading",
+        "Iceberg",
+        "IconTile",
+        "InlineGlyph",
+        "Input",
+        "LinesViz",
+        "ListRow",
+        "ListViz",
+        "Marquee",
+        "MatrixViz",
+        "NetworkViz",
+        "PipelineStepper",
+        "Region",
+        "RegionGrid",
+        "RegionViz",
+        "Reveal",
+        "ScrollHint",
+        "Section",
+        "SectionHeader",
+        "SegmentedControl",
+        "Skeleton",
+        "StatusPill",
+        "TechniqueHeader",
+        "Text",
+        "WorkflowError",
+        "Workspace",
+        "WorkspaceFooter",
+        "WorkspaceHeader",
+        "context"
+      ]
+    },
+    {
+      "label": "ABAP ui + patterns + canvas",
+      "count": 20,
+      "names": [
+        "badge",
+        "badges",
+        "button",
+        "card",
+        "choice-card",
+        "context-bar",
+        "diagram-view",
+        "edge",
+        "input",
+        "inspector",
+        "library",
+        "metanote",
+        "node",
+        "resizable",
+        "separator",
+        "tabs",
+        "toggle",
+        "toggle-group",
+        "tooltip",
+        "tutorial-view"
+      ]
+    }
+  ],
+  "organonPackages": [
+    {
+      "pkg": "packages/design-system",
+      "name": null
+    },
+    {
+      "pkg": "packages/ui",
+      "name": "@repo/ui"
+    }
+  ],
+  "consumers": [
+    {
+      "app": "docs",
+      "declares": [
+        "@repo/ui",
+        "@repo/eslint-config",
+        "@repo/typescript-config"
+      ],
+      "imports": [
+        "@repo/ui/button",
+        "@repo/eslint-config/next-js"
+      ],
+      "hexLiterals": 8
+    },
+    {
+      "app": "mobile",
+      "declares": [
+        "@organon/cleansea-tokens"
+      ],
+      "imports": [
+        "@organon/cleansea-tokens/native"
+      ],
+      "hexLiterals": 0
+    },
+    {
+      "app": "web",
+      "declares": [
+        "@repo/ui",
+        "@polis/tokens",
+        "@polis/ui",
+        "@repo/eslint-config",
+        "@repo/typescript-config"
+      ],
+      "imports": [
+        "@polis/ui",
+        "@polis/ui/base.css",
+        "@repo/eslint-config/next-js"
+      ],
+      "hexLiterals": 0
+    }
+  ]
+}

@@ -67,7 +67,7 @@ Regra de isolamento: toda rota em `projects/$id/*` resolve `project-context` no 
 
 | ID | Pergunta | Opções | Recomendação | Bloqueia |
 |---|---|---|---|---|
-| D1 | Qual é o design system do shell ORGANON? | a) ABAP para tudo · b) shell ABAP + POLIS com pele própria em `/polis` · c) DS novo | **b**: governança no DS do ABAP; o POLIS público mantém a identidade (a proposta pede para "preservar a identidade visual") | Etapa 4 |
+| D1 | ✅ **Decidida em [ADR-0001](../decisions/ADR-0001-organon-design-system.md).** Qual é o design system do shell ORGANON? | a) ABAP para tudo · b) shell ABAP + POLIS com pele própria em `/polis` · c) DS novo | **b**: governança no DS do ABAP; o POLIS público mantém a identidade (a proposta pede para "preservar a identidade visual") | Etapa 4 |
 | D2 | O workspace do ADMIN_POLIS entra no ORGANON? | sim (com autorização do dono) · não | sim, como `/polis/dashboard`, depois das páginas públicas | Etapa 6 (parte) |
 | D3 | Aprovar o ADR no POLIS: "Astro → React Router 7"? | sim · não | sim; modo pré-render do RR7 para manter as páginas estáticas | Etapa 6 |
 | D4 | Como preservar o histórico? | a) `git subtree add` em `legacy/` · b) submódulos movidos para `legacy/` | **a**: o histórico fica no ORGANON e some a dependência de submódulo | Etapa 2 |
