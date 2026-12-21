@@ -33,3 +33,20 @@ export function buildSeedSql(
   }
   return stmts;
 }
+
+// ---------- Local e2e seed (ORGANON) ----------
+// Fictitious data for tests/e2e/specs/isolation.spec.ts: two projects and one invited guest with access to
+// only one of them. No real IDs: projects have no Drive folder or spreadsheet. The guest's password is not here:
+// it is E2E_GUEST_PASSWORD in the local .dev.vars (development only).
+export const E2E_OWN_PROJECT = "prj-91-e2e-alfa";
+export const E2E_OTHER_PROJECT = "prj-92-e2e-beta";
+export const E2E_GUEST_EMAIL = "e2e-guest@example.test";
+
+/** Idempotent SQL: the two e2e projects (with the 14 activities each) and the guest membership of the own project. */
+export function buildE2eSeedSql(fixture: Fixture, now: string): string[] {
+  return [
+    ...buildSeedSql(fixture, now, "E2E Alfa (fictício)", E2E_OWN_PROJECT, "PRJ-91"),
+    ...buildSeedSql(fixture, now, "E2E Beta (fictício)", E2E_OTHER_PROJECT, "PRJ-92"),
+    `INSERT OR IGNORE INTO studio_members (project_id, email, role, status, invited_by, invited_at, accepted_at) VALUES (${q(E2E_OWN_PROJECT)}, ${q(E2E_GUEST_EMAIL)}, 'client', 'active', 'e2e-seed', ${q(now)}, ${q(now)});`,
+  ];
+}

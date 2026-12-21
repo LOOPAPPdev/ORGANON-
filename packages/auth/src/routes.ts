@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import { getDb } from "@organon/database";
 import { storeSheetsCredential } from "./credentials";
+import { ADMIN_EMAIL, e2eGuestCredentialVersion, guestProjects } from "./e2e-guest";
 import { randomToken, sha256b64url, signJson, verifyJson } from "./crypto";
 import { tokenMatches } from "./middleware";
 import { buildAuthUrl, exchangeCode, GoogleError, readIdToken, SCOPE_DRIVE, SCOPE_LOGIN, SCOPE_SHEETS, type Fetch } from "./google";
@@ -37,6 +38,21 @@ export function createAuthRoutes(deps: { fetch?: Fetch; now?: () => number } = {
     const value = form?.get("password");
     const password = typeof value === "string" ? value : "";
     const returnTo = safeReturnTo(typeof form?.get("returnTo") === "string" ? String(form.get("returnTo")) : null);
+    const emailValue = form?.get("email");
+    const email = typeof emailValue === "string" ? emailValue.trim().toLowerCase() : "";
+    if (email && email !== ADMIN_EMAIL) {
+      // Local e2e guest login (development only, see e2e-guest.ts). Same error as a wrong password.
+      const ok =
+        !!cfg.e2eGuestPassword &&
+        password.length <= 4096 &&
+        (await tokenMatches(password, cfg.e2eGuestPassword)) &&
+        (await guestProjects(c.env.DB, email)).length > 0;
+      if (!ok) return c.redirect(`/login?error=invalid_credentials&returnTo=${encodeURIComponent(returnTo)}`, 303);
+      const guest = await createSession({ email, provider: "password", credentialVersion: await e2eGuestCredentialVersion(cfg) }, cfg.sessionSecret, now());
+      c.header("Set-Cookie", cookie(SESSION_COOKIE, guest, SESSION_TTL_S));
+      c.header("Cache-Control", "no-store");
+      return c.redirect(returnTo, 303);
+    }
     if (password.length > 4096 || !(await tokenMatches(password, cfg.accessPassword))) {
       return c.redirect(`/login?error=invalid_credentials&returnTo=${encodeURIComponent(returnTo)}`, 303);
     }

@@ -18,6 +18,8 @@ const raw = z.object({
   SHEET_RANGE: z.string().trim().min(1).catch("DATA_Activities!A1:R200"),
   /** Machine token for read-only automation (npm run docs:pull). Optional; at least 32 characters. */
   ABAP_API_TOKEN: z.string().min(32).optional().catch(undefined),
+  /** ORGANON e2e only: password of the local guest login (development only; ignored in production). */
+  E2E_GUEST_PASSWORD: z.string().min(24).optional().catch(undefined),
 });
 
 export type AuthMode = "public" | "password" | "dev-bypass" | "misconfigured";
@@ -36,6 +38,8 @@ export interface AppConfig {
   spreadsheetId?: string;
   sheetRange: string;
   apiToken?: string;
+  /** Local e2e guest login (see e2e-guest.ts). Only in development with the password login; never in production. */
+  e2eGuestPassword?: string;
 }
 
 export function parseConfig(env: unknown): AppConfig {
@@ -64,5 +68,6 @@ export function parseConfig(env: unknown): AppConfig {
     spreadsheetId: e.SPREADSHEET_ID,
     sheetRange: e.SHEET_RANGE,
     apiToken: e.ABAP_API_TOKEN,
+    e2eGuestPassword: e.ENVIRONMENT === "development" && auth === "password" ? e.E2E_GUEST_PASSWORD : undefined,
   };
 }
