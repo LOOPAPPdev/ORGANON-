@@ -62,8 +62,8 @@
       "$description": "#005AC0 dá 2,7:1 sobre #17171A; este tom dá ≥4,5:1 sobre bg e field",
       "$extensions": {
         "organon": {
-          "level": "proposto",
-          "source": "ORGANON ds-architect (T1.3): ajuste para contraste AA no dark, derivado só de cores do SOT",
+          "level": "aprovado",
+          "source": "ORGANON ds-architect (T1.3): ajuste para contraste AA no dark, derivado só de cores do SOT · DS-4 aprovado pelo dono (ADR-0001 rev.4)",
           "css": "--color-action"
         }
       }
@@ -74,8 +74,8 @@
       "$description": "Texto escuro sobre o azul claro do dark",
       "$extensions": {
         "organon": {
-          "level": "proposto",
-          "source": "ORGANON ds-architect (T1.3): ajuste para contraste AA no dark, derivado só de cores do SOT",
+          "level": "aprovado",
+          "source": "ORGANON ds-architect (T1.3): ajuste para contraste AA no dark, derivado só de cores do SOT · DS-4 aprovado pelo dono (ADR-0001 rev.4)",
           "css": "--color-on-action"
         }
       }
@@ -86,8 +86,8 @@
       "$description": "No dark o hover clareia",
       "$extensions": {
         "organon": {
-          "level": "proposto",
-          "source": "ORGANON ds-architect (T1.3): ajuste para contraste AA no dark, derivado só de cores do SOT",
+          "level": "aprovado",
+          "source": "ORGANON ds-architect (T1.3): ajuste para contraste AA no dark, derivado só de cores do SOT · DS-4 aprovado pelo dono (ADR-0001 rev.4)",
           "css": "--color-action-hover"
         }
       }
@@ -97,8 +97,8 @@
       "$value": "color-mix(in srgb, {color.action} 76%, {color.palette.white})",
       "$extensions": {
         "organon": {
-          "level": "proposto",
-          "source": "ORGANON ds-architect (T1.3): ajuste para contraste AA no dark, derivado só de cores do SOT",
+          "level": "aprovado",
+          "source": "ORGANON ds-architect (T1.3): ajuste para contraste AA no dark, derivado só de cores do SOT · DS-4 aprovado pelo dono (ADR-0001 rev.4)",
           "css": "--color-action-pressed"
         }
       }
@@ -109,8 +109,8 @@
       "$description": "#D70015 dá 3,3:1 sobre #17171A",
       "$extensions": {
         "organon": {
-          "level": "proposto",
-          "source": "ORGANON ds-architect (T1.3): ajuste para contraste AA no dark, derivado só de cores do SOT",
+          "level": "aprovado",
+          "source": "ORGANON ds-architect (T1.3): ajuste para contraste AA no dark, derivado só de cores do SOT · DS-4 aprovado pelo dono (ADR-0001 rev.4)",
           "css": "--color-danger"
         }
       }
@@ -120,8 +120,8 @@
       "$value": "{color.palette.night}",
       "$extensions": {
         "organon": {
-          "level": "proposto",
-          "source": "ORGANON ds-architect (T1.3): ajuste para contraste AA no dark, derivado só de cores do SOT",
+          "level": "aprovado",
+          "source": "ORGANON ds-architect (T1.3): ajuste para contraste AA no dark, derivado só de cores do SOT · DS-4 aprovado pelo dono (ADR-0001 rev.4)",
           "css": "--color-on-danger"
         }
       }
@@ -132,8 +132,8 @@
       "$description": "#B25000 dá 3,4:1 sobre #17171A",
       "$extensions": {
         "organon": {
-          "level": "proposto",
-          "source": "ORGANON ds-architect (T1.3): ajuste para contraste AA no dark, derivado só de cores do SOT",
+          "level": "aprovado",
+          "source": "ORGANON ds-architect (T1.3): ajuste para contraste AA no dark, derivado só de cores do SOT · DS-4 aprovado pelo dono (ADR-0001 rev.4)",
           "css": "--color-warning"
         }
       }
