@@ -329,13 +329,15 @@
     {
       "app": "web",
       "declares": [
-        "@repo/eslint-config",
-        "@repo/typescript-config"
+        "@organon/design-system",
+        "@organon/ui"
       ],
       "imports": [
-        "@repo/eslint-config/next-js"
+        "@organon/design-system/tokens.css",
+        "@organon/design-system/theme.css",
+        "@organon/ui"
       ],
-      "hexLiterals": 8
+      "hexLiterals": 110
     }
   ]
 }
