@@ -92,7 +92,6 @@ export default function Guiada() {
             <Icon name="chevronLeft" />
           </Button>
           <Button
-            aria-label={paused ? 'Reproduzir' : 'Pausar'}
             title="Reproduzir ou pausar (espaço)"
             disabled={!started}
             iconLeft={<Icon name={paused ? 'play' : 'pause'} />}
@@ -153,7 +152,6 @@ export default function Guiada() {
               <li key={d.title}>
                 <button
                   type="button"
-                  aria-label={`Etapa ${i + 1}: ${d.title}`}
                   aria-current={i === cur ? 'step' : undefined}
                   disabled={!started}
                   onClick={() => goto(i)}
@@ -164,7 +162,10 @@ export default function Guiada() {
                     'disabled:opacity-60',
                   )}
                 >
-                  <span className="tabular font-[var(--weight-title)]">{i < cur ? '✓ ' : ''}{i + 1}</span>
+                  <span className="tabular font-[var(--weight-title)]">
+                    {i < cur && <span aria-hidden>✓ </span>}
+                    <span className="sr-only">Etapa </span>{i + 1}<span className="sr-only">: </span>
+                  </span>
                   <span className="w-full truncate">{d.title}</span>
                 </button>
               </li>
