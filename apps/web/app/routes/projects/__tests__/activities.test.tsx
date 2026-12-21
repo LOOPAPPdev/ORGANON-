@@ -93,6 +93,15 @@ describe('/projects/:projectId/activities/:activityId (A-R06)', () => {
     expect(bodyOf(r)).toMatchObject({ intent: 'status', errors: [] });
   });
 
+  it('ação: EvidenceRequiredError do serviço vira 400 com a mensagem (nunca 500)', async () => {
+    const { EvidenceRequiredError } = await import('@organon/abap-core/governance');
+    governance.getActivity.mockResolvedValue(detailData(1));
+    governance.changeStatus.mockRejectedValue(new EvidenceRequiredError('ACT-03', 'DONE'));
+    const r = await detail.action({ context: ctx(), params: { projectId: 'prj-02-acme', activityId: 'ACT-03' }, request: formRequest(url, { intent: 'status', status: 'DONE' }) } as never);
+    expect(statusOf(r)).toBe(400);
+    expect((bodyOf(r) as { errors: string[] }).errors[0]).toBe('ACT-03: DONE exige evidência. Anexe a evidência antes de concluir.');
+  });
+
   it('id inválido → 404', async () => {
     const thrown = await detail.loader({ context: ctx(), params: { projectId: 'prj-02-acme', activityId: 'xx' }, request: new Request('http://localhost') } as never).catch((e: unknown) => e);
     expect(statusOf(thrown)).toBe(404);

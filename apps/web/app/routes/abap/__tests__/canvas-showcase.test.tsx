@@ -57,7 +57,10 @@ describe('/abap/canvas (A-R16)', () => {
 
   it('selecionar um nó mostra o inspector com dados, relações e link de edição', async () => {
     showCanvas();
-    fireEvent.click(await screen.findByRole('button', { name: /ATIVIDADE: ACT-01 — Kick-off/ }));
+    const node = await screen.findByRole('button', { name: /ATIVIDADE · ACT-01.*Kick-off/ });
+    // Accessible name comes from the visible text (no aria-label that could diverge from it).
+    expect(node.getAttribute('aria-label')).toBeNull();
+    fireEvent.click(node);
     await screen.findByRole('link', { name: /Abrir ACT-01/ });
     const data = screen.getByTestId('inspector-data');
     expect(within(data).getByText('Kick-off')).toBeTruthy();

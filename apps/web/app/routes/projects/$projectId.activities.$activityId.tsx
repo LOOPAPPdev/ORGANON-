@@ -5,7 +5,7 @@ import { HistoryList, Notice, ProjectRouteError } from './components/feedback';
 import { FlagChip } from './$projectId.activities';
 import type { AppLoadContext } from 'react-router';
 import { activityIdSchema, actorFrom, evidenceInputSchema, NotFoundError, serviceFrom, statusChangeSchema } from '@organon/abap-core/server';
-import { EVIDENCE_KINDS, STATUSES } from '@organon/abap-core/governance';
+import { EVIDENCE_KINDS, EvidenceRequiredError, STATUSES } from '@organon/abap-core/governance';
 import { mayDo, requireCan, requireProject } from './lib/access.server';
 import { projectPath, requiresEvidence, statusState } from './lib/labels';
 import { usePending } from './lib/use-pending';
@@ -51,8 +51,14 @@ export async function action({ context, params, request }: ActionFunctionArgs) {
     if (requiresEvidence(parsed.data.status)) requireCan(context, 'activity.complete', project.id);
     if (requiresEvidence(parsed.data.status) && detail.activity.evidenceCount === 0)
       return data<ActionResult>({ intent: 'status', errors: [`${parsed.data.status} exige pelo menos uma evidência registrada. Adicione a evidência antes.`], warnings: [] }, { status: 400 });
-    const result = await service.changeStatus(detail.activity.id, parsed.data.status, actor);
-    return { intent: 'status', warnings: result.warnings, errors: [] } satisfies ActionResult;
+    try {
+      const result = await service.changeStatus(detail.activity.id, parsed.data.status, actor);
+      return { intent: 'status', warnings: result.warnings, errors: [] } satisfies ActionResult;
+    } catch (e) {
+      // ADR-0002: the service refuses DONE/VERIFIED without evidence (e.g. evidence removed meanwhile). 400, never 500.
+      if (e instanceof EvidenceRequiredError) return data<ActionResult>({ intent: 'status', errors: [e.message], warnings: [] }, { status: 400 });
+      throw e;
+    }
   }
   if (form.intent === 'evidence') {
     requireCan(context, 'evidence.write', project.id);
