@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Domínio e serviços do ABAP no ORGANON: governança, modelos, diagramas, agentes, projetos, studio, Drive, Sheets, API REST /api/v1 e MCP.",
+  "description": "Dom\u00ednio e servi\u00e7os do ABAP no ORGANON: governan\u00e7a, modelos, diagramas, agentes, projetos, studio, Drive, Sheets, API REST /api/v1 e MCP.",
   "exports": {
     ".": "./src/index.ts",
     "./server": "./src/server/index.ts",
@@ -16,7 +16,8 @@
   },
   "scripts": {
     "test": "vitest run",
-    "check-types": "tsc --noEmit"
+    "check-types": "tsc --noEmit",
+    "seed-sql": "tsx scripts/seed-sql.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
@@ -31,6 +32,7 @@
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261217.1",
     "@types/node": "^22.20.5",
+    "tsx": "^4.23.15",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2",
     "wrangler": "~4.176.0"

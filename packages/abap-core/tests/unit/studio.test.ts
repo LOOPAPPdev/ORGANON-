@@ -26,7 +26,7 @@ describe("Feature: studio access rules (ADR-011)", () => {
   it("sends a guest with one project straight to its studio", () => {
     expect(homeFor({ kind: "guest", projects: ["prj-01-a"] })).toBe("/studio/prj-01-a");
     expect(homeFor({ kind: "guest", projects: ["prj-01-a", "prj-02-b"] })).toBe("/studio");
-    expect(homeFor({ kind: "staff" })).toBe("/dashboard");
+    expect(homeFor({ kind: "staff" })).toBe("/projects");
   });
 });
 

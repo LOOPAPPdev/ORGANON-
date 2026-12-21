@@ -97,9 +97,9 @@ describe("Feature: password authentication without Google", () => {
     expect(login.status).toBe(403);
   });
 
-  it("GIVEN an external return URL WHEN password login succeeds THEN redirect to the safe local dashboard", async () => {
+  it("GIVEN an external return URL WHEN password login succeeds THEN redirect to the safe local home (/projects)", async () => {
     const login = await request("/auth/password/login", submit(PASSWORD, "//attacker.example"));
-    expect(login.headers.get("location")).toBe("/dashboard");
+    expect(login.headers.get("location")).toBe("/projects");
   });
 
   it("GIVEN a signed Google session WHEN password mode is on THEN it cannot access protected endpoints", async () => {

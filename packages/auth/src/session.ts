@@ -1,3 +1,4 @@
+import { STAFF_HOME } from "@organon/permissions";
 import { signJson, verifyJson } from "./crypto";
 
 export const SESSION_COOKIE = "gs_session";
@@ -52,5 +53,5 @@ export async function readSession(token: string | undefined, secret: string, now
 
 /** Only same-site relative paths are allowed as return targets (no open redirect). */
 export function safeReturnTo(value: string | null | undefined): string {
-  return value && /^\/(?!\/)[^\s\\]*$/.test(value) ? value : "/dashboard";
+  return value && /^\/(?!\/)[^\s\\]*$/.test(value) ? value : STAFF_HOME;
 }

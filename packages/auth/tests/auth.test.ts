@@ -66,8 +66,9 @@ describe("Feature: signed session and encrypted token", () => {
   });
   it("only allows relative return paths (no open redirect)", () => {
     expect(safeReturnTo("/sheets?x=1")).toBe("/sheets?x=1");
-    expect(safeReturnTo("//evil.com")).toBe("/dashboard");
-    expect(safeReturnTo("https://evil.com")).toBe("/dashboard");
+    expect(safeReturnTo("//evil.com")).toBe("/projects");
+    expect(safeReturnTo("https://evil.com")).toBe("/projects");
+    expect(safeReturnTo(undefined)).toBe("/projects");
   });
   it("reads cookies", () => {
     expect(readCookie("a=1; gs_session=abc%3D; b=2", "gs_session")).toBe("abc=");
