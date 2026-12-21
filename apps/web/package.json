@@ -13,7 +13,8 @@
     "db:migrate:local": "wrangler d1 migrations apply organon --local",
     "db:seed-sql": "pnpm --filter @organon/abap-core seed-sql \"$PWD/.wrangler/seed.sql\"",
     "db:seed": "pnpm db:seed-sql && wrangler d1 execute organon --local --file=.wrangler/seed.sql",
-    "db:reset:local": "rm -rf .wrangler/state && pnpm db:migrate:local && pnpm db:seed"
+    "db:reset:local": "rm -rf .wrangler/state && pnpm db:migrate:local && pnpm db:seed",
+    "db:seed:e2e": "pnpm --filter @organon/abap-core seed-e2e-sql \"$PWD/.wrangler/seed-e2e.sql\" && wrangler d1 execute organon --local --file=.wrangler/seed-e2e.sql"
   },
   "dependencies": {
     "@organon/abap-core": "workspace:*",

@@ -6,5 +6,6 @@ export * from "./tokens";
 export * from "./google-token";
 export * from "./credentials";
 export * from "./middleware";
+export * from "./e2e-guest";
 export { createAuthRoutes } from "./routes";
 export type { AppUser, Access, Clock, TokenRole } from "@organon/types";

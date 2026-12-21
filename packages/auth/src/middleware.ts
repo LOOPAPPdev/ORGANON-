@@ -3,6 +3,7 @@ import type { AppUser, TokenRole } from "@organon/types";
 import { guestMayAccess, homeFor } from "@organon/permissions";
 import { parseConfig, type AppConfig } from "./config";
 import { TokenService } from "./tokens";
+import { ADMIN_EMAIL, e2eGuestCredentialVersion, guestProjects } from "./e2e-guest";
 import { readCookie, readSession, SESSION_COOKIE } from "./session";
 import { sha256b64url } from "./crypto";
 
@@ -16,14 +17,21 @@ export const MCP_PATH = "/mcp";
 const PUBLIC = [/^\/health$/, /^\/studio\/raw\//, /^\/login\/?$/, /^\/auth\//, /^\/api\/v1\/health$/, /^\/assets\//, /^\/favicon\.ico$/, /^\/__manifest/];
 export const isPublicPath = (path: string) => PUBLIC.some((r) => r.test(path));
 
-export async function resolveUser(cfg: AppConfig, cookieHeader: string | undefined | null, _db?: D1Database): Promise<AppUser | null> {
+export async function resolveUser(cfg: AppConfig, cookieHeader: string | undefined | null, db?: D1Database): Promise<AppUser | null> {
   if (cfg.auth === "public") return { email: "public@abap.local", name: "Acesso público", mode: "public", access: { kind: "staff" } };
   if (cfg.auth === "dev-bypass") return { email: "local-dev", mode: "dev", access: { kind: "staff" } };
   if (cfg.auth !== "password" || !cfg.sessionSecret) return null;
   const s = await readSession(readCookie(cookieHeader, SESSION_COOKIE), cfg.sessionSecret);
   if (!s) return null;
   if (cfg.auth === "password") {
-    if (s.provider !== "password" || s.email !== "admin@abap.local" || !s.credentialVersion || !cfg.accessPassword) return null;
+    if (s.provider === "password" && s.email !== ADMIN_EMAIL) {
+      // Local e2e guest (development only): access = the studio of the projects the person is a member of.
+      if (!cfg.e2eGuestPassword || !db || !s.credentialVersion) return null;
+      if (!(await tokenMatches(s.credentialVersion, await e2eGuestCredentialVersion(cfg)))) return null;
+      const projects = await guestProjects(db, s.email);
+      return projects.length ? { email: s.email, mode: "password", access: { kind: "guest", projects } } : null;
+    }
+    if (s.provider !== "password" || s.email !== ADMIN_EMAIL || !s.credentialVersion || !cfg.accessPassword) return null;
     const currentVersion = await sha256b64url(`${cfg.sessionSecret}:${cfg.accessPassword}`);
     return await tokenMatches(s.credentialVersion, currentVersion)
       ? { email: s.email, name: "Administrador", mode: "password", access: { kind: "staff" } }

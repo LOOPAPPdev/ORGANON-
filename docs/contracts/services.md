@@ -69,3 +69,37 @@ Convidados continuam indo para `/studio/<projeto>`. Os testes estão em `auth/te
 
 ### Banco local (apps/web)
 `pnpm --filter web db:reset:local` roda `db:migrate:local` (`wrangler d1 migrations apply organon --local`, migrações de `@organon/database`) e depois `db:seed`. O `db:seed` gera o SQL com `buildSeedSql` (`@organon/abap-core`, script `seed-sql`, em `.wrangler/seed.sql`) e o aplica com `wrangler d1 execute --local`. O seed é idempotente e não tem IDs nem segredos; não existe script remoto.
+
+### Seed e2e local (isolamento)
+Este seed atende `tests/e2e/specs/isolation.spec.ts`. Os dados são todos fictícios, e não há IDs reais nem segredos no Git.
+
+- **Dados:** `pnpm --filter web db:seed:e2e` gera `.wrangler/seed-e2e.sql` com `buildE2eSeedSql` (`@organon/abap-core/server`) e aplica no D1 local.
+  - Cria `prj-91-e2e-alfa` e `prj-92-e2e-beta`, com as 14 atividades e sem Drive nem planilha.
+  - Cria o convidado `e2e-guest@example.test`, membro ativo do studio de `prj-91-e2e-alfa`.
+  - É idempotente. Ordem para começar do zero: `db:reset:local` e depois `db:seed:e2e`.
+- **Login do convidado:** é uma adição ao contrato, só para desenvolvimento, no módulo `@organon/auth`, arquivo `e2e-guest.ts`.
+  - O formulário `POST /auth/password/login` aceita o campo opcional `email`. Com um e-mail diferente de `admin@abap.local`, a senha é comparada com `E2E_GUEST_PASSWORD`.
+  - O acesso do convidado vem de `studio_members` (memberships não revogadas), como no `accessFor` do ABAP.
+  - Só vale com `ENVIRONMENT=development`, login por senha configurado e `E2E_GUEST_PASSWORD` com 24 caracteres ou mais. Em produção, `parseConfig` descarta a variável e o login falha fechado.
+  - Sem `email`, o login de admin funciona como antes.
+  - Teste: `abap-core/tests/integration/e2e-guest.test.ts`.
+- **`apps/web/.dev.vars` local:** o arquivo é ignorado pelo Git. Os valores abaixo são fictícios e só funcionam em development:
+  ```
+  ABAP_ACCESS_PASSWORD=e2e-local-admin-password-0000
+  SESSION_SECRET=e2e-local-session-secret-not-a-real-secret-0000
+  E2E_GUEST_PASSWORD=e2e-local-guest-password-0000
+  ```
+- **Variáveis do spec:**
+
+| Variável | Valor |
+|---|---|
+| `E2E_USER_EMAIL` | `e2e-guest@example.test` |
+| `E2E_USER_PASSWORD` | o `E2E_GUEST_PASSWORD` do `.dev.vars` (ex.: `e2e-local-guest-password-0000`) |
+| `E2E_OWN_PROJECT` | `prj-91-e2e-alfa` |
+| `E2E_OTHER_PROJECT` | `prj-92-e2e-beta` |
+
+**Divergências com o spec atual:** o QA precisa decidir; não tirei o `fixme`.
+- Pelo modelo do ABAP, um convidado só enxerga o **studio**. Por isso `/projects/<qualquer>` responde 302 para `/studio/prj-91-e2e-alfa`, não 403 nem 200.
+- O isolamento comprovável é este: `/api/v1/studio/<own>` responde 200, e `/api/v1/studio/<other>`, `/api/v1/projects/<other>` e `/api/v1/activities?project=<other>` respondem 403. Sem sessão, a API responde 401.
+- O spec chama `/api/projects/:id`, mas o contrato é `/api/v1/...`. Hoje esse caminho responde 403 para o convidado e 401 sem sessão.
+- O formulário de `/login` (A-R02) não tem campo de e-mail. Quem decide se ele ganha um é o `abap-screens #1`.
