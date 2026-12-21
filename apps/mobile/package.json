@@ -11,7 +11,7 @@
     "check-types": "tsc --noEmit"
   },
   "dependencies": {
-    "@organon/cleansea-tokens": "workspace:*",
+    "@organon/design-system": "workspace:*",
     "expo": "58.1.4",
     "expo-status-bar": "~58.0.6",
     "react": "19.3.0",

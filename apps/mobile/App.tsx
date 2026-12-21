@@ -5,45 +5,60 @@ import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-cont
 import { useTheme } from "./src/theme";
 import { ROLES, type RoleKey } from "./src/roles";
 
+// M00 Login por papel (handoff CLEMA), pele do SOT: fundo claro, um azul só para a ação primária,
+// títulos em 500, pílula para ação/estado, raio grande para contêineres, borda hairline.
 function Login() {
-  const { t, m } = useTheme();
+  const { t, m, scheme, type } = useTheme();
   const insets = useSafeAreaInsets();
   const [role, setRole] = useState<RoleKey | null>(null);
   const current = ROLES.find((r) => r.key === role);
 
   return (
     <View style={{ flex: 1, backgroundColor: t.color.bg }}>
+      <StatusBar style={scheme === "dark" ? "light" : "dark"} />
       <View
         style={{
-          backgroundColor: t.color["accent-600"],
-          paddingTop: insets.top + t.space["4"],
-          paddingBottom: t.space["6"],
-          paddingHorizontal: t.space["4"],
+          paddingTop: insets.top + t.space["6"],
+          paddingBottom: t.space["5"],
+          paddingHorizontal: m.content.padding,
+          gap: t.space["2"],
+          borderBottomWidth: StyleSheet.hairlineWidth,
+          borderBottomColor: t.color.border,
         }}
       >
         <View
           style={{
-            width: 44,
-            height: 44,
-            borderRadius: t.radius.md as number,
-            backgroundColor: t.color["on-accent"],
+            width: m.touch.min,
+            height: m.touch.min,
+            borderRadius: t.radius.field,
+            backgroundColor: t.color.actionSoft,
             alignItems: "center",
             justifyContent: "center",
           }}
         >
-          <Text style={{ color: t.color["accent-600"], fontSize: m.type.scale[1], fontWeight: "700" }}>C</Text>
+          <Text style={{ ...type.titleMd, color: t.color.action }}>C</Text>
         </View>
-        <Text style={{ color: t.color["on-accent"], fontSize: m.type.scale[2], fontWeight: "700", letterSpacing: 1, marginTop: t.space["3"] }}>
-          CLEANSEA
-        </Text>
-        <Text style={{ color: t.color["on-accent"], fontSize: m.type.scale[9] }}>Operational workspace</Text>
+        <Text style={{ ...type.titleMd, color: t.color.text }}>CLEANSEA</Text>
+        <Text style={{ ...type.cta, color: t.color.textMuted }}>Operational workspace</Text>
       </View>
 
-      <ScrollView contentContainerStyle={{ padding: t.space["4"], gap: t.space["3"] }}>
-        <Text style={{ color: t.color.text, fontSize: m.type.scale[5], fontWeight: "700" }}>Entrar</Text>
-        <Text style={{ color: t.color["text-muted"], fontSize: m.type.scale[9] }}>
-          Demonstração com dados simulados. Escolha um perfil.
+      <ScrollView contentContainerStyle={{ padding: m.content.padding, gap: m.content.gap }}>
+        <Text accessibilityRole="header" style={{ ...type.titleMd, color: t.color.text }}>
+          Entrar
         </Text>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: t.space["2"], flexWrap: "wrap" }}>
+          <Text style={{ ...type.cta, color: t.color.textMuted }}>Demonstração com dados simulados. Escolha um perfil.</Text>
+          <View
+            style={{
+              borderRadius: t.radius.pill,
+              borderWidth: StyleSheet.hairlineWidth,
+              borderColor: t.viz["3"],
+              paddingHorizontal: t.space["2"],
+            }}
+          >
+            <Text style={{ ...type.label, color: t.color.text }}>SIMULADO</Text>
+          </View>
+        </View>
         {ROLES.map((r) => {
           const selected = r.key === role;
           return (
@@ -51,25 +66,36 @@ function Login() {
               key={r.key}
               accessibilityRole="button"
               accessibilityState={{ selected }}
+              accessibilityLabel={`${r.name}, ${r.role}`}
               onPress={() => setRole(r.key)}
               style={[
                 styles.card,
                 {
-                  minHeight: 60,
-                  borderRadius: t.radius.md as number,
-                  borderColor: selected ? t.color["accent-600"] : t.color.divider,
-                  backgroundColor: selected ? t.color["tag-accent-bg"] : t.color.bg,
-                  padding: t.space["3"],
+                  minHeight: m.touch.terminal,
+                  borderRadius: t.radius.panel,
+                  borderColor: selected ? t.color.action : t.color.border,
+                  backgroundColor: selected ? t.color.actionSoft : t.color.surface,
+                  paddingHorizontal: t.space["4"],
+                  paddingVertical: t.space["2"],
                   gap: t.space["3"],
                 },
               ]}
             >
-              <View style={[styles.avatar, { backgroundColor: t.color["accent-100"] }]}>
-                <Text style={{ color: t.color["accent-700"], fontWeight: "700" }}>{r.name[0]}</Text>
+              <View
+                style={{
+                  width: t.control.sm,
+                  height: t.control.sm,
+                  borderRadius: t.radius.pill,
+                  backgroundColor: t.color.actionSoft,
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <Text style={{ ...type.cta, color: t.color.action }}>{r.name[0]}</Text>
               </View>
               <View style={{ flex: 1 }}>
-                <Text style={{ color: t.color.text, fontSize: m.type.scale[8], fontWeight: "600" }}>{r.name}</Text>
-                <Text style={{ color: t.color["text-muted"], fontSize: m.type.scale[10] }}>
+                <Text style={{ ...type.body, fontWeight: type.titleMd.fontWeight, color: t.color.text }}>{r.name}</Text>
+                <Text style={{ ...type.label, color: t.color.textMuted }}>
                   {r.role} · {r.home}
                 </Text>
               </View>
@@ -78,20 +104,27 @@ function Login() {
         })}
       </ScrollView>
 
-      <View style={{ padding: t.space["4"], paddingBottom: insets.bottom + t.space["4"], borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.color.divider }}>
+      <View
+        style={{
+          padding: m.content.padding,
+          paddingBottom: insets.bottom + m.content.padding,
+          borderTopWidth: StyleSheet.hairlineWidth,
+          borderTopColor: t.color.border,
+        }}
+      >
         <Pressable
           accessibilityRole="button"
           accessibilityState={{ disabled: !current }}
           disabled={!current}
-          style={{
+          style={({ pressed }) => ({
             minHeight: m.touch.terminal,
-            borderRadius: m.radius.button,
+            borderRadius: t.radius.pill,
             alignItems: "center",
             justifyContent: "center",
-            backgroundColor: current ? t.color["accent-600"] : t.color["neutral-300"],
-          }}
+            backgroundColor: !current ? t.color.field : pressed ? t.color.actionPressed : t.color.action,
+          })}
         >
-          <Text style={{ color: t.color["on-accent"], fontSize: m.type.scale[8], fontWeight: "600" }}>
+          <Text style={{ ...type.cta, color: current ? t.color.onAction : t.color.textMuted }}>
             {current ? `Entrar como ${current.name}` : "Escolha um perfil"}
           </Text>
         </Pressable>
@@ -101,14 +134,12 @@ function Login() {
 }
 
 const styles = StyleSheet.create({
-  card: { flexDirection: "row", alignItems: "center", borderWidth: 1 },
-  avatar: { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center" },
+  card: { flexDirection: "row", alignItems: "center", borderWidth: StyleSheet.hairlineWidth },
 });
 
 export default function App() {
   return (
     <SafeAreaProvider>
-      <StatusBar style="light" />
       <Login />
     </SafeAreaProvider>
   );
