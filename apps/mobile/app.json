@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "CleanSea",
+    "slug": "cleansea-mobile",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "ios": { "supportsTablet": false, "bundleIdentifier": "app.organon.cleansea" },
+    "android": { "package": "app.organon.cleansea" }
+  }
+}
