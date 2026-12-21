@@ -5,14 +5,17 @@
 // consumidores, sem editar nenhum app.
 //
 // Passos:
-//   1. Detecta a fonte: DTCG `packages/design-system/tokens/colors.json` (color.action.$value) se
-//      existir; senão `packages/design-system/src/tokens.css` (primeira `--color-action:`).
+//   1. Detecta a fonte de color.action: DTCG `packages/design-system/themes/light.json` ou
+//      `tokens/colors.json` (color.action.$value); senão `src/tokens.css` / `src/generated/tokens.css`
+//      (primeira `--color-action:`). Fotografa packages/design-system inteiro (fonte + src/generated)
+//      e restaura tudo no fim.
 //   2. Descobre os consumidores: workspaces em apps/* com script `build` que dependem de
 //      @organon/design-system ou @organon/ui.
 //   3. Build "antes" → hash dos artefatos (CSS; sem CSS, os demais arquivos de texto do build).
 //   4. Troca a cor por uma sentinela, build "depois", hash de novo.
-//   5. RESTAURA a fonte (finally; também em SIGINT/SIGTERM) e confere byte a byte.
-//   6. Confere que `git status` de apps/ não mudou (nenhum app editado).
+//   5. RESTAURA packages/design-system (finally; também em SIGINT/SIGTERM) e confere byte a byte.
+//   6. Confere que `git status` de apps/ não mudou (nenhum app editado) e rebuilda com a fonte
+//      original (o build/ não fica com a cor sentinela).
 //
 // Saída: 0 = todos os consumidores mudaram · 1 = algum não mudou, app editado ou erro ·
 //        2 = não aplicável (nenhum consumidor; ex.: apps/web ainda é o starter Next).
@@ -23,7 +26,7 @@
 // (o `...` inclui o build do design-system, se houver). Sobrescreva com PROPAGATION_BUILD_CMD
 // (use {name} e {dir}).
 // Uso: node scripts/propagation-check.mjs [--root <dir>] [--allow-missing] [--json <arquivo>]
-import { readFileSync, writeFileSync, readdirSync, statSync, existsSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, statSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 import { join, resolve, dirname, extname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
@@ -35,13 +38,45 @@ const CSS_EXT = new Set(['.css']);
 const TEXT_EXT = new Set(['.css', '.js', '.mjs', '.cjs', '.html', '.json']);
 const DS_DEPS = ['@organon/design-system', '@organon/ui'];
 
+const hasDtcgAction = (file) => {
+  try {
+    const a = JSON.parse(readFileSync(file, 'utf8'))?.color?.action;
+    return !!a && typeof a === 'object' && ('$value' in a || (a.DEFAULT && '$value' in a.DEFAULT));
+  } catch { return false; }
+};
+// Fonte de color.action: DTCG (tema claro semântico, depois tokens/colors.json) ou CSS de origem.
 export function detectSource(root) {
-  const dtcg = join(root, 'packages/design-system/tokens/colors.json');
-  if (existsSync(dtcg)) return { kind: 'dtcg', file: dtcg };
-  const css = join(root, 'packages/design-system/src/tokens.css');
-  if (existsSync(css)) return { kind: 'css', file: css };
+  const ds = join(root, 'packages/design-system');
+  for (const f of ['themes/light.json', 'tokens/colors.json'].map((x) => join(ds, x))) {
+    if (existsSync(f) && hasDtcgAction(f)) return { kind: 'dtcg', file: f };
+  }
+  for (const f of ['src/tokens.css', 'src/generated/tokens.css'].map((x) => join(ds, x))) {
+    if (existsSync(f)) return { kind: 'css', file: f };
+  }
   return null;
 }
+
+// Foto de packages/design-system (fonte + saídas geradas versionadas) para restaurar tudo.
+const SNAP_SKIP = new Set(['node_modules', '.turbo', 'dist']);
+export function snapshot(dir, out = new Map()) {
+  if (!existsSync(dir)) return out;
+  for (const n of readdirSync(dir)) {
+    if (SNAP_SKIP.has(n)) continue;
+    const p = join(dir, n);
+    if (statSync(p).isDirectory()) snapshot(p, out);
+    else out.set(p, readFileSync(p));
+  }
+  return out;
+}
+export function restoreSnapshot(dir, snap) {
+  let changed = 0;
+  for (const [p, buf] of snap) {
+    if (!existsSync(p) || !readFileSync(p).equals(buf)) { mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, buf); changed++; }
+  }
+  for (const p of snapshot(dir).keys()) if (!snap.has(p)) { rmSync(p); changed++; }
+  return changed;
+}
+const sameSnapshot = (a, b) => a.size === b.size && [...a].every(([p, buf]) => b.get(p)?.equals(buf));
 
 // Devolve o novo conteúdo com color.action = SENTINEL (ou lança se não achar).
 export function mutate(src, content, value = SENTINEL) {
@@ -128,7 +163,9 @@ export function runPropagation({ root, build = defaultBuild(root), log = console
   if (!active.length) return { status: 2, reason: 'nenhum consumidor de @organon/design-system com build', source: relative(root, src.file), consumers };
 
   const original = readFileSync(src.file, 'utf8');
-  const restore = () => { if (readFileSync(src.file, 'utf8') !== original) writeFileSync(src.file, original); };
+  const dsDir = join(root, 'packages/design-system');
+  const snap = snapshot(dsDir);
+  const restore = () => restoreSnapshot(dsDir, snap);
   const onSignal = (sig) => { restore(); process.exit(sig === 'SIGINT' ? 130 : 143); };
   process.once('SIGINT', onSignal);
   process.once('SIGTERM', onSignal);
@@ -144,7 +181,9 @@ export function runPropagation({ root, build = defaultBuild(root), log = console
     process.removeListener('SIGINT', onSignal);
     process.removeListener('SIGTERM', onSignal);
   }
-  const restored = readFileSync(src.file, 'utf8') === original;
+  const restored = sameSnapshot(snap, snapshot(dsDir));
+  // Rebuild com a fonte original: não deixa build/ com a cor sentinela.
+  try { for (const c of active) build(c); } catch (e) { log(`propagation: aviso — rebuild final falhou (${e.message}); rode o build de novo`); }
   const gitAfter = gitAppsState(root);
   const appsUntouched = gitBefore === gitAfter;
   for (const c of active) {

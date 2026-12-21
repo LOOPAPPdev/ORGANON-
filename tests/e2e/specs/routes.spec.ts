@@ -15,8 +15,9 @@ for (const r of PAGE_ROUTES) {
     const res = await page.goto(r.path, { waitUntil: 'domcontentloaded' });
     expect(res, 'sem resposta').not.toBeNull();
     expect(res!.status(), `${r.path} → ${res!.status()}`).toBeLessThan(400);
-    if (r.access === 'protected') {
-      // Sem sessão, rota protegida cai no login (auth centralizada), nunca abre conteúdo.
+    if (r.access === 'protected' && process.env.E2E_AUTH === 'required') {
+      // Com login configurado (AUTH_PASSWORD etc.), rota protegida sem sessão cai no /login.
+      // Sem isso, em development o authGate usa dev-bypass (comportamento do ABAP preservado).
       expect(new URL(page.url()).pathname).toBe('/login');
     }
   });

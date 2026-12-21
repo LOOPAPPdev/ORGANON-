@@ -2,11 +2,13 @@
 // Rodar (da raiz): pnpm exec playwright test -c tests/e2e/playwright.config.ts --trace off
 //
 // Servidor:
-//   - padrão: builda e sobe o app único (`pnpm --filter web build` + `pnpm --filter web preview`).
+//   - padrão: `pnpm --filter web preview` (o script do app já faz `react-router build && vite preview`).
 //     Com React Router 7 + @cloudflare/vite-plugin, `vite preview` roda o Worker no workerd
 //     (equivalente ao `wrangler dev` do build). Porta: E2E_PORT (4173).
 //   - E2E_WEB_CMD sobrescreve o comando (ex.: "pnpm --filter web exec wrangler dev --port 4173").
 //   - E2E_BASE_URL aponta para um servidor já de pé (o harness não sobe nada).
+//   - E2E_AUTH=required: exige que rotas protegidas sem sessão redirecionem para /login
+//     (use quando o login por senha estiver configurado; em development o gate usa dev-bypass).
 // Chromium: usa o do ambiente; E2E_CHROMIUM_PATH força um executável
 //   (no container do Claude: /opt/pw-browsers/chromium, aplicado automaticamente se existir).
 // Saídas (test-results) vão para o tmp do sistema, nunca para o repositório.
@@ -21,7 +23,7 @@ const port = Number(process.env.E2E_PORT ?? 4173);
 const baseURL = process.env.E2E_BASE_URL ?? `http://127.0.0.1:${port}`;
 const webCmd =
   process.env.E2E_WEB_CMD ??
-  `pnpm --filter web build && pnpm --filter web preview --port ${port} --strictPort --host 127.0.0.1`;
+  `pnpm --filter web preview --port ${port} --strictPort --host 127.0.0.1`;
 
 const localChromium = '/opt/pw-browsers/chromium';
 const executablePath =

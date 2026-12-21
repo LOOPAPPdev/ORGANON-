@@ -12,7 +12,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const adminPolis = resolve(process.env.ADMIN_POLIS_DIR ?? join(root, 'legacy/admin-polis'));
 const clemaDir = join(root, 'legacy/abap/clients/prj-01-cleansea/reference/design-handoff-cleansea-app');
 
-const SKIP = new Set(['node_modules', 'dist', '.git', '.turbo', '.next', 'reference', 'storybook-static', 'test-results']);
+// Saídas de build e caches nunca contam (build/ do RR7, .react-router/, .wrangler/, node_modules).
+const SKIP = new Set(['node_modules', 'dist', 'build', '.react-router', '.wrangler', '.expo', 'coverage', '.git', '.turbo', '.next', 'reference', 'storybook-static', 'test-results', 'playwright-report']);
 function walk(dir, exts, out = []) {
   if (!existsSync(dir)) return out;
   for (const n of readdirSync(dir)) {
@@ -82,7 +83,7 @@ function consumers() {
   for (const a of existsSync(apps) ? readdirSync(apps) : []) {
     const pkg = JSON.parse(read(join(apps, a, 'package.json')) || '{}');
     const deps = { ...pkg.dependencies, ...pkg.devDependencies };
-    const src = walk(join(apps, a), ['.ts', '.tsx', '.css', '.js', '.mjs']).filter((f) => !f.includes('/.'));
+    const src = walk(join(apps, a), ['.ts', '.tsx', '.css', '.js', '.mjs']).filter((f) => !relative(root, f).includes('/.'));
     const txt = src.map(read).join('\n');
     out.push({
       app: a,
@@ -106,9 +107,9 @@ function consumers() {
 // (em `crase`). Aceita arquivo, diretório terminado em / e glob com * e **.
 const GATE_SCOPE = ['apps', 'packages/ui'];
 const GATE_EXT = ['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs', '.css', '.html', '.mdx'];
-const GATE_SKIP = new Set([...SKIP, 'build', 'coverage', '.react-router', '.wrangler', '.expo', 'playwright-report', 'out']);
+const GATE_SKIP = new Set([...SKIP, 'out']);
 // Propriedades sem unidade no React (número cru não vira px).
-const UNITLESS = new Set(['opacity', 'zIndex', 'flex', 'flexGrow', 'flexShrink', 'order', 'fontWeight', 'lineHeight', 'zoom', 'aspectRatio', 'scale', 'fillOpacity', 'strokeOpacity', 'gridRow', 'gridColumn', 'columnCount', 'animationIterationCount', 'tabSize', 'orphans', 'widows']);
+const UNITLESS = new Set(['opacity', 'zIndex', 'flex', 'flexGrow', 'flexShrink', 'order', 'fontWeight', 'lineHeight', 'zoom', 'aspectRatio', 'scale', 'fillOpacity', 'strokeOpacity', 'gridRow', 'gridColumn', 'columnCount', 'animationIterationCount', 'tabSize', 'orphans', 'widows', 'floodOpacity', 'stopOpacity', 'strokeMiterlimit', 'gridArea', 'WebkitLineClamp', 'lineClamp']);
 
 function gateWalk(dir, out = []) {
   if (!existsSync(dir)) return out;
@@ -286,7 +287,8 @@ const report = {
     tokenSource('SOT POLIS Landing + Dashboard (ADMIN_POLIS tokens.css, Muse)', musetokens),
     tokenSource('SOT CLEMA /app (_ds_bundle.css)', clemaBundle),
     tokenSource('FORA (não usar) ABAP (app.css, shadcn)', abapTokens),
-    tokenSource('ORGANON @organon/cleansea-tokens', [join(root, 'packages/cleansea-tokens/dist/tokens.css')]),
+    tokenSource('ORGANON @organon/design-system (src/generated/tokens.css)', [join(root, 'packages/design-system/src/generated/tokens.css')]),
+    tokenSource('ORGANON @organon/cleansea-tokens (transitório)', [join(root, 'packages/cleansea-tokens/dist/tokens.css')]),
   ],
   adminPolisSharedSource: sharedSource(),
   styles: [

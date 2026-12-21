@@ -2,7 +2,7 @@
 // Rodar: node --test 'tests/propagation/*.test.mjs'
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -120,9 +120,38 @@ test('CLI: sem consumidores → exit 2; com --allow-missing → 0; com consumido
   rmSync(root, { recursive: true, force: true });
 });
 
-test('repo real: script roda e é tolerante enquanto apps/web não consome o DS', () => {
+test('repo real: build que falha → exit ≠ 0 e packages/design-system intacto', () => {
+  const repo = resolve(here, '../..');
+  const st = () => spawnSync('git', ['status', '--porcelain', '--', 'packages/design-system'], { cwd: repo, encoding: 'utf8' }).stdout;
+  const before = st();
   const r = spawnSync(process.execPath, [script, '--allow-missing'], { encoding: 'utf8', env: { ...process.env, PROPAGATION_BUILD_CMD: 'false' } });
-  // 0 = não aplicável (tolerado) ou passou; o build real só roda quando houver consumidor.
-  assert.ok([0, 1].includes(r.status), r.stdout + r.stderr);
+  // 0 só se não houver consumidor (tolerado); com consumidor o build "false" falha fechado.
   if (/NÃO APLICÁVEL/.test(r.stderr)) assert.equal(r.status, 0);
+  else assert.equal(r.status, 1, r.stdout + r.stderr);
+  assert.equal(st(), before);
+});
+
+test('DTCG: prefere themes/light.json com color.action e restaura src/generated', () => {
+  const root = fixture({ consumers: {} });
+  const theme = JSON.stringify({ color: { action: { $type: 'color', $value: '{color.palette.blue}' } } }, null, 2) + '\n';
+  write(join(root, 'packages/design-system/tokens/colors.json'), JSON.stringify({ color: { palette: { blue: { $value: '#005AC0' } } } }));
+  write(join(root, 'packages/design-system/themes/light.json'), theme);
+  // "build" do DS: gera src/generated/tokens.css a partir do tema; o app copia o gerado.
+  const gen = join(root, 'packages/design-system/src/generated/tokens.css');
+  write(gen, ':root{--color-action:#005AC0}');
+  write(join(root, 'apps/web/package.json'), pkg('web', { '@organon/design-system': 'workspace:*' }));
+  write(join(root, 'apps/web/build.mjs'), "import{readFileSync,mkdirSync,writeFileSync}from'node:fs';mkdirSync('dist',{recursive:true});writeFileSync('dist/a.css',readFileSync('../../packages/design-system/src/generated/tokens.css','utf8'));");
+  assert.equal(detectSource(root).file, join(root, 'packages/design-system/themes/light.json'));
+  const build = (c) => {
+    const v = JSON.parse(readFileSync(join(root, 'packages/design-system/themes/light.json'), 'utf8')).color.action.$value;
+    writeFileSync(gen, `:root{--color-action:${v.startsWith('{') ? '#005AC0' : v}}`);
+    if (!v.startsWith('{')) write(join(root, 'packages/design-system/src/generated/extra.css'), '/* novo */');
+    nodeBuild(c);
+  };
+  const res = runPropagation({ root, build, log: quiet });
+  assert.equal(res.status, 0, JSON.stringify(res));
+  assert.equal(readFileSync(gen, 'utf8'), ':root{--color-action:#005AC0}');
+  assert.equal(readFileSync(join(root, 'packages/design-system/themes/light.json'), 'utf8'), theme);
+  assert.equal(existsSync(join(root, 'packages/design-system/src/generated/extra.css')), false);
+  rmSync(root, { recursive: true, force: true });
 });
