@@ -138,3 +138,16 @@ Decisão do dono, registrada em `docs/decisions/ADR-0002-done-verified-requires-
   - `abap-core/tests/unit/rules.test.ts` ("DONE/VERIFIED require evidence").
   - `abap-core/tests/integration/api.test.ts`: o cenário do D-004 foi reescrito para a ADR-0002, e há um caso novo para os dados antigos.
   - `abap-core/tests/integration/sheets-auth.test.ts` ("ADR-0002: a DONE from the sheet…").
+
+## Deploy (Workers Builds)
+| Item | Valor |
+|---|---|
+| Worker | `organon` (Workers Builds, branch `claude/affectionate-darwin-uhlhmc`) |
+| Build | `pnpm run build` com a variável de build `CLOUDFLARE_ENV=production` (não secreta) |
+| Deploy | `pnpm run deploy` → `pnpm --filter web run deploy` → `wrangler deploy` em `apps/web` |
+| Config | `env.production` em `apps/web/wrangler.jsonc`: `ENVIRONMENT=production`, D1 `organon` sem `database_id` (provisionado e ligado pelo Wrangler; nenhum ID no Git) |
+| Migrações | Aplicadas no D1 remoto em 2026-12-21 (0000…0007), registradas em `d1_migrations` no formato do Wrangler |
+
+- O D1 de produção é **novo e vazio**. Nenhum dado do ABAP foi copiado. Reaproveitar os D1 antigos continua sendo a decisão P-1, da pessoa dona.
+- Sem os segredos (`ABAP_ACCESS_PASSWORD`, `SESSION_SECRET` etc.), o gate fica em `misconfigured` e falha fechado. Quem cadastra os segredos no Worker é a pessoa dona, nunca o Git.
+- Uma migração nova precisa ser aplicada no D1 remoto antes do deploy que depende dela.
