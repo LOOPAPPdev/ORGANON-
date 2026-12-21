@@ -1,4 +1,12 @@
-// PLACEHOLDER (shell, T1.6). The area owner replaces this file; paths are relative to `app/`.
-import { type RouteConfigEntry, index, route } from '@react-router/dev/routes';
+import { index, route, type RouteConfigEntry } from '@react-router/dev/routes';
 
-export default [index('routes/polis/index.tsx'), route('dashboard', 'routes/polis/dashboard.tsx')] satisfies RouteConfigEntry[];
+/**
+ * Área POLIS (SOT ADMIN_POLIS). Caminhos relativos a `app/`; o shell monta com `prefix('polis', polis)`.
+ * /polis → Landing · /polis/dashboard (alias /polis/app) → Workspace · /polis/design-system → catálogo.
+ */
+export default [
+  index('routes/polis/index.tsx'),
+  route('dashboard', 'routes/polis/dashboard.tsx'),
+  route('app', 'routes/polis/dashboard.tsx', { id: 'routes/polis/app' }),
+  route('design-system', 'routes/polis/design-system.tsx'),
+] satisfies RouteConfigEntry[];

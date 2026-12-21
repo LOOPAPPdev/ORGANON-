@@ -321,23 +321,23 @@
       "declares": [
         "@organon/cleansea-tokens"
       ],
-      "imports": [
-        "@organon/cleansea-tokens/native"
-      ],
+      "imports": [],
       "hexLiterals": 0
     },
     {
       "app": "web",
       "declares": [
+        "@organon/abap-core",
+        "@organon/auth",
+        "@organon/database",
         "@organon/design-system",
-        "@organon/ui"
+        "@organon/permissions",
+        "@organon/types",
+        "@organon/ui",
+        "@organon/workflows"
       ],
-      "imports": [
-        "@organon/design-system/tokens.css",
-        "@organon/design-system/theme.css",
-        "@organon/ui"
-      ],
-      "hexLiterals": 110
+      "imports": [],
+      "hexLiterals": 0
     }
   ]
 }

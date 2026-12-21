@@ -1,0 +1,35 @@
+flowchart TD
+  A[Matéria legislativa + pergunta da comissão] --> G0{G0 Escopo e corpus autorizados}
+  G0 -->|aprovado| B[Intake steward]
+  B --> C[Ingestão documental]
+  C --> D[(Manifesto de proveniência)]
+  D --> G1{G1 Rastreabilidade completa}
+  G1 -->|aprovado| E[Mapeamento da ontologia institucional]
+  E --> F[(Grafo: documentos, matérias, atores, territórios, problemas, indicadores, eventos)]
+  F --> G2{G2 Entidades e relações evidenciadas}
+  G2 -->|aprovado| H[Análise de evidências]
+  H --> I[(Matriz de evidências + conflitos + lacunas)]
+  I --> G3{G3 Fato, inferência e hipótese separados}
+  G3 -->|aprovado| J[Mapeamento sistêmico]
+  J --> K[(Loops causais candidatos + estoques/fluxos + restrições + alavancas)]
+  K --> L[Crítica de modelo]
+  L --> G4{G4 Modelo e premissas revisados}
+  G4 -->|não aprovado| J
+  G4 -->|aprovação humana| M[(Modelo aprovado)]
+  M --> N[Simulação condicional opcional]
+  N --> O[(Cenários + sensibilidade + modos de falha)]
+  O --> G5{G5 Cenário explicitamente condicional}
+  G5 -->|aprovado| P[Auditoria e governança]
+  P --> Q[(Trilha: fontes, consultas, versões, alterações, usuários)]
+  Q --> G6{G6 Sem bloqueios + signoff humano}
+  G6 -->|aprovado| R[Relatório da comissão]
+  R --> S[Checklist, tarefas e perguntas pendentes]
+  S --> T[(Memória institucional)]
+  G6 -->|bloqueado| H
+  %% Paleta Muse: gate automático = contorno cinza; gate humano = contorno azul; resultado = azul.
+  classDef gate fill:#FCFCFC,stroke:#7A7A80,color:#111112
+  classDef humano fill:#FCFCFC,stroke:#005AC0,stroke-width:2px,color:#111112
+  classDef resultado fill:#005AC0,stroke:#005AC0,color:#FCFCFC
+  class G1,G2,G3,G5 gate
+  class G0,G4,G6 humano
+  class M,R resultado

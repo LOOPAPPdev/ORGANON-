@@ -1,0 +1,71 @@
+source_document:
+  path: ontology-source.md
+  description: Anexo ontology.md fornecido pelo usuário.
+
+skills:
+  - name: systems-thinking
+    url: https://github.com/d-wwei/systems-thinking
+    local_path: skills/systems-thinking
+    status: cloned_shallow
+  - name: lenny-skills
+    url: https://github.com/refoundai/lenny-skills
+    local_path: skills/lenny-skills
+    status: cloned_shallow
+  - name: agentskills.io
+    url: http://agentskills.io/
+    local_path: null
+    status: external_catalog
+  - name: terminalskills
+    url: https://github.com/TerminalSkills/skills
+    local_path: skills/terminalskills
+    status: cloned_shallow
+  - name: lifeos
+    url: https://github.com/danielmiessler/LifeOS
+    local_path: skills/lifeos
+    status: cloned_shallow
+  - name: systems-thinking-skills
+    url: https://github.com/BayramAnnakov/systems-thinking-skills
+    local_path: skills/systems-thinking-skills
+    status: cloned_shallow
+  - name: thinking-toolkit
+    url: https://github.com/ponomr/thinking-toolkit
+    local_path: skills/thinking-toolkit
+    status: cloned_shallow
+
+simulation:
+  - name: pysd
+    url: https://github.com/SDXorg/pysd
+    local_path: references/pysd
+    status: cloned_shallow
+  - name: bptk-py
+    url: https://github.com/transentis/bptk_py
+    local_path: references/bptk_py
+    status: cloned_shallow
+  - name: sd-ai
+    url: https://github.com/UB-IAD/sd-ai
+    local_path: references/sd-ai
+    status: cloned_shallow
+  - name: insight-maker
+    url: https://insightmaker.com/
+    local_path: null
+    status: external_platform
+
+catalogs:
+  - name: ExplainX
+    url: https://explainx.ai/
+    local_path: null
+    status: external_catalog
+  - name: skills.sh
+    url: https://skills.sh/
+    local_path: null
+    status: external_catalog
+
+academic_and_governance:
+  - name: palantir-ontology-system
+    url: https://palantir.com/docs/foundry/architecture-center/ontology-system/
+  - name: public-decision-making-ontology
+    url: https://link.springer.com/article/10.1007/s12351-010-0081-3
+  - name: legislative-knowledge-graphs-llms
+    url: https://doi.org/10.1145/3627673.3680268
+  - name: gpai-algorithmic-transparency
+    url: https://wp.oecd.ai/app/uploads/2025/05/algorithmic-transparency-in-the-public-sector.pdf
