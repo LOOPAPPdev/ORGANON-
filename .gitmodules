@@ -1,0 +1,3 @@
+[submodule "POLIS"]
+	path = POLIS
+	url = https://github.com/LOOPAPPdev/POLIS.git
