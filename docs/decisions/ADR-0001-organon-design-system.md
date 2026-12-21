@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Estado | **Aceito** · revisão 4 (2026-12-21, decisão do dono) · DS-1, DS-2, DS-3 e DS-4 aprovados |
+| Estado | **Aceito** · revisão 4 (2026-12-21, decisão do dono) · DS-1, DS-2, DS-3 e DS-4 aprovados · exceção `/apresentacao/*` em [ADR-0003](ADR-0003-cleansea-presentation-own-design-system.md) |
 | Autoridade | Fonte de autoridade do design system no ORGANON. Prevalece sobre os `CLAUDE.md` de `legacy/**` |
 | Substitui | ABAP ADR-007, POLIS CLAUDE.md R1, revisões 1 e 2 deste ADR, decisão D1 de [ORGANON-UNIFICATION-001](../unification/ORGANON-UNIFICATION-001.md) |
 | Evidência | [DESIGN-SYSTEM-CONSOLIDATION.md](../design-system/DESIGN-SYSTEM-CONSOLIDATION.md) · `pnpm ds:audit` · `pnpm guard` |

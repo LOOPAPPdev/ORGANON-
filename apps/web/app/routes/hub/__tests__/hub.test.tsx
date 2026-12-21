@@ -32,7 +32,8 @@ function staticPaths(entries: RouteConfigEntry[], base = ''): string[] {
 
 describe('/hub — catálogo central de rotas', () => {
   it('cada link do hub aponta para uma rota real (fora /health, servida pelo Worker)', () => {
-    for (const l of HUB_LINKS.filter((x) => x.href !== '/health')) {
+    // /health (Worker) and /apresentacao/* (static clema clone, ADR-0003) live outside React Router.
+    for (const l of HUB_LINKS.filter((x) => x.href !== '/health' && !x.href.startsWith('/apresentacao/'))) {
       const m = matchRoutes(TREE, l.href);
       expect(m, l.href).not.toBeNull();
     }
@@ -72,5 +73,6 @@ describe('/hub — catálogo central de rotas', () => {
       expect(within(sec).getAllByRole('link')).toHaveLength(g.links.length);
     }
     expect(screen.getByRole('link', { name: /Baixar agente/ }).getAttribute('href')).toBe('/abap/agent.zip');
+    expect(screen.getByRole('link', { name: /Protótipo livre/ }).getAttribute('href')).toBe('/apresentacao/app');
   });
 });

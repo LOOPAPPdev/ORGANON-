@@ -19,6 +19,7 @@ function AreaNav() {
         <li key={item.to}>
           <NavLink
             to={item.to}
+            reloadDocument={item.document}
             className={({ isActive }) =>
               cn(
                 'flex min-h-[var(--hit-min)] items-center rounded-pill px-[var(--space-4)] text-cta font-[var(--weight-title)] whitespace-nowrap',

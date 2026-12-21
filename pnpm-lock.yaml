@@ -115,6 +115,9 @@ importers:
       '@cloudflare/vite-plugin':
         specifier: ~1.72.3
         version: 1.72.3(@types/node@22.20.8)(vite@8.4.4(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16))(workerd@1.20261216.1)(wrangler@4.176.0(@types/node@22.20.8)(vitest@5.1.2(@types/node@22.20.8)(jsdom@31.3.0)(vite@8.4.4(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16))))
+      '@organon/cleansea-presentation':
+        specifier: workspace:*
+        version: link:../../packages/cleansea-presentation
       '@react-router/dev':
         specifier: ^7.18.8
         version: 7.18.8(@types/node@22.20.8)(jiti@2.7.0)(lightningcss@1.33.0)(react-router@7.18.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@10.2.2)(terser@5.51.4)(tsx@4.23.16)(typescript@6.0.3)(vite@8.4.4(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16))(wrangler@4.176.0(@types/node@22.20.8)(vitest@5.1.2(@types/node@22.20.8)(jsdom@31.3.0)(vite@8.4.4(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16))))
@@ -231,6 +234,8 @@ importers:
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@22.20.8)(jsdom@31.3.0)(vite@8.4.4(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16))
+
+  packages/cleansea-presentation: {}
 
   packages/database:
     dependencies:

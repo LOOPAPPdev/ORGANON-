@@ -13,10 +13,14 @@ function paths(entries: RouteConfigEntry[], base = ''): string[] {
 describe('root route map', () => {
   const all = paths(routes);
 
-  it.each(['/', '/login', '/admin', '/projects', '/projects/:projectId/*', '/abap', '/abap/*', '/polis', '/polis/dashboard', '/apresentacao'])(
+  it.each(['/', '/login', '/admin', '/projects', '/projects/:projectId/*', '/abap', '/abap/*', '/polis', '/polis/dashboard', '/hub'])(
     'mounts %s',
     (p) => expect(all).toContain(p),
   );
+
+  it('does not mount /apresentacao: it is the static clema clone (ADR-0003)', () => {
+    expect(all.some((p) => p.startsWith('/apresentacao'))).toBe(false);
+  });
 
   it('wraps every area in the global layout', () => {
     const layout = routes.find((r) => r.file === 'layouts/app-layout.tsx');

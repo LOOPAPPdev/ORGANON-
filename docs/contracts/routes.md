@@ -19,7 +19,7 @@ Cada área exporta `export default [...] satisfies RouteConfigEntry[]` com camin
 | `projects` | `/projects`, `/projects/:projectId/*` | abap-screens #2 | A-R04…A-R11, A-R15 |
 | `abap` | `/abap` | abap-screens #3 | A-R01, A-R03, A-R12…A-R14, A-R16, A-R17 |
 | `polis` | `/polis`, `/polis/dashboard` (alias `/polis/app`), `/polis/design-system` | polis-integrator | SOT |
-| `apresentacao` | `/apresentacao`, `/apresentacao/roteiro`, `/apresentacao/app` | mobile-presenter | CLEMA |
+| `apresentacao` | `/apresentacao/`, `/apresentacao/guiada`, `/apresentacao/roteiro`, `/apresentacao/app` (assets estáticos, clone do clema, ADR-0003) | `packages/cleansea-presentation` | CLEMA |
 | `hub` | `/hub` (protegido; convidado → próprio studio) | shell | decisão do dono 2026-12-21 |
 | raiz | `/` (redireciona: logado → `/hub`; senão → `/polis`), `/health` | shell | — |
 
@@ -66,7 +66,7 @@ Com o login configurado, só estas páginas abrem sem sessão (`PUBLIC` em `pack
 |---|---|
 | `/` | Só redireciona para `/polis` |
 | `/polis` | Landing POLIS |
-| `/apresentacao`, `/apresentacao/roteiro`, `/apresentacao/app` | Apresentação CLEMA (dados simulados, `noindex`) |
+| `/apresentacao/`, `/apresentacao/guiada`, `/apresentacao/roteiro`, `/apresentacao/app` | Clone do clema (dados simulados, `noindex`, ADR-0003) |
 | `/login`, `/health`, `/auth/*`, `/assets/*` | Como no ABAP |
 
 `/polis/dashboard`, `/polis/app`, `/polis/design-system` e todas as outras áreas continuam protegidos. Evidência: `packages/auth/tests/auth.test.ts` (rotas públicas e protegidas) e o e2e "abre sem login".

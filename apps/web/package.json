@@ -4,9 +4,9 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "react-router dev",
-    "build": "react-router build",
-    "preview": "react-router build && vite preview",
+    "dev": "cleansea-presentation public && react-router dev",
+    "build": "cleansea-presentation public && react-router build",
+    "preview": "pnpm run build && vite preview",
     "cf-typegen": "wrangler types",
     "check-types": "wrangler types && react-router typegen && tsc -b",
     "test": "vitest run",
@@ -51,6 +51,7 @@
     "typescript": "^6.0.3",
     "vite": "~8.4.4",
     "vitest": "^5.1.2",
-    "wrangler": "~4.176.0"
+    "wrangler": "~4.176.0",
+    "@organon/cleansea-presentation": "workspace:*"
   }
 }

@@ -39,12 +39,13 @@ export const HUB_GROUPS: readonly HubGroup[] = [
   },
   {
     id: 'apresentacao',
-    title: 'Apresentação mobile',
-    desc: 'Telas de apresentação em 390 × 844.',
+    title: 'Apresentação CleanSea',
+    desc: 'Clone do protótipo clema, com o design system próprio (ADR-0003).',
     links: [
-      { href: '/apresentacao', title: 'Apresentação guiada', desc: 'Roteiro passo a passo.', access: 'publica' },
-      { href: '/apresentacao/roteiro', title: 'Roteiro do apresentador', desc: 'Falas e tempos por tela.', access: 'publica' },
-      { href: '/apresentacao/app', title: 'Protótipo do app', desc: 'Telas navegáveis do app mobile.', access: 'publica' },
+      { href: '/apresentacao/', title: 'Painel da apresentação', desc: 'Escolha entre guiada, roteiro e protótipo.', access: 'publica', document: true },
+      { href: '/apresentacao/guiada', title: 'Apresentação guiada', desc: '12 etapas automáticas, voz opcional.', access: 'publica', document: true },
+      { href: '/apresentacao/roteiro', title: 'Roteiro do apresentador', desc: 'Tempos, perguntas e respostas prontas.', access: 'publica', document: true },
+      { href: '/apresentacao/app', title: 'Protótipo livre', desc: 'App navegável com os 5 papéis.', access: 'publica', document: true },
     ],
   },
   {

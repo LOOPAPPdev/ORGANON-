@@ -1,0 +1,23 @@
+{
+  "source": "LOOPAPPdev/ABAP-MANEGEMENT clients/prj-01-cleansea (Worker clema)",
+  "commit": "92decaff3a7c7056a8d296c72b9c4eb4ceccda1e",
+  "map": {
+    "deploy/prototipo/src/*.html": "pages/",
+    "deploy/prototipo/src/worker.js": "clema-worker.reference.js",
+    "reference/design-handoff-cleansea-app/*": "app/ (sem README.md)"
+  },
+  "sha256": {
+    "app/Cleansea App.dc.html": "094c9b8be5e9852a08a52676921ceb9736594b518867ae45d131cd7eb85a56ce",
+    "app/_ds/design-system-1a9a97b3-bb61-48b5-a87b-a875df63c762/_ds_bundle.css": "b93005cab32fe82a10ae59e99f3a125d2da8cf78d50f0e41801506cf73e54a65",
+    "app/_ds/design-system-1a9a97b3-bb61-48b5-a87b-a875df63c762/_ds_bundle.js": "62da6bed60386e82cd75cf853fb303cbd89291f54af2195b86b55f3afd1de10d",
+    "app/_ds/design-system-1a9a97b3-bb61-48b5-a87b-a875df63c762/styles.css": "13d37eb3b23b3fcc9acf030fbefce7351632b973e5b51fb94058104fe8b23802",
+    "app/cleansea-tracking/data.js": "0e0df2f8744ceb331c33441ee0899dd82cff637bf4940a19d8a62cb4a584e27f",
+    "app/cleansea-tracking/widget.css": "92d8e1bbcf415cb64fa1e829a146fc140987d64bdbf018073d98e9f980a3017b",
+    "app/cleansea-tracking/widget.js": "048656ab5a79283a196d1d07183339d3f99f5553f37915678bb19a88122d74ef",
+    "app/support.js": "8fe7df74405f3c55f49b7249c74ea1397e65d07dea2b1bd3b4a489bec2e28cbe",
+    "clema-worker.reference.js": "45cecec0bd427cca8b415a2e6905d90d418a67ecbd85d093b05a0879549ec584",
+    "pages/apresentacao.html": "b0bf1c3378b75e223f8f044942ea3025d7122ed9e2cf3c895e952893a7b9fa2a",
+    "pages/hub.html": "ebed8e929b4303bdf9c1ea9a47a19acdce3f4a45a3a2e0bb6bc6c051d759679a",
+    "pages/roteiro.html": "ce25cbdb7e2e1983dd1ee0968758205814ecf94add8a00b864ebbb3fa2c717e4"
+  }
+}

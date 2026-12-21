@@ -1,0 +1,12 @@
+{
+  "name": "@organon/cleansea-presentation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CleanSea guided presentation, cloned byte for byte from the clema prototype (own design system, ADR-0003).",
+  "bin": { "cleansea-presentation": "./build.mjs" },
+  "exports": { "./build": "./build.mjs", "./package.json": "./package.json" },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

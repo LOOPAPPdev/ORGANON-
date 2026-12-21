@@ -14,8 +14,11 @@ const clemaDir = join(root, 'legacy/abap/clients/prj-01-cleansea/reference/desig
 
 // Saídas de build e caches nunca contam (build/ do RR7, .react-router/, .wrangler/, node_modules).
 const SKIP = new Set(['node_modules', 'dist', 'build', '.react-router', '.wrangler', '.expo', 'coverage', '.git', '.turbo', '.next', 'reference', 'storybook-static', 'test-results', 'playwright-report']);
+// The CleanSea presentation is a byte-for-byte clone of clema with its own design system (ADR-0003):
+// its generated copy under apps/web/public/apresentacao is outside the ORGANON DS gate.
+const SKIP_PATHS = new Set([join(root, 'apps/web/public/apresentacao')]);
 function walk(dir, exts, out = []) {
-  if (!existsSync(dir)) return out;
+  if (!existsSync(dir) || SKIP_PATHS.has(dir)) return out;
   for (const n of readdirSync(dir)) {
     if (SKIP.has(n)) continue;
     const p = join(dir, n);
@@ -112,7 +115,7 @@ const GATE_SKIP = new Set([...SKIP, 'out']);
 const UNITLESS = new Set(['opacity', 'zIndex', 'flex', 'flexGrow', 'flexShrink', 'order', 'fontWeight', 'lineHeight', 'zoom', 'aspectRatio', 'scale', 'fillOpacity', 'strokeOpacity', 'gridRow', 'gridColumn', 'columnCount', 'animationIterationCount', 'tabSize', 'orphans', 'widows', 'floodOpacity', 'stopOpacity', 'strokeMiterlimit', 'gridArea', 'WebkitLineClamp', 'lineClamp']);
 
 function gateWalk(dir, out = []) {
-  if (!existsSync(dir)) return out;
+  if (!existsSync(dir) || SKIP_PATHS.has(dir)) return out;
   for (const n of readdirSync(dir)) {
     if (GATE_SKIP.has(n) || n.startsWith('.')) continue;
     const p = join(dir, n);
