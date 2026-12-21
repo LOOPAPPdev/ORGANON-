@@ -1,3 +1,9 @@
 packages:
   - "apps/*"
   - "packages/*"
+  # POLIS é um submódulo Git independente; só seus pacotes compartilhados entram no monorepo.
+  - "POLIS/packages/*"
+allowBuilds:
+  '@bundled-es-modules/glob': true
+  esbuild: true
+  style-dictionary: true
