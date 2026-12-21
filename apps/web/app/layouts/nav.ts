@@ -15,4 +15,6 @@ export const NAV: readonly NavItem[] = [
 /** Route `handle` understood by the shell. `chrome: 'none'` renders the page without the global header (e.g. full-screen workspace). */
 export interface ShellHandle {
   chrome?: 'default' | 'none';
+  /** Full-bleed main (no padding), e.g. /polis/dashboard. */
+  bleed?: boolean;
 }

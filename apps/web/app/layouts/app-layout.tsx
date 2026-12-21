@@ -37,10 +37,12 @@ function AreaNav() {
 
 /** Global web layout = `AppShell` from @organon/ui. Routes with `handle.chrome === 'none'` get only the skip link + main. */
 export default function AppLayout() {
-  const bare = useMatches().some((m) => (m.handle as ShellHandle | undefined)?.chrome === 'none');
+  const handles = useMatches().map((m) => m.handle as ShellHandle | undefined);
+  const bare = handles.some((h) => h?.chrome === 'none');
+  const bleed = handles.some((h) => h?.bleed === true);
   if (bare) {
     return (
-      <AppShell mainId={MAIN_ID}>
+      <AppShell mainId={MAIN_ID} bleed={bleed}>
         <Outlet />
       </AppShell>
     );
@@ -48,6 +50,7 @@ export default function AppLayout() {
   return (
     <AppShell
       mainId={MAIN_ID}
+      bleed={bleed}
       skipLabel="Pular para o conteúdo"
       navLabel="Principal"
       header={
