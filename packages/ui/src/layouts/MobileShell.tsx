@@ -28,8 +28,8 @@ export interface MobileShellProps {
 
 /**
  * Shell móvel 390×844 (comportamento do handoff CLEMA, pele SOT).
- * Medidas: header 56 (`h-14`), bottom bar 68 (`h-17`), drawer 296 (`w-74`) — escala Tailwind até
- * existirem tokens de medida móvel no `@organon/design-system`.
+ * Medidas pelos tokens do design-system: --mobile-header-h (56), --mobile-bottom-bar-h (68),
+ * --mobile-drawer-w (296), --mobile-touch (48) e --space-*.
  * Drawer: role=dialog modal, scrim fecha, Esc fecha, foco preso e devolvido ao botão de menu.
  */
 export function MobileShell({
@@ -45,17 +45,17 @@ export function MobileShell({
   const titleId = useId();
   useFocusTrap(ref, open && !!drawer, close);
 
-  const iconBtn = 'inline-flex size-12 shrink-0 items-center justify-center rounded-pill hover:bg-field';
+  const iconBtn = 'inline-flex size-[var(--mobile-touch)] shrink-0 items-center justify-center rounded-pill hover:bg-field';
   return (
     <div className={cn('relative mx-auto flex min-h-dvh w-full max-w-md flex-col bg-bg text-text', className)}>
-      <header className="sticky top-0 z-[var(--z-nav)] flex h-14 shrink-0 items-center gap-1 border-b border-line bg-bg px-1">
+      <header className="sticky top-0 z-[var(--z-nav)] flex h-[var(--mobile-header-h)] shrink-0 items-center gap-[var(--space-1)] border-b border-line bg-bg px-[var(--space-1)]">
         {onBack ? (
           <button type="button" onClick={onBack} aria-label={backLabel} className={iconBtn}><ArrowLeft aria-hidden className="size-5" /></button>
         ) : drawer ? (
           <button type="button" onClick={() => setOpen(true)} aria-label={menuLabel} aria-expanded={open} aria-haspopup="dialog" className={iconBtn}>
             <Menu aria-hidden className="size-5" />
           </button>
-        ) : <span aria-hidden className="w-3" />}
+        ) : <span aria-hidden className="w-[var(--space-3)]" />}
         <div className="flex min-w-0 flex-1 flex-col">
           <h1 className="truncate text-title text-text" title={title}>{title}</h1>
           {subtitle && <p className="truncate text-label text-muted">{subtitle}</p>}
@@ -63,10 +63,10 @@ export function MobileShell({
         {actions && <div className="flex shrink-0 items-center">{actions}</div>}
       </header>
 
-      <main className="min-h-0 flex-1 overflow-y-auto px-[var(--gutter)] py-4">{children}</main>
+      <main className="min-h-0 flex-1 overflow-y-auto px-[var(--mobile-content-pad)] py-[var(--mobile-content-pad)]">{children}</main>
 
       {bottomBar && (
-        <nav aria-label={bottomBarLabel} className="sticky bottom-0 z-[var(--z-nav)] flex h-17 shrink-0 items-center border-t border-line bg-bg px-2 pb-[env(safe-area-inset-bottom)]">
+        <nav aria-label={bottomBarLabel} className="sticky bottom-0 z-[var(--z-nav)] flex h-[var(--mobile-bottom-bar-h)] shrink-0 items-center border-t border-line bg-bg px-[var(--space-2)] pb-[env(safe-area-inset-bottom)]">
           {bottomBar}
         </nav>
       )}
@@ -79,13 +79,13 @@ export function MobileShell({
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
-            className="absolute inset-y-0 left-0 flex w-74 max-w-[85vw] flex-col bg-surface shadow-overlay"
+            className="absolute inset-y-0 left-0 flex w-[var(--mobile-drawer-w)] max-w-[85vw] flex-col bg-surface shadow-overlay"
           >
-            <div className="flex h-14 shrink-0 items-center justify-between gap-2 border-b border-line pl-4 pr-1">
+            <div className="flex h-[var(--mobile-header-h)] shrink-0 items-center justify-between gap-[var(--space-2)] border-b border-line pl-[var(--space-4)] pr-[var(--space-1)]">
               <h2 id={titleId} className="truncate text-title">{drawerTitle}</h2>
               <button type="button" onClick={close} aria-label={closeLabel} className={iconBtn}><X aria-hidden className="size-5" /></button>
             </div>
-            <div className="min-h-0 flex-1 overflow-y-auto p-2">{drawer}</div>
+            <div className="min-h-0 flex-1 overflow-y-auto p-[var(--space-2)]">{drawer}</div>
           </div>
         </div>
       )}
@@ -96,7 +96,7 @@ export function MobileShell({
 /** Item da bottom bar / drawer: ≥ 48 de alvo, ativo = action-soft + texto action + `aria-current`. */
 export function MobileNavItem({ icon, label, active, onClick, href }: { icon?: ReactNode; label: string; active?: boolean; onClick?: () => void; href?: string }) {
   const cls = cn(
-    'flex min-h-12 w-full items-center gap-3 rounded-field px-3 text-cta font-[var(--weight-title)]',
+    'flex min-h-[var(--mobile-touch)] w-full items-center gap-[var(--space-3)] rounded-field px-[var(--space-3)] text-cta font-[var(--weight-title)]',
     active ? 'bg-action-soft text-action' : 'text-text hover:bg-field',
   );
   const inner = (<>{icon && <span aria-hidden className="shrink-0">{icon}</span>}<span className="truncate">{label}</span></>);
