@@ -39,4 +39,3 @@ export const status = {
   warning: 'var(--color-warning)',
   success: 'var(--color-success)',
 } as const;
-// drift

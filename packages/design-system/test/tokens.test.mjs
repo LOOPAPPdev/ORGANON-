@@ -120,8 +120,10 @@ test('--check: em dia passa; desatualizado falha', () => {
     const f = ${JSON.stringify(at('../src/generated/tokens.ts'))};
     const orig = readFileSync(f, 'utf8');
     writeFileSync(f, orig + '// drift\\n');
-    try { process.exit(spawnSync(process.execPath, [${JSON.stringify(script)}, '--check']).status); }
+    let status;
+    try { status = spawnSync(process.execPath, [${JSON.stringify(script)}, '--check']).status; }
     finally { writeFileSync(f, orig); }
+    process.exit(status);
   `]);
   assert.equal(r.status, 1);
 });
