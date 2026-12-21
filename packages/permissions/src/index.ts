@@ -145,8 +145,13 @@ export function guestMayAccess(method: string, path: string, projects: readonly 
   return method === "GET" || method === "HEAD";
 }
 
-/** First page for a signed-in person: staff → dashboard, guest → the studio of their first project. */
+/**
+ * Home of staff in the ORGANON (decision of the coordinator: `routes.md` has no `/dashboard`; the ABAP used "/dashboard").
+ */
+export const STAFF_HOME = "/projects";
+
+/** First page for a signed-in person: staff → STAFF_HOME, guest → the studio of their first project. */
 export function homeFor(access: Access): string {
   if (access.kind === "guest") return access.projects.length === 1 ? `/studio/${access.projects[0]}` : "/studio";
-  return "/dashboard";
+  return STAFF_HOME;
 }

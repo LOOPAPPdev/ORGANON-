@@ -9,7 +9,11 @@
     "preview": "react-router build && vite preview",
     "cf-typegen": "wrangler types",
     "check-types": "wrangler types && react-router typegen && tsc -b",
-    "test": "vitest run"
+    "test": "vitest run",
+    "db:migrate:local": "wrangler d1 migrations apply organon --local",
+    "db:seed-sql": "pnpm --filter @organon/abap-core seed-sql \"$PWD/.wrangler/seed.sql\"",
+    "db:seed": "pnpm db:seed-sql && wrangler d1 execute organon --local --file=.wrangler/seed.sql",
+    "db:reset:local": "rm -rf .wrangler/state && pnpm db:migrate:local && pnpm db:seed"
   },
   "dependencies": {
     "@organon/abap-core": "workspace:*",
