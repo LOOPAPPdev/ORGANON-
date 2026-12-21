@@ -1,51 +1,21 @@
 {
   "generatedFrom": "scripts/ds-audit.mjs",
+  "sot": {
+    "principal": "ADMIN_POLIS (Muse): POLIS Landing + POLIS Dashboard",
+    "mobile": "CLEMA /app",
+    "complementares": [
+      "POLIS site (Astro, Starlink)",
+      "ABAP (admin)"
+    ]
+  },
   "adminPolisFound": true,
   "tokens": [
     {
-      "label": "POLIS Landing (@polis/tokens, DTCG)",
-      "files": [
-        "POLIS/packages/tokens/dist/tokens.css",
-        "POLIS/packages/tokens/dist/theme.css"
-      ],
-      "tokens": 266,
-      "fonts": [
-        "NeoDIN",
-        "Roboto Mono"
-      ],
-      "topPrefixes": [
-        [
-          "--polis-color",
-          70
-        ],
-        [
-          "--polis-text",
-          35
-        ],
-        [
-          "--polis-font",
-          20
-        ],
-        [
-          "--polis-button",
-          12
-        ],
-        [
-          "--polis-space",
-          12
-        ],
-        [
-          "--polis-layout",
-          6
-        ]
-      ]
-    },
-    {
-      "label": "POLIS Dashboard (ADMIN_POLIS, Muse)",
+      "label": "SOT POLIS Landing + Dashboard (ADMIN_POLIS tokens.css, Muse)",
       "files": [
         "../ADMIN_POLIS/src/styles/tokens.css"
       ],
-      "tokens": 85,
+      "tokens": 94,
       "fonts": [
         "Optimistic",
         "ui-monospace"
@@ -78,11 +48,11 @@
       ]
     },
     {
-      "label": "CLEMA /app (_ds_bundle.css)",
+      "label": "SOT CLEMA /app (_ds_bundle.css)",
       "files": [
         "ABAP-MANEGEMENT/clients/prj-01-cleansea/reference/design-handoff-cleansea-app/_ds/design-system-1a9a97b3-bb61-48b5-a87b-a875df63c762/_ds_bundle.css"
       ],
-      "tokens": 441,
+      "tokens": 348,
       "fonts": [
         "-apple-system",
         "ui-monospace"
@@ -90,32 +60,70 @@
       "topPrefixes": [
         [
           "--tw-prose",
-          56
-        ],
-        [
-          "--color-neutral",
-          16
-        ],
-        [
-          "--tw-gradient",
-          15
-        ],
-        [
-          "--tw-ring",
-          11
-        ],
-        [
-          "--tw-backdrop",
-          11
+          36
         ],
         [
           "--color-accent",
-          11
+          10
+        ],
+        [
+          "--tw-gradient",
+          9
+        ],
+        [
+          "--tw-backdrop",
+          9
+        ],
+        [
+          "--color-neutral",
+          9
+        ],
+        [
+          "--eco-text",
+          7
         ]
       ]
     },
     {
-      "label": "ABAP (app.css, shadcn)",
+      "label": "compl. POLIS site (@polis/tokens, DTCG)",
+      "files": [
+        "POLIS/packages/tokens/dist/tokens.css",
+        "POLIS/packages/tokens/dist/theme.css"
+      ],
+      "tokens": 241,
+      "fonts": [
+        "NeoDIN",
+        "Roboto Mono"
+      ],
+      "topPrefixes": [
+        [
+          "--polis-color",
+          53
+        ],
+        [
+          "--polis-text",
+          35
+        ],
+        [
+          "--polis-font",
+          20
+        ],
+        [
+          "--polis-space",
+          12
+        ],
+        [
+          "--polis-button",
+          8
+        ],
+        [
+          "--polis-layout",
+          6
+        ]
+      ]
+    },
+    {
+      "label": "compl. ABAP (app.css, shadcn)",
       "files": [
         "ABAP-MANEGEMENT/apps/abap/app/app.css"
       ],
@@ -189,27 +197,36 @@
       ]
     }
   ],
+  "adminPolisSharedSource": {
+    "entry": true,
+    "globalsImportsTokens": true,
+    "landingDistinctRefs": 24,
+    "dashboardDistinctRefs": 23,
+    "sharedRefs": 10,
+    "landingRefsNotInTokens": [],
+    "dashboardRefsNotInTokens": []
+  },
   "styles": [
     {
-      "label": "POLIS Landing (packages/ui + apps/web)",
-      "files": 126,
+      "label": "SOT POLIS Landing (ADMIN_POLIS src/landing + pages)",
+      "files": 28,
+      "hexLiterals": 4,
+      "pxLiterals": 1,
+      "inlineStyleAttrs": 71,
+      "tokenRefs": 83,
+      "distinctTokenRefs": 24
+    },
+    {
+      "label": "SOT POLIS Dashboard (ADMIN_POLIS workspace/viz/document/deliverables/presenter)",
+      "files": 26,
       "hexLiterals": 0,
       "pxLiterals": 2,
-      "inlineStyleAttrs": 12,
-      "tokenRefs": 92,
-      "distinctTokenRefs": 49
+      "inlineStyleAttrs": 7,
+      "tokenRefs": 82,
+      "distinctTokenRefs": 23
     },
     {
-      "label": "POLIS Dashboard (ADMIN_POLIS/src)",
-      "files": 94,
-      "hexLiterals": 0,
-      "pxLiterals": 16,
-      "inlineStyleAttrs": 82,
-      "tokenRefs": 287,
-      "distinctTokenRefs": 83
-    },
-    {
-      "label": "CLEMA /app (Cleansea App.dc.html)",
+      "label": "SOT CLEMA /app (Cleansea App.dc.html)",
       "files": 1,
       "hexLiterals": 36,
       "pxLiterals": 954,
@@ -218,7 +235,16 @@
       "distinctTokenRefs": 20
     },
     {
-      "label": "ABAP (app + src)",
+      "label": "compl. POLIS site (packages/ui + apps/web)",
+      "files": 126,
+      "hexLiterals": 0,
+      "pxLiterals": 2,
+      "inlineStyleAttrs": 12,
+      "tokenRefs": 92,
+      "distinctTokenRefs": 49
+    },
+    {
+      "label": "compl. ABAP (app + src)",
       "files": 39,
       "hexLiterals": 0,
       "pxLiterals": 10,
@@ -229,7 +255,86 @@
   ],
   "components": [
     {
-      "label": "POLIS Landing @polis/ui",
+      "label": "SOT ADMIN_POLIS primitives (compartilhados Landing+Dashboard)",
+      "count": 23,
+      "names": [
+        "Accordion",
+        "Avatar",
+        "Button",
+        "Card",
+        "Chip",
+        "Container",
+        "Dialog",
+        "EvidenceTag",
+        "GradientBorderCard",
+        "Heading",
+        "IconTile",
+        "InlineGlyph",
+        "Input",
+        "ListRow",
+        "Marquee",
+        "Reveal",
+        "ScrollHint",
+        "Section",
+        "SectionHeader",
+        "SegmentedControl",
+        "Skeleton",
+        "StatusPill",
+        "Text"
+      ]
+    },
+    {
+      "label": "SOT POLIS Landing (sections/layout/mockups)",
+      "count": 18,
+      "names": [
+        "DashboardMock",
+        "FinalCta",
+        "Footer",
+        "Hero",
+        "LandingPage",
+        "Learn",
+        "Logo",
+        "MockupStage",
+        "Navbar",
+        "Showcase",
+        "Splits",
+        "Video",
+        "VideoPlayerMock",
+        "agent",
+        "collection",
+        "finance",
+        "frames",
+        "scenes"
+      ]
+    },
+    {
+      "label": "SOT POLIS Dashboard (workspace + viz + document + deliverables + presenter)",
+      "count": 20,
+      "names": [
+        "BarsViz",
+        "DeliverablesList",
+        "DocumentPanel",
+        "Iceberg",
+        "LinesViz",
+        "ListViz",
+        "MatrixViz",
+        "NetworkViz",
+        "OperationLog",
+        "PipelineStepper",
+        "Region",
+        "RegionGrid",
+        "RegionViz",
+        "SourceSpan",
+        "TechniqueHeader",
+        "WorkflowError",
+        "Workspace",
+        "WorkspaceFooter",
+        "WorkspaceHeader",
+        "context"
+      ]
+    },
+    {
+      "label": "compl. POLIS site @polis/ui",
       "count": 47,
       "names": [
         "AnnouncementBar",
@@ -282,52 +387,7 @@
       ]
     },
     {
-      "label": "POLIS Dashboard primitives + workspace + viz",
-      "count": 39,
-      "names": [
-        "Accordion",
-        "Avatar",
-        "BarsViz",
-        "Button",
-        "Card",
-        "Chip",
-        "Container",
-        "Dialog",
-        "EvidenceTag",
-        "GradientBorderCard",
-        "Heading",
-        "Iceberg",
-        "IconTile",
-        "InlineGlyph",
-        "Input",
-        "LinesViz",
-        "ListRow",
-        "ListViz",
-        "Marquee",
-        "MatrixViz",
-        "NetworkViz",
-        "PipelineStepper",
-        "Region",
-        "RegionGrid",
-        "RegionViz",
-        "Reveal",
-        "ScrollHint",
-        "Section",
-        "SectionHeader",
-        "SegmentedControl",
-        "Skeleton",
-        "StatusPill",
-        "TechniqueHeader",
-        "Text",
-        "WorkflowError",
-        "Workspace",
-        "WorkspaceFooter",
-        "WorkspaceHeader",
-        "context"
-      ]
-    },
-    {
-      "label": "ABAP ui + patterns + canvas",
+      "label": "compl. ABAP ui + patterns + canvas",
       "count": 20,
       "names": [
         "badge",
