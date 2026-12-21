@@ -23,6 +23,7 @@ const DEFAULT_ROUTES: RouteCase[] = [
   { path: '/health', access: 'public', area: 'raiz' },
   { path: '/login', access: 'public', area: '_auth' },
   { path: '/', access: 'public', area: 'raiz' },
+  { path: '/hub', access: 'protected', area: 'hub' },
   { path: '/polis', access: 'public', area: 'polis' },
   { path: '/polis/dashboard', access: 'protected', area: 'polis' },
   { path: '/polis/app', access: 'protected', area: 'polis' },

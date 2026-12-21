@@ -43,8 +43,8 @@ describe("Feature: roles come from the ABAP user model (no new roles)", () => {
     expect(can(guestY, "studio.read", { projectId: "prj-01-x" })).toBe(false);
     expect(can(guestY, "activity.read", { projectId: "prj-02-y" })).toBe(false);
     expect(homeFor(guestY.access!)).toBe("/projects/prj-02-y/studio");
-    expect(homeFor(staff.access!)).toBe("/projects");
-    expect(STAFF_HOME).toBe("/projects");
+    expect(homeFor(staff.access!)).toBe("/hub");
+    expect(STAFF_HOME).toBe("/hub");
   });
 });
 

@@ -20,7 +20,8 @@ Cada área exporta `export default [...] satisfies RouteConfigEntry[]` com camin
 | `abap` | `/abap` | abap-screens #3 | A-R01, A-R03, A-R12…A-R14, A-R16, A-R17 |
 | `polis` | `/polis`, `/polis/dashboard` (alias `/polis/app`), `/polis/design-system` | polis-integrator | SOT |
 | `apresentacao` | `/apresentacao`, `/apresentacao/roteiro`, `/apresentacao/app` | mobile-presenter | CLEMA |
-| raiz | `/` (redireciona: logado → `/projects`; senão → `/polis`), `/health` | shell | — |
+| `hub` | `/hub` (protegido; convidado → próprio studio) | shell | decisão do dono 2026-12-21 |
+| raiz | `/` (redireciona: logado → `/hub`; senão → `/polis`), `/health` | shell | — |
 
 ## Contexto dos loaders (igual ao ABAP)
 `context.cloudflare.env` (bindings: `DB`, segredos) · `context.user: AppUser | null` · `context.cfg: AppConfig`. Tipos em `@organon/auth` (`AppUser`, `AppConfig`).
@@ -69,3 +70,10 @@ Com o login configurado, só estas páginas abrem sem sessão (`PUBLIC` em `pack
 | `/login`, `/health`, `/auth/*`, `/assets/*` | Como no ABAP |
 
 `/polis/dashboard`, `/polis/app`, `/polis/design-system` e todas as outras áreas continuam protegidos. Evidência: `packages/auth/tests/auth.test.ts` (rotas públicas e protegidas) e o e2e "abre sem login".
+
+## Hub central e login único (decisão do dono, 2026-12-21)
+- `/hub` lista todas as rotas, agrupadas por área, com o rótulo "Pública" ou "Login". Fonte única: `apps/web/app/routes/hub/catalog.ts`.
+- `apps/web/app/routes/hub/__tests__/hub.test.tsx` falha se um link não existir em `app/routes.ts`, se uma rota estática faltar no hub ou se o rótulo divergir da lista `PUBLIC`.
+- Depois do login, o destino padrão é `/hub` (`STAFF_HOME`). `/` logado também vai para `/hub`.
+- Login único por enquanto: segredos `ABAP_ACCESS_USER` (usuário) e `ABAP_ACCESS_PASSWORD` no Worker. Valores nunca entram no Git.
+- **Risco aceito pelo dono (temporário):** `ALLOW_WEAK_PASSWORD=true` aceita senha com menos de 24 caracteres. Numa URL pública isso permite adivinhar a senha. Remover a flag e trocar a senha antes de entrar dado real de cliente.

@@ -1,9 +1,9 @@
 import { redirect } from 'react-router';
 import type { Route } from './+types/_index';
 
-/** `/`: signed in → /projects; otherwise → /polis (docs/contracts/routes.md). */
+/** `/`: signed in → /hub (central route dashboard); otherwise → /polis (docs/contracts/routes.md). */
 export function loader({ context }: Route.LoaderArgs) {
-  throw redirect(context.user ? '/projects' : '/polis');
+  throw redirect(context.user ? '/hub' : '/polis');
 }
 
 export default function Index() {

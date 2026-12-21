@@ -35,7 +35,7 @@ export async function resolveUser(cfg: AppConfig, cookieHeader: string | undefin
       return projects.length ? { email: s.email, mode: "password", access: { kind: "guest", projects } } : null;
     }
     if (s.provider !== "password" || s.email !== ADMIN_EMAIL || !s.credentialVersion || !cfg.accessPassword) return null;
-    const currentVersion = await sha256b64url(`${cfg.sessionSecret}:${cfg.accessPassword}`);
+    const currentVersion = await adminCredentialVersion(cfg);
     return await tokenMatches(s.credentialVersion, currentVersion)
       ? { email: s.email, name: "Administrador", mode: "password", access: { kind: "staff" } }
       : null;
@@ -53,6 +53,12 @@ async function digest(s: string) {
   return new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
 }
 /** Constant-time comparison (compares fixed-length digests). */
+/** Changing the password or the login user ends every open admin session. */
+export function adminCredentialVersion(cfg: Pick<AppConfig, "sessionSecret" | "accessPassword" | "accessUser">): Promise<string> {
+  const user = cfg.accessUser ? `${cfg.accessUser}:` : "";
+  return sha256b64url(`${cfg.sessionSecret}:${user}${cfg.accessPassword}`);
+}
+
 export async function tokenMatches(given: string, expected: string): Promise<boolean> {
   const [a, b] = await Promise.all([digest(given), digest(expected)]);
   let diff = 0;

@@ -154,7 +154,7 @@ export function guestMayAccess(method: string, path: string, projects: readonly 
 /**
  * Home of staff in the ORGANON (decision of the coordinator: `routes.md` has no `/dashboard`; the ABAP used "/dashboard").
  */
-export const STAFF_HOME = "/projects";
+export const STAFF_HOME = "/hub";
 
 /**
  * First page for a signed-in person: staff → STAFF_HOME; guest → the studio of their first project (sorted).

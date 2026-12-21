@@ -8,13 +8,13 @@ import { safeReturnTo } from './return-to';
  * A-R02 — `/login`, refeita sobre `@organon/ui` a partir de ABAP `app/routes/login.tsx` (repositório legado).
  * Comportamento preservado: mesmos modos (`public`, `password`, `dev-bypass`, `misconfigured`),
  * mesmos códigos de erro e o formulário continua postando para o Worker em `POST /auth/password/login`
- * (form urlencoded, campos `password` e `returnTo`). Nenhuma senha passa pelo loader.
+ * (form urlencoded, campos `username` opcional, `password` e `returnTo`). Nenhuma senha passa pelo loader.
  */
 
 export const LOGIN_ERRORS: Record<string, string> = {
   not_configured:
     'O login ainda não está configurado no servidor. Defina ABAP_ACCESS_PASSWORD e SESSION_SECRET no Worker.',
-  invalid_credentials: 'Senha incorreta. Verifique a senha e tente novamente.',
+  invalid_credentials: 'Usuário ou senha incorretos. Verifique e tente novamente.',
   state: 'A tentativa de login expirou ou foi alterada. Tente de novo.',
 };
 export const GENERIC_LOGIN_ERROR = 'Não foi possível entrar. Tente novamente.';
@@ -30,10 +30,12 @@ export interface LoginData {
   error: string | null;
   loggedOut: boolean;
   returnTo: string;
+  /** True when the server asks for a login user (ABAP_ACCESS_USER). The value never reaches the browser. */
+  askUser: boolean;
 }
 
 interface LoginContext {
-  cfg: Pick<AppConfig, 'auth'> & { missing?: string[] };
+  cfg: Pick<AppConfig, 'auth'> & { missing?: string[]; accessUser?: string };
   user: AppUser | null;
 }
 
@@ -55,6 +57,7 @@ export function loader({ context, request }: { context: LoginContext; request: R
     error: LOGIN_ERRORS[code] ?? (code ? GENERIC_LOGIN_ERROR : null),
     loggedOut: url.searchParams.has('loggedOut'),
     returnTo,
+    askUser: context.cfg.auth === 'password' && !!context.cfg.accessUser,
   };
 }
 
@@ -104,6 +107,18 @@ export default function Login({ loaderData: d }: { loaderData: LoginData }) {
               aria-busy={submitting || undefined}
             >
               <input type="hidden" name="returnTo" value={d.returnTo} />
+              {d.askUser && (
+                <Input
+                  id="access-user"
+                  label="Usuário"
+                  name="username"
+                  type="text"
+                  autoComplete="username"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  required
+                />
+              )}
               <Input
                 id="access-password"
                 label="Senha de acesso"

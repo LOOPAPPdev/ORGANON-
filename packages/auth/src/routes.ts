@@ -2,8 +2,8 @@ import { Hono } from "hono";
 import { getDb } from "@organon/database";
 import { storeSheetsCredential } from "./credentials";
 import { ADMIN_EMAIL, e2eGuestCredentialVersion, guestProjects } from "./e2e-guest";
-import { randomToken, sha256b64url, signJson, verifyJson } from "./crypto";
-import { tokenMatches } from "./middleware";
+import { randomToken, signJson, verifyJson } from "./crypto";
+import { adminCredentialVersion, tokenMatches } from "./middleware";
 import { buildAuthUrl, exchangeCode, GoogleError, readIdToken, SCOPE_DRIVE, SCOPE_LOGIN, SCOPE_SHEETS, type Fetch } from "./google";
 import type { AuthVariables } from "./middleware";
 import { clearCookie, cookie, createSession, OAUTH_COOKIE, readCookie, safeReturnTo, SESSION_COOKIE, SESSION_TTL_S, type OAuthState } from "./session";
@@ -53,11 +53,16 @@ export function createAuthRoutes(deps: { fetch?: Fetch; now?: () => number } = {
       c.header("Cache-Control", "no-store");
       return c.redirect(returnTo, 303);
     }
-    if (password.length > 4096 || !(await tokenMatches(password, cfg.accessPassword))) {
+    const userValue = form?.get("username");
+    const username = typeof userValue === "string" ? userValue.trim() : "";
+    // Both checks always run, so a wrong user and a wrong password give the same answer and timing.
+    const userOk = !cfg.accessUser || (username.length <= 128 && (await tokenMatches(username, cfg.accessUser)));
+    const passOk = password.length <= 4096 && (await tokenMatches(password, cfg.accessPassword));
+    if (!userOk || !passOk) {
       return c.redirect(`/login?error=invalid_credentials&returnTo=${encodeURIComponent(returnTo)}`, 303);
     }
     const session = await createSession(
-      { email: "admin@abap.local", name: "Administrador", provider: "password", credentialVersion: await sha256b64url(`${cfg.sessionSecret}:${cfg.accessPassword}`) },
+      { email: "admin@abap.local", name: "Administrador", provider: "password", credentialVersion: await adminCredentialVersion(cfg) },
       cfg.sessionSecret, now(),
     );
     c.header("Set-Cookie", cookie(SESSION_COOKIE, session, SESSION_TTL_S));

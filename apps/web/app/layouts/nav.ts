@@ -5,6 +5,7 @@ export interface NavItem {
 }
 
 export const NAV: readonly NavItem[] = [
+  { to: '/hub', label: 'Hub' },
   { to: '/polis', label: 'POLIS' },
   { to: '/projects', label: 'Projetos' },
   { to: '/abap', label: 'ABAP' },

@@ -28,13 +28,13 @@ describe('login loader (mesmas regras do ABAP)', () => {
 
   it('usuário logado sem erro é redirecionado; com erro, vê a tela', () => {
     const user = { email: 'admin@abap.local', mode: 'password' } as Ctx['user'];
-    expect(run(ctx('password', user)).thrown?.headers.get('Location')).toBe('/projects');
+    expect(run(ctx('password', user)).thrown?.headers.get('Location')).toBe('/hub');
     expect(run(ctx('password', user), '?error=state').data?.error).toBe(LOGIN_ERRORS.state);
   });
 
   it('returnTo externo é descartado', () => {
-    expect(run(ctx('password'), '?returnTo=%2F%2Fevil.example').data?.returnTo).toBe('/projects');
-    expect(safeReturnTo('https://evil.example')).toBe('/projects');
+    expect(run(ctx('password'), '?returnTo=%2F%2Fevil.example').data?.returnTo).toBe('/hub');
+    expect(safeReturnTo('https://evil.example')).toBe('/hub');
     expect(safeReturnTo('/projects/a?x=1')).toBe('/projects/a?x=1');
   });
 
@@ -59,7 +59,7 @@ describe('login loader (mesmas regras do ABAP)', () => {
   });
 });
 
-const base: LoginData = { auth: 'password', missing: [], error: null, loggedOut: false, returnTo: '/projects' };
+const base: LoginData = { auth: 'password', missing: [], error: null, loggedOut: false, returnTo: '/projects', askUser: false };
 
 function renderLogin(d: Partial<LoginData>) {
   const Stub = createRoutesStub([
@@ -91,6 +91,19 @@ describe('tela /login', () => {
     expect((alert)?.textContent ?? '').toContain('Configuração ausente: SESSION_SECRET');
     expect(screen.queryByLabelText('Senha de acesso')).toBeNull();
     expect(screen.getByText('Acesso restrito às contas autorizadas.')).toBeTruthy();
+  });
+
+  it('com usuário configurado, pede Usuário antes da senha; sem ele, não', async () => {
+    const { container, unmount } = renderLogin({ askUser: true });
+    const user = await screen.findByLabelText('Usuário');
+    expect(user.getAttribute('name')).toBe('username');
+    expect(user.getAttribute('autocomplete')).toBe('username');
+    const names = [...container.querySelectorAll('input:not([type="hidden"])')].map((i) => i.getAttribute('name'));
+    expect(names).toEqual(['username', 'password']);
+    unmount();
+    renderLogin({});
+    await screen.findByLabelText('Senha de acesso');
+    expect(screen.queryByLabelText('Usuário')).toBeNull();
   });
 
   it('saída confirmada em role=status', async () => {

@@ -97,9 +97,9 @@ describe("Feature: password authentication without Google", () => {
     expect(login.status).toBe(403);
   });
 
-  it("GIVEN an external return URL WHEN password login succeeds THEN redirect to the safe local home (/projects)", async () => {
+  it("GIVEN an external return URL WHEN password login succeeds THEN redirect to the safe local home (/hub)", async () => {
     const login = await request("/auth/password/login", submit(PASSWORD, "//attacker.example"));
-    expect(login.headers.get("location")).toBe("/projects");
+    expect(login.headers.get("location")).toBe("/hub");
   });
 
   it("GIVEN a signed Google session WHEN password mode is on THEN it cannot access protected endpoints", async () => {
@@ -121,5 +121,55 @@ describe("Feature: password authentication without Google", () => {
     const cookie = login.headers.get("set-cookie")!.split(";")[0]!;
     const res = await request("/api/v1/private", { headers: { cookie } }, { ENVIRONMENT: "production", SESSION_SECRET: SECRET });
     expect(res.status).toBe(503);
+  });
+});
+
+describe("Feature: shared login with user name (owner decision 2026-12-21)", () => {
+  const WEAK = { ENVIRONMENT: "production", SESSION_SECRET: SECRET, ABAP_ACCESS_USER: "usr", ABAP_ACCESS_PASSWORD: "pw1", ALLOW_WEAK_PASSWORD: "true" };
+  const form = (username: string, password: string): RequestInit => ({
+    method: "POST",
+    headers: { "content-type": "application/x-www-form-urlencoded", origin: ORIGIN },
+    body: new URLSearchParams({ username, password, returnTo: "/dashboard" }).toString(),
+  });
+
+  it("GIVEN a short password WHEN ALLOW_WEAK_PASSWORD is not true THEN auth is misconfigured", () => {
+    const { ALLOW_WEAK_PASSWORD: _, ...strict } = WEAK;
+    expect(parseConfig(strict).auth).toBe("misconfigured");
+    expect(parseConfig({ ...strict, ALLOW_WEAK_PASSWORD: "false" }).auth).toBe("misconfigured");
+  });
+
+  it("GIVEN ALLOW_WEAK_PASSWORD=true WHEN the password is short THEN password mode is on and flagged weak", () => {
+    const cfg = parseConfig(WEAK);
+    expect(cfg.auth).toBe("password");
+    expect(cfg.accessUser).toBe("usr");
+    expect(cfg.weakPassword).toBe(true);
+    expect(parseConfig(ENV).weakPassword).toBe(false);
+  });
+
+  it("GIVEN a login user WHEN user and password match THEN a session is created and opens private routes", async () => {
+    const res = await request("/auth/password/login", form("usr", "pw1"), WEAK);
+    expect(res.status).toBe(303);
+    expect(res.headers.get("location")).toBe("/dashboard");
+    const cookie = res.headers.get("set-cookie")?.split(";")[0] ?? "";
+    expect(cookie).toContain("=");
+    const page = await request("/dashboard", { headers: { cookie } }, WEAK);
+    expect(page.status).toBe(200);
+    expect(await page.text()).toBe("password");
+  });
+
+  it("GIVEN a login user WHEN the user or the password is wrong or missing THEN the same error is returned", async () => {
+    for (const [u, p] of [["usx", "pw1"], ["usr", "pw2"], ["", "pw1"]] as const) {
+      const res = await request("/auth/password/login", form(u, p), WEAK);
+      expect(res.status).toBe(303);
+      expect(res.headers.get("location")).toContain("error=invalid_credentials");
+      expect(res.headers.get("set-cookie")).toBeNull();
+    }
+  });
+
+  it("GIVEN an open session WHEN the login user changes THEN the session is no longer valid", async () => {
+    const res = await request("/auth/password/login", form("usr", "pw1"), WEAK);
+    const cookie = res.headers.get("set-cookie")?.split(";")[0] ?? "";
+    const page = await request("/dashboard", { headers: { cookie } }, { ...WEAK, ABAP_ACCESS_USER: "other" });
+    expect(await page.text()).not.toBe("password");
   });
 });

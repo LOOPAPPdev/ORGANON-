@@ -9,6 +9,13 @@ const raw = z.object({
   PUBLIC_ACCESS: z.enum(["true", "false"]).optional().catch(undefined),
   /** Optional standalone login; configure as a Cloudflare secret (at least 24 characters). */
   ABAP_ACCESS_PASSWORD: z.string().optional().catch(undefined),
+  /** Optional login user name. When set, the login form also asks for it (shared login, owner decision 2026-12-21). */
+  ABAP_ACCESS_USER: z.string().trim().min(1).max(128).optional().catch(undefined),
+  /**
+   * TEMPORARY owner decision (2026-12-21): "true" accepts a password shorter than 24 characters.
+   * Weakens security on a public URL. Remove it before real client data enters the system.
+   */
+  ALLOW_WEAK_PASSWORD: z.enum(["true", "false"]).optional().catch(undefined),
   GOOGLE_CLIENT_ID: z.string().trim().min(1).optional().catch(undefined),
   GOOGLE_CLIENT_SECRET: z.string().trim().min(1).optional().catch(undefined),
   SESSION_SECRET: z.string().min(32).optional().catch(undefined),
@@ -30,6 +37,10 @@ export interface AppConfig {
   /** Why auth is misconfigured (names of missing settings only, never values). */
   missing: string[];
   google?: { clientId: string; clientSecret: string };
+  /** Login user name required with the password, when configured. Never exposed to the browser. */
+  accessUser?: string;
+  /** True when ALLOW_WEAK_PASSWORD relaxed the minimum length (shown as a warning, never the value). */
+  weakPassword: boolean;
   /** Password is only supplied through a Worker secret; never exposed to loaders or the browser. */
   accessPassword?: string;
   sessionSecret?: string;
@@ -47,8 +58,10 @@ export function parseConfig(env: unknown): AppConfig {
   const allowedEmails: string[] = [];
   const keyOk = !!e.TOKEN_ENCRYPTION_KEY && /^[A-Za-z0-9+/]{43}=$/.test(e.TOKEN_ENCRYPTION_KEY); // 32 bytes, base64
   const passwordSelected = !!e.ABAP_ACCESS_PASSWORD;
+  const weakOk = e.ALLOW_WEAK_PASSWORD === "true";
+  const minLength = weakOk ? 1 : 24;
   const passwordMissing = [
-    ...((e.ABAP_ACCESS_PASSWORD?.length ?? 0) < 24 ? ["ABAP_ACCESS_PASSWORD (mínimo 24 caracteres)"] : []),
+    ...((e.ABAP_ACCESS_PASSWORD?.length ?? 0) < minLength ? ["ABAP_ACCESS_PASSWORD (mínimo 24 caracteres)"] : []),
     ...(!e.SESSION_SECRET ? ["SESSION_SECRET"] : []),
   ];
   // Password login takes precedence when configured. Production never falls back to the dev bypass.
@@ -62,6 +75,8 @@ export function parseConfig(env: unknown): AppConfig {
     missing: auth === "misconfigured" ? missing : [],
     google: e.GOOGLE_CLIENT_ID && e.GOOGLE_CLIENT_SECRET ? { clientId: e.GOOGLE_CLIENT_ID, clientSecret: e.GOOGLE_CLIENT_SECRET } : undefined,
     accessPassword: auth === "password" ? e.ABAP_ACCESS_PASSWORD : undefined,
+    accessUser: auth === "password" ? e.ABAP_ACCESS_USER : undefined,
+    weakPassword: auth === "password" && weakOk && (e.ABAP_ACCESS_PASSWORD?.length ?? 0) < 24,
     sessionSecret: e.SESSION_SECRET,
     tokenKey: keyOk ? e.TOKEN_ENCRYPTION_KEY : undefined,
     allowedEmails,
