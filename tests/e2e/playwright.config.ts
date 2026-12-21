@@ -2,7 +2,9 @@
 // Rodar (da raiz): pnpm exec playwright test -c tests/e2e/playwright.config.ts --trace off
 //
 // Servidor:
-//   - padrão: `pnpm --filter web preview` (o script do app já faz `react-router build && vite preview`).
+//   - padrão: cria apps/web/.dev.vars FICTÍCIO se faltar (tests/e2e/local-env.ts), migra e semeia o
+//     D1 local (db:seed + db:seed:e2e; E2E_DB_RESET=1 recria do zero) e roda
+//     `pnpm --filter web preview` (o script já faz `react-router build && vite preview`).
 //     Com React Router 7 + @cloudflare/vite-plugin, `vite preview` roda o Worker no workerd
 //     (equivalente ao `wrangler dev` do build). Porta: E2E_PORT (4173).
 //   - E2E_WEB_CMD sobrescreve o comando (ex.: "pnpm --filter web exec wrangler dev --port 4173").
@@ -17,13 +19,27 @@ import { existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { VIEWPORTS } from './routes';
+import { ensureDevVars, DB_CMD, SEED } from './local-env';
 
 // Caminhos relativos são resolvidos a partir deste arquivo pelo Playwright (funciona em CJS e ESM).
 const port = Number(process.env.E2E_PORT ?? 4173);
 const baseURL = process.env.E2E_BASE_URL ?? `http://127.0.0.1:${port}`;
+const ownsServer = !process.env.E2E_BASE_URL;
+// Servidor próprio: .dev.vars fictício (criado se faltar) + seed antes do preview.
+if (ownsServer) {
+  const vars = ensureDevVars();
+  if (vars.ABAP_ACCESS_PASSWORD) {
+    process.env.E2E_AUTH ??= 'required';
+    process.env.E2E_ADMIN_PASSWORD ??= vars.ABAP_ACCESS_PASSWORD;
+  }
+  if (vars.E2E_GUEST_PASSWORD) process.env.E2E_USER_PASSWORD ??= vars.E2E_GUEST_PASSWORD;
+}
+process.env.E2E_USER_EMAIL ??= SEED.guestEmail;
+process.env.E2E_OWN_PROJECT ??= SEED.ownProject;
+process.env.E2E_OTHER_PROJECT ??= SEED.otherProject;
 const webCmd =
   process.env.E2E_WEB_CMD ??
-  `pnpm --filter web preview --port ${port} --strictPort --host 127.0.0.1`;
+  `${DB_CMD} && pnpm --filter web preview --port ${port} --strictPort --host 127.0.0.1`;
 
 const localChromium = '/opt/pw-browsers/chromium';
 const executablePath =
@@ -54,7 +70,7 @@ export default defineConfig({
       deviceScaleFactor: v.mobile ? 3 : 1,
     },
   })),
-  webServer: process.env.E2E_BASE_URL
+  webServer: !ownsServer
     ? undefined
     : {
         command: webCmd,

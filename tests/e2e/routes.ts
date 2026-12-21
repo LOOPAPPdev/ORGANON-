@@ -1,4 +1,4 @@
-// Rotas e viewports cobertos pelo harness. Fonte: docs/contracts/routes.md.
+// Rotas e viewports cobertos pelo harness. Fonte: docs/contracts/routes.md + apps/web/app/routes/*.
 // E2E_ROUTES="/a,/b" sobrescreve a lista (útil para checar o harness ou uma área isolada).
 
 export type Viewport = { name: string; width: number; height: number; mobile: boolean };
@@ -10,24 +10,35 @@ export const VIEWPORTS: Viewport[] = [
 
 export type RouteCase = {
   path: string;
-  /** público = abre sem sessão; protegido = sem sessão deve redirecionar para /login (nunca 5xx). */
+  /**
+   * public    = abre sem sessão (lista PUBLIC do authGate: /login, /health).
+   * protected = com login configurado, sem sessão redireciona para /login; o harness visita
+   *             logado como admin (E2E_ADMIN_PASSWORD) para testar a tela real.
+   */
   access: 'public' | 'protected';
   area: string;
 };
 
 const DEFAULT_ROUTES: RouteCase[] = [
-  { path: '/', access: 'public', area: 'raiz' },
   { path: '/health', access: 'public', area: 'raiz' },
   { path: '/login', access: 'public', area: '_auth' },
-  { path: '/polis', access: 'public', area: 'polis' },
-  { path: '/polis/dashboard', access: 'public', area: 'polis' },
-  { path: '/polis/app', access: 'public', area: 'polis' },
-  { path: '/polis/design-system', access: 'public', area: 'polis' },
-  { path: '/apresentacao', access: 'public', area: 'apresentacao' },
-  { path: '/apresentacao/roteiro', access: 'public', area: 'apresentacao' },
-  { path: '/apresentacao/app', access: 'public', area: 'apresentacao' },
+  { path: '/', access: 'protected', area: 'raiz' },
+  { path: '/polis', access: 'protected', area: 'polis' },
+  { path: '/polis/dashboard', access: 'protected', area: 'polis' },
+  { path: '/polis/app', access: 'protected', area: 'polis' },
+  { path: '/polis/design-system', access: 'protected', area: 'polis' },
+  { path: '/apresentacao', access: 'protected', area: 'apresentacao' },
+  { path: '/apresentacao/roteiro', access: 'protected', area: 'apresentacao' },
+  { path: '/apresentacao/app', access: 'protected', area: 'apresentacao' },
   { path: '/projects', access: 'protected', area: 'projects' },
+  { path: '/projects/default', access: 'protected', area: 'projects' },
+  { path: '/projects/default/activities', access: 'protected', area: 'projects' },
   { path: '/abap', access: 'protected', area: 'abap' },
+  { path: '/abap/dashboard', access: 'protected', area: 'abap' },
+  { path: '/abap/agent', access: 'protected', area: 'abap' },
+  { path: '/abap/studio', access: 'protected', area: 'abap' },
+  { path: '/abap/canvas', access: 'protected', area: 'abap' },
+  { path: '/abap/showcase', access: 'protected', area: 'abap' },
   { path: '/admin/settings', access: 'protected', area: 'admin' },
 ];
 

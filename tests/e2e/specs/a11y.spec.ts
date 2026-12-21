@@ -2,11 +2,13 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { PAGE_ROUTES } from '../routes';
+import { creds, login } from '../auth';
 
 const BLOCKING = new Set(['serious', 'critical']);
 
 for (const r of PAGE_ROUTES) {
-  test(`axe sem sérias/críticas: ${r.path}`, async ({ page }) => {
+  test(`axe sem sérias/críticas: ${r.path}`, async ({ page, baseURL }) => {
+    if (r.access === 'protected' && creds.adminPassword) await login(page.request, baseURL!, { password: creds.adminPassword });
     await page.goto(r.path, { waitUntil: 'load' });
     const result = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
