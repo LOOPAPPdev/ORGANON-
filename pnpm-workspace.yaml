@@ -1,8 +1,8 @@
 packages:
   - "apps/*"
   - "packages/*"
-  # POLIS é um submódulo Git independente; só seus pacotes compartilhados entram no monorepo.
-  - "POLIS/packages/*"
+# legacy/ guarda os repositórios importados (ABAP, ADMIN_POLIS) com histórico.
+# Ficam fora do workspace: são referência de migração, não dependência.
 allowBuilds:
   '@bundled-es-modules/glob': true
   esbuild: true

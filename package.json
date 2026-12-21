@@ -8,7 +8,9 @@
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "check-types": "turbo run check-types",
     "typecheck": "turbo run typecheck",
-    "test": "turbo run test --filter=@polis/* --filter=@organon/*"
+    "test": "turbo run test",
+    "guard": "node scripts/legacy-guard.mjs",
+    "ds:audit": "node scripts/ds-audit.mjs --json docs/design-system/audit.json"
   },
   "devDependencies": {
     "prettier": "3.9.6",

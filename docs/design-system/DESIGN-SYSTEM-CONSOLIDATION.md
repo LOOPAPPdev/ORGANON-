@@ -7,6 +7,8 @@
 | Evidência bruta | [`audit.json`](./audit.json), gerado por `node scripts/ds-audit.mjs --json docs/design-system/audit.json` |
 | Data | 2026-12-21 · revisão 2 (SOT principal = ADMIN_POLIS / Muse, confirmado pelo dono) |
 
+> **Revisão 3 (2026-12-21, prevalece sobre o resto deste documento):** o POLIS site (Starlink) está fora do ORGANON. O ui, o design system e os componentes do ABAP estão fora. O SOT único é o ADMIN_POLIS (Landing + Dashboard), agora em `legacy/admin-polis`. O CLEMA é complementar só para as telas de apresentação mobile. Os caminhos `/home/user/ADMIN_POLIS` e `ABAP-MANEGEMENT/` citados abaixo passaram a ser `legacy/admin-polis/` e `legacy/abap/`. Rode `pnpm ds:audit` para os números atuais.
+
 Legenda: **Fato** = medido pelo script ou lido no arquivo citado. **Premissa** = assumida, a confirmar. **Recomendação** = proposta.
 
 ## 0. Fontes auditadas

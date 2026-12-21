@@ -1,19 +1,11 @@
 {
   "generatedFrom": "scripts/ds-audit.mjs",
-  "sot": {
-    "principal": "ADMIN_POLIS (Muse): POLIS Landing + POLIS Dashboard",
-    "mobile": "CLEMA /app",
-    "complementares": [
-      "POLIS site (Astro, Starlink)",
-      "ABAP (admin)"
-    ]
-  },
   "adminPolisFound": true,
   "tokens": [
     {
       "label": "SOT POLIS Landing + Dashboard (ADMIN_POLIS tokens.css, Muse)",
       "files": [
-        "../ADMIN_POLIS/src/styles/tokens.css"
+        "legacy/admin-polis/src/styles/tokens.css"
       ],
       "tokens": 94,
       "fonts": [
@@ -50,7 +42,7 @@
     {
       "label": "SOT CLEMA /app (_ds_bundle.css)",
       "files": [
-        "ABAP-MANEGEMENT/clients/prj-01-cleansea/reference/design-handoff-cleansea-app/_ds/design-system-1a9a97b3-bb61-48b5-a87b-a875df63c762/_ds_bundle.css"
+        "legacy/abap/clients/prj-01-cleansea/reference/design-handoff-cleansea-app/_ds/design-system-1a9a97b3-bb61-48b5-a87b-a875df63c762/_ds_bundle.css"
       ],
       "tokens": 348,
       "fonts": [
@@ -85,47 +77,9 @@
       ]
     },
     {
-      "label": "compl. POLIS site (@polis/tokens, DTCG)",
+      "label": "FORA (não usar) ABAP (app.css, shadcn)",
       "files": [
-        "POLIS/packages/tokens/dist/tokens.css",
-        "POLIS/packages/tokens/dist/theme.css"
-      ],
-      "tokens": 241,
-      "fonts": [
-        "NeoDIN",
-        "Roboto Mono"
-      ],
-      "topPrefixes": [
-        [
-          "--polis-color",
-          53
-        ],
-        [
-          "--polis-text",
-          35
-        ],
-        [
-          "--polis-font",
-          20
-        ],
-        [
-          "--polis-space",
-          12
-        ],
-        [
-          "--polis-button",
-          8
-        ],
-        [
-          "--polis-layout",
-          6
-        ]
-      ]
-    },
-    {
-      "label": "compl. ABAP (app.css, shadcn)",
-      "files": [
-        "ABAP-MANEGEMENT/apps/abap/app/app.css"
+        "legacy/abap/apps/abap/app/app.css"
       ],
       "tokens": 58,
       "fonts": [
@@ -235,16 +189,7 @@
       "distinctTokenRefs": 20
     },
     {
-      "label": "compl. POLIS site (packages/ui + apps/web)",
-      "files": 126,
-      "hexLiterals": 0,
-      "pxLiterals": 2,
-      "inlineStyleAttrs": 12,
-      "tokenRefs": 92,
-      "distinctTokenRefs": 49
-    },
-    {
-      "label": "compl. ABAP (app + src)",
+      "label": "FORA (não usar) ABAP (app + src)",
       "files": 39,
       "hexLiterals": 0,
       "pxLiterals": 10,
@@ -334,60 +279,7 @@
       ]
     },
     {
-      "label": "compl. POLIS site @polis/ui",
-      "count": 47,
-      "names": [
-        "AnnouncementBar",
-        "BlockGrid",
-        "Button",
-        "CTASection",
-        "Card",
-        "Carousel",
-        "CausalMap",
-        "ChartPreview",
-        "Chip",
-        "ContentGallery",
-        "CookieConsent",
-        "CycleDiagram",
-        "EditorialBlock",
-        "FeatureBlock",
-        "FeatureSplit",
-        "Field",
-        "FilterChips",
-        "FullWidthHero",
-        "Grids",
-        "Hero",
-        "HorizontalCarousel",
-        "IconButton",
-        "ImageFeatureCard",
-        "LessonList",
-        "Link",
-        "Logo",
-        "LogoWall",
-        "OrbitHero",
-        "PromotionalCard",
-        "PromptBox",
-        "QuoteBlock",
-        "Section",
-        "SignupForm",
-        "SiteFooter",
-        "SiteHeader",
-        "Spinner",
-        "SplitFeatureBlock",
-        "StatsBand",
-        "SystemArt",
-        "Tabs",
-        "TextBlock",
-        "ThemeToggle",
-        "TopicRow",
-        "Typography",
-        "VideoEmbed",
-        "fixtures",
-        "shared"
-      ]
-    },
-    {
-      "label": "compl. ABAP ui + patterns + canvas",
+      "label": "FORA (não usar) ABAP ui + patterns + canvas",
       "count": 20,
       "names": [
         "badge",
@@ -451,17 +343,14 @@
       "app": "web",
       "declares": [
         "@repo/ui",
-        "@polis/tokens",
-        "@polis/ui",
         "@repo/eslint-config",
         "@repo/typescript-config"
       ],
       "imports": [
-        "@polis/ui",
-        "@polis/ui/base.css",
+        "@repo/ui/button",
         "@repo/eslint-config/next-js"
       ],
-      "hexLiterals": 0
+      "hexLiterals": 8
     }
   ]
 }

@@ -5,12 +5,12 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const dsRoot = resolve(here, '../../ABAP-MANEGEMENT/clients/prj-01-cleansea/reference/design-handoff-cleansea-app/_ds');
+const dsRoot = resolve(here, '../../legacy/abap/clients/prj-01-cleansea/reference/design-handoff-cleansea-app/_ds');
 const KEEP = /^--(color|tag|surface|action|focus|font|text|leading|tracking|space|radius|duration|ease|shadow)-/;
 const SKIP = /^--(text-(display|hero|title|subtitle|card|eyebrow|lead|stat|highlight)|leading-(display|hero|title|subtitle|card|eyebrow|lead|stat)|tracking-)/;
 
 export function findBundle(root = dsRoot) {
-  if (!existsSync(root)) throw new Error(`Submódulo ausente: rode "git submodule update --init" (${root})`);
+  if (!existsSync(root)) throw new Error(`Fonte ausente (${root})`);
   const dir = readdirSync(root).find((d) => d.startsWith('design-system-'));
   if (!dir) throw new Error('Pasta design-system-* não encontrada');
   return join(root, dir, '_ds_bundle.css');

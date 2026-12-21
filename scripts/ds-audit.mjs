@@ -3,14 +3,14 @@
 // Mede, por fonte, de onde vêm tokens, estilos e componentes, e se os apps do ORGANON
 // consomem os pacotes oficiais. Só lê arquivos; não altera nada.
 // Uso: node scripts/ds-audit.mjs [--json docs/design-system/audit.json]
-//      ADMIN_POLIS_DIR=/caminho/ADMIN_POLIS (padrão: ../ADMIN_POLIS, até a importação)
+//      SOT: legacy/admin-polis (ADMIN_POLIS importado via git subtree)
 import { readFileSync, readdirSync, statSync, existsSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, relative, resolve, dirname, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const adminPolis = resolve(process.env.ADMIN_POLIS_DIR ?? join(root, '..', 'ADMIN_POLIS'));
-const clemaDir = join(root, 'ABAP-MANEGEMENT/clients/prj-01-cleansea/reference/design-handoff-cleansea-app');
+const adminPolis = resolve(process.env.ADMIN_POLIS_DIR ?? join(root, 'legacy/admin-polis'));
+const clemaDir = join(root, 'legacy/abap/clients/prj-01-cleansea/reference/design-handoff-cleansea-app');
 
 const SKIP = new Set(['node_modules', 'dist', '.git', '.turbo', '.next', 'reference', 'storybook-static', 'test-results']);
 function walk(dir, exts, out = []) {
@@ -95,10 +95,9 @@ function consumers() {
 }
 
 // --- Fontes ---------------------------------------------------------------
-const polisTokens = [join(root, 'POLIS/packages/tokens/dist/tokens.css'), join(root, 'POLIS/packages/tokens/dist/theme.css')];
 const musetokens = [join(adminPolis, 'src/styles/tokens.css')];
 const clemaBundle = readdirSync(join(clemaDir, '_ds')).map((d) => join(clemaDir, '_ds', d, '_ds_bundle.css'));
-const abapTokens = [join(root, 'ABAP-MANEGEMENT/apps/abap/app/app.css')];
+const abapTokens = [join(root, 'legacy/abap/apps/abap/app/app.css')];
 
 const ap = (d) => join(adminPolis, 'src', d);
 const LANDING = ['landing', 'pages'].map(ap);
@@ -127,13 +126,11 @@ function sharedSource() {
 
 const report = {
   generatedFrom: 'scripts/ds-audit.mjs',
-  sot: { principal: 'ADMIN_POLIS (Muse): POLIS Landing + POLIS Dashboard', mobile: 'CLEMA /app', complementares: ['POLIS site (Astro, Starlink)', 'ABAP (admin)'] },
   adminPolisFound: existsSync(adminPolis),
   tokens: [
     tokenSource('SOT POLIS Landing + Dashboard (ADMIN_POLIS tokens.css, Muse)', musetokens),
     tokenSource('SOT CLEMA /app (_ds_bundle.css)', clemaBundle),
-    tokenSource('compl. POLIS site (@polis/tokens, DTCG)', polisTokens),
-    tokenSource('compl. ABAP (app.css, shadcn)', abapTokens),
+    tokenSource('FORA (não usar) ABAP (app.css, shadcn)', abapTokens),
     tokenSource('ORGANON @organon/cleansea-tokens', [join(root, 'packages/cleansea-tokens/dist/tokens.css')]),
   ],
   adminPolisSharedSource: sharedSource(),
@@ -141,15 +138,13 @@ const report = {
     styleUsage('SOT POLIS Landing (ADMIN_POLIS src/landing + pages)', files(LANDING)),
     styleUsage('SOT POLIS Dashboard (ADMIN_POLIS workspace/viz/document/deliverables/presenter)', files(DASHBOARD)),
     styleUsage('SOT CLEMA /app (Cleansea App.dc.html)', [join(clemaDir, 'Cleansea App.dc.html')]),
-    styleUsage('compl. POLIS site (packages/ui + apps/web)', walk(join(root, 'POLIS/packages/ui/src'), ['.tsx', '.css']).concat(walk(join(root, 'POLIS/apps/web/src'), ['.astro', '.tsx', '.css']))),
-    styleUsage('compl. ABAP (app + src)', walk(join(root, 'ABAP-MANEGEMENT/apps/abap/app'), ['.tsx', '.css']).concat(walk(join(root, 'ABAP-MANEGEMENT/apps/abap/src/components'), ['.tsx'])), abapTokens),
+    styleUsage('FORA (não usar) ABAP (app + src)', walk(join(root, 'legacy/abap/apps/abap/app'), ['.tsx', '.css']).concat(walk(join(root, 'legacy/abap/apps/abap/src/components'), ['.tsx'])), abapTokens),
   ],
   components: [
     components('SOT ADMIN_POLIS primitives (compartilhados Landing+Dashboard)', [ap('design-system/primitives')]),
     components('SOT POLIS Landing (sections/layout/mockups)', [ap('landing')]),
     components('SOT POLIS Dashboard (workspace + viz + document + deliverables + presenter)', DASHBOARD),
-    components('compl. POLIS site @polis/ui', [join(root, 'POLIS/packages/ui/src/components'), join(root, 'POLIS/packages/ui/src/patterns'), join(root, 'POLIS/packages/ui/src/blocks')]),
-    components('compl. ABAP ui + patterns + canvas', [join(root, 'ABAP-MANEGEMENT/apps/abap/src/components'), join(root, 'ABAP-MANEGEMENT/apps/abap/app/components')]),
+    components('FORA (não usar) ABAP ui + patterns + canvas', [join(root, 'legacy/abap/apps/abap/src/components'), join(root, 'legacy/abap/apps/abap/app/components')]),
   ],
   organonPackages: ['design-system', 'ui'].map((p) => ({ pkg: `packages/${p}`, name: JSON.parse(read(join(root, 'packages', p, 'package.json')) || '{}').name ?? null })),
   consumers: consumers(),

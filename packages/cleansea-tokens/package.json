@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Tokens do app móvel CleanSea, extraídos do handoff no submódulo ABAP-MANEGEMENT.",
+  "description": "TRANSITÓRIO (ADR-0001): tokens do handoff CLEMA. Será substituído por @organon/design-system.",
   "scripts": {
     "build": "node build.mjs",
     "check": "node build.mjs --check",
