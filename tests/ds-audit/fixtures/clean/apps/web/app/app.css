@@ -1,0 +1,5 @@
+@import 'tailwindcss';
+@import '@organon/design-system/tokens.css';
+@import '@organon/design-system/theme.css';
+/* comentário com #ffffff e --x: 1 não conta */
+.card { padding: var(--space-4); color: var(--color-text); }
