@@ -1,0 +1,44 @@
+/* Base global do SOT (ADMIN_POLIS src/styles/globals.css, após @theme). Fonte manual: o build anexa este arquivo a theme.css. */
+/* Base em @layer base: utilitárias Tailwind (truncate, inline-block…) vencem. */
+@layer base {
+/* ---------- Regras globais de overflow (Guidelines §4.1) ---------- */
+html, body { overflow-x: clip; }
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+img, svg, video { max-width: 100%; display: block; }
+h1, h2, h3, h4 { text-wrap: balance; overflow-wrap: break-word; hyphens: manual; font-weight: var(--weight-title); }
+p { text-wrap: pretty; overflow-wrap: break-word; }
+
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + var(--space-4)); }
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--font-body);
+  line-height: var(--lh-body);
+  font-weight: var(--weight-body);
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+.mockup-root { overflow: hidden; contain: layout paint; isolation: isolate; }
+.mask-fade-bottom { mask-image: var(--mask-fade-bottom); -webkit-mask-image: var(--mask-fade-bottom); }
+.mask-fade-top { mask-image: var(--mask-fade-top); -webkit-mask-image: var(--mask-fade-top); }
+.mask-fade-x { mask-image: var(--mask-fade-x); -webkit-mask-image: var(--mask-fade-x); }
+.mask-radial { mask-image: var(--mask-radial); -webkit-mask-image: var(--mask-radial); }
+.bg-gradient-panel { background: var(--gradient-panel); }
+.bg-gradient-showcase { background: var(--gradient-showcase); }
+.bg-gradient-poster { background: var(--gradient-poster); }
+.hatch-dots { background-image: radial-gradient(var(--viz-3) 1px, transparent 1.2px); background-size: 6px 6px; }
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes float-y { 0%, 100% { transform: translateY(-6px); } 50% { transform: translateY(6px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes typing { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+@keyframes shimmer { from { background-position: -200% 0; } to { background-position: 200% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

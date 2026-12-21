@@ -1,0 +1,57 @@
+{
+  "$description": "Breakpoints (Tailwind @theme). Não viram CSS var: só utilitárias e media queries.",
+  "breakpoint": {
+    "sm": {
+      "$type": "dimension",
+      "$value": "40rem",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ADMIN_POLIS src/styles/globals.css @theme",
+          "tw": [
+            "--breakpoint-sm"
+          ]
+        }
+      }
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "48rem",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ADMIN_POLIS src/styles/globals.css @theme",
+          "tw": [
+            "--breakpoint-md"
+          ]
+        }
+      }
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "64rem",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ADMIN_POLIS src/styles/globals.css @theme",
+          "tw": [
+            "--breakpoint-lg"
+          ]
+        }
+      }
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": "80rem",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ADMIN_POLIS src/styles/globals.css @theme",
+          "tw": [
+            "--breakpoint-xl"
+          ]
+        }
+      }
+    }
+  }
+}

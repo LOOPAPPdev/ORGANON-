@@ -1,0 +1,40 @@
+{
+  "name": "@organon/abap-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Dom\u00ednio e servi\u00e7os do ABAP no ORGANON: governan\u00e7a, modelos, diagramas, agentes, projetos, studio, Drive, Sheets, API REST /api/v1 e MCP.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./server": "./src/server/index.ts",
+    "./governance": "./src/domain/governance/index.ts",
+    "./models": "./src/domain/models/index.ts",
+    "./diagram": "./src/domain/diagram/index.ts",
+    "./agents": "./src/domain/agents/index.ts",
+    "./projects": "./src/domain/projects/index.ts",
+    "./studio": "./src/domain/studio/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "check-types": "tsc --noEmit",
+    "seed-sql": "tsx scripts/seed-sql.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@organon/auth": "workspace:*",
+    "@organon/database": "workspace:*",
+    "@organon/permissions": "workspace:*",
+    "@organon/types": "workspace:*",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^4.13.27",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@types/node": "^22.20.5",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
+    "wrangler": "~4.176.0"
+  }
+}

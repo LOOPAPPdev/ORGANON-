@@ -31,5 +31,29 @@ Rotas de projeto usam o parâmetro `:projectId` (não cookie). Loaders chamam `p
 ## Estilo
 `app/app.css`: `@import 'tailwindcss'; @import '@organon/design-system/tokens.css'; @import '@organon/design-system/theme.css'; @source '../../../packages/ui/src';`
 
-## Versões
-React 19.3 · TypeScript e Vite: as do SOT (TS 6, Vite 8) se o React Router 7 e o plugin Cloudflare suportarem; senão as do ABAP (TS 5.9, Vite 7). O shell registra a escolha aqui.
+## Versões (escolhidas pelo shell em 2026-12-21)
+| Pacote | Versão | Motivo |
+|---|---|---|
+| React / React DOM | ^19.3.1 | contrato |
+| React Router + `@react-router/dev` | ^7.18.8 | último 7.x; peer aceita Vite 8 e TS 6 |
+| TypeScript | ^6.0.3 | **SOT** (RR 7.18.8 aceita `^5.1 \|\| ^6`; TS 7 não) |
+| Vite | ~8.4.4 | **SOT** (8.4.5 está dentro do `minimumReleaseAge` do pnpm) |
+| `@cloudflare/vite-plugin` | ~1.72.3 | a 2.x deixou de ler `wrangler.jsonc` (exige `cloudflare.config.ts`); fica na 1.x, linha do ABAP |
+| Wrangler | ~4.176.0 | peer do plugin (`^4.175`) |
+| Hono | ^4.13.27 | linha 4.x do ABAP (5.x é major nova; o services-engineer decide se migra) |
+| Tailwind / `@tailwindcss/vite` | ^4.3.5 | SOT |
+| Vitest | ^5.1.2 | igual a `@organon/ui` |
+
+## Worker provisório
+`apps/web/workers/app.ts` hoje é o mínimo do shell (Hono: `GET /health` → `{"ok":true}`, `404 /api/*`, React Router com `user: null`).
+O services-engineer **substitui** o arquivo pela ordem do contrato de serviços e **mantém `GET /health`**. A declaração de `AppLoadContext` passa a usar `AppUser`/`AppConfig` de `@organon/auth`; o shell só lê `context.user` como verdadeiro/falso (redirect de `/`).
+
+## Layout global
+- `app/layouts/app-layout.tsx` envolve todas as áreas (`layout()` no `routes.ts` raiz). Header com marca, navegação por área (`NavLink` → `aria-current="page"`), "Entrar" e link "Pular para o conteúdo" (`#conteudo`, o `<main>`).
+- Itens da navegação em `app/layouts/nav.ts` (`NAV`). Filtro por papel: T3.6.
+- Uma rota pede tela cheia, sem o header, com `export const handle = { chrome: 'none' } satisfies ShellHandle` (`import type { ShellHandle } from '../../layouts/nav'`; não há alias `~`).
+- Renderizado com `AppShell` de `@organon/ui` (`header` = marca + Entrar, `nav` = áreas, `navLabel="Principal"`, `mainId="conteudo"`). Com `chrome: 'none'` o `AppShell` recebe só o conteúdo (mantém skip link e `<main id="conteudo">`).
+- `ToastProvider` montado em `root.tsx`: `useToast()` funciona em qualquer rota.
+
+## Comandos (`pnpm --filter web …`)
+`dev` (react-router dev + workerd) · `build` · `preview` · `check-types` (wrangler types + typegen + `tsc -b`) · `test` (vitest: mapa de rotas + layout)

@@ -1,0 +1,258 @@
+{
+  "$description": "Tipografia Muse. Optimistic é proprietária: system-ui até haver licença (DS-3). Títulos 500, corpo 400.",
+  "font": {
+    "family": {
+      "sans": {
+        "$type": "fontFamily",
+        "$value": [
+          "Optimistic",
+          "optimisticAI",
+          "system-ui",
+          "-apple-system",
+          "Segoe UI",
+          "Roboto",
+          "sans-serif"
+        ],
+        "$description": "Optimistic sem licença: renderiza system-ui",
+        "$extensions": {
+          "organon": {
+            "level": "aprovado",
+            "source": "ADMIN_POLIS src/styles/tokens.css",
+            "css": "--font-sans",
+            "tw": [
+              "--font-sans"
+            ],
+            "decision": "DS-3"
+          }
+        }
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": [
+          "ui-monospace",
+          "SF Mono",
+          "Menlo",
+          "Consolas",
+          "monospace"
+        ],
+        "$description": "Só endereços/hashes em mockups",
+        "$extensions": {
+          "organon": {
+            "level": "proposto",
+            "source": "ADMIN_POLIS src/styles/tokens.css",
+            "css": "--font-mono",
+            "tw": [
+              "--font-mono"
+            ]
+          }
+        }
+      }
+    },
+    "size": {
+      "display": {
+        "$type": "dimension",
+        "$value": "clamp(2.5rem, 1.6rem + 3vw, 3.9028rem)",
+        "$description": "62.445px computado, fluido",
+        "$extensions": {
+          "organon": {
+            "level": "observado",
+            "source": "ADMIN_POLIS src/styles/tokens.css",
+            "css": "--font-display",
+            "tw": [
+              "--text-display"
+            ]
+          }
+        }
+      },
+      "h3": {
+        "$type": "dimension",
+        "$value": "clamp(2rem, 1.7rem + 1vw, 2.5rem)",
+        "$description": "40px",
+        "$extensions": {
+          "organon": {
+            "level": "observado",
+            "source": "ADMIN_POLIS src/styles/tokens.css",
+            "css": "--font-h3",
+            "tw": [
+              "--text-h3"
+            ]
+          }
+        }
+      },
+      "titleMd": {
+        "$type": "dimension",
+        "$value": "1.25rem",
+        "$description": "20/28",
+        "$extensions": {
+          "organon": {
+            "level": "proposto",
+            "source": "ADMIN_POLIS src/styles/tokens.css",
+            "css": "--font-title-md",
+            "tw": [
+              "--text-title"
+            ]
+          }
+        }
+      },
+      "bodyLg": {
+        "$type": "dimension",
+        "$value": "1.125rem",
+        "$description": "18",
+        "$extensions": {
+          "organon": {
+            "level": "proposto",
+            "source": "ADMIN_POLIS src/styles/tokens.css",
+            "css": "--font-body-lg",
+            "tw": [
+              "--text-body-lg"
+            ]
+          }
+        }
+      },
+      "body": {
+        "$type": "dimension",
+        "$value": "1rem",
+        "$description": "16",
+        "$extensions": {
+          "organon": {
+            "level": "observado",
+            "source": "ADMIN_POLIS src/styles/tokens.css",
+            "css": "--font-body",
+            "tw": [
+              "--text-body"
+            ]
+          }
+        }
+      },
+      "cta": {
+        "$type": "dimension",
+        "$value": "0.875rem",
+        "$description": "14 / 500",
+        "$extensions": {
+          "organon": {
+            "level": "observado",
+            "source": "ADMIN_POLIS src/styles/tokens.css",
+            "css": "--font-cta",
+            "tw": [
+              "--text-cta"
+            ]
+          }
+        }
+      },
+      "label": {
+        "$type": "dimension",
+        "$value": "0.75rem",
+        "$description": "12/16",
+        "$extensions": {
+          "organon": {
+            "level": "proposto",
+            "source": "ADMIN_POLIS src/styles/tokens.css",
+            "css": "--font-label",
+            "tw": [
+              "--text-label"
+            ]
+          }
+        }
+      }
+    },
+    "lineHeight": {
+      "display": {
+        "$type": "number",
+        "$value": 1.08,
+        "$extensions": {
+          "organon": {
+            "level": "proposto",
+            "source": "ADMIN_POLIS src/styles/tokens.css",
+            "css": "--lh-display",
+            "tw": [
+              "--text-display--line-height"
+            ]
+          }
+        }
+      },
+      "h3": {
+        "$type": "number",
+        "$value": 1.15,
+        "$extensions": {
+          "organon": {
+            "level": "proposto",
+            "source": "ADMIN_POLIS src/styles/tokens.css",
+            "css": "--lh-h3",
+            "tw": [
+              "--text-h3--line-height"
+            ]
+          }
+        }
+      },
+      "titleMd": {
+        "$type": "number",
+        "$value": 1.4,
+        "$extensions": {
+          "organon": {
+            "level": "proposto",
+            "source": "ADMIN_POLIS src/styles/tokens.css",
+            "css": "--lh-title-md",
+            "tw": [
+              "--text-title--line-height"
+            ]
+          }
+        }
+      },
+      "body": {
+        "$type": "number",
+        "$value": 1.55,
+        "$extensions": {
+          "organon": {
+            "level": "proposto",
+            "source": "ADMIN_POLIS src/styles/tokens.css",
+            "css": "--lh-body",
+            "tw": [
+              "--text-body-lg--line-height",
+              "--text-body--line-height"
+            ]
+          }
+        }
+      },
+      "label": {
+        "$type": "number",
+        "$value": 1.33,
+        "$extensions": {
+          "organon": {
+            "level": "proposto",
+            "source": "ADMIN_POLIS src/styles/tokens.css",
+            "css": "--lh-label",
+            "tw": [
+              "--text-cta--line-height",
+              "--text-label--line-height"
+            ]
+          }
+        }
+      }
+    },
+    "weight": {
+      "title": {
+        "$type": "fontWeight",
+        "$value": 500,
+        "$description": "Nunca bold",
+        "$extensions": {
+          "organon": {
+            "level": "observado",
+            "source": "ADMIN_POLIS src/styles/tokens.css",
+            "css": "--weight-title"
+          }
+        }
+      },
+      "body": {
+        "$type": "fontWeight",
+        "$value": 400,
+        "$extensions": {
+          "organon": {
+            "level": "observado",
+            "source": "ADMIN_POLIS src/styles/tokens.css",
+            "css": "--weight-body"
+          }
+        }
+      }
+    }
+  }
+}

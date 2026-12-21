@@ -1,0 +1,89 @@
+{
+  "$description": "Rampa de dataviz observada nos gráficos Muse (aprox.). Azul para magnitude/ordem; tinta e cinza para categorias neutras. Sem novos matizes.",
+  "viz": {
+    "1": {
+      "$type": "color",
+      "$value": "{color.palette.blue}",
+      "$extensions": {
+        "organon": {
+          "level": "observado",
+          "source": "ADMIN_POLIS CLAUDE.md §4.2",
+          "css": "--viz-1",
+          "tw": [
+            "--color-viz-1"
+          ]
+        }
+      }
+    },
+    "2": {
+      "$type": "color",
+      "$value": "#4A8BDB",
+      "$extensions": {
+        "organon": {
+          "level": "observado",
+          "source": "ADMIN_POLIS CLAUDE.md §4.2",
+          "css": "--viz-2",
+          "tw": [
+            "--color-viz-2"
+          ]
+        }
+      }
+    },
+    "3": {
+      "$type": "color",
+      "$value": "#8DB6EC",
+      "$extensions": {
+        "organon": {
+          "level": "observado",
+          "source": "ADMIN_POLIS CLAUDE.md §4.2",
+          "css": "--viz-3",
+          "tw": [
+            "--color-viz-3"
+          ]
+        }
+      }
+    },
+    "4": {
+      "$type": "color",
+      "$value": "#C0D8F4",
+      "$extensions": {
+        "organon": {
+          "level": "observado",
+          "source": "ADMIN_POLIS CLAUDE.md §4.2",
+          "css": "--viz-4",
+          "tw": [
+            "--color-viz-4"
+          ]
+        }
+      }
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "{color.palette.ink}",
+      "$extensions": {
+        "organon": {
+          "level": "observado",
+          "source": "ADMIN_POLIS CLAUDE.md §4.2",
+          "css": "--viz-ink",
+          "tw": [
+            "--color-ink"
+          ]
+        }
+      }
+    },
+    "gray": {
+      "$type": "color",
+      "$value": "#7A7A80",
+      "$extensions": {
+        "organon": {
+          "level": "observado",
+          "source": "ADMIN_POLIS CLAUDE.md §4.2",
+          "css": "--viz-gray",
+          "tw": [
+            "--color-gray"
+          ]
+        }
+      }
+    }
+  }
+}

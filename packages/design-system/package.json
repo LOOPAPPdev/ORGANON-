@@ -1,15 +1,24 @@
 {
   "name": "@organon/design-system",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "Fonte única de tokens, temas e fundamentos do ORGANON (ADR-0001). SOT: ADMIN_POLIS.",
+  "description": "Fonte única de tokens, temas e fundamentos do ORGANON (ADR-0001). SOT: ADMIN_POLIS. Fonte DTCG em tokens/ e themes/; saídas versionadas em src/generated/.",
   "exports": {
-    "./tokens.css": "./src/tokens.css",
-    "./theme.css": "./src/theme.css",
-    "./tokens": "./src/tokens.ts"
+    "./tokens.css": "./src/generated/tokens.css",
+    "./theme.css": "./src/generated/theme.css",
+    "./tokens": "./src/generated/tokens.ts",
+    "./native": {
+      "types": "./src/generated/native.d.ts",
+      "default": "./src/generated/native.js"
+    },
+    "./tokens/*.json": "./tokens/*.json",
+    "./themes/*.json": "./themes/*.json"
   },
+  "files": ["src", "tokens", "themes", "foundations", "EXCEPTIONS.md"],
   "scripts": {
-    "test": "node --test test/*.test.mjs"
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "test": "node scripts/build.mjs --check && node --test test/*.test.mjs"
   }
 }
