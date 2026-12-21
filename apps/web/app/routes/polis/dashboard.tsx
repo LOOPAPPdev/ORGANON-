@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { POLIS_FULLSCREEN } from './_components/shell-handle';
 import { useSearchParams, type MetaFunction } from 'react-router';
 import { createModel } from '@organon/workflows/engine';
 import { bootResult } from '@organon/workflows/load';
@@ -6,6 +7,8 @@ import { WorkspaceProvider } from './_components/dashboard/context';
 import { Workspace } from './_components/dashboard/Workspace';
 import { WorkflowError } from './_components/dashboard/WorkflowError';
 import { parseDemoParams } from './_components/dashboard/demo-params';
+
+export const handle = POLIS_FULLSCREEN;
 
 export const meta: MetaFunction = () => [{ title: 'POLIS · Workspace' }];
 

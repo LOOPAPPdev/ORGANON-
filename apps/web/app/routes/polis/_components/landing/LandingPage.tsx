@@ -1,4 +1,3 @@
-import { nav } from './content/site';
 import { Footer } from './layout/Footer';
 import { Navbar } from './layout/Navbar';
 import { FinalCta, Hero, Learn, Showcase, Splits, Video } from './sections';
@@ -7,18 +6,15 @@ import { FinalCta, Hero, Learn, Showcase, Splits, Video } from './sections';
 export function LandingPage() {
   return (
     <>
-      <a href="#main" className="sr-only z-[var(--z-modal)] rounded-pill bg-action px-4 py-2 text-on-action focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
-        {nav.skip.text}
-      </a>
       <Navbar />
-      <main id="main" tabIndex={-1} className="outline-none">
+      <div id="main">
         <Hero />
         <Showcase />
         <Splits />
         <Video />
         <Learn />
         <FinalCta />
-      </main>
+      </div>
       <Footer />
     </>
   );

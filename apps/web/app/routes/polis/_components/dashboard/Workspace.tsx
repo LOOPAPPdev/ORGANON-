@@ -35,7 +35,7 @@ export function Workspace() {
         <a href="#canvas" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[var(--z-modal)] focus:rounded-pill focus:bg-surface focus:px-4 focus:py-2">Pular para o canvas</a>
         <h1 className="sr-only">{`Workspace ${m.wf.meta.nome} · ${formatPautaId(m.wf.pauta.id)}`}</h1>
         <ConnectedHeader />
-        <main className="grid min-h-0 flex-1 grid-cols-1 xl:grid-cols-[minmax(0,70fr)_minmax(0,30fr)]">
+        <div className="grid min-h-0 flex-1 grid-cols-1 xl:grid-cols-[minmax(0,70fr)_minmax(0,30fr)]">
           <div id="canvas" className="flex min-h-0 flex-col gap-4 px-[var(--gutter)] py-5 xl:px-6">
             <ConnectedTechniqueHeader />
             {mobile && <ConnectedRegionChips />}
@@ -50,7 +50,7 @@ export function Workspace() {
               <OperationLog />
             </div>
           </aside>
-        </main>
+        </div>
         <ConnectedFooter />
         <LiveRegion />
       </div>

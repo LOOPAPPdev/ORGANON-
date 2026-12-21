@@ -3,7 +3,7 @@ import { CircleAlert } from 'lucide-react';
 /** Tela de erro do boot: YAML inválido, com o caminho de cada campo (CLAUDE.md §5). */
 export function WorkflowError({ errors }: { errors: { path: string; message: string }[] }) {
   return (
-    <main className="mx-auto flex min-h-dvh max-w-2xl flex-col justify-center gap-6 p-[var(--gutter)]">
+    <div className="mx-auto flex min-h-dvh max-w-2xl flex-col justify-center gap-6 p-[var(--gutter)]">
       <div className="flex items-center gap-3">
         <span className="flex size-10 items-center justify-center rounded-pill bg-ink text-bg"><CircleAlert aria-hidden className="size-5" /></span>
         <h1 className="text-h3 text-text">Workflow inválido</h1>
@@ -17,6 +17,6 @@ export function WorkflowError({ errors }: { errors: { path: string; message: str
           </li>
         ))}
       </ul>
-    </main>
+    </div>
   );
 }
