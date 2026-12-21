@@ -1,0 +1,97 @@
+{
+  "$description": "Plano: hairline em vez de sombra. Elevação só em overlays e mockups flutuantes.",
+  "shadow": {
+    "sm": {
+      "$type": "shadow",
+      "$value": {
+        "offsetX": "0",
+        "offsetY": "1px",
+        "blur": "2px",
+        "color": "rgba(17, 17, 18, 0.06)"
+      },
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--shadow-sm",
+          "tw": [
+            "--shadow-sm"
+          ]
+        }
+      }
+    },
+    "float": {
+      "$type": "shadow",
+      "$value": {
+        "offsetX": "0",
+        "offsetY": "8px",
+        "blur": "24px",
+        "color": "rgba(17, 17, 18, 0.08)"
+      },
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--shadow-float",
+          "tw": [
+            "--shadow-float"
+          ]
+        }
+      }
+    },
+    "overlay": {
+      "$type": "shadow",
+      "$value": {
+        "offsetX": "0",
+        "offsetY": "24px",
+        "blur": "64px",
+        "color": "rgba(17, 17, 18, 0.14)"
+      },
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--shadow-overlay",
+          "tw": [
+            "--shadow-overlay"
+          ]
+        }
+      }
+    }
+  },
+  "z": {
+    "nav": {
+      "$type": "number",
+      "$value": 50,
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--z-nav"
+        }
+      }
+    },
+    "sheet": {
+      "$type": "number",
+      "$value": 60,
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--z-sheet"
+        }
+      }
+    },
+    "modal": {
+      "$type": "number",
+      "$value": 70,
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "css": "--z-modal"
+        }
+      }
+    }
+  }
+}

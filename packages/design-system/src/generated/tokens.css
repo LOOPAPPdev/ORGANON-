@@ -1,0 +1,149 @@
+/* GERADO por packages/design-system/scripts/build.mjs a partir de tokens/*.json e themes/*.json. Não edite: altere a fonte DTCG e rode o build. */
+/* Níveis: [obs] observado · [der] derivado · [pro] proposto · [apr] aprovado (ADR-0001). Nomes = contrato (docs/contracts/tokens.md). */
+:root {
+  /* ---------- themes/light.json ---------- */
+  --color-bg: #FCFCFC; /* [obs] */
+  --color-text: #111112; /* [obs] */
+  --color-action: #005AC0; /* [obs] */
+  --color-text-muted: rgba(0, 4, 9, 0.59); /* [obs] */
+  --color-field: #F0F0F0; /* [obs] */
+  --color-bg-dark: #17171A; /* [obs] */
+  --color-on-action: #FCFCFC; /* [der] */
+  --color-surface: #FFFFFF; /* [pro] */
+  --color-action-soft: color-mix(in srgb, var(--color-action) 10%, var(--color-bg)); /* [der] */
+  --color-action-hover: color-mix(in srgb, var(--color-action) 88%, #000000); /* [der] */
+  --color-action-pressed: color-mix(in srgb, var(--color-action) 76%, #000000); /* [der] */
+  --color-field-hover: color-mix(in srgb, var(--color-text) 6%, var(--color-field)); /* [der] */
+  --color-border: color-mix(in srgb, var(--color-text) 10%, transparent); /* [der] */
+  --color-border-strong: color-mix(in srgb, var(--color-text) 20%, transparent); /* [der] */
+  --color-bg-subtle: color-mix(in srgb, var(--color-field) 60%, var(--color-bg)); /* [der] */
+  --color-focus: var(--color-action); /* [der] */
+  --color-overlay: rgba(17, 17, 18, 0.4); /* [der] */
+  --color-danger: #D70015; /* [apr] */
+  --color-warning: #B25000; /* [apr] */
+  --color-success: var(--color-action); /* [apr] */
+  --color-on-danger: #FCFCFC; /* [apr] */
+  /* ---------- tokens/colors.json ---------- */
+  --gradient-showcase: radial-gradient(60% 70% at 95% 105%, color-mix(in srgb, var(--viz-3) 75%, var(--color-bg)) 0%, transparent 100%), linear-gradient(180deg, var(--color-bg) 30%, color-mix(in srgb, var(--viz-4) 70%, var(--color-bg)) 100%); /* [der] */
+  --gradient-panel: linear-gradient(180deg, var(--color-bg), color-mix(in srgb, var(--color-action) 14%, var(--color-bg))); /* [der] */
+  --gradient-accent: linear-gradient(135deg, var(--viz-3) 0%, var(--viz-1) 50%, var(--viz-4) 100%); /* [der] */
+  --gradient-poster: linear-gradient(160deg, var(--viz-4) 0%, var(--color-action-soft) 55%, var(--viz-3) 100%); /* [der] */
+  --mask-fade-x: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%); /* [der] */
+  --mask-fade-bottom: linear-gradient(180deg, #000 60%, transparent 100%); /* [der] */
+  --mask-fade-top: linear-gradient(0deg, #000 60%, transparent 100%); /* [der] */
+  --mask-radial: radial-gradient(closest-side, #000 55%, transparent 100%); /* [der] */
+  /* ---------- tokens/viz.json ---------- */
+  --viz-1: #005AC0; /* [obs] */
+  --viz-2: #4A8BDB; /* [obs] */
+  --viz-3: #8DB6EC; /* [obs] */
+  --viz-4: #C0D8F4; /* [obs] */
+  --viz-ink: #111112; /* [obs] */
+  --viz-gray: #7A7A80; /* [obs] */
+  /* ---------- tokens/typography.json ---------- */
+  --font-sans: "Optimistic", "optimisticAI", system-ui, -apple-system, "Segoe UI", "Roboto", sans-serif; /* [apr] */
+  --font-mono: ui-monospace, "SF Mono", "Menlo", "Consolas", monospace; /* [pro] */
+  --font-display: clamp(2.5rem, 1.6rem + 3vw, 3.9028rem); /* [obs] */
+  --font-h3: clamp(2rem, 1.7rem + 1vw, 2.5rem); /* [obs] */
+  --font-title-md: 1.25rem; /* [pro] */
+  --font-body-lg: 1.125rem; /* [pro] */
+  --font-body: 1rem; /* [obs] */
+  --font-cta: 0.875rem; /* [obs] */
+  --font-label: 0.75rem; /* [pro] */
+  --lh-display: 1.08; /* [pro] */
+  --lh-h3: 1.15; /* [pro] */
+  --lh-title-md: 1.4; /* [pro] */
+  --lh-body: 1.55; /* [pro] */
+  --lh-label: 1.33; /* [pro] */
+  --weight-title: 500; /* [obs] */
+  --weight-body: 400; /* [obs] */
+  /* ---------- tokens/radius.json ---------- */
+  --radius-pill: 999px; /* [pro] */
+  --radius-hair: 3px; /* [pro] */
+  --radius-tile: 14px; /* [pro] */
+  --radius-field: 12px; /* [pro] */
+  --radius-panel: 16px; /* [pro] */
+  --radius-media: 24px; /* [pro] */
+  --radius-xl: 32px; /* [pro] */
+  /* ---------- tokens/spacing.json ---------- */
+  --space-1: 4px; /* [pro] */
+  --space-2: 8px; /* [pro] */
+  --space-3: 12px; /* [pro] */
+  --space-4: 16px; /* [pro] */
+  --space-5: 24px; /* [pro] */
+  --space-6: 32px; /* [pro] */
+  --space-7: 48px; /* [pro] */
+  --space-8: 64px; /* [pro] */
+  --space-9: 96px; /* [pro] */
+  --gutter: var(--space-5); /* [pro] */
+  --section-y: var(--space-9); /* [pro] */
+  --gap-card: var(--space-4); /* [pro] */
+  --gap-split: var(--space-8); /* [pro] */
+  --container: 1200px; /* [pro] */
+  --container-narrow: 720px; /* [pro] */
+  --container-wide: 1360px; /* [pro] */
+  --container-site: 1440px; /* [obs] */
+  --container-media: 1074px; /* [obs] */
+  --nav-h: 72px; /* [obs] */
+  --hero-min-h: 75.75rem; /* [obs] */
+  --feature-row-h: 46.75rem; /* [obs] */
+  --feature-mock-h: 35.5rem; /* [obs] */
+  --showcase-panel-h: 37.875rem; /* [obs] */
+  --hero-field-w: 28.75rem; /* [obs] */
+  --hit-min: 44px; /* [pro] */
+  --control-h-sm: 36px; /* [pro] */
+  --control-h-md: 48px; /* [pro] */
+  --control-h-lg: 56px; /* [pro] */
+  /* ---------- tokens/elevation.json ---------- */
+  --shadow-sm: 0 1px 2px rgba(17, 17, 18, 0.06); /* [pro] */
+  --shadow-float: 0 8px 24px rgba(17, 17, 18, 0.08); /* [pro] */
+  --shadow-overlay: 0 24px 64px rgba(17, 17, 18, 0.14); /* [pro] */
+  --z-nav: 50; /* [pro] */
+  --z-sheet: 60; /* [pro] */
+  --z-modal: 70; /* [pro] */
+  /* ---------- tokens/motion.json ---------- */
+  --dur-fast: 150ms; /* [pro] */
+  --dur-base: 300ms; /* [pro] */
+  --dur-slow: 500ms; /* [pro] */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1); /* [pro] */
+  --ease-decel: cubic-bezier(0, 0, 0, 1); /* [pro] */
+  --ease-emphasized: cubic-bezier(0.3, 0, 0, 1.15); /* [pro] */
+  /* ---------- themes/mobile.json ---------- */
+  --mobile-frame-w: 390px; /* [obs] */
+  --mobile-frame-h: 844px; /* [obs] */
+  --mobile-header-h: 56px; /* [obs] */
+  --mobile-bottom-bar-h: 68px; /* [obs] */
+  --mobile-drawer-w: 296px; /* [obs] */
+  --mobile-fab: 52px; /* [obs] */
+  --mobile-touch-min: 44px; /* [obs] */
+  --mobile-touch: 48px; /* [obs] */
+  --mobile-touch-terminal: 52px; /* [obs] */
+  --mobile-touch-lg: 56px; /* [obs] */
+  --mobile-content-pad: var(--space-4); /* [der] */
+  --mobile-content-gap: var(--space-3); /* [der] */
+}
+
+@media (max-width: 639px) { :root { --gutter: 20px; } }
+@media (min-width: 1024px) { :root { --gutter: var(--space-8); } }
+@media (max-width: 767px) { :root { --section-y: var(--space-8); --nav-h: 56px; } }
+@media (max-width: 1023px) { :root { --gap-split: var(--space-6); } }
+
+/* Tema dark: themes/dark.json. Os derivados (action-soft, bg-subtle, border…) recalculam a partir destas sobrescritas. */
+[data-theme='dark'] {
+  --color-bg: #17171A; /* [der] */
+  --color-text: #FCFCFC; /* [der] */
+  --color-text-muted: rgba(252, 252, 252, 0.59); /* [der] */
+  --color-field: color-mix(in srgb, #FCFCFC 8%, #17171A); /* [der] */
+  --color-surface: color-mix(in srgb, #FCFCFC 4%, #17171A); /* [der] */
+  --color-action: color-mix(in srgb, #005AC0 64%, #FCFCFC); /* [pro] */
+  --color-on-action: #17171A; /* [pro] */
+  --color-action-hover: color-mix(in srgb, var(--color-action) 88%, #FCFCFC); /* [pro] */
+  --color-action-pressed: color-mix(in srgb, var(--color-action) 76%, #FCFCFC); /* [pro] */
+  --color-danger: color-mix(in srgb, #D70015 58%, #FCFCFC); /* [pro] */
+  --color-on-danger: #17171A; /* [pro] */
+  --color-warning: color-mix(in srgb, #B25000 72%, #FCFCFC); /* [pro] */
+  --viz-ink: #FCFCFC; /* [der] */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0.01ms; --dur-base: 0.01ms; --dur-slow: 0.01ms; }
+}
