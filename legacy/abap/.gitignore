@@ -1,0 +1,17 @@
+node_modules/
+build/
+dist/
+.react-router/
+.wrangler/
+.dev.vars
+.env
+*.local
+worker-configuration.d.ts
+test-results/
+playwright-report/
+.DS_Store
+**/data/seed/seed.sql
+# Local machine token for `npm run docs:pull` (never commit)
+.abap-token
+.env.local
+*.tsbuildinfo

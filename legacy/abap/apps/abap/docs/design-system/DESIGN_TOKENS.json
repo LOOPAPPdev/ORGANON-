@@ -1,0 +1,324 @@
+{
+  "$description": "ABAP design system tokens (DTCG). Source of truth: the 'ABAP LOOP · Diagnóstico de processos v1.1' bundle (shadcn/ui neutral, DM Sans + DM Mono), adopted as the single design system for the platform and every client area (ADR-007). app/app.css MUST match these channels (tests/unit/design-system.test.ts). Replaces the workbook 'Design Tokens' sheet (D-013 superseded by D-027). Imported client material never adds tokens.",
+  "$metadata": {
+    "version": "2.0.0",
+    "status": "ACCEPTED",
+    "adr": "ADR-007",
+    "source": "bundle.html (ABAP LOOP · Diagnóstico de processos v1.1)"
+  },
+  "color": {
+    "background": {
+      "$type": "color",
+      "$value": "hsl(0 0% 98%)",
+      "channels": "0 0% 98%",
+      "css": "--background",
+      "$description": "Page background"
+    },
+    "foreground": {
+      "$type": "color",
+      "$value": "hsl(0 0% 3.9%)",
+      "channels": "0 0% 3.9%",
+      "css": "--foreground",
+      "$description": "Main text"
+    },
+    "card": {
+      "$type": "color",
+      "$value": "hsl(0 0% 100%)",
+      "channels": "0 0% 100%",
+      "css": "--card",
+      "$description": "Cards, inputs"
+    },
+    "card-foreground": {
+      "$type": "color",
+      "$value": "hsl(0 0% 3.9%)",
+      "channels": "0 0% 3.9%",
+      "css": "--card-foreground",
+      "$description": "Text on cards"
+    },
+    "popover": {
+      "$type": "color",
+      "$value": "hsl(0 0% 100%)",
+      "channels": "0 0% 100%",
+      "css": "--popover",
+      "$description": "Popovers"
+    },
+    "popover-foreground": {
+      "$type": "color",
+      "$value": "hsl(0 0% 3.9%)",
+      "channels": "0 0% 3.9%",
+      "css": "--popover-foreground",
+      "$description": "Text on popovers"
+    },
+    "primary": {
+      "$type": "color",
+      "$value": "hsl(0 0% 9%)",
+      "channels": "0 0% 9%",
+      "css": "--primary",
+      "$description": "Primary action (black), done status"
+    },
+    "primary-foreground": {
+      "$type": "color",
+      "$value": "hsl(0 0% 98%)",
+      "channels": "0 0% 98%",
+      "css": "--primary-foreground",
+      "$description": "Text on primary"
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "hsl(0 0% 96.1%)",
+      "channels": "0 0% 96.1%",
+      "css": "--secondary",
+      "$description": "Secondary surfaces"
+    },
+    "secondary-foreground": {
+      "$type": "color",
+      "$value": "hsl(0 0% 9%)",
+      "channels": "0 0% 9%",
+      "css": "--secondary-foreground",
+      "$description": "Labels, strong secondary text"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "hsl(0 0% 96.1%)",
+      "channels": "0 0% 96.1%",
+      "css": "--muted",
+      "$description": "Muted surfaces, table headers"
+    },
+    "muted-foreground": {
+      "$type": "color",
+      "$value": "hsl(0 0% 45.1%)",
+      "channels": "0 0% 45.1%",
+      "css": "--muted-foreground",
+      "$description": "Support text (use on card/background, not on muted)"
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "hsl(0 0% 96.1%)",
+      "channels": "0 0% 96.1%",
+      "css": "--accent",
+      "$description": "Hover surfaces"
+    },
+    "accent-foreground": {
+      "$type": "color",
+      "$value": "hsl(0 0% 9%)",
+      "channels": "0 0% 9%",
+      "css": "--accent-foreground",
+      "$description": "Text on accent"
+    },
+    "destructive": {
+      "$type": "color",
+      "$value": "hsl(0 84.2% 60.2%)",
+      "channels": "0 84.2% 60.2%",
+      "css": "--destructive",
+      "$description": "Error/blocked borders (bundle red; 3.76:1 on white — borders only)"
+    },
+    "destructive-foreground": {
+      "$type": "color",
+      "$value": "hsl(0 0% 98%)",
+      "channels": "0 0% 98%",
+      "css": "--destructive-foreground",
+      "$description": "Text on strong red"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "hsl(0 0% 90.5%)",
+      "channels": "0 0% 90.5%",
+      "css": "--border",
+      "$description": "Borders"
+    },
+    "input": {
+      "$type": "color",
+      "$value": "hsl(0 0% 89.8%)",
+      "channels": "0 0% 89.8%",
+      "css": "--input",
+      "$description": "Input borders"
+    },
+    "ring": {
+      "$type": "color",
+      "$value": "hsl(0 0% 3.9%)",
+      "channels": "0 0% 3.9%",
+      "css": "--ring",
+      "$description": "Focus ring"
+    },
+    "sel-bg": {
+      "$type": "color",
+      "$value": "hsl(218 60% 94%)",
+      "channels": "218 60% 94%",
+      "css": "--sel-bg",
+      "$description": "Selection / active / in progress"
+    },
+    "sel-border": {
+      "$type": "color",
+      "$value": "hsl(218 62% 70%)",
+      "channels": "218 62% 70%",
+      "css": "--sel-border",
+      "$description": "Selection border; verified status"
+    },
+    "note-bg": {
+      "$type": "color",
+      "$value": "hsl(0 0% 96.5%)",
+      "channels": "0 0% 96.5%",
+      "css": "--note-bg",
+      "$description": "Notes, callouts"
+    },
+    "warn-bg": {
+      "$type": "color",
+      "$value": "hsl(42 100% 94%)",
+      "channels": "42 100% 94%",
+      "css": "--warn-bg",
+      "$description": "Warnings, review status, not validated"
+    },
+    "warn-fg": {
+      "$type": "color",
+      "$value": "hsl(38 100% 24%)",
+      "channels": "38 100% 24%",
+      "css": "--warn-fg",
+      "$description": "Text on warning"
+    },
+    "warn-border": {
+      "$type": "color",
+      "$value": "hsl(42 70% 78%)",
+      "channels": "42 70% 78%",
+      "css": "--warn-border",
+      "$description": "Warning border"
+    },
+    "destructive-strong": {
+      "$type": "color",
+      "$value": "hsl(0 72% 42%)",
+      "channels": "0 72% 42%",
+      "css": "--destructive-strong",
+      "$description": "ACCESSIBILITY ADDITION (ADR-007): bundle hue at AA contrast for text and solid badges"
+    }
+  },
+  "status": {
+    "not-started": {
+      "$type": "style",
+      "$value": "outline: border + card + muted-foreground"
+    },
+    "in-progress": {
+      "$type": "style",
+      "$value": "sel-bg + foreground",
+      "$description": "IN PROGRESS, PREPARED"
+    },
+    "in-review": {
+      "$type": "style",
+      "$value": "warn-bg + warn-fg + warn-border",
+      "$description": "IN REVIEW, APPROVED"
+    },
+    "verified": {
+      "$type": "style",
+      "$value": "sel-border + foreground"
+    },
+    "done": {
+      "$type": "style",
+      "$value": "primary + primary-foreground",
+      "$description": "DONE with evidence"
+    },
+    "blocked": {
+      "$type": "style",
+      "$value": "destructive-strong + destructive-foreground"
+    }
+  },
+  "type": {
+    "family": {
+      "$type": "fontFamily",
+      "$value": [
+        "DM Sans Variable",
+        "DM Sans",
+        "ui-sans-serif",
+        "system-ui",
+        "sans-serif"
+      ],
+      "css": "--font-sans",
+      "$description": "Self-hosted via @fontsource-variable/dm-sans (OFL)"
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": [
+        "DM Mono",
+        "ui-monospace",
+        "monospace"
+      ],
+      "css": "--font-mono",
+      "$description": "IDs, codes, metadata labels; self-hosted via @fontsource/dm-mono (OFL)"
+    },
+    "body": {
+      "$type": "dimension",
+      "$value": "15px"
+    },
+    "meta-label": {
+      "$type": "style",
+      "$value": "DM Mono 12px uppercase, letter-spacing .05em, muted-foreground",
+      "css": ".meta-label"
+    }
+  },
+  "radius": {
+    "lg": {
+      "$type": "dimension",
+      "$value": "0.625rem",
+      "css": "--radius",
+      "$description": "Cards, panels"
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "calc(0.625rem - 2px)",
+      "$description": "Inputs, buttons"
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": "calc(0.625rem - 4px)"
+    },
+    "node": {
+      "$type": "dimension",
+      "$value": "4px",
+      "$description": "Diagram node corner (square geometry, diagramming system)"
+    }
+  },
+  "focus": {
+    "outline": {
+      "$type": "dimension",
+      "$value": "2px solid hsl(var(--ring))",
+      "$description": "Global :focus-visible, offset 2px"
+    }
+  },
+  "diagram": {
+    "node": {
+      "width": {
+        "$type": "dimension",
+        "$value": "184px"
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": "80px"
+      },
+      "border-solid": {
+        "$type": "strokeStyle",
+        "$value": "solid",
+        "$description": "Executable / validated"
+      },
+      "border-dashed": {
+        "$type": "strokeStyle",
+        "$value": "dashed",
+        "$description": "Gap, not validated, hypothesis"
+      }
+    },
+    "edge": {
+      "flow": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "dependency": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "hierarchy": {
+        "$type": "strokeStyle",
+        "$value": "solid"
+      },
+      "association": {
+        "$type": "strokeStyle",
+        "$value": "dashed"
+      }
+    }
+  }
+}
