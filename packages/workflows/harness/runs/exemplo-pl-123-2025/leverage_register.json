@@ -1,0 +1,11 @@
+{
+  "goal": "Reduzir emissões do transporte (meta a quantificar: ver g1)",
+  "items": [
+    {
+      "element": "adocao",
+      "meadows_level": 12,
+      "wrong_direction_risk": false,
+      "nota": "parâmetro; baixa alavancagem sem infraestrutura"
+    }
+  ]
+}

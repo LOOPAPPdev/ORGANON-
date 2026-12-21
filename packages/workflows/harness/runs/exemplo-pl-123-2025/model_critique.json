@@ -1,0 +1,13 @@
+{
+  "blockers": [],
+  "dimensional_checks": [
+    {
+      "variable": "adocao",
+      "ok": true,
+      "nota": "fluxo = estoque/tempo"
+    }
+  ],
+  "assumptions": [
+    "uso de modais substitui viagens de carro"
+  ]
+}

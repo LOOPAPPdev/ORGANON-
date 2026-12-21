@@ -1,0 +1,11 @@
+# Clone manifest
+
+skills/lenny-skills	https://github.com/refoundai/lenny-skills.git	13598cc54e09399bc1bc1398b0fca284110efb2f
+skills/lifeos	https://github.com/danielmiessler/LifeOS.git	94bd8f25a2d4375f7e98be17b3a87acee3691be5
+skills/systems-thinking	https://github.com/d-wwei/systems-thinking.git	2d853a6314d29d7d8b7b0202c12ee279202dc686
+skills/systems-thinking-skills	https://github.com/BayramAnnakov/systems-thinking-skills.git	7c03ea7adea61b32b88adc267465a9912d4dc5e2
+skills/terminalskills	https://github.com/TerminalSkills/skills.git	42289059901710441bfa8081c08c3a9f36b93f9c
+skills/thinking-toolkit	https://github.com/ponomr/thinking-toolkit.git	f90c7748c70ca17639467e95c1255a141521a0c6
+references/bptk_py	https://github.com/transentis/bptk_py.git	96283a5ca6a69dda5808bf8351bccf7337b96933
+references/pysd	https://github.com/SDXorg/pysd.git	d7aa308b49aac5df9ff868a714bd3e8aaf0ca07c
+references/sd-ai	https://github.com/UB-IAD/sd-ai.git	37d327c1ef86163691a98adc4be45a7c51bad26b

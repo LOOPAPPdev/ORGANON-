@@ -1,0 +1,32 @@
+{
+  "name": "@organon/workflows",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Engine do POLIS Dashboard (schema zod, engine puro, máquina XState, derive, YAML) e harness Committee Intelligence. Portado do SOT ADMIN_POLIS.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./engine": "./src/engine.ts",
+    "./machine": "./src/machine.ts",
+    "./load": "./src/load.ts",
+    "./harness": "./src/harness/index.ts",
+    "./polis.workflow.yaml": "./src/polis.workflow.yaml"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "check-types": "tsc --noEmit",
+    "harness:gate": "node scripts/harness-gate.ts"
+  },
+  "dependencies": {
+    "js-yaml": "^5.6.0",
+    "xstate": "^5.33.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^26.6.12",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}
