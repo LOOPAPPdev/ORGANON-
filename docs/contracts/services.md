@@ -59,3 +59,13 @@ Ordem implementada em `apps/web/workers/app.ts`: `authGate` → `GET /health` (p
 | Tokens REST só leitura (allow-list) | `mcp.test.ts` "REST with a personal token…", `drive.test.ts` "may not write…" |
 | Falha fechada em produção | `abap-core/tests/integration/sheets-auth.test.ts`, `auth/tests/password-auth.test.ts` |
 | Acesso cruzado entre projetos → 403 | `abap-core/tests/integration/isolation.test.ts`, `permissions/tests/permissions.test.ts` |
+
+### Home de staff (decisão do coordenador)
+No ORGANON a home de staff é **`/projects`** (o `routes.md` não tem `/dashboard`). A constante é `STAFF_HOME` em `@organon/permissions`. Ela vale para:
+- `homeFor({ kind: "staff" })`: o destino do gate quando ele redireciona;
+- `safeReturnTo()`: o destino quando o `returnTo` está ausente ou é externo (login por senha).
+
+Convidados continuam indo para `/studio/<projeto>`. Os testes estão em `auth/tests/{auth,password-auth}.test.ts`, `permissions/tests/permissions.test.ts` e `abap-core/tests/unit/studio.test.ts`. O endpoint REST `GET /api/v1/dashboard` não muda.
+
+### Banco local (apps/web)
+`pnpm --filter web db:reset:local` roda `db:migrate:local` (`wrangler d1 migrations apply organon --local`, migrações de `@organon/database`) e depois `db:seed`. O `db:seed` gera o SQL com `buildSeedSql` (`@organon/abap-core`, script `seed-sql`, em `.wrangler/seed.sql`) e o aplica com `wrangler d1 execute --local`. O seed é idempotente e não tem IDs nem segredos; não existe script remoto.

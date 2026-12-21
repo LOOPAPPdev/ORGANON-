@@ -33,5 +33,13 @@ describe('AppLayout', () => {
     renderAt('/polis', { chrome: 'none' });
     expect(screen.queryByRole('navigation', { name: 'Principal' })).toBeNull();
     expect(screen.getByText('conteudo')).toBeTruthy();
+    expect(screen.queryByRole('banner')).toBeNull();
+    expect(screen.getByText('Pular para o conteúdo')).toBeTruthy();
+  });
+
+  it('uses AppShell landmarks (banner, nav, main)', () => {
+    renderAt('/polis');
+    expect(screen.getByRole('banner').textContent).toContain('ORGANON');
+    expect(screen.getByRole('main').id).toBe('conteudo');
   });
 });

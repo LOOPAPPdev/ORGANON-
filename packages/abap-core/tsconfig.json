@@ -5,5 +5,5 @@
     "verbatimModuleSyntax": true, "noUncheckedIndexedAccess": true, "resolveJsonModule": true, "esModuleInterop": true,
     "lib": ["ES2023"], "types": ["@cloudflare/workers-types", "node"]
   },
-  "include": ["src", "tests", "vitest.config.ts"]
+  "include": ["src", "tests", "scripts", "vitest.config.ts"]
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { AppUser } from "@organon/types";
-import { ACTIONS, assertCan, assertProjectAccess, can, ForbiddenError, homeFor, roleOf, ROLE_MATRIX, ROLES } from "../src";
+import { ACTIONS, assertCan, assertProjectAccess, can, ForbiddenError, homeFor, roleOf, STAFF_HOME, ROLE_MATRIX, ROLES } from "../src";
 
 const staff: AppUser = { email: "admin@abap.local", mode: "password", access: { kind: "staff" } };
 const dev: AppUser = { email: "local-dev", mode: "dev", access: { kind: "staff" } };
@@ -43,7 +43,8 @@ describe("Feature: roles come from the ABAP user model (no new roles)", () => {
     expect(can(guestY, "studio.read", { projectId: "prj-01-x" })).toBe(false);
     expect(can(guestY, "activity.read", { projectId: "prj-02-y" })).toBe(false);
     expect(homeFor(guestY.access!)).toBe("/studio/prj-02-y");
-    expect(homeFor(staff.access!)).toBe("/dashboard");
+    expect(homeFor(staff.access!)).toBe("/projects");
+    expect(STAFF_HOME).toBe("/projects");
   });
 });
 
