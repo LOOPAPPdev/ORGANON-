@@ -3,6 +3,7 @@ import {
   nextSnapshot,
   parseSheetValues,
   planSheetSync,
+  requiresEvidence,
   SYNC_MODES,
   type FieldChange,
   type SheetValues,
@@ -98,7 +99,18 @@ export class SheetSyncService {
       .map((e) => ({ ...e, check: evidenceInputSchema.safeParse({ kind: /^https?:\/\//i.test(e.ref) ? "link" : "text", ref: e.ref }) }))
       .filter((e) => !e.check.success)
       .map((e) => ({ activityId: e.activityId, ref: e.ref, message: e.check.error!.issues.map((i) => i.message).join("; ") }));
-    return { rows, snapshots, plan, invalidEvidence };
+    // ADR-0002: a DONE/VERIFIED status from the sheet is applied only if the activity has evidence (stored, or valid
+    // evidence imported in this same sync). Otherwise it is not applied, reported as an issue and kept unseen.
+    const invalid = new Set(invalidEvidence.map((e) => `${e.activityId}|${e.ref}`));
+    const hasEvidence = (id: string) =>
+      evs.some((e) => e.activityId === id) || plan.evidence.some((e) => e.activityId === id && !invalid.has(`${e.activityId}|${e.ref}`));
+    const refused = (c: FieldChange) => c.field === "status" && c.to !== null && requiresEvidence(c.to) && !hasEvidence(c.activityId);
+    const evidenceRequired = [...plan.changes, ...plan.conflicts].filter(refused);
+    plan.changes = plan.changes.filter((c) => !refused(c));
+    plan.conflicts = plan.conflicts.filter((c) => !refused(c));
+    for (const c of evidenceRequired)
+      plan.issues.push({ id: c.activityId, row: rows.find((r) => r.id === c.activityId)?.row ?? 0, field: "Status", value: c.to ?? "", message: `${c.to} exige evidência (ADR-0002): não aplicado` });
+    return { rows, snapshots, plan, invalidEvidence, evidenceRequired };
   }
 
   /** Reads the sheet and plans the sync. No writes. */
@@ -112,7 +124,7 @@ export class SheetSyncService {
    * Conflicts are applied only when listed in `resolve` (manual mode). Auto mode never applies conflicts.
    */
   async sync(p: { mode: "auto" | "manual"; actor: string; resolve?: string[] }): Promise<SyncResult> {
-    const { rows, snapshots, plan, invalidEvidence } = await this.load();
+    const { rows, snapshots, plan, invalidEvidence, evidenceRequired } = await this.load();
     const now = this.clock().toISOString();
     const resolve = new Set(p.mode === "manual" ? (p.resolve ?? []) : []);
     const chosen = [...plan.changes, ...plan.conflicts.filter((c) => resolve.has(conflictKey(c)))];
@@ -142,7 +154,7 @@ export class SheetSyncService {
     }
     for (const row of rows) {
       if (plan.unknownIds.includes(row.id)) continue;
-      const unresolved = skipped.filter((c) => c.activityId === row.id).map((c) => c.field);
+      const unresolved = [...skipped, ...evidenceRequired].filter((c) => c.activityId === row.id).map((c) => c.field);
       const prev = snapshots.get(row.id);
       const next = nextSnapshot(row, prev, unresolved);
       // Invalid evidence is not marked as seen, so it is reported again until fixed in the sheet.

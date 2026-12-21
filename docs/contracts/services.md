@@ -65,7 +65,7 @@ No ORGANON a home de staff é **`/projects`** (o `routes.md` não tem `/dashboar
 - `homeFor({ kind: "staff" })`: o destino do gate quando ele redireciona;
 - `safeReturnTo()`: o destino quando o `returnTo` está ausente ou é externo (login por senha).
 
-Convidados continuam indo para `/studio/<projeto>`. Os testes estão em `auth/tests/{auth,password-auth}.test.ts`, `permissions/tests/permissions.test.ts` e `abap-core/tests/unit/studio.test.ts`. O endpoint REST `GET /api/v1/dashboard` não muda.
+Convidados vão para o Studio do projeto em `/projects/<projeto>/studio` (ver "Convidado no Studio" abaixo). Os testes estão em `auth/tests/{auth,password-auth}.test.ts`, `permissions/tests/permissions.test.ts` e `abap-core/tests/unit/studio.test.ts`. O endpoint REST `GET /api/v1/dashboard` não muda.
 
 ### Banco local (apps/web)
 `pnpm --filter web db:reset:local` roda `db:migrate:local` (`wrangler d1 migrations apply organon --local`, migrações de `@organon/database`) e depois `db:seed`. O `db:seed` gera o SQL com `buildSeedSql` (`@organon/abap-core`, script `seed-sql`, em `.wrangler/seed.sql`) e o aplica com `wrangler d1 execute --local`. O seed é idempotente e não tem IDs nem segredos; não existe script remoto.
@@ -99,7 +99,42 @@ Este seed atende `tests/e2e/specs/isolation.spec.ts`. Os dados são todos fictí
 | `E2E_OTHER_PROJECT` | `prj-92-e2e-beta` |
 
 **Divergências com o spec atual:** o QA precisa decidir; não tirei o `fixme`.
-- Pelo modelo do ABAP, um convidado só enxerga o **studio**. Por isso `/projects/<qualquer>` responde 302 para `/studio/prj-91-e2e-alfa`, não 403 nem 200.
+- Pelo modelo do ABAP, que o coordenador decidiu manter, um convidado só enxerga o **studio**. `/projects/prj-91-e2e-alfa/studio` responde 200. As outras páginas de projeto, incluindo as do próprio projeto e o studio alheio, respondem 302 para `/projects/prj-91-e2e-alfa/studio`, e não 403.
 - O isolamento comprovável é este: `/api/v1/studio/<own>` responde 200, e `/api/v1/studio/<other>`, `/api/v1/projects/<other>` e `/api/v1/activities?project=<other>` respondem 403. Sem sessão, a API responde 401.
 - O spec chama `/api/projects/:id`, mas o contrato é `/api/v1/...`. Hoje esse caminho responde 403 para o convidado e 401 sem sessão.
 - O formulário de `/login` (A-R02) não tem campo de e-mail. Quem decide se ele ganha um é o `abap-screens #1`.
+
+### Convidado no Studio (ORGANON)
+Decisão do coordenador: não há papel novo. No ORGANON o Studio fica em **`/projects/:projectId/studio`** (`routes.md`, tela do abap-screens #2), e `/studio/<id>` não existe.
+
+- `studioPath(id)`, em `@organon/permissions`, devolve `/projects/<id>/studio`. O domínio do abap-core reexporta a função.
+- `homeFor(guest)` devolve o studio do primeiro projeto do convidado, em ordem alfabética.
+  - O ABAP mandava convidados de vários projetos para uma lista `/studio`, que não existe no ORGANON.
+  - Com vários projetos, o convidado começa no primeiro e abre os outros pela URL.
+  - Um convidado sem projeto vai para `/login`, mas esse caso não acontece: `resolveUser` só devolve um convidado se houver membership.
+- `guestMayAccess` libera ao convidado:
+  - `GET`/`HEAD` em `/projects/<próprio>/studio`, incluindo a requisição `.data` do single-fetch do React Router;
+  - `GET`/`HEAD` em `/api/v1/studio/<próprio>/*`;
+  - `/login`, `/logout`, `POST /auth/logout` e `GET /`.
+- Todo o resto é negado: a lista `/projects`, as outras seções do próprio projeto, o studio de outros projetos, escritas e o caminho antigo `/studio/<id>`.
+  - Páginas negadas respondem 302 para `homeFor`; a API negada responde 403 `forbidden_for_guest`.
+- `/studio/raw/*` (arquivos de artefato assinados) continua montado no Worker e é público no gate, porque o iframe sandbox não envia cookie.
+- Testes: `abap-core/tests/unit/studio.test.ts`, `permissions/tests/permissions.test.ts` e `abap-core/tests/integration/e2e-guest.test.ts`. Este último verifica, pelo gate real, o studio próprio 200 e os redirecionamentos 302.
+
+### DONE/VERIFIED exigem evidência (ADR-0002)
+Decisão do dono, registrada em `docs/decisions/ADR-0002-done-verified-requires-evidence.md`. Ela substitui o D-004 neste caso: o status sem evidência deixa de ser apenas sinalizado e passa a ser **recusado**.
+
+- **Domínio:** `@organon/abap-core/governance` traz `EVIDENCE_REQUIRED_STATUSES`, `requiresEvidence(status)` e `assertStatusChangeAllowed(activity, next)`.
+  - `assertStatusChangeAllowed` lança `EvidenceRequiredError` (`code: "evidence_required"`, `status: 400`, `activityId`, `next`).
+  - `GovernanceService.changeStatus` chama essa verificação **antes** de gravar, então nada é escrito e não há evento de auditoria.
+- **REST:** `PATCH /api/v1/activities/:id/status` responde `400 { ok: false, error: "evidence_required", message, activityId, status }`.
+- **Planilha:** um `DONE` ou `VERIFIED` vindo da planilha para uma atividade sem evidência não é aplicado.
+  - Conta como evidência a já guardada ou uma evidência válida importada na mesma sincronização.
+  - O valor recusado aparece em `plan.issues` (`field: "Status"`). O snapshot não o marca como visto, então ele volta a ser reportado até ganhar evidência.
+- **Dados antigos não mudam:** gravar de novo o mesmo status não é uma mudança e não grava nada. Uma atividade que já está `DONE` sem evidência continua `DONE`, com a sinalização "NO EVIDENCE". Mudar para outro status continua permitido.
+- **MCP:** inalterado. `abap_change_status` recusa `DONE` e `VERIFIED` em qualquer caso (`OWNER_ONLY_STATUSES`).
+- **Permissão:** `activity.complete` continua obrigatória nas telas.
+- **Testes:**
+  - `abap-core/tests/unit/rules.test.ts` ("DONE/VERIFIED require evidence").
+  - `abap-core/tests/integration/api.test.ts`: o cenário do D-004 foi reescrito para a ADR-0002, e há um caso novo para os dados antigos.
+  - `abap-core/tests/integration/sheets-auth.test.ts` ("ADR-0002: a DONE from the sheet…").

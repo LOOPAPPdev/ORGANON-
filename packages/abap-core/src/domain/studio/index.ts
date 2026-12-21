@@ -100,7 +100,7 @@ export function accessFor(email: string, staffEmails: readonly string[], members
 }
 
 /** Guest path rules and home page (single source: `@organon/permissions`). */
-export { guestMayAccess, homeFor } from "@organon/permissions";
+export { guestMayAccess, homeFor, studioPath } from "@organon/permissions";
 
 /** Signed artifact URLs: the sandboxed iframe has an opaque origin and sends no session cookie. */
 export const ARTIFACT_URL_TTL_S = 12 * 3600;

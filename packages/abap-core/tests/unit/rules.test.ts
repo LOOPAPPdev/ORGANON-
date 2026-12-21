@@ -6,6 +6,9 @@ import {
   isDependencySatisfied,
   isEffectivelyDone,
   statusChangeWarnings,
+  assertStatusChangeAllowed,
+  EvidenceRequiredError,
+  requiresEvidence,
   type ActivityState,
 } from "../../src/domain/governance";
 
@@ -124,5 +127,29 @@ describe("Feature: status change warnings (flag, do not reject)", () => {
   it("no warnings for a valid move", () => {
     const a = act({ id: "ACT-01", evidenceCount: 1 });
     expect(statusChangeWarnings(a, "DONE", indexById([a]))).toEqual([]);
+  });
+});
+
+describe("Feature: DONE/VERIFIED require evidence (ADR-0002)", () => {
+  it("refuses DONE and VERIFIED without evidence with a typed error (HTTP 400)", () => {
+    for (const next of ["DONE", "VERIFIED"] as const) {
+      let err: unknown;
+      try {
+        assertStatusChangeAllowed(act({ id: "ACT-01", status: "IN REVIEW" }), next);
+      } catch (e) {
+        err = e;
+      }
+      expect(err).toBeInstanceOf(EvidenceRequiredError);
+      expect(err).toMatchObject({ code: "evidence_required", status: 400, activityId: "ACT-01", next });
+    }
+  });
+  it("allows DONE/VERIFIED with evidence, every other status without it, and re-setting the current status", () => {
+    expect(() => assertStatusChangeAllowed(act({ id: "ACT-01", evidenceCount: 1 }), "DONE")).not.toThrow();
+    expect(() => assertStatusChangeAllowed(act({ id: "ACT-01", evidenceCount: 1 }), "VERIFIED")).not.toThrow();
+    for (const s of ["NOT STARTED", "IN PROGRESS", "BLOCKED", "PREPARED", "IN REVIEW", "APPROVED"] as const)
+      expect(() => assertStatusChangeAllowed(act({ id: "ACT-01" }), s)).not.toThrow();
+    expect(() => assertStatusChangeAllowed(act({ id: "ACT-01", status: "DONE" }), "DONE")).not.toThrow();
+    expect(requiresEvidence("DONE")).toBe(true);
+    expect(requiresEvidence("APPROVED")).toBe(false);
   });
 });

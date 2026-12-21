@@ -5,6 +5,7 @@ import type { z } from "zod";
 import { getDb } from "@organon/database";
 import type { AuthVariables } from "@organon/auth";
 import type { Fetch } from "@organon/auth";
+import { EvidenceRequiredError } from "../../domain/governance";
 import { GovernanceService, NotFoundError, systemClock, type Clock } from "../governance-service";
 import { projectOf } from "./project-context";
 import { registerDriveRoutes } from "./drive-routes";
@@ -30,6 +31,8 @@ export function createApi(clock: Clock = systemClock, deps: { fetch?: Fetch } = 
 
   api.onError((err, c) => {
     if (err instanceof NotFoundError) return c.json({ ok: false, error: "not_found", message: err.message }, 404);
+    if (err instanceof EvidenceRequiredError)
+      return c.json({ ok: false, error: err.code, message: err.message, activityId: err.activityId, status: err.next }, 400);
     if (err instanceof ForbiddenError) return c.json({ ok: false, error: err.code, message: err.message }, 403);
     console.error(err);
     return c.json({ ok: false, error: "internal_error" }, 500);
