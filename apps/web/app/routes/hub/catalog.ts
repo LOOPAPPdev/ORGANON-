@@ -27,6 +27,14 @@ const p = (rest = '') => `/projects/${HUB_PROJECT}${rest}`;
 
 export const HUB_GROUPS: readonly HubGroup[] = [
   {
+    id: 'organon',
+    title: 'ORGANON',
+    desc: 'Página comercial do programa Corporate AI Literacy.',
+    links: [
+      { href: '/organon', title: 'ORGANON Landing Page', desc: 'Conversão: solicitação de diagnóstico gratuito.', access: 'login' },
+    ],
+  },
+  {
     id: 'polis',
     title: 'POLIS',
     desc: 'Landing e workspace da pauta legislativa (SOT).',

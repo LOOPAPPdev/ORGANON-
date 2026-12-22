@@ -150,5 +150,6 @@ Decisão do dono, registrada em `docs/decisions/ADR-0002-done-verified-requires-
 
 - O D1 de produção é **novo**. Nenhum dado do ABAP foi copiado. Em 2026-12-21 recebeu só o projeto de plataforma `default` e as 14 atividades-modelo (`pnpm --filter web db:seed-sql`, `INSERT OR IGNORE`), sem dado de cliente.
 - Segredos do Worker (só nomes; valores fora do Git): `ABAP_ACCESS_USER`, `ABAP_ACCESS_PASSWORD`, `ALLOW_WEAK_PASSWORD` (temporário, risco aceito pelo dono), `SESSION_SECRET` (aleatório, 64 caracteres). Reaproveitar os D1 antigos continua sendo a decisão P-1, da pessoa dona.
+- `ORGANON_FORM_ENDPOINT` (opcional, HTTPS): destino das solicitações de `/organon`, em JSON. Sem ela o formulário mostra erro de envio.
 - Sem os segredos (`ABAP_ACCESS_PASSWORD`, `SESSION_SECRET` etc.), o gate fica em `misconfigured` e falha fechado. Quem cadastra os segredos no Worker é a pessoa dona, nunca o Git.
 - Uma migração nova precisa ser aplicada no D1 remoto antes do deploy que depende dela.

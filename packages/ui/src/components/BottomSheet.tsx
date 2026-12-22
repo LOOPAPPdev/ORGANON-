@@ -22,6 +22,8 @@ export interface BottomSheetProps {
   footer?: ReactNode;
   children: ReactNode;
   className?: string;
+  /** `data-theme` do portal: o sheet abre em `document.body`, fora do escopo de tema da página. */
+  theme?: string;
 }
 
 /**
@@ -30,7 +32,7 @@ export interface BottomSheetProps {
  * Alça = botão: clique alterna a altura; ↑/↓ sobem/descem entre peek · half · full.
  */
 export function BottomSheet({
-  open, onClose, title, description, snap, onSnapChange, closeLabel = 'Fechar', footer, children, className,
+  open, onClose, title, description, snap, onSnapChange, closeLabel = 'Fechar', footer, children, className, theme,
 }: BottomSheetProps) {
   const ref = useRef<HTMLDivElement>(null);
   const titleId = useId();
@@ -51,7 +53,7 @@ export function BottomSheet({
   };
 
   return createPortal(
-    <div className="fixed inset-0 z-[var(--z-sheet)] flex items-end justify-center">
+    <div data-theme={theme} className="fixed inset-0 z-[var(--z-sheet)] flex items-end justify-center">
       <div aria-hidden data-testid="sheet-scrim" className="absolute inset-0 bg-[var(--color-overlay)]" onClick={onClose} />
       <div
         ref={ref}

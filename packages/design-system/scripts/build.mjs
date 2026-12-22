@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   ROOT, LEVELS, NATIVE_VIEWPORT, loadSources, org, valueMap, resolveValue, refsOf,
-  parseColor, toHex, toPx, toMs, mediaMatches,
+  parseColor, toHex, toPx, toMs, mediaMatches, SCOPED_THEMES, scopedEntries,
 } from './lib.mjs';
 
 const OUT = join(ROOT, 'src', 'generated');
@@ -17,7 +17,7 @@ const GENERIC_FONTS = new Set(['system-ui', '-apple-system', 'sans-serif', 'seri
 const src = loadSources();
 
 // ---------------------------------------------------------------- validação
-for (const e of [...src.entries, ...src.dark]) {
+for (const e of [...src.entries, ...src.dark, ...Object.values(src.scoped).flat()]) {
   const o = org(e.token);
   if (!LEVELS.has(o.level)) throw new Error(`${e.file} ${e.path}: level inválido (${o.level})`);
   if (!o.source) throw new Error(`${e.file} ${e.path}: falta source`);
@@ -26,6 +26,11 @@ for (const e of [...src.entries, ...src.dark]) {
 for (const e of src.dark) {
   const base = src.byPath.get(e.path);
   if (org(base.token).css !== org(e.token).css) throw new Error(`dark ${e.path}: nome css difere do base`);
+}
+
+for (const e of Object.values(src.scoped).flat()) {
+  const base = src.byPath.get(e.path);
+  if (base && org(base.token).css !== org(e.token).css) throw new Error(`${e.file} ${e.path}: nome css difere do base`);
 }
 
 // ---------------------------------------------------------------- CSS
@@ -91,6 +96,29 @@ function buildThemeCss() {
   }
   L.push('}', '');
   return L.join('\n') + '\n' + readFileSync(join(ROOT, 'src', 'base.css'), 'utf8');
+}
+
+/** Temas de produto: arquivo próprio, importado só pela rota que os usa (com as fontes OFL auto-hospedadas). */
+function buildScopedCss() {
+  const L = [`/* ${HEADER} */`, ...['inter', 'inter-tight', 'jetbrains-mono'].map((f) => `@import '@fontsource-variable/${f}';`), ''];
+  for (const n of SCOPED_THEMES) {
+    const list = scopedEntries(src, n);
+    const sel = `[data-theme='${n}']`;
+    L.push(`${sel} {`, ...list.map((e) => decl(e)), '}');
+    const own = src.scoped[n];
+    const media = new Map();
+    for (const e of own) for (const r of org(e.token).responsive ?? []) media.set(r.media, [...(media.get(r.media) ?? []), `${org(e.token).css}: ${cssValue(r.value, e.token.$type)};`]);
+    for (const [m, d] of media) L.push(`@media ${m} { ${sel} { ${d.join(' ')} } }`);
+    const rm = own.filter((e) => org(e.token).reducedMotion);
+    if (rm.length) L.push(`@media (prefers-reduced-motion: reduce) { ${sel} { ${rm.map((e) => `${org(e.token).css}: ${org(e.token).reducedMotion};`).join(' ')} } }`);
+    L.push('');
+  }
+  return L.join('\n') + '\n' + readFileSync(join(ROOT, 'src', 'organon.base.css'), 'utf8');
+}
+function buildScopedTs() {
+  const map = valueMap(src, 'organon');
+  const durs = src.scoped.organon.filter((e) => e.path.startsWith('motion.duration.')).map((e) => `${e.path.split('.').at(-1)}: ${toMs(resolveValue(map, e.path)) / 1000}`);
+  return `/**\n * ${HEADER}\n * Movimento do tema ORGANON para a lib motion (segundos).\n */\nexport const graphDur = { ${durs.join(', ')} } as const;\nexport const graphEase = [${resolveValue(map, 'motion.easing.graph').join(', ')}] as const;\n`;
 }
 
 // ---------------------------------------------------------------- TS (web)
@@ -205,6 +233,8 @@ const files = {
   'tokens.css': buildTokensCss(),
   'theme.css': buildThemeCss(),
   'tokens.ts': buildTokensTs(),
+  'theme-organon.css': buildScopedCss(),
+  'theme-organon.ts': buildScopedTs(),
   'native.js': native.js,
   'native.d.ts': native.d,
 };

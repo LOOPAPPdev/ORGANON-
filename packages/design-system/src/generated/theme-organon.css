@@ -1,0 +1,128 @@
+/* GERADO por packages/design-system/scripts/build.mjs a partir de tokens/*.json e themes/*.json. Não edite: altere a fonte DTCG e rode o build. */
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/inter-tight';
+@import '@fontsource-variable/jetbrains-mono';
+
+[data-theme='organon'] {
+  --color-bg: #FFFFFF; /* [apr] */
+  --color-bg-subtle: #F5F7FA; /* [apr] */
+  --color-surface: #FFFFFF; /* [apr] */
+  --color-field: #F5F7FA; /* [apr] */
+  --color-bg-dark: #0B1426; /* [apr] */
+  --color-text: #0B1426; /* [apr] */
+  --color-text-muted: #4A5568; /* [apr] */
+  --color-action: #2456D6; /* [apr] */
+  --color-action-hover: #1C46B3; /* [apr] */
+  --color-on-action: #FFFFFF; /* [der] */
+  --color-border: #DDE3EC; /* [apr] */
+  --color-danger: #B3261E; /* [apr] */
+  --color-on-danger: #FFFFFF; /* [der] */
+  --color-success: #0F7A55; /* [apr] */
+  --color-overlay: rgba(11, 20, 38, 0.6); /* [der] */
+  --gradient-accent: linear-gradient(135deg, var(--color-action), var(--color-success)); /* [apr] */
+  --viz-1: var(--color-action); /* [der] */
+  --viz-2: color-mix(in srgb, #2456D6 60%, #8FB0FF); /* [der] */
+  --viz-3: #8FB0FF; /* [der] */
+  --viz-4: color-mix(in srgb, #8FB0FF 45%, #FFFFFF); /* [der] */
+  --viz-ink: #0B1426; /* [der] */
+  --font-sans: "Inter Variable", "Inter", system-ui, sans-serif; /* [apr] */
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace; /* [apr] */
+  --font-heading: "Inter Tight Variable", "Inter Tight", "Inter Variable", system-ui, sans-serif; /* [apr] */
+  --font-display: clamp(36px, 6vw, 72px); /* [apr] */
+  --font-h3: clamp(28px, 4vw, 48px); /* [apr] */
+  --font-body-lg: clamp(17px, 0.9rem + 0.5vw, 19px); /* [apr] */
+  --font-body: 17px; /* [apr] */
+  --font-cta: 15px; /* [der] */
+  --font-label: 13px; /* [apr] */
+  --lh-display: 1.05; /* [apr] */
+  --lh-h3: 1.1; /* [apr] */
+  --weight-title: 600; /* [apr] */
+  --weight-mono: 500; /* [apr] */
+  --radius-field: 10px; /* [apr] */
+  --radius-panel: 20px; /* [apr] */
+  --radius-media: 20px; /* [apr] */
+  --radius-xl: 32px; /* [apr] */
+  --space-8: 72px; /* [apr] */
+  --space-9: 120px; /* [apr] */
+  --gutter: 24px; /* [apr] */
+  --section-y: var(--space-9); /* [apr] */
+  --container: 1248px; /* [der] */
+  --nav-h: 64px; /* [apr] */
+  --stage-h: 560px; /* [apr] */
+  --workspace-h: 640px; /* [apr] */
+  --control-h-sm: 44px; /* [apr] */
+  --control-h-lg: 56px; /* [der] */
+  --dur-converge: 900ms; /* [apr] */
+  --dur-morph: 700ms; /* [apr] */
+  --dur-layers: 800ms; /* [apr] */
+  --dur-reveal: 600ms; /* [apr] */
+  --ease-graph: cubic-bezier(0.22, 1, 0.36, 1); /* [apr] */
+  --color-action-soft: color-mix(in srgb, var(--color-action) 10%, var(--color-bg)); /* [der] */
+  --color-action-pressed: color-mix(in srgb, var(--color-action) 76%, #000000); /* [der] */
+  --color-field-hover: color-mix(in srgb, var(--color-text) 6%, var(--color-field)); /* [der] */
+  --color-border-strong: color-mix(in srgb, var(--color-text) 20%, transparent); /* [der] */
+  --color-focus: var(--color-action); /* [der] */
+  --gradient-showcase: radial-gradient(60% 70% at 95% 105%, color-mix(in srgb, var(--viz-3) 75%, var(--color-bg)) 0%, transparent 100%), linear-gradient(180deg, var(--color-bg) 30%, color-mix(in srgb, var(--viz-4) 70%, var(--color-bg)) 100%); /* [der] */
+  --gradient-panel: linear-gradient(180deg, var(--color-bg), color-mix(in srgb, var(--color-action) 14%, var(--color-bg))); /* [der] */
+  --gradient-poster: linear-gradient(160deg, var(--viz-4) 0%, var(--color-action-soft) 55%, var(--viz-3) 100%); /* [der] */
+  --gap-split: var(--space-8); /* [pro] */
+}
+@media (max-width: 767px) { [data-theme='organon'] { --gutter: 20px; --section-y: var(--space-8); } }
+@media (max-width: 1023px) { [data-theme='organon'] { --stage-h: 720px; } }
+@media (prefers-reduced-motion: reduce) { [data-theme='organon'] { --dur-converge: 0.01ms; --dur-morph: 0.01ms; --dur-layers: 0.01ms; --dur-reveal: 0.01ms; } }
+
+[data-theme='organon-navy'] {
+  --color-bg: #0B1426; /* [apr] */
+  --color-bg-subtle: #0B1426; /* [der] */
+  --color-surface: #14213B; /* [apr] */
+  --color-field: color-mix(in srgb, #F5F7FA 7%, #14213B); /* [der] */
+  --color-text: #F5F7FA; /* [apr] */
+  --color-text-muted: #B6C2D9; /* [apr] */
+  --color-action: #8FB0FF; /* [apr] */
+  --color-action-hover: color-mix(in srgb, #8FB0FF 84%, #FFFFFF); /* [der] */
+  --color-action-pressed: color-mix(in srgb, #8FB0FF 70%, #FFFFFF); /* [der] */
+  --color-on-action: #0B1426; /* [der] */
+  --color-border: #FFFFFF1F; /* [apr] */
+  --color-danger: color-mix(in srgb, #B3261E 45%, #F5F7FA); /* [der] */
+  --color-on-danger: #0B1426; /* [der] */
+  --color-success: #5FD3A6; /* [apr] */
+  --color-warning: color-mix(in srgb, #B25000 60%, #F5F7FA); /* [der] */
+  --viz-4: color-mix(in srgb, #8FB0FF 40%, #14213B); /* [der] */
+  --viz-ink: #F5F7FA; /* [der] */
+  --color-action-soft: color-mix(in srgb, var(--color-action) 10%, var(--color-bg)); /* [der] */
+  --color-field-hover: color-mix(in srgb, var(--color-text) 6%, var(--color-field)); /* [der] */
+  --color-border-strong: color-mix(in srgb, var(--color-text) 20%, transparent); /* [der] */
+  --color-focus: var(--color-action); /* [der] */
+  --gradient-showcase: radial-gradient(60% 70% at 95% 105%, color-mix(in srgb, var(--viz-3) 75%, var(--color-bg)) 0%, transparent 100%), linear-gradient(180deg, var(--color-bg) 30%, color-mix(in srgb, var(--viz-4) 70%, var(--color-bg)) 100%); /* [der] */
+  --gradient-panel: linear-gradient(180deg, var(--color-bg), color-mix(in srgb, var(--color-action) 14%, var(--color-bg))); /* [der] */
+  --gradient-accent: linear-gradient(135deg, var(--color-action), var(--color-success)); /* [apr] */
+  --gradient-poster: linear-gradient(160deg, var(--viz-4) 0%, var(--color-action-soft) 55%, var(--viz-3) 100%); /* [der] */
+  --viz-1: var(--color-action); /* [der] */
+}
+
+/* Base manual do tema ORGANON (landing). Fonte manual: o build anexa este arquivo a theme-organon.css. */
+[data-theme='organon'], [data-theme='organon-navy'] { color: var(--color-text); }
+[data-theme='organon'] { font-family: var(--font-sans); font-size: var(--font-body); line-height: var(--lh-body); }
+[data-theme='organon'] :is(h1, h2, h3) { font-family: var(--font-heading); }
+[data-theme='organon'] .font-mono { font-weight: var(--weight-mono); }
+[data-theme='organon'] :focus-visible { outline-width: 3px; outline-color: var(--color-focus); }
+/* Grade de pontos web3: 6% de opacidade sobre o palco navy. */
+[data-theme='organon-navy'].dot-stage, [data-theme='organon-navy'] .dot-stage {
+  background-color: var(--color-bg);
+  background-image: radial-gradient(color-mix(in srgb, var(--color-text) 6%, transparent) 1.5px, transparent 1.6px);
+  background-size: 20px 20px;
+}
+/* Painel translúcido e borda ativa (gradiente azul → verde). */
+[data-theme='organon'] .glass { background: color-mix(in srgb, var(--color-surface) 82%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+[data-theme='organon'] .edge-active {
+  border-color: transparent;
+  background: linear-gradient(var(--color-surface), var(--color-surface)) padding-box, var(--gradient-accent) border-box;
+}
+/* Entrada de seção: visível por padrão (sem JS o texto permanece); o cliente marca `pending` só abaixo da dobra. */
+[data-reveal] { transition: opacity var(--dur-reveal) ease-out, transform var(--dur-reveal) ease-out; }
+[data-reveal='pending'] { opacity: 0; transform: translateY(16px); }
+/* Sem JavaScript: painéis fechados e textos equivalentes ficam visíveis. */
+@media (scripting: none) {
+  [data-theme='organon'] [data-accordion-panel] { height: auto !important; opacity: 1 !important; visibility: visible !important; }
+  [data-theme='organon'] [data-nojs='show'] { display: block !important; position: static !important; width: auto !important; height: auto !important; margin: 0 !important; clip-path: none !important; white-space: normal !important; }
+}

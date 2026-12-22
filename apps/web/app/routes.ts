@@ -11,6 +11,8 @@ import polis from './routes/polis/routes';
 
 export default [
   index('routes/_index.tsx'),
+  // Landing page with its own header, footer and theme (ADR-0004): outside the app layout.
+  route('organon', 'routes/organon/index.tsx'),
   layout('layouts/app-layout.tsx', [
     ...auth,
     route('hub', 'routes/hub/index.tsx'),

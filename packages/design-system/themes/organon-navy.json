@@ -1,0 +1,194 @@
+{
+  "$description": "Palco navy dentro da landing ([data-theme='organon-navy']). Sobrescreve só cor; o resto herda de organon.",
+  "color": {
+    "bg": {
+      "$type": "color",
+      "$value": "#0B1426",
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "Briefing do dono \"landing ORGANON · Corporate AI Literacy\" §2/§7 (2026-12-22)",
+          "css": "--color-bg"
+        }
+      }
+    },
+    "bgSubtle": {
+      "$type": "color",
+      "$value": "#0B1426",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "Derivado do Briefing do dono \"landing ORGANON · Corporate AI Literacy\" §2/§7 (2026-12-22)",
+          "css": "--color-bg-subtle"
+        }
+      }
+    },
+    "surface": {
+      "$type": "color",
+      "$value": "#14213B",
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "Briefing do dono \"landing ORGANON · Corporate AI Literacy\" §2/§7 (2026-12-22)",
+          "css": "--color-surface"
+        }
+      }
+    },
+    "field": {
+      "$type": "color",
+      "$value": "color-mix(in srgb, #F5F7FA 7%, #14213B)",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "Derivado do Briefing do dono \"landing ORGANON · Corporate AI Literacy\" §2/§7 (2026-12-22)",
+          "css": "--color-field"
+        }
+      }
+    },
+    "text": {
+      "$type": "color",
+      "$value": "#F5F7FA",
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "Briefing do dono \"landing ORGANON · Corporate AI Literacy\" §2/§7 (2026-12-22)",
+          "css": "--color-text"
+        }
+      }
+    },
+    "textMuted": {
+      "$type": "color",
+      "$value": "#B6C2D9",
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "Briefing do dono \"landing ORGANON · Corporate AI Literacy\" §2/§7 (2026-12-22)",
+          "css": "--color-text-muted"
+        }
+      }
+    },
+    "action": {
+      "$type": "color",
+      "$value": "#8FB0FF",
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "Briefing do dono \"landing ORGANON · Corporate AI Literacy\" §2/§7 (2026-12-22)",
+          "css": "--color-action"
+        }
+      }
+    },
+    "actionHover": {
+      "$type": "color",
+      "$value": "color-mix(in srgb, #8FB0FF 84%, #FFFFFF)",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "Derivado do Briefing do dono \"landing ORGANON · Corporate AI Literacy\" §2/§7 (2026-12-22)",
+          "css": "--color-action-hover"
+        }
+      }
+    },
+    "actionPressed": {
+      "$type": "color",
+      "$value": "color-mix(in srgb, #8FB0FF 70%, #FFFFFF)",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "Derivado do Briefing do dono \"landing ORGANON · Corporate AI Literacy\" §2/§7 (2026-12-22)",
+          "css": "--color-action-pressed"
+        }
+      }
+    },
+    "onAction": {
+      "$type": "color",
+      "$value": "#0B1426",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "Derivado do Briefing do dono \"landing ORGANON · Corporate AI Literacy\" §2/§7 (2026-12-22)",
+          "css": "--color-on-action"
+        }
+      }
+    },
+    "border": {
+      "$type": "color",
+      "$value": "#FFFFFF1F",
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "Briefing do dono \"landing ORGANON · Corporate AI Literacy\" §2/§7 (2026-12-22)",
+          "css": "--color-border"
+        }
+      }
+    },
+    "danger": {
+      "$type": "color",
+      "$value": "color-mix(in srgb, #B3261E 45%, #F5F7FA)",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "Derivado do Briefing do dono \"landing ORGANON · Corporate AI Literacy\" §2/§7 (2026-12-22)",
+          "css": "--color-danger"
+        }
+      }
+    },
+    "onDanger": {
+      "$type": "color",
+      "$value": "#0B1426",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "Derivado do Briefing do dono \"landing ORGANON · Corporate AI Literacy\" §2/§7 (2026-12-22)",
+          "css": "--color-on-danger"
+        }
+      }
+    },
+    "success": {
+      "$type": "color",
+      "$value": "#5FD3A6",
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "Briefing do dono \"landing ORGANON · Corporate AI Literacy\" §2/§7 (2026-12-22)",
+          "css": "--color-success"
+        }
+      }
+    },
+    "warning": {
+      "$type": "color",
+      "$value": "color-mix(in srgb, #B25000 60%, #F5F7FA)",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "Derivado do Briefing do dono \"landing ORGANON · Corporate AI Literacy\" §2/§7 (2026-12-22)",
+          "css": "--color-warning"
+        }
+      }
+    }
+  },
+  "viz": {
+    "4": {
+      "$type": "color",
+      "$value": "color-mix(in srgb, #8FB0FF 40%, #14213B)",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "Derivado do Briefing do dono \"landing ORGANON · Corporate AI Literacy\" §2/§7 (2026-12-22)",
+          "css": "--viz-4"
+        }
+      }
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "#F5F7FA",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "Derivado do Briefing do dono \"landing ORGANON · Corporate AI Literacy\" §2/§7 (2026-12-22)",
+          "css": "--viz-ink"
+        }
+      }
+    }
+  }
+}
