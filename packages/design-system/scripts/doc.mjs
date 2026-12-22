@@ -35,7 +35,7 @@ export function buildDoc(src, header) {
   L.push('        ├─► src/generated/native.js         React Native (Expo)');
   L.push('        ├─► src/generated/illustrations.*   sprite + registro das ilustrações');
   L.push('        └─► TOKENS.md                       este arquivo');
-  L.push('consumidores: @organon/ui · apps/web · apps/mobile · odoo-eop (sync-ds.mjs)');
+  L.push('consumidores: @organon/ui · apps/web · apps/mobile');
   L.push('```', '');
   L.push('| Métrica | Valor |', '|---|---|');
   L.push(`| Tokens (base + claro + móvel) | ${all.length} |`);

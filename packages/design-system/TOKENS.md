@@ -14,7 +14,7 @@ tokens/*.json + themes/{light,dark,mobile}.json   (fonte DTCG, única)
         ├─► src/generated/native.js         React Native (Expo)
         ├─► src/generated/illustrations.*   sprite + registro das ilustrações
         └─► TOKENS.md                       este arquivo
-consumidores: @organon/ui · apps/web · apps/mobile · odoo-eop (sync-ds.mjs)
+consumidores: @organon/ui · apps/web · apps/mobile
 ```
 
 | Métrica | Valor |
