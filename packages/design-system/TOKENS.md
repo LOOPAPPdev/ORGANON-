@@ -281,206 +281,206 @@ Paleta fechada: `--illus-red` #E2452F · `--illus-blue` #2F55C9 · `--illus-navy
 
 | Slug | Categoria | Status | Origem |
 |---|---|---|---|
-| `casa-abrigo` | habitação | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `aviacao` | transporte | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `telecomunicacoes` | tecnologia e conectividade | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `internet` | tecnologia e conectividade | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `planejamento-tecnico` | trabalho e indústria | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `leitura` | educação | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `comunidade` | habitação | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `marcador` | forma abstrata | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `edificio-construcao` | habitação | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `busca` | tecnologia e conectividade | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `saude-mental-neurologia` | saúde | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `saude-cardiovascular` | saúde | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `saude-respiratoria` | saúde | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `medicamentos` | saúde | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `beneficio-financeiro` | economia e finanças | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `unidade-federativa` | território | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `unidade-federativa-2` | território | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `arvore` | meio ambiente | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `vegetacao` | meio ambiente | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `palmeira` | meio ambiente | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `florestas` | meio ambiente | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `diversidade-grupos-populacionais` | pessoas e comunidade | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `energia-solar` | energia e clima | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `calor` | energia e clima | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `clima-arido-semiarido` | meio ambiente | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `saude-mental-neurociencia` | saúde | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `pecuaria` | agropecuária | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `bairro-cidade` | habitação | rascunho | âncora autoral ORGANON, 2026-12-22 |
-| `pecuaria-leiteira` | agropecuária | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `bairro-cidade-2` | habitação | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `animais-domesticos-caes` | animais | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `pesca` | agropecuária | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `cidadao-trabalhador` | pessoas e comunidade | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `fauna-silvestre` | animais | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `lavoura-campo` | agropecuária | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `incendio-erupcao` | desastres e emergências | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `cuidado-doacao` | saúde | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `saude-materna-e-infantil` | saúde | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `familia-cuidado` | pessoas e comunidade | rascunho | âncora autoral ORGANON, 2026-12-22 |
-| `sede-de-governo` | instituições e governo | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `predio-publico` | instituições e governo | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `predio-publico-classico` | instituições e governo | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `patrimonio-historico` | cultura e religião | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `clima` | energia e clima | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `industria` | trabalho e indústria | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `emprego` | trabalho e indústria | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `acolhimento` | pessoas e comunidade | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `predio-residencial` | habitação | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `casa` | habitação | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `bairro-comunidade` | habitação | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `lar` | habitação | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `livros-acervo` | educação | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `livros-conhecimento` | educação | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `documentos-tecnologia` | forma abstrata | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `estatisticas` | dados e indicadores | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `documentos-telas` | dados e indicadores | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `escola-estudante` | educação | rascunho | âncora autoral ORGANON, 2026-12-22 |
-| `retrato` | pessoas e comunidade | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `casal` | pessoas e comunidade | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `trabalhador-rural` | agropecuária | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `retrato-com-folha` | pessoas e comunidade | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `saude-respiratoria-2` | saúde | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `poupanca` | economia e finanças | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `unidade-federativa-3` | território | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `montanha-geometria` | forma abstrata | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `montanha-geometria-2` | forma abstrata | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `acesso-convergencia` | instituições e governo | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `casa-2` | habitação | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `pagamento-beneficio` | economia e finanças | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `edificio-moradia` | habitação | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `premio` | forma abstrata | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `orcamento` | dados e indicadores | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `simbolo-de-linhas` | forma abstrata | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `montanha-geometria-3` | forma abstrata | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `emblema` | instituições e governo | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `tribunal-banco-instituicao` | instituições e governo | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `casa-rural` | habitação | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `casa-celeiro` | habitação | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `casa-3` | habitação | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `clima-arido-semiarido-2` | meio ambiente | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `casa-garagem` | habitação | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `casa-de-tijolos` | habitação | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `casa-4` | habitação | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `casa-5` | habitação | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `localizacao` | mobilidade e sinalização | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `unidade-federativa-4` | território | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `cavalo` | animais | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `cidadao` | pessoas e comunidade | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `dialogo-participacao` | participação cívica | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `ensino-superior` | educação | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `voto` | participação cívica | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `cupula` | forma abstrata | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `sol-nascente` | energia e clima | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `justica` | justiça | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `saude-respiratoria-3` | saúde | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `moeda` | economia e finanças | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `transporte-rodoviario` | transporte | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `circulo` | forma abstrata | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `sol` | energia e clima | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `animais-domesticos-caes-2` | animais | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `edificio-comunitario` | habitação | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `biodiversidade-marinha` | meio ambiente | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `aprovacao` | serviços e atendimento | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `saude-mental-cuidado` | saúde | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `esporte` | lazer, esporte e cultura | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `diversidade` | pessoas e comunidade | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `estacao` | instituições e governo | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `transporte-individual` | transporte | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `forcas-armadas` | defesa e segurança | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `prazo` | serviços e atendimento | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `meta` | dados e indicadores | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `familia-protecao-da-infancia` | pessoas e comunidade | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `escrita` | educação | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `ouvidoria` | serviços e atendimento | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `escola-universidade-publica` | educação | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `transporte-ferroviario` | transporte | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `energia-eletrica` | energia e clima | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `infancia` | pessoas e comunidade | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `mulher` | pessoas e comunidade | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `servicos-digitais` | tecnologia e conectividade | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `abastecimento` | água e saneamento | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `alimentacao` | alimentação | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `desempenho` | dados e indicadores | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `indicadores` | dados e indicadores | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `frio` | energia e clima | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `cuidado-saude-geral` | saúde | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `maternidade` | saúde | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `envio` | serviços e atendimento | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `cidade` | habitação | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `usuario` | pessoas e comunidade | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `logistica` | transporte | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `animais-domesticos-gatos` | animais | rascunho | âncora autoral ORGANON, 2026-12-22 |
-| `pronto-atendimento` | saúde | rascunho | âncora autoral ORGANON, 2026-12-22 |
-| `aves-fauna-silvestre` | animais | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `gestacao` | saúde | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `transporte-coletivo` | transporte | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `aves-paz` | animais | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `edificio-institucional` | instituições e governo | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `ajuda` | assistência social | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `pesquisa` | ciência e tecnologia | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `transporte-escolar` | educação | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `transporte-publico-urbano` | transporte | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `cidade-portuaria` | território | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `incendio-defesa-civil` | desastres e emergências | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `dialogo-debate` | participação cívica | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `rodovias` | transporte | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `exames-de-imagem` | saúde | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `ciencia-e-tecnologia` | ciência e tecnologia | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `acesso-entrada` | serviços e atendimento | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `tratamento` | saúde | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `comunicacao` | comunicação | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `habitacao-coletiva` | habitação | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `predio-institucional` | instituições e governo | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `cidade-urbanismo` | território | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `petroleo-e-gas` | energia e clima | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `transporte-maritimo` | transporte | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `bairro` | habitação | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `servidor-publico` | trabalho e indústria | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `parceria` | instituições e governo | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `formulario` | serviços e atendimento | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `pagamento-cartao` | economia e finanças | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `relacoes-exteriores` | relações internacionais | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `documentos-arquivo` | serviços e atendimento | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `moradia` | habitação | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `ilhas` | meio ambiente | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `oceano` | meio ambiente | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `bairro-vila` | habitação | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `rins` | saúde | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `pesquisa-cientifica` | ciência e tecnologia | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `poder-legislativo` | instituições e governo | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `petroleo` | energia e clima | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `agua` | água e saneamento | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `agua-potavel` | água e saneamento | rascunho | kit (Archive.zip), C2PA: Claude |
-| `saneamento` | água e saneamento | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `campanha` | comunicação | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `nautica` | lazer, esporte e cultura | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `musica` | lazer, esporte e cultura | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `atendimento-domiciliar` | habitação | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `tribunal-banco` | instituições e governo | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `familia` | pessoas e comunidade | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `mapa-nacional` | território | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `comunidade-diversa` | pessoas e comunidade | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `sistema-prisional` | justiça | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `lavoura-campo-2` | agropecuária | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `cao-de-assistencia` | animais | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `saude-mental-identidade` | saúde | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `codigo-de-barras` | serviços e atendimento | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `seta-direcional` | interface | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `apoio` | saúde | rascunho | kit (Archive.zip), C2PA: Claude |
-| `montanhas` | meio ambiente | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `lago` | meio ambiente | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `atendimento-presencial` | serviços e atendimento | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `higiene` | água e saneamento | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `consulta-publica` | participação cívica | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `biblioteca` | educação | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `abrigo` | habitação | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `correios-ou-escola` | instituições e governo | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `predio-governamental` | instituições e governo | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `poder-executivo` | instituições e governo | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `hortifruti` | agropecuária | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `casa-abrigo` | habitação | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `aviacao` | transporte | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `telecomunicacoes` | tecnologia e conectividade | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `internet` | tecnologia e conectividade | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `planejamento-tecnico` | trabalho e indústria | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `leitura` | educação | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `comunidade` | habitação | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `marcador` | forma abstrata | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `edificio-construcao` | habitação | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `busca` | tecnologia e conectividade | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `saude-mental-neurologia` | saúde | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `saude-cardiovascular` | saúde | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `saude-respiratoria` | saúde | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `medicamentos` | saúde | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `beneficio-financeiro` | economia e finanças | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `unidade-federativa` | território | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `unidade-federativa-2` | território | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `arvore` | meio ambiente | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `vegetacao` | meio ambiente | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `palmeira` | meio ambiente | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `florestas` | meio ambiente | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `diversidade-grupos-populacionais` | pessoas e comunidade | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `energia-solar` | energia e clima | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `calor` | energia e clima | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `clima-arido-semiarido` | meio ambiente | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `saude-mental-neurociencia` | saúde | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `pecuaria` | agropecuária | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `bairro-cidade` | habitação | aprovado | âncora autoral ORGANON, 2026-12-22 |
+| `pecuaria-leiteira` | agropecuária | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `bairro-cidade-2` | habitação | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `animais-domesticos-caes` | animais | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `pesca` | agropecuária | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `cidadao-trabalhador` | pessoas e comunidade | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `fauna-silvestre` | animais | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `lavoura-campo` | agropecuária | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `incendio-erupcao` | desastres e emergências | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `cuidado-doacao` | saúde | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `saude-materna-e-infantil` | saúde | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `familia-cuidado` | pessoas e comunidade | aprovado | âncora autoral ORGANON, 2026-12-22 |
+| `sede-de-governo` | instituições e governo | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `predio-publico` | instituições e governo | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `predio-publico-classico` | instituições e governo | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `patrimonio-historico` | cultura e religião | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `clima` | energia e clima | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `industria` | trabalho e indústria | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `emprego` | trabalho e indústria | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `acolhimento` | pessoas e comunidade | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `predio-residencial` | habitação | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `casa` | habitação | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `bairro-comunidade` | habitação | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `lar` | habitação | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `livros-acervo` | educação | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `livros-conhecimento` | educação | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `documentos-tecnologia` | forma abstrata | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `estatisticas` | dados e indicadores | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `documentos-telas` | dados e indicadores | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `escola-estudante` | educação | aprovado | âncora autoral ORGANON, 2026-12-22 |
+| `retrato` | pessoas e comunidade | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `casal` | pessoas e comunidade | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `trabalhador-rural` | agropecuária | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `retrato-com-folha` | pessoas e comunidade | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `saude-respiratoria-2` | saúde | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `poupanca` | economia e finanças | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `unidade-federativa-3` | território | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `montanha-geometria` | forma abstrata | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `montanha-geometria-2` | forma abstrata | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `acesso-convergencia` | instituições e governo | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `casa-2` | habitação | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `pagamento-beneficio` | economia e finanças | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `edificio-moradia` | habitação | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `premio` | forma abstrata | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `orcamento` | dados e indicadores | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `simbolo-de-linhas` | forma abstrata | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `montanha-geometria-3` | forma abstrata | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `emblema` | instituições e governo | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `tribunal-banco-instituicao` | instituições e governo | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `casa-rural` | habitação | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `casa-celeiro` | habitação | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `casa-3` | habitação | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `clima-arido-semiarido-2` | meio ambiente | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `casa-garagem` | habitação | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `casa-de-tijolos` | habitação | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `casa-4` | habitação | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `casa-5` | habitação | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `localizacao` | mobilidade e sinalização | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `unidade-federativa-4` | território | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `cavalo` | animais | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `cidadao` | pessoas e comunidade | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `dialogo-participacao` | participação cívica | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `ensino-superior` | educação | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `voto` | participação cívica | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `cupula` | forma abstrata | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `sol-nascente` | energia e clima | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `justica` | justiça | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `saude-respiratoria-3` | saúde | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `moeda` | economia e finanças | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `transporte-rodoviario` | transporte | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `circulo` | forma abstrata | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `sol` | energia e clima | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `animais-domesticos-caes-2` | animais | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `edificio-comunitario` | habitação | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `biodiversidade-marinha` | meio ambiente | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `aprovacao` | serviços e atendimento | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `saude-mental-cuidado` | saúde | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `esporte` | lazer, esporte e cultura | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `diversidade` | pessoas e comunidade | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `estacao` | instituições e governo | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `transporte-individual` | transporte | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `forcas-armadas` | defesa e segurança | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `prazo` | serviços e atendimento | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `meta` | dados e indicadores | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `familia-protecao-da-infancia` | pessoas e comunidade | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `escrita` | educação | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `ouvidoria` | serviços e atendimento | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `escola-universidade-publica` | educação | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `transporte-ferroviario` | transporte | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `energia-eletrica` | energia e clima | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `infancia` | pessoas e comunidade | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `mulher` | pessoas e comunidade | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `servicos-digitais` | tecnologia e conectividade | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `abastecimento` | água e saneamento | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `alimentacao` | alimentação | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `desempenho` | dados e indicadores | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `indicadores` | dados e indicadores | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `frio` | energia e clima | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `cuidado-saude-geral` | saúde | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `maternidade` | saúde | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `envio` | serviços e atendimento | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `cidade` | habitação | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `usuario` | pessoas e comunidade | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `logistica` | transporte | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `animais-domesticos-gatos` | animais | aprovado | âncora autoral ORGANON, 2026-12-22 |
+| `pronto-atendimento` | saúde | aprovado | âncora autoral ORGANON, 2026-12-22 |
+| `aves-fauna-silvestre` | animais | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `gestacao` | saúde | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `transporte-coletivo` | transporte | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `aves-paz` | animais | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `edificio-institucional` | instituições e governo | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `ajuda` | assistência social | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `pesquisa` | ciência e tecnologia | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `transporte-escolar` | educação | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `transporte-publico-urbano` | transporte | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `cidade-portuaria` | território | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `incendio-defesa-civil` | desastres e emergências | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `dialogo-debate` | participação cívica | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `rodovias` | transporte | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `exames-de-imagem` | saúde | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `ciencia-e-tecnologia` | ciência e tecnologia | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `acesso-entrada` | serviços e atendimento | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `tratamento` | saúde | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `comunicacao` | comunicação | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `habitacao-coletiva` | habitação | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `predio-institucional` | instituições e governo | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `cidade-urbanismo` | território | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `petroleo-e-gas` | energia e clima | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `transporte-maritimo` | transporte | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `bairro` | habitação | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `servidor-publico` | trabalho e indústria | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `parceria` | instituições e governo | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `formulario` | serviços e atendimento | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `pagamento-cartao` | economia e finanças | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `relacoes-exteriores` | relações internacionais | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `documentos-arquivo` | serviços e atendimento | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `moradia` | habitação | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `ilhas` | meio ambiente | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `oceano` | meio ambiente | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `bairro-vila` | habitação | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `rins` | saúde | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `pesquisa-cientifica` | ciência e tecnologia | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `poder-legislativo` | instituições e governo | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `petroleo` | energia e clima | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `agua` | água e saneamento | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `agua-potavel` | água e saneamento | aprovado | kit (Archive.zip), C2PA: Claude |
+| `saneamento` | água e saneamento | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `campanha` | comunicação | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `nautica` | lazer, esporte e cultura | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `musica` | lazer, esporte e cultura | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `atendimento-domiciliar` | habitação | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `tribunal-banco` | instituições e governo | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `familia` | pessoas e comunidade | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `mapa-nacional` | território | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `comunidade-diversa` | pessoas e comunidade | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `sistema-prisional` | justiça | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `lavoura-campo-2` | agropecuária | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `cao-de-assistencia` | animais | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `saude-mental-identidade` | saúde | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `codigo-de-barras` | serviços e atendimento | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `seta-direcional` | interface | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `apoio` | saúde | aprovado | kit (Archive.zip), C2PA: Claude |
+| `montanhas` | meio ambiente | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `lago` | meio ambiente | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `atendimento-presencial` | serviços e atendimento | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `higiene` | água e saneamento | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `consulta-publica` | participação cívica | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `biblioteca` | educação | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `abrigo` | habitação | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `correios-ou-escola` | instituições e governo | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `predio-governamental` | instituições e governo | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `poder-executivo` | instituições e governo | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `hortifruti` | agropecuária | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
 
 Lista completa dos 200 slugs: `illustrations/manifest.json`. Uso: `<Illustration name="agua-potavel" />` ou `<SemanticIcon name="…" variant="illustration" />` (`@organon/ui`).
 
@@ -493,6 +493,6 @@ Os ícones de UI vêm de Lucide (ISC), escolhidos por chave semântica em `packa
 | Id | Pergunta | Estado |
 |---|---|---|
 | DS-ICON-1 | Paleta das ilustrações: manter os valores sugeridos do kit (#2F55C9) ou alinhar ao azul da marca (#2965B0)? | pendente (pessoa) |
-| DS-ICON-2 | Revisar e aprovar as 200 ilustrações, uma a uma (etapa 5 do kit); o agente não marca `aprovado` | pendente (pessoa) |
+| DS-ICON-2 | Aprovar as 200 ilustrações (etapa 5 do kit) | **aprovado** pelo dono em 2026-12-22 |
 | BRAND-1a | Nome da fonte do logo (Canva só expõe o fontRef) | pendente |
 | BRAND-1b | Rampa `--viz-2..4` ainda derivada do azul antigo | pendente |

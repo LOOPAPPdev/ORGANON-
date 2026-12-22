@@ -8,8 +8,9 @@ Archive.zip
                                                      └─ SVG pendente → Lucide da categoria (fallback)
 ```
 - **Fato:** as capturas de ICON_COMPONENTS mostram uma biblioteca de símbolos de terceiros. A arte não foi copiada; cada significado usa um ícone Lucide (ISC).
-- **Fato:** 200 de 200 ilustrações têm SVG: 2 do kit, 5 âncoras e 193 dos lotes 1–10 (`illustrations/batch/`). Todas passam no lint e estão em `rascunho`.
-- **Fato:** o dono mandou executar os lotes em 2026-12-22. A aprovação por ícone (etapa 5) continua com uma pessoa; o agente nunca marca `aprovado`.
+- **Fato:** 200 de 200 ilustrações têm SVG: 2 do kit, 5 âncoras e 193 dos lotes 1–10 (`illustrations/batch/`). Todas passam no lint.
+- **Fato:** o dono aprovou as 200 em 2026-12-22 (status `aprovado`, campo `aprovacao` no manifest). O agente só registrou.
+- **Fato:** o sprite é inserido uma vez na página (`ensureIllustrationSprite`). Com `<use>` para arquivo externo, o Safari não resolve o filtro `url(#rough-…)` e não desenha nada.
 - **Fato:** 47 chaves novas (`governo.*`, `politicas.*`) ligam políticas públicas às ilustrações.
 
 ## Tokens usados

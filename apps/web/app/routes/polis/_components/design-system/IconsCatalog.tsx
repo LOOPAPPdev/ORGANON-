@@ -14,7 +14,7 @@ export function IllustrationsCatalog() {
   return (
     <div>
       <Text tone="muted" className="mb-4">
-        {`${built} de ${ILLUS.length} com SVG (rascunho, aguarda aprovação de estilo). Os demais mostram o ícone da categoria. Fonte: @organon/design-system/illustrations.`}
+        {`${built} de ${ILLUS.length} com SVG (${ILLUS.filter(([, m]) => m.status === 'aprovado').length} aprovadas). Slug sem SVG mostraria o ícone da categoria. Fonte: @organon/design-system/illustrations.`}
       </Text>
       <Input label="Filtrar ilustrações" placeholder="Filtrar por slug, alt, categoria ou status" value={q} onChange={(e) => setQ(e.target.value)} className="mb-6 max-w-md" />
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">

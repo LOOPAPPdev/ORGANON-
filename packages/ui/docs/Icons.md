@@ -34,86 +34,86 @@ import { SemanticIcon, Illustration, resolveIcon } from '@organon/ui';
 
 | Chave | Rótulo | Lucide | Ilustração |
 |---|---|---|---|
-| `pessoas.pessoa` | Pessoa | `User` | `usuario` (rascunho) |
-| `pessoas.grupo` | Grupo de pessoas | `Users` | `familia-cuidado` (rascunho) |
-| `pessoas.perfil` | Perfil | `CircleUser` | `usuario` (rascunho) |
-| `pessoas.homem` | Homem | `PersonStanding` | `cidadao` (rascunho) |
-| `pessoas.mulher` | Mulher | `PersonStanding` | `mulher` (rascunho) |
-| `pessoas.gestante` | Gestante | `Baby` | `gestacao` (rascunho) |
-| `pessoas.familia` | Família | `Users` | `familia-cuidado` (rascunho) |
-| `pessoas.crianca` | Criança | `Baby` | `infancia` (rascunho) |
+| `pessoas.pessoa` | Pessoa | `User` | `usuario` (aprovado) |
+| `pessoas.grupo` | Grupo de pessoas | `Users` | `familia-cuidado` (aprovado) |
+| `pessoas.perfil` | Perfil | `CircleUser` | `usuario` (aprovado) |
+| `pessoas.homem` | Homem | `PersonStanding` | `cidadao` (aprovado) |
+| `pessoas.mulher` | Mulher | `PersonStanding` | `mulher` (aprovado) |
+| `pessoas.gestante` | Gestante | `Baby` | `gestacao` (aprovado) |
+| `pessoas.familia` | Família | `Users` | `familia-cuidado` (aprovado) |
+| `pessoas.crianca` | Criança | `Baby` | `infancia` (aprovado) |
 | `pessoas.acessibilidade` | Acessibilidade | `Accessibility` | — |
 | `pessoas.rosto` | Rosto / bem-estar | `Smile` | — |
-| `pessoas.mente` | Mente / cognição | `Brain` | `saude-mental-neurologia` (rascunho) |
-| `pessoas.saude-mental` | Saúde mental | `BrainCircuit` | `saude-mental-cuidado` (rascunho) |
+| `pessoas.mente` | Mente / cognição | `Brain` | `saude-mental-neurologia` (aprovado) |
+| `pessoas.saude-mental` | Saúde mental | `BrainCircuit` | `saude-mental-cuidado` (aprovado) |
 | `pessoas.visao` | Visão | `Eye` | — |
 | `pessoas.audicao` | Audição | `Ear` | — |
-| `pessoas.respiracao` | Respiração / pulmões | `Wind` | `saude-respiratoria` (rascunho) |
-| `pessoas.mao` | Mão / pare | `Hand` | `ajuda` (rascunho) |
-| `pessoas.aprovar` | Aprovar / curtir | `ThumbsUp` | `aprovacao` (rascunho) |
+| `pessoas.respiracao` | Respiração / pulmões | `Wind` | `saude-respiratoria` (aprovado) |
+| `pessoas.mao` | Mão / pare | `Hand` | `ajuda` (aprovado) |
+| `pessoas.aprovar` | Aprovar / curtir | `ThumbsUp` | `aprovacao` (aprovado) |
 | `pessoas.reprovar` | Reprovar | `ThumbsDown` | — |
 | `pessoas.tocar` | Tocar / interação | `Pointer` | — |
-| `pessoas.acenar` | Acenar / saudação | `Hand` | `voto` (rascunho) |
-| `pessoas.apoio` | Apoio / cuidado | `HandHeart` | `apoio` (rascunho) |
+| `pessoas.acenar` | Acenar / saudação | `Hand` | `voto` (aprovado) |
+| `pessoas.apoio` | Apoio / cuidado | `HandHeart` | `apoio` (aprovado) |
 
 ### natureza (19) · fonte: ICON_COMPONENTS/IMG_6579 (Animals & Nature)
 
 | Chave | Rótulo | Lucide | Ilustração |
 |---|---|---|---|
 | `natureza.coelho` | Coelho | `Rabbit` | — |
-| `natureza.tartaruga` | Tartaruga | `Turtle` | `biodiversidade-marinha` (rascunho) |
-| `natureza.cachorro` | Cachorro | `Dog` | `animais-domesticos-caes` (rascunho) |
-| `natureza.gato` | Gato | `Cat` | `animais-domesticos-gatos` (rascunho) |
-| `natureza.passaro` | Pássaro | `Bird` | `aves-fauna-silvestre` (rascunho) |
+| `natureza.tartaruga` | Tartaruga | `Turtle` | `biodiversidade-marinha` (aprovado) |
+| `natureza.cachorro` | Cachorro | `Dog` | `animais-domesticos-caes` (aprovado) |
+| `natureza.gato` | Gato | `Cat` | `animais-domesticos-gatos` (aprovado) |
+| `natureza.passaro` | Pássaro | `Bird` | `aves-fauna-silvestre` (aprovado) |
 | `natureza.inseto` | Inseto | `Bug` | — |
-| `natureza.peixe` | Peixe | `Fish` | `pesca` (rascunho) |
-| `natureza.pata` | Animal / pet | `PawPrint` | `animais-domesticos-gatos` (rascunho) |
-| `natureza.folha` | Folha | `Leaf` | `vegetacao` (rascunho) |
-| `natureza.planeta` | Planeta / global | `Earth` | `relacoes-exteriores` (rascunho) |
-| `natureza.arvore` | Árvore | `TreeDeciduous` | `arvore` (rascunho) |
-| `natureza.floresta` | Floresta | `Trees` | `florestas` (rascunho) |
+| `natureza.peixe` | Peixe | `Fish` | `pesca` (aprovado) |
+| `natureza.pata` | Animal / pet | `PawPrint` | `animais-domesticos-gatos` (aprovado) |
+| `natureza.folha` | Folha | `Leaf` | `vegetacao` (aprovado) |
+| `natureza.planeta` | Planeta / global | `Earth` | `relacoes-exteriores` (aprovado) |
+| `natureza.arvore` | Árvore | `TreeDeciduous` | `arvore` (aprovado) |
+| `natureza.floresta` | Floresta | `Trees` | `florestas` (aprovado) |
 | `natureza.flor` | Flor | `Flower` | — |
-| `natureza.broto` | Broto / plantio | `Sprout` | `lavoura-campo-2` (rascunho) |
-| `natureza.montanha` | Montanha | `Mountain` | `montanhas` (rascunho) |
-| `natureza.agua` | Água | `Droplet` | `agua-potavel` (rascunho) |
-| `natureza.ondas` | Ondas / mar | `Waves` | `oceano` (rascunho) |
-| `natureza.fogo` | Fogo / queimada | `Flame` | `incendio-erupcao` (rascunho) |
+| `natureza.broto` | Broto / plantio | `Sprout` | `lavoura-campo-2` (aprovado) |
+| `natureza.montanha` | Montanha | `Mountain` | `montanhas` (aprovado) |
+| `natureza.agua` | Água | `Droplet` | `agua-potavel` (aprovado) |
+| `natureza.ondas` | Ondas / mar | `Waves` | `oceano` (aprovado) |
+| `natureza.fogo` | Fogo / queimada | `Flame` | `incendio-erupcao` (aprovado) |
 | `natureza.atomo` | Ciência / átomo | `Atom` | — |
 
 ### clima (15) · fonte: ICON_COMPONENTS/IMG_6579 (Animals & Nature)
 
 | Chave | Rótulo | Lucide | Ilustração |
 |---|---|---|---|
-| `clima.sol` | Sol | `Sun` | `sol` (rascunho) |
-| `clima.nascer-do-sol` | Nascer do sol | `Sunrise` | `sol-nascente` (rascunho) |
-| `clima.por-do-sol` | Pôr do sol | `Sunset` | `oceano` (rascunho) |
+| `clima.sol` | Sol | `Sun` | `sol` (aprovado) |
+| `clima.nascer-do-sol` | Nascer do sol | `Sunrise` | `sol-nascente` (aprovado) |
+| `clima.por-do-sol` | Pôr do sol | `Sunset` | `oceano` (aprovado) |
 | `clima.lua` | Lua / noite | `Moon` | — |
 | `clima.estrelas` | Brilho | `Sparkles` | — |
-| `clima.nuvem` | Nublado | `Cloud` | `clima` (rascunho) |
+| `clima.nuvem` | Nublado | `Cloud` | `clima` (aprovado) |
 | `clima.chuva` | Chuva | `CloudRain` | — |
 | `clima.neve` | Neve | `CloudSnow` | — |
 | `clima.tempestade` | Tempestade | `CloudLightning` | — |
-| `clima.parcialmente-nublado` | Parcialmente nublado | `CloudSun` | `clima` (rascunho) |
+| `clima.parcialmente-nublado` | Parcialmente nublado | `CloudSun` | `clima` (aprovado) |
 | `clima.vento` | Vento | `Wind` | — |
-| `clima.frio` | Frio | `Snowflake` | `frio` (rascunho) |
+| `clima.frio` | Frio | `Snowflake` | `frio` (aprovado) |
 | `clima.tornado` | Tornado | `Tornado` | — |
-| `clima.temperatura` | Temperatura | `Thermometer` | `calor` (rascunho) |
+| `clima.temperatura` | Temperatura | `Thermometer` | `calor` (aprovado) |
 | `clima.arco-iris` | Arco-íris | `Rainbow` | — |
 
 ### alimentacao (13) · fonte: ICON_COMPONENTS/IMG_6580 (Food & Drinks)
 
 | Chave | Rótulo | Lucide | Ilustração |
 |---|---|---|---|
-| `alimentacao.refeicao` | Refeição | `Utensils` | `alimentacao` (rascunho) |
+| `alimentacao.refeicao` | Refeição | `Utensils` | `alimentacao` (aprovado) |
 | `alimentacao.colher` | Colher | `Utensils` | — |
 | `alimentacao.cafe` | Café | `Coffee` | — |
 | `alimentacao.bebida-quente` | Bebida quente | `CupSoda` | — |
 | `alimentacao.caneca` | Caneca | `Coffee` | — |
 | `alimentacao.lanche` | Lanche / merenda | `Sandwich` | — |
 | `alimentacao.vinho` | Vinho | `Wine` | — |
-| `alimentacao.leite` | Leite | `Milk` | `pecuaria-leiteira` (rascunho) |
-| `alimentacao.fruta` | Fruta | `Apple` | `alimentacao` (rascunho) |
-| `alimentacao.legume` | Legume | `Carrot` | `hortifruti` (rascunho) |
+| `alimentacao.leite` | Leite | `Milk` | `pecuaria-leiteira` (aprovado) |
+| `alimentacao.fruta` | Fruta | `Apple` | `alimentacao` (aprovado) |
+| `alimentacao.legume` | Legume | `Carrot` | `hortifruti` (aprovado) |
 | `alimentacao.cozinhar` | Cozinhar | `CookingPot` | — |
 | `alimentacao.pipoca` | Pipoca | `Popcorn` | — |
 | `alimentacao.bolo` | Bolo / aniversário | `Cake` | — |
@@ -131,64 +131,64 @@ import { SemanticIcon, Illustration, resolveIcon } from '@organon/ui';
 | `atividade.ciclismo` | Ciclismo | `Bike` | — |
 | `atividade.natacao` | Natação | `Waves` | — |
 | `atividade.jogos` | Jogos | `Gamepad2` | — |
-| `atividade.musica` | Música | `Music` | `musica` (rascunho) |
+| `atividade.musica` | Música | `Music` | `musica` (aprovado) |
 | `atividade.esporte-adaptado` | Esporte adaptado | `Accessibility` | — |
-| `atividade.trofeu` | Competição | `Trophy` | `esporte` (rascunho) |
+| `atividade.trofeu` | Competição | `Trophy` | `esporte` (aprovado) |
 | `atividade.yoga` | Yoga / meditação | `Flower2` | — |
-| `atividade.pesca` | Pesca | `Fish` | `pesca` (rascunho) |
-| `atividade.vela` | Vela / náutica | `Sailboat` | `nautica` (rascunho) |
+| `atividade.pesca` | Pesca | `Fish` | `pesca` (aprovado) |
+| `atividade.vela` | Vela / náutica | `Sailboat` | `nautica` (aprovado) |
 
 ### transporte (24) · fonte: ICON_COMPONENTS/IMG_6583 (Travel & Places)
 
 | Chave | Rótulo | Lucide | Ilustração |
 |---|---|---|---|
-| `transporte.aviao` | Avião | `Plane` | `aviacao` (rascunho) |
+| `transporte.aviao` | Avião | `Plane` | `aviacao` (aprovado) |
 | `transporte.passagem` | Passagem | `Ticket` | — |
 | `transporte.viagem` | Viagem | `Luggage` | — |
-| `transporte.carro` | Carro | `Car` | `transporte-individual` (rascunho) |
+| `transporte.carro` | Carro | `Car` | `transporte-individual` (aprovado) |
 | `transporte.carro-eletrico` | Carro elétrico | `Zap` | — |
-| `transporte.volante` | Direção | `CarFront` | `transporte-rodoviario` (rascunho) |
-| `transporte.estrada` | Estrada | `Route` | `rodovias` (rascunho) |
+| `transporte.volante` | Direção | `CarFront` | `transporte-rodoviario` (aprovado) |
+| `transporte.estrada` | Estrada | `Route` | `rodovias` (aprovado) |
 | `transporte.desvio` | Desvio | `Signpost` | — |
 | `transporte.combustivel` | Combustível | `Fuel` | — |
 | `transporte.recarga` | Recarga elétrica | `PlugZap` | — |
-| `transporte.caminhao` | Caminhão | `Truck` | `logistica` (rascunho) |
-| `transporte.onibus` | Ônibus | `BusFront` | `transporte-coletivo` (rascunho) |
-| `transporte.trem` | Trem / metrô | `TrainFront` | `transporte-ferroviario` (rascunho) |
-| `transporte.bonde` | Bonde / VLT | `TramFront` | `transporte-publico-urbano` (rascunho) |
-| `transporte.barco` | Barco | `Ship` | `transporte-maritimo` (rascunho) |
-| `transporte.veleiro` | Veleiro | `Sailboat` | `nautica` (rascunho) |
+| `transporte.caminhao` | Caminhão | `Truck` | `logistica` (aprovado) |
+| `transporte.onibus` | Ônibus | `BusFront` | `transporte-coletivo` (aprovado) |
+| `transporte.trem` | Trem / metrô | `TrainFront` | `transporte-ferroviario` (aprovado) |
+| `transporte.bonde` | Bonde / VLT | `TramFront` | `transporte-publico-urbano` (aprovado) |
+| `transporte.barco` | Barco | `Ship` | `transporte-maritimo` (aprovado) |
+| `transporte.veleiro` | Veleiro | `Sailboat` | `nautica` (aprovado) |
 | `transporte.capacete` | Capacete | `HardHat` | — |
 | `transporte.patinete` | Patinete | `Bike` | — |
 | `transporte.bicicleta` | Bicicleta | `Bike` | — |
 | `transporte.moto` | Moto | `Bike` | — |
 | `transporte.carrinho-bebe` | Carrinho de bebê | `Baby` | — |
 | `transporte.cadeira-rodas` | Cadeira de rodas | `Accessibility` | — |
-| `transporte.foguete` | Foguete / lançamento | `Rocket` | `ciencia-e-tecnologia` (rascunho) |
+| `transporte.foguete` | Foguete / lançamento | `Rocket` | `ciencia-e-tecnologia` (aprovado) |
 | `transporte.ambulancia` | Ambulância | `Ambulance` | — |
 
 ### lugares (12) · fonte: ICON_COMPONENTS/IMG_6583 (Travel & Places)
 
 | Chave | Rótulo | Lucide | Ilustração |
 |---|---|---|---|
-| `lugares.mapa` | Mapa | `Map` | `mapa-nacional` (rascunho) |
-| `lugares.local` | Localização | `MapPin` | `localizacao` (rascunho) |
-| `lugares.casa` | Casa / moradia | `House` | `casa` (rascunho) |
-| `lugares.bairro` | Bairro / cidade | `Building2` | `bairro-cidade` (rascunho) |
+| `lugares.mapa` | Mapa | `Map` | `mapa-nacional` (aprovado) |
+| `lugares.local` | Localização | `MapPin` | `localizacao` (aprovado) |
+| `lugares.casa` | Casa / moradia | `House` | `casa` (aprovado) |
+| `lugares.bairro` | Bairro / cidade | `Building2` | `bairro-cidade` (aprovado) |
 | `lugares.loja` | Loja / comércio | `Store` | — |
-| `lugares.predio` | Prédio | `Building` | `predio-residencial` (rascunho) |
-| `lugares.escola` | Escola | `School` | `escola-estudante` (rascunho) |
-| `lugares.hospital` | Hospital | `Hospital` | `pronto-atendimento` (rascunho) |
-| `lugares.orgao-publico` | Órgão público | `Landmark` | `sede-de-governo` (rascunho) |
-| `lugares.fabrica` | Fábrica / indústria | `Factory` | `industria` (rascunho) |
-| `lugares.fazenda` | Fazenda | `Tractor` | `casa-celeiro` (rascunho) |
-| `lugares.acampamento` | Abrigo temporário | `Tent` | `abrigo` (rascunho) |
+| `lugares.predio` | Prédio | `Building` | `predio-residencial` (aprovado) |
+| `lugares.escola` | Escola | `School` | `escola-estudante` (aprovado) |
+| `lugares.hospital` | Hospital | `Hospital` | `pronto-atendimento` (aprovado) |
+| `lugares.orgao-publico` | Órgão público | `Landmark` | `sede-de-governo` (aprovado) |
+| `lugares.fabrica` | Fábrica / indústria | `Factory` | `industria` (aprovado) |
+| `lugares.fazenda` | Fazenda | `Tractor` | `casa-celeiro` (aprovado) |
+| `lugares.acampamento` | Abrigo temporário | `Tent` | `abrigo` (aprovado) |
 
 ### objetos (82) · fonte: ICON_COMPONENTS/IMG_6584, IMG_6585, IMG_6586 (Objects)
 
 | Chave | Rótulo | Lucide | Ilustração |
 |---|---|---|---|
-| `objetos.lapis` | Editar | `Pencil` | `escrita` (rascunho) |
+| `objetos.lapis` | Editar | `Pencil` | `escrita` (aprovado) |
 | `objetos.tesoura` | Recortar | `Scissors` | — |
 | `objetos.regua` | Medir | `Ruler` | — |
 | `objetos.clipe` | Anexo | `Paperclip` | — |
@@ -199,29 +199,29 @@ import { SemanticIcon, Illustration, resolveIcon } from '@organon/ui';
 | `objetos.cadeado` | Bloqueado | `Lock` | — |
 | `objetos.chave` | Chave / acesso | `Key` | — |
 | `objetos.som` | Som | `Volume2` | — |
-| `objetos.busca` | Buscar | `Search` | `busca` (rascunho) |
+| `objetos.busca` | Buscar | `Search` | `busca` (aprovado) |
 | `objetos.microfone` | Microfone | `Mic` | — |
-| `objetos.enviar` | Enviar | `Send` | `envio` (rascunho) |
+| `objetos.enviar` | Enviar | `Send` | `envio` (aprovado) |
 | `objetos.caixa-entrada` | Caixa de entrada | `Inbox` | — |
-| `objetos.arquivo-morto` | Arquivar | `Archive` | `documentos-arquivo` (rascunho) |
-| `objetos.documento` | Documento | `File` | `documentos-telas` (rascunho) |
-| `objetos.prancheta` | Formulário | `Clipboard` | `formulario` (rascunho) |
+| `objetos.arquivo-morto` | Arquivar | `Archive` | `documentos-arquivo` (aprovado) |
+| `objetos.documento` | Documento | `File` | `documentos-telas` (aprovado) |
+| `objetos.prancheta` | Formulário | `Clipboard` | `formulario` (aprovado) |
 | `objetos.recibo` | Recibo | `Receipt` | — |
 | `objetos.calendario` | Calendário | `Calendar` | — |
-| `objetos.livro` | Livro / leitura | `BookOpen` | `leitura` (rascunho) |
-| `objetos.biblioteca` | Biblioteca | `Library` | `biblioteca` (rascunho) |
+| `objetos.livro` | Livro / leitura | `BookOpen` | `leitura` (aprovado) |
+| `objetos.biblioteca` | Biblioteca | `Library` | `biblioteca` (aprovado) |
 | `objetos.jornal` | Notícia | `Newspaper` | — |
-| `objetos.formatura` | Ensino superior | `GraduationCap` | `escola-estudante` (rascunho) |
-| `objetos.compasso` | Projeto técnico | `DraftingCompass` | `planejamento-tecnico` (rascunho) |
-| `objetos.globo` | Globo / geografia | `Globe` | `relacoes-exteriores` (rascunho) |
+| `objetos.formatura` | Ensino superior | `GraduationCap` | `escola-estudante` (aprovado) |
+| `objetos.compasso` | Projeto técnico | `DraftingCompass` | `planejamento-tecnico` (aprovado) |
+| `objetos.globo` | Globo / geografia | `Globe` | `relacoes-exteriores` (aprovado) |
 | `objetos.cracha` | Identificação | `IdCard` | — |
 | `objetos.imagem` | Imagem | `Image` | — |
-| `objetos.premio` | Prêmio | `Award` | `premio` (rascunho) |
-| `objetos.trofeu` | Troféu | `Trophy` | `esporte` (rascunho) |
+| `objetos.premio` | Prêmio | `Award` | `premio` (aprovado) |
+| `objetos.trofeu` | Troféu | `Trophy` | `esporte` (aprovado) |
 | `objetos.medalha` | Medalha | `Medal` | — |
 | `objetos.extintor` | Extintor | `FireExtinguisher` | — |
 | `objetos.guarda-chuva` | Proteção | `Umbrella` | — |
-| `objetos.megafone` | Anúncio | `Megaphone` | `campanha` (rascunho) |
+| `objetos.megafone` | Anúncio | `Megaphone` | `campanha` (aprovado) |
 | `objetos.escudo` | Segurança | `Shield` | — |
 | `objetos.bandeira` | Bandeira / meta | `Flag` | — |
 | `objetos.chegada` | Linha de chegada | `FlagTriangleRight` | — |
@@ -230,7 +230,7 @@ import { SemanticIcon, Illustration, resolveIcon } from '@organon/ui';
 | `objetos.calculadora` | Calculadora | `Calculator` | — |
 | `objetos.lanterna` | Lanterna | `Flashlight` | — |
 | `objetos.qrcode` | QR code | `QrCode` | — |
-| `objetos.codigo-barras` | Código de barras | `Barcode` | `codigo-de-barras` (rascunho) |
+| `objetos.codigo-barras` | Código de barras | `Barcode` | `codigo-de-barras` (aprovado) |
 | `objetos.camera` | Câmera | `Camera` | — |
 | `objetos.telefone` | Telefone | `Phone` | — |
 | `objetos.video` | Vídeo | `Video` | — |
@@ -238,8 +238,8 @@ import { SemanticIcon, Illustration, resolveIcon } from '@organon/ui';
 | `objetos.configuracoes` | Configurações | `Settings` | — |
 | `objetos.sacola` | Compra | `ShoppingBag` | — |
 | `objetos.carrinho` | Carrinho | `ShoppingCart` | — |
-| `objetos.cartao` | Cartão / pagamento | `CreditCard` | `pagamento-cartao` (rascunho) |
-| `objetos.carteira` | Carteira | `Wallet` | `pagamento-cartao` (rascunho) |
+| `objetos.cartao` | Cartão / pagamento | `CreditCard` | `pagamento-cartao` (aprovado) |
+| `objetos.carteira` | Carteira | `Wallet` | `pagamento-cartao` (aprovado) |
 | `objetos.presente` | Presente | `Gift` | — |
 | `objetos.pacote` | Pacote / entrega | `Package` | — |
 | `objetos.ferramentas` | Ferramentas | `Wrench` | — |
@@ -251,23 +251,23 @@ import { SemanticIcon, Illustration, resolveIcon } from '@organon/ui';
 | `objetos.dado` | Sorte / acaso | `Dice5` | — |
 | `objetos.brinquedo` | Brinquedo | `ToyBrick` | — |
 | `objetos.impressora` | Impressora | `Printer` | — |
-| `objetos.mochila` | Mochila | `Backpack` | `escola-estudante` (rascunho) |
-| `objetos.maleta` | Trabalho | `Briefcase` | `emprego` (rascunho) |
-| `objetos.kit-medico` | Primeiros socorros | `BriefcaseMedical` | `pronto-atendimento` (rascunho) |
+| `objetos.mochila` | Mochila | `Backpack` | `escola-estudante` (aprovado) |
+| `objetos.maleta` | Trabalho | `Briefcase` | `emprego` (aprovado) |
+| `objetos.kit-medico` | Primeiros socorros | `BriefcaseMedical` | `pronto-atendimento` (aprovado) |
 | `objetos.lampada` | Ideia / energia | `Lightbulb` | — |
 | `objetos.ventilador` | Ventilação | `Fan` | — |
 | `objetos.luminaria` | Luminária | `LampDesk` | — |
 | `objetos.sirene` | Alerta / emergência | `Siren` | — |
 | `objetos.tomada` | Energia elétrica | `Plug` | — |
-| `objetos.porta` | Entrada | `DoorOpen` | `acesso-entrada` (rascunho) |
+| `objetos.porta` | Entrada | `DoorOpen` | `acesso-entrada` (aprovado) |
 | `objetos.janela` | Janela | `AppWindow` | — |
-| `objetos.torneira` | Torneira | `Droplets` | `agua-potavel` (rascunho) |
-| `objetos.chuveiro` | Chuveiro | `ShowerHead` | `higiene` (rascunho) |
+| `objetos.torneira` | Torneira | `Droplets` | `agua-potavel` (aprovado) |
+| `objetos.chuveiro` | Chuveiro | `ShowerHead` | `higiene` (aprovado) |
 | `objetos.cama` | Cama / leito | `Bed` | — |
 | `objetos.sofa` | Sofá | `Sofa` | — |
 | `objetos.cadeira` | Cadeira | `Armchair` | — |
 | `objetos.geladeira` | Geladeira | `Refrigerator` | — |
-| `objetos.vaso-sanitario` | Saneamento | `Toilet` | `saneamento` (rascunho) |
+| `objetos.vaso-sanitario` | Saneamento | `Toilet` | `saneamento` (aprovado) |
 | `objetos.festa` | Festa | `PartyPopper` | — |
 | `objetos.fogos` | Celebração | `Sparkles` | — |
 
@@ -279,21 +279,21 @@ import { SemanticIcon, Illustration, resolveIcon } from '@organon/ui';
 | `tecnologia.memoria` | Memória | `MemoryStick` | — |
 | `tecnologia.cartao-sd` | Armazenamento | `HardDrive` | — |
 | `tecnologia.disco` | Mídia | `Disc3` | — |
-| `tecnologia.monitor` | Monitor | `Monitor` | `servicos-digitais` (rascunho) |
-| `tecnologia.laptop` | Notebook | `Laptop` | `servicos-digitais` (rascunho) |
+| `tecnologia.monitor` | Monitor | `Monitor` | `servicos-digitais` (aprovado) |
+| `tecnologia.laptop` | Notebook | `Laptop` | `servicos-digitais` (aprovado) |
 | `tecnologia.servidor` | Servidor | `Server` | — |
 | `tecnologia.celular` | Celular | `Smartphone` | — |
 | `tecnologia.tablet` | Tablet | `Tablet` | — |
 | `tecnologia.relogio-inteligente` | Relógio inteligente | `Watch` | — |
 | `tecnologia.teclado` | Teclado | `Keyboard` | — |
 | `tecnologia.fone` | Fone de ouvido | `Headphones` | — |
-| `tecnologia.atendimento` | Atendimento | `Headset` | `atendimento-presencial` (rascunho) |
+| `tecnologia.atendimento` | Atendimento | `Headset` | `atendimento-presencial` (aprovado) |
 | `tecnologia.alto-falante` | Alto-falante | `Speaker` | — |
 | `tecnologia.tv` | Televisão | `Tv` | — |
 | `tecnologia.radio` | Rádio | `Radio` | — |
-| `tecnologia.satelite` | Satélite | `Satellite` | `telecomunicacoes` (rascunho) |
-| `tecnologia.antena` | Sinal / antena | `RadioTower` | `telecomunicacoes` (rascunho) |
-| `tecnologia.wifi` | Conectividade | `Wifi` | `internet` (rascunho) |
+| `tecnologia.satelite` | Satélite | `Satellite` | `telecomunicacoes` (aprovado) |
+| `tecnologia.antena` | Sinal / antena | `RadioTower` | `telecomunicacoes` (aprovado) |
+| `tecnologia.wifi` | Conectividade | `Wifi` | `internet` (aprovado) |
 | `tecnologia.bateria` | Bateria | `BatteryFull` | — |
 | `tecnologia.banco-dados` | Dados | `Database` | — |
 
@@ -301,70 +301,70 @@ import { SemanticIcon, Illustration, resolveIcon } from '@organon/ui';
 
 | Chave | Rótulo | Lucide | Ilustração |
 |---|---|---|---|
-| `saude.estetoscopio` | Consulta médica | `Stethoscope` | `pronto-atendimento` (rascunho) |
-| `saude.termometro` | Febre | `Thermometer` | `calor` (rascunho) |
+| `saude.estetoscopio` | Consulta médica | `Stethoscope` | `pronto-atendimento` (aprovado) |
+| `saude.termometro` | Febre | `Thermometer` | `calor` (aprovado) |
 | `saude.vacina` | Vacinação | `Syringe` | — |
 | `saude.curativo` | Curativo | `Bandage` | — |
 | `saude.mascara` | Máscara | `Shield` | — |
-| `saude.remedio` | Medicamento | `Pill` | `medicamentos` (rascunho) |
-| `saude.laboratorio` | Laboratório | `FlaskConical` | `pesquisa-cientifica` (rascunho) |
-| `saude.exames` | Exames | `TestTubes` | `exames-de-imagem` (rascunho) |
-| `saude.frasco` | Frasco de remédio | `Pill` | `medicamentos` (rascunho) |
-| `saude.coracao` | Cardiologia | `HeartPulse` | `apoio` (rascunho) |
-| `saude.pronto-atendimento` | Pronto atendimento | `Hospital` | `pronto-atendimento` (rascunho) |
+| `saude.remedio` | Medicamento | `Pill` | `medicamentos` (aprovado) |
+| `saude.laboratorio` | Laboratório | `FlaskConical` | `pesquisa-cientifica` (aprovado) |
+| `saude.exames` | Exames | `TestTubes` | `exames-de-imagem` (aprovado) |
+| `saude.frasco` | Frasco de remédio | `Pill` | `medicamentos` (aprovado) |
+| `saude.coracao` | Cardiologia | `HeartPulse` | `apoio` (aprovado) |
+| `saude.pronto-atendimento` | Pronto atendimento | `Hospital` | `pronto-atendimento` (aprovado) |
 
 ### tempo (5) · fonte: ICON_COMPONENTS/IMG_6586 (Objects)
 
 | Chave | Rótulo | Lucide | Ilustração |
 |---|---|---|---|
-| `tempo.ampulheta` | Prazo | `Hourglass` | `prazo` (rascunho) |
+| `tempo.ampulheta` | Prazo | `Hourglass` | `prazo` (aprovado) |
 | `tempo.relogio` | Horário | `Clock` | — |
 | `tempo.despertador` | Lembrete | `AlarmClock` | — |
 | `tempo.cronometro` | Cronômetro | `Timer` | — |
-| `tempo.medidor` | Indicador / desempenho | `Gauge` | `desempenho` (rascunho) |
+| `tempo.medidor` | Indicador / desempenho | `Gauge` | `desempenho` (aprovado) |
 
 ### simbolos (46) · fonte: ICON_COMPONENTS/IMG_6587 (Symbols)
 
 | Chave | Rótulo | Lucide | Ilustração |
 |---|---|---|---|
-| `simbolos.coracao` | Favorito | `Heart` | `cuidado-saude-geral` (rascunho) |
-| `simbolos.estrela` | Destaque | `Star` | `emblema` (rascunho) |
-| `simbolos.paz` | Paz | `Leaf` | `aves-paz` (rascunho) |
+| `simbolos.coracao` | Favorito | `Heart` | `cuidado-saude-geral` (aprovado) |
+| `simbolos.estrela` | Destaque | `Star` | `emblema` (aprovado) |
+| `simbolos.paz` | Paz | `Leaf` | `aves-paz` (aprovado) |
 | `simbolos.proibido` | Proibido | `Ban` | — |
 | `simbolos.internet` | Internet | `Globe` | — |
 | `simbolos.informacao` | Informação | `Info` | — |
 | `simbolos.reciclagem` | Reciclagem | `Recycle` | — |
 | `simbolos.atencao` | Atenção | `TriangleAlert` | — |
-| `simbolos.raio` | Energia / rápido | `Zap` | `energia-eletrica` (rascunho) |
+| `simbolos.raio` | Energia / rápido | `Zap` | `energia-eletrica` (aprovado) |
 | `simbolos.brilho` | Novo | `Sparkles` | — |
 | `simbolos.mais` | Adicionar | `Plus` | — |
 | `simbolos.menos` | Remover | `Minus` | — |
 | `simbolos.asterisco` | Obrigatório | `Asterisk` | — |
 | `simbolos.seta-esquerda` | Voltar | `ArrowLeft` | — |
-| `simbolos.seta-direita` | Avançar | `ArrowRight` | `seta-direcional` (rascunho) |
+| `simbolos.seta-direita` | Avançar | `ArrowRight` | `seta-direcional` (aprovado) |
 | `simbolos.seta-cima` | Subir | `ArrowUp` | — |
 | `simbolos.seta-baixo` | Descer | `ArrowDown` | — |
 | `simbolos.responder` | Responder | `Reply` | — |
 | `simbolos.encaminhar` | Encaminhar | `Forward` | — |
 | `simbolos.dividir` | Dividir / ramificar | `Split` | — |
-| `simbolos.mesclar` | Mesclar | `Merge` | `acesso-convergencia` (rascunho) |
+| `simbolos.mesclar` | Mesclar | `Merge` | `acesso-convergencia` (aprovado) |
 | `simbolos.play` | Reproduzir | `Play` | — |
-| `simbolos.gravar` | Gravar | `CircleDot` | `circulo` (rascunho) |
+| `simbolos.gravar` | Gravar | `CircleDot` | `circulo` (aprovado) |
 | `simbolos.nota-musical` | Áudio | `Music` | — |
 | `simbolos.aleatorio` | Aleatório | `Shuffle` | — |
 | `simbolos.infinito` | Contínuo | `Infinity` | — |
 | `simbolos.direcao` | Direção | `Navigation` | — |
-| `simbolos.verificado` | Verificado | `BadgeCheck` | `aprovacao` (rascunho) |
+| `simbolos.verificado` | Verificado | `BadgeCheck` | `aprovacao` (aprovado) |
 | `simbolos.checklist` | Checklist | `ListChecks` | — |
-| `simbolos.check` | Confirmar | `Check` | `aprovacao` (rascunho) |
+| `simbolos.check` | Confirmar | `Check` | `aprovacao` (aprovado) |
 | `simbolos.x` | Fechar | `X` | — |
 | `simbolos.duvida` | Ajuda | `CircleHelp` | — |
 | `simbolos.exclamacao` | Importante | `CircleAlert` | — |
-| `simbolos.comentario` | Comentário | `MessageSquare` | `comunicacao` (rascunho) |
-| `simbolos.conversa` | Conversa | `MessagesSquare` | `consulta-publica` (rascunho) |
-| `simbolos.citacao` | Citação | `Quote` | `ouvidoria` (rascunho) |
+| `simbolos.comentario` | Comentário | `MessageSquare` | `comunicacao` (aprovado) |
+| `simbolos.conversa` | Conversa | `MessagesSquare` | `consulta-publica` (aprovado) |
+| `simbolos.citacao` | Citação | `Quote` | `ouvidoria` (aprovado) |
 | `simbolos.grade` | Grade | `LayoutGrid` | — |
-| `simbolos.rede` | Rede / conexões | `Network` | `simbolo-de-linhas` (rascunho) |
+| `simbolos.rede` | Rede / conexões | `Network` | `simbolo-de-linhas` (aprovado) |
 | `simbolos.rota` | Fluxo / caminho | `Route` | — |
 | `simbolos.ajustes` | Filtros | `SlidersHorizontal` | — |
 | `simbolos.cubo` | 3D / modelo | `Box` | — |
@@ -379,79 +379,79 @@ import { SemanticIcon, Illustration, resolveIcon } from '@organon/ui';
 | Chave | Rótulo | Lucide | Ilustração |
 |---|---|---|---|
 | `dados.grafico-linha` | Tendência | `ChartLine` | — |
-| `dados.grafico-pizza` | Proporção | `ChartPie` | `orcamento` (rascunho) |
-| `dados.grafico-barras` | Comparação | `ChartColumn` | `estatisticas` (rascunho) |
-| `dados.tabela` | Tabela | `Table` | `pagamento-beneficio` (rascunho) |
-| `dados.indicador` | Indicador | `Activity` | `indicadores` (rascunho) |
-| `dados.painel` | Painel | `LayoutDashboard` | `indicadores` (rascunho) |
+| `dados.grafico-pizza` | Proporção | `ChartPie` | `orcamento` (aprovado) |
+| `dados.grafico-barras` | Comparação | `ChartColumn` | `estatisticas` (aprovado) |
+| `dados.tabela` | Tabela | `Table` | `pagamento-beneficio` (aprovado) |
+| `dados.indicador` | Indicador | `Activity` | `indicadores` (aprovado) |
+| `dados.painel` | Painel | `LayoutDashboard` | `indicadores` (aprovado) |
 
 ### status (6) · fonte: interface ORGANON
 
 | Chave | Rótulo | Lucide | Ilustração |
 |---|---|---|---|
-| `status.sucesso` | Sucesso | `CircleCheck` | `aprovacao` (rascunho) |
+| `status.sucesso` | Sucesso | `CircleCheck` | `aprovacao` (aprovado) |
 | `status.erro` | Erro | `CircleX` | — |
 | `status.alerta` | Alerta | `TriangleAlert` | — |
 | `status.info` | Informação | `Info` | — |
-| `status.pendente` | Pendente | `Clock` | `prazo` (rascunho) |
+| `status.pendente` | Pendente | `Clock` | `prazo` (aprovado) |
 | `status.bloqueado` | Bloqueado | `Lock` | — |
 
 ### governo (16) · fonte: ICONS (kit de 200, categorias de política pública)
 
 | Chave | Rótulo | Lucide | Ilustração |
 |---|---|---|---|
-| `governo.executivo` | Poder Executivo | `Landmark` | `poder-executivo` (rascunho) |
-| `governo.legislativo` | Poder Legislativo | `Landmark` | `poder-legislativo` (rascunho) |
-| `governo.judiciario` | Justiça | `Scale` | `justica` (rascunho) |
-| `governo.tribunal` | Tribunal | `Gavel` | `tribunal-banco` (rascunho) |
-| `governo.ouvidoria` | Ouvidoria | `MessageSquareWarning` | `ouvidoria` (rascunho) |
-| `governo.voto` | Voto | `Vote` | `voto` (rascunho) |
-| `governo.participacao` | Participação social | `MessagesSquare` | `dialogo-participacao` (rascunho) |
-| `governo.consulta-publica` | Consulta pública | `MessageSquareText` | `consulta-publica` (rascunho) |
-| `governo.parceria` | Parceria | `Handshake` | `parceria` (rascunho) |
-| `governo.servidor` | Servidor público | `UserRound` | `servidor-publico` (rascunho) |
-| `governo.forcas-armadas` | Forças Armadas | `Shield` | `forcas-armadas` (rascunho) |
-| `governo.defesa-civil` | Defesa Civil | `Siren` | `incendio-defesa-civil` (rascunho) |
-| `governo.sistema-prisional` | Sistema prisional | `Grid3x3` | `sistema-prisional` (rascunho) |
-| `governo.relacoes-exteriores` | Relações exteriores | `Globe` | `relacoes-exteriores` (rascunho) |
-| `governo.unidade-federativa` | Estado / UF | `Map` | `unidade-federativa` (rascunho) |
-| `governo.patrimonio` | Patrimônio histórico | `Church` | `patrimonio-historico` (rascunho) |
+| `governo.executivo` | Poder Executivo | `Landmark` | `poder-executivo` (aprovado) |
+| `governo.legislativo` | Poder Legislativo | `Landmark` | `poder-legislativo` (aprovado) |
+| `governo.judiciario` | Justiça | `Scale` | `justica` (aprovado) |
+| `governo.tribunal` | Tribunal | `Gavel` | `tribunal-banco` (aprovado) |
+| `governo.ouvidoria` | Ouvidoria | `MessageSquareWarning` | `ouvidoria` (aprovado) |
+| `governo.voto` | Voto | `Vote` | `voto` (aprovado) |
+| `governo.participacao` | Participação social | `MessagesSquare` | `dialogo-participacao` (aprovado) |
+| `governo.consulta-publica` | Consulta pública | `MessageSquareText` | `consulta-publica` (aprovado) |
+| `governo.parceria` | Parceria | `Handshake` | `parceria` (aprovado) |
+| `governo.servidor` | Servidor público | `UserRound` | `servidor-publico` (aprovado) |
+| `governo.forcas-armadas` | Forças Armadas | `Shield` | `forcas-armadas` (aprovado) |
+| `governo.defesa-civil` | Defesa Civil | `Siren` | `incendio-defesa-civil` (aprovado) |
+| `governo.sistema-prisional` | Sistema prisional | `Grid3x3` | `sistema-prisional` (aprovado) |
+| `governo.relacoes-exteriores` | Relações exteriores | `Globe` | `relacoes-exteriores` (aprovado) |
+| `governo.unidade-federativa` | Estado / UF | `Map` | `unidade-federativa` (aprovado) |
+| `governo.patrimonio` | Patrimônio histórico | `Church` | `patrimonio-historico` (aprovado) |
 
 ### politicas (31) · fonte: ICONS (kit de 200, categorias de política pública)
 
 | Chave | Rótulo | Lucide | Ilustração |
 |---|---|---|---|
-| `politicas.habitacao` | Habitação | `House` | `moradia` (rascunho) |
-| `politicas.saude` | Saúde | `HeartPulse` | `cuidado-saude-geral` (rascunho) |
-| `politicas.saude-mental` | Saúde mental | `Brain` | `saude-mental-cuidado` (rascunho) |
-| `politicas.saude-materna` | Saúde materno-infantil | `Baby` | `saude-materna-e-infantil` (rascunho) |
-| `politicas.educacao` | Educação | `GraduationCap` | `escola-universidade-publica` (rascunho) |
-| `politicas.assistencia-social` | Assistência social | `HandHeart` | `ajuda` (rascunho) |
-| `politicas.beneficio` | Benefício social | `HandCoins` | `beneficio-financeiro` (rascunho) |
-| `politicas.renda` | Renda / poupança | `PiggyBank` | `poupanca` (rascunho) |
-| `politicas.trabalho` | Trabalho e emprego | `Briefcase` | `emprego` (rascunho) |
-| `politicas.agricultura` | Agricultura | `Wheat` | `lavoura-campo` (rascunho) |
-| `politicas.agricultura-familiar` | Agricultura familiar | `Tractor` | `trabalhador-rural` (rascunho) |
-| `politicas.pecuaria` | Pecuária | `Beef` | `pecuaria` (rascunho) |
-| `politicas.meio-ambiente` | Meio ambiente | `Leaf` | `florestas` (rascunho) |
-| `politicas.semiarido` | Semiárido | `Sun` | `clima-arido-semiarido` (rascunho) |
-| `politicas.oceano` | Oceano e costa | `Waves` | `biodiversidade-marinha` (rascunho) |
-| `politicas.energia` | Energia | `Zap` | `energia-eletrica` (rascunho) |
-| `politicas.energia-solar` | Energia solar | `SunMedium` | `energia-solar` (rascunho) |
-| `politicas.petroleo-gas` | Petróleo e gás | `Fuel` | `petroleo-e-gas` (rascunho) |
-| `politicas.agua` | Água | `Droplet` | `agua` (rascunho) |
-| `politicas.saneamento` | Saneamento | `Droplets` | `saneamento` (rascunho) |
-| `politicas.mobilidade` | Mobilidade urbana | `BusFront` | `transporte-publico-urbano` (rascunho) |
-| `politicas.urbanismo` | Urbanismo | `Building2` | `cidade-urbanismo` (rascunho) |
-| `politicas.ciencia` | Ciência e tecnologia | `Microscope` | `pesquisa-cientifica` (rascunho) |
-| `politicas.governo-digital` | Governo digital | `MonitorSmartphone` | `servicos-digitais` (rascunho) |
-| `politicas.cultura` | Cultura | `Theater` | `patrimonio-historico` (rascunho) |
-| `politicas.esporte` | Esporte | `Trophy` | `esporte` (rascunho) |
-| `politicas.orcamento` | Orçamento | `ChartPie` | `orcamento` (rascunho) |
-| `politicas.transparencia` | Transparência e dados | `ChartColumn` | `estatisticas` (rascunho) |
-| `politicas.diversidade` | Diversidade | `Users` | `comunidade-diversa` (rascunho) |
-| `politicas.infancia` | Infância | `Baby` | `familia-protecao-da-infancia` (rascunho) |
-| `politicas.bem-estar-animal` | Bem-estar animal | `PawPrint` | `cao-de-assistencia` (rascunho) |
+| `politicas.habitacao` | Habitação | `House` | `moradia` (aprovado) |
+| `politicas.saude` | Saúde | `HeartPulse` | `cuidado-saude-geral` (aprovado) |
+| `politicas.saude-mental` | Saúde mental | `Brain` | `saude-mental-cuidado` (aprovado) |
+| `politicas.saude-materna` | Saúde materno-infantil | `Baby` | `saude-materna-e-infantil` (aprovado) |
+| `politicas.educacao` | Educação | `GraduationCap` | `escola-universidade-publica` (aprovado) |
+| `politicas.assistencia-social` | Assistência social | `HandHeart` | `ajuda` (aprovado) |
+| `politicas.beneficio` | Benefício social | `HandCoins` | `beneficio-financeiro` (aprovado) |
+| `politicas.renda` | Renda / poupança | `PiggyBank` | `poupanca` (aprovado) |
+| `politicas.trabalho` | Trabalho e emprego | `Briefcase` | `emprego` (aprovado) |
+| `politicas.agricultura` | Agricultura | `Wheat` | `lavoura-campo` (aprovado) |
+| `politicas.agricultura-familiar` | Agricultura familiar | `Tractor` | `trabalhador-rural` (aprovado) |
+| `politicas.pecuaria` | Pecuária | `Beef` | `pecuaria` (aprovado) |
+| `politicas.meio-ambiente` | Meio ambiente | `Leaf` | `florestas` (aprovado) |
+| `politicas.semiarido` | Semiárido | `Sun` | `clima-arido-semiarido` (aprovado) |
+| `politicas.oceano` | Oceano e costa | `Waves` | `biodiversidade-marinha` (aprovado) |
+| `politicas.energia` | Energia | `Zap` | `energia-eletrica` (aprovado) |
+| `politicas.energia-solar` | Energia solar | `SunMedium` | `energia-solar` (aprovado) |
+| `politicas.petroleo-gas` | Petróleo e gás | `Fuel` | `petroleo-e-gas` (aprovado) |
+| `politicas.agua` | Água | `Droplet` | `agua` (aprovado) |
+| `politicas.saneamento` | Saneamento | `Droplets` | `saneamento` (aprovado) |
+| `politicas.mobilidade` | Mobilidade urbana | `BusFront` | `transporte-publico-urbano` (aprovado) |
+| `politicas.urbanismo` | Urbanismo | `Building2` | `cidade-urbanismo` (aprovado) |
+| `politicas.ciencia` | Ciência e tecnologia | `Microscope` | `pesquisa-cientifica` (aprovado) |
+| `politicas.governo-digital` | Governo digital | `MonitorSmartphone` | `servicos-digitais` (aprovado) |
+| `politicas.cultura` | Cultura | `Theater` | `patrimonio-historico` (aprovado) |
+| `politicas.esporte` | Esporte | `Trophy` | `esporte` (aprovado) |
+| `politicas.orcamento` | Orçamento | `ChartPie` | `orcamento` (aprovado) |
+| `politicas.transparencia` | Transparência e dados | `ChartColumn` | `estatisticas` (aprovado) |
+| `politicas.diversidade` | Diversidade | `Users` | `comunidade-diversa` (aprovado) |
+| `politicas.infancia` | Infância | `Baby` | `familia-protecao-da-infancia` (aprovado) |
+| `politicas.bem-estar-animal` | Bem-estar animal | `PawPrint` | `cao-de-assistencia` (aprovado) |
 
 ## Fallback por categoria do kit (31)
 
