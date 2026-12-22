@@ -4,8 +4,8 @@ import { cn } from '../lib/cn';
 export type Tint = 'soft' | 'viz4' | 'viz3' | 'field' | 'action';
 export const TINT: Record<Tint, string> = {
   soft: 'bg-action-soft text-action',
-  viz4: 'bg-viz-4 text-text',
-  viz3: 'bg-viz-3 text-text',
+  viz4: 'bg-viz-4 text-brand-black',
+  viz3: 'bg-viz-3 text-brand-black',
   field: 'bg-field text-text',
   action: 'bg-action text-on-action',
 };

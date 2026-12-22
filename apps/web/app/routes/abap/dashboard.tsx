@@ -106,7 +106,7 @@ export default function AbapDashboard() {
             <ul className="flex flex-col gap-2" data-testid="flag-list">
               {flags.map((f) => (
                 <li key={f.id} className="flex items-center justify-between gap-2">
-                  <Link className="text-cta text-action underline" to={projectPath(pid, `/activities/${encodeURIComponent(f.id)}`)}>
+                  <Link className="inline-flex min-h-[var(--hit-min)] min-w-[var(--hit-min)] items-center text-cta text-action underline" to={projectPath(pid, `/activities/${encodeURIComponent(f.id)}`)}>
                     {f.id}
                   </Link>
                   <StatusPill state={f.flag === 'BLOCKED' ? 'bloqueada' : 'erro'} label={FLAG_LABEL[f.flag] ?? f.flag} />
@@ -124,7 +124,7 @@ export default function AbapDashboard() {
               <p className="flex flex-wrap items-center gap-2 text-cta text-muted">
                 Em aberto:
                 {nextGate.openIds.map((id) => (
-                  <Link key={id} className="text-action underline" to={projectPath(pid, `/activities/${encodeURIComponent(id)}`)}>
+                  <Link key={id} className="inline-flex min-h-[var(--hit-min)] items-center text-action underline" to={projectPath(pid, `/activities/${encodeURIComponent(id)}`)}>
                     {id}
                   </Link>
                 ))}

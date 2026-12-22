@@ -205,7 +205,7 @@ export default function Settings({ loaderData: d, actionData }: { loaderData: Se
           </Row>
           <Row k="Modo de sincronização">
             {d.mode === 'auto' ? 'Automático ao abrir' : 'Prévia + Aplicar'} ·{' '}
-            <Link className="text-action underline" to={sheetsPath(d.project.id)}>alterar na página Planilha</Link>
+            <Link className="inline-flex min-h-[var(--hit-min)] items-center text-action underline" to={sheetsPath(d.project.id)}>alterar na página Planilha</Link>
           </Row>
         </dl>
         {d.auth === 'password' && d.googleConfigured && (

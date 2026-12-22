@@ -80,7 +80,7 @@ export function ConnectedHeader() {
       brand={<Logo variant="symbol" tone="blue" label="" className="h-7 w-auto" />}
       brandName={m.wf.meta.nome}
       brandHref="/polis"
-      brandLabel="ÓRGANON · POLIS, voltar à página inicial do POLIS"
+      brandLabel={`${m.wf.meta.nome}, voltar à página inicial do POLIS`}
       meta={`${formatPautaId(pauta.id)} · ${pauta.orgao}`}
       title={pauta.titulo}
       progress={{ done: p.feitas, total: p.total, pct: p.pct }}

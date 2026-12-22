@@ -31,18 +31,14 @@ def build(name, fgcolor, bgcolor, hicolor):
     near_hi=np.asarray(hi_img)>0
     fg = (np.abs(L-Lb) > abs(Lf-Lb)/2) & ~near_hi & (L < (Lf+Lh)/2 if Lh>Lf else True)
     hex_=lambda c:'#%02X%02X%02X'%c
-    # Cantos: região clara ligada à borda (fundo do PNG), não faz parte da marca -> transparente.
-    from PIL import ImageDraw
-    lim=Image.fromarray(((L > (Lb+Lh)/2)*255).astype('uint8'))
-    for xy in [(0,0),(w-1,0),(0,h-1),(w-1,h-1)]:
-        if lim.getpixel(xy)==255: ImageDraw.floodfill(lim, xy, 128)
-    corners=np.asarray(lim)==128
-    bar=~corners
-    hi=hi & ~corners
+    # Fundo e quadrado: retângulos exatos (raio medido no PNG); só as letras são traçadas.
+    r = 36 if w > 1000 else 34
     svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img"><title>ÓRGANON</title>'
-    svg+=f'<path fill="{hex_(bgcolor)}" fill-rule="evenodd" d="{path_d(bar)}"/>'
-    if fg.any(): svg+=f'<path fill="{hex_(fgcolor)}" fill-rule="evenodd" d="{path_d(fg)}"/>'
-    svg+=f'<path fill="{hex_(hicolor)}" fill-rule="evenodd" d="{path_d(hi)}"/></svg>\n'
+    svg+=f'<rect width="{w}" height="{h}" rx="{r}" fill="{hex_(bgcolor)}"/>'
+    if w > 1000: svg+=f'<rect x="60" y="49" width="289" height="236" rx="52" fill="{hex_(hicolor)}"/>'
+    # letras: fora do quadrado e dos cantos
+    letters=fg.copy(); letters[:, :380 if w > 1000 else 20]=False; letters[:, w-20:]=False; letters[:12]=False; letters[h-12:]=False
+    svg+=f'<path fill="{hex_(fgcolor)}" fill-rule="evenodd" d="{path_d(letters)}"/></svg>\n'
     return svg,(w,h)
 
 jobs={'organon-lockup-blue':((0xA3,0xBE,0xDC),(0x2A,0x65,0xB1),(0xFB,0xF9,0xFA)),

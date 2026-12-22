@@ -6,7 +6,7 @@ import { mkdtempSync, readFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { build, rewritePaths, ROUTES } from '../build.mjs';
+import { APP_A11Y_JS, APP_MARKUP, build, rewritePaths, ROUTES } from '../build.mjs';
 
 const SRC = join(dirname(fileURLToPath(import.meta.url)), '..', 'src');
 const SOURCE = JSON.parse(readFileSync(join(SRC, 'SOURCE.json'), 'utf8'));
@@ -43,10 +43,16 @@ test('build: páginas e assets em /apresentacao, tokens e estilos sem mudança',
   assert.doesNotMatch(hub, /aria-label="Etapa \$\{i\+1\}/);
   assert.doesNotMatch(hub, /["']\/(app|roteiro)["']/);
   const guiada = readFileSync(join(out, 'guiada.html'), 'utf8');
+  assert.doesNotMatch(guiada, /aria-label="Etapa \$\{i\+1\}/);
   assert.match(guiada, /<iframe[^>]+src="\/apresentacao\/app"/);
-  // The prototype HTML differs from the source only by the notice and the robots meta.
+  // The prototype HTML differs from the source only by the notice, the robots meta and the accessibility layer.
   const app = readFileSync(join(out, 'app.html'), 'utf8');
   const original = readFileSync(join(SRC, 'app', 'Cleansea App.dc.html'), 'utf8');
-  const stripped = app.replace(/\n<meta name="robots" content="noindex, nofollow">/, '').replace(/<aside aria-label="Aviso do protótipo"[^]*?<\/aside>/, '').replace(/<style id="organon-a11y">[^]*?<\/style>\n/, '').replace('<html lang="pt-BR">', '<html>').replace(/<title>Protótipo CleanSea[^<]*<\/title>\n/, '');
+  let undone = app.replace(`${APP_A11Y_JS}\n`, '');
+  for (const [from, to] of APP_MARKUP) {
+    assert.ok(undone.includes(to), to);
+    undone = undone.replace(to, from);
+  }
+  const stripped = undone.replace(/\n<meta name="robots" content="noindex, nofollow">/, '').replace(/<aside aria-label="Aviso do protótipo"[^]*?<\/aside>/, '').replace(/<style id="organon-a11y">[^]*?<\/style>\n/, '').replace('<html lang="pt-BR">', '<html>').replace(/<title>Protótipo CleanSea[^<]*<\/title>\n/, '');
   assert.equal(stripped, original);
 });

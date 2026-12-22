@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Star } from 'lucide-react';
 import {
   Accordion, AvatarStack, Button, Card, Chip, Container, Heading, IconTile, InlineGlyph, Input, ListRow, Logo, ScrollHint,
@@ -10,6 +10,7 @@ import { Iceberg } from '@organon/ui/charts';
 import { IllustrationsCatalog, SemanticIconsCatalog } from './IconsCatalog';
 import type { IcebergSpec } from '@organon/ui/charts';
 import { VIZ } from '../dashboard/viz/data';
+import { applyTheme, readTheme } from '../../../../lib/theme';
 
 const ICEBERG_SPEC = VIZ['p01.iceberg'] as IcebergSpec;
 
@@ -48,8 +49,17 @@ function Block({ title, children }: { title: string; children: ReactNode }) {
 export function DesignSystemPage() {
   const [tab, setTab] = useState<'a' | 'b' | 'c'>('a');
   const [dark, setDark] = useState(false);
+  // O tema efetivo pode vir do sistema: o botão parte do que está na tela e muda o documento inteiro.
+  useEffect(() => {
+    const t = readTheme();
+    setDark(t === 'system' ? (window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false) : t === 'dark');
+  }, []);
+  const toggleTheme = () => {
+    applyTheme(dark ? 'light' : 'dark');
+    setDark(!dark);
+  };
   return (
-    <div data-theme={dark ? 'dark' : undefined} className="min-h-dvh bg-bg text-text">
+    <div className="min-h-dvh bg-bg text-text">
       <Container className="py-12">
         <header className="flex flex-wrap items-center justify-between gap-4">
           <div>
@@ -57,7 +67,7 @@ export function DesignSystemPage() {
             <Heading level={1} size="h1" className="mt-4">Design System ORGANON</Heading>
             <p className="mt-2 text-muted">Marca, tokens, primitives e estados. Fonte: @organon/design-system · componentes: @organon/ui.</p>
           </div>
-          <Button variant="secondary" onClick={() => setDark((d) => !d)}>{dark ? 'Tema claro' : 'Tema dark'}</Button>
+          <Button variant="secondary" onClick={toggleTheme}>{dark ? 'Tema claro' : 'Tema escuro'}</Button>
         </header>
 
         <Block title="Marca ÓRGANON">

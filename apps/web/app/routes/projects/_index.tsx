@@ -192,7 +192,7 @@ export default function ProjectsIndex() {
 
   const columns: TableColumn<ProjectRow>[] = [
     { id: 'code', header: 'Código', cell: (p) => <span className="font-mono">{p.code ?? '—'}</span> },
-    { id: 'name', header: 'Projeto', cell: (p) => <Link className="text-action underline" to={projectPath(p.id, 'activities')}>{p.name}</Link> },
+    { id: 'name', header: 'Projeto', cell: (p) => <Link className="inline-flex min-h-[var(--hit-min)] items-center text-action underline" to={projectPath(p.id, 'activities')}>{p.name}</Link> },
     { id: 'id', header: 'Identificador', cell: (p) => <span className="font-mono text-label">{p.id}</span> },
     { id: 'sheet', header: 'Planilha', cell: (p) => <LinkCell url={p.sheetUrl} fallback={p.usesServerSheet ? 'padrão do servidor' : 'não vinculada'} /> },
     { id: 'drive', header: 'Pasta do Drive', cell: (p) => <LinkCell url={p.driveUrl} fallback="não vinculada" /> },

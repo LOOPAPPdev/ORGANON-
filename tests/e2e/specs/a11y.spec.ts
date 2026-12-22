@@ -8,12 +8,15 @@ const BLOCKING = new Set(['serious', 'critical']);
 
 for (const r of PAGE_ROUTES) {
   test(`axe sem sérias/críticas: ${r.path}`, async ({ page, baseURL }) => {
-    // /apresentacao/* is the clema clone (ADR-0003). Since the 2026-12-22 amendment the build adds an
-    // accessibility layer: hub, guiada and roteiro must pass. The prototype app keeps template-engine ARIA
-    // debt from the source (aria-* bound as "{{ }}"), recorded in ADR-0003.
-    test.skip(r.path === '/apresentacao/app', 'protótipo do clema (ADR-0003): dívida de ARIA do motor de templates, registrada');
+    // /apresentacao/* is the clema clone (ADR-0003); since the 2026-12-22 amendment the build adds an accessibility layer.
     if (r.access === 'protected' && creds.adminPassword) await login(page.request, baseURL!, { password: creds.adminPassword });
     await page.goto(r.path, { waitUntil: 'load' });
+    if (r.path === '/apresentacao/app') {
+      // The prototype loads React from unpkg.com. Without that network it never renders and axe would read raw templates.
+      const rendered = await page.waitForFunction(() => 'ReactDOM' in window, null, { timeout: 10_000 }).then(() => true, () => false);
+      test.skip(!rendered, 'unpkg.com inacessível: o protótipo não carregou');
+      await page.locator('[role=main]').waitFor();
+    }
     const result = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();

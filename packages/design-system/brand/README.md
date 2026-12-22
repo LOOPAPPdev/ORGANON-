@@ -12,7 +12,7 @@ Fonte: Canva `DAHeZZXltuU`, lido pelo conector em 2026-12-22. Recortes da folha 
 | `organon-icon-512.png` · `favicon.ico` | Ícone de app e favicon |
 | `organon-lockup-{blue,black}.svg` · `organon-symbol-{blue,black}.svg` | **Vetor** usado pelo `<Logo>` (nítido em qualquer densidade) |
 
-**Vetores (fato):** traçados a partir dos PNG oficiais com `scripts/vectorize.py` (potrace, 2026-12-22, auditoria P6). Diferença medida contra o PNG: 0,3–1,6 % dos pixels, quase toda nos cantos, que agora são transparentes. **Não** são o vetor original do Canva: quando o arquivo original existir, substitua estes quatro SVG.
+**Vetores (fato):** feitos a partir dos PNG oficiais com `scripts/vectorize.py` (2026-12-22, auditoria P6): letras traçadas com potrace, fundo e quadrado como retângulos exatos. Diferença medida contra o PNG: 0,04–0,74 % dos pixels. Os cantos agora são transparentes. **Não** são o vetor original do Canva: quando o arquivo original existir, substitua estes quatro SVG.
 
 | Token | Valor | Origem |
 |---|---|---|

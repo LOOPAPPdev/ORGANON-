@@ -38,20 +38,35 @@ const BANNER = `<aside aria-label="Aviso do protótipo" data-organon-notice styl
  * - `.main .tag` and `.main p`: light text over #0071e3 is under 4.5:1 → dark overlay / white text.
  * - Act color "Inteligência e fecho" #2f8f9d with white text is 3.79:1 → same hue, darker #23707b (5.6:1),
  *   wherever the inline style uses it (hub steps, roteiro acts and bar).
- * - Guided play button: #f5f7fa on --acc is 4.37:1 → #0062c4.
+ * - Guided primary buttons (play, start): #f5f7fa on --acc is 4.37:1 → #0062c4.
+ * - Prototype tracking widget: info chip → #0058b8; links inside text get an underline (1.4.1).
  * - Roteiro: links and `.who` in #0071e3 on light backgrounds are 4.1–4.3:1 → #0058b8 (dark theme keeps its blue).
  */
-const A11Y_CSS = '<style id="organon-a11y">.cards .tag{color:#0058b8}.main .tag{background:#00000033}.main p{color:#fff}[style*="#2f8f9d"]{background-color:#23707b!important}#play.pri{background:#0062c4;border-color:#0062c4}main a:not(.card):not(.b),.top>.who{color:light-dark(#0058b8,#6cb6ff)}</style>';
+const A11Y_CSS = '<style id="organon-a11y">.cards .tag{color:#0058b8}.main .tag{background:#00000033}.main p{color:#fff}[style*="#2f8f9d"]{background-color:#23707b!important}.b.pri{background:#0062c4!important;border-color:#0062c4!important}.cst-chip.info{color:light-dark(#0058b8,#6cb6ff)!important}a[href*="open-meteo.com"],a[href*="openstreetmap.org"]{text-decoration:underline!important}main a:not(.card):not(.b),.top>.who{color:light-dark(#0058b8,#6cb6ff)}</style>';
+
+/** Prototype markup: main landmark and a focusable, named scroll area (axe scrollable-region-focusable, WCAG 2.1.1). */
+export const APP_MARKUP = [
+  ['<div data-theme="{{ theme }}"', '<div role="main" data-theme="{{ theme }}"'],
+  ['<div style="overflow-x:auto;background:var(--color-bg);', '<div tabindex="0" role="region" aria-label="Permissões por papel" style="overflow-x:auto;background:var(--color-bg);'],
+];
+/** The tracking widget draws maps as role="img" with focusable controls inside (WCAG 4.1.2): role becomes "region". */
+export const APP_A11Y_JS =
+  '<script id="organon-a11y-js">(()=>{const f=()=>document.querySelectorAll(\'.cst-map[role="img"]\').forEach((e)=>e.setAttribute("role","region"));new MutationObserver(f).observe(document.body,{childList:true,subtree:true});f()})()</script>';
 
 /** Prototype: <html> without lang and without <title> (WCAG 3.1.1, 2.4.2). */
 export const APP_TITLE = '<title>Protótipo CleanSea · Apresentação ÓRGANON</title>';
 export function fixAppA11y(html) {
-  return html.replace(/<html>/i, '<html lang="pt-BR">').replace(/<\/head>/i, (m) => `${APP_TITLE}\n${m}`);
+  let out = html.replace(/<html>/i, '<html lang="pt-BR">').replace(/<\/head>/i, (m) => `${APP_TITLE}\n${m}`);
+  for (const [from, to] of APP_MARKUP) out = out.replace(from, to);
+  return out.replace(/<\/body>/i, (m) => `${APP_A11Y_JS}\n${m}`);
 }
 
-/** Hub steps: aria-label "Etapa N: …" hid the visible text (WCAG 2.5.3). The visible text becomes the name. */
+/** Hub and guided steps: aria-label "Etapa N: …" hid the visible text (WCAG 2.5.3). The visible text becomes the name. */
 export function fixA11y(html) {
-  return html.replace(' aria-label="Etapa ${i+1}: ${t}"', '');
+  return html
+    .replace(' aria-label="Etapa ${i+1}: ${t}"', '')
+    .replace(' aria-label="Etapa ${i+1}: ${s.t}"', '')
+    .replace('<div class="ov" id="intro">', '<div class="ov" id="intro" role="region" aria-label="Início da apresentação">');
 }
 const ROBOTS = '<meta name="robots" content="noindex, nofollow">';
 
