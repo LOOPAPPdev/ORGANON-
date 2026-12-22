@@ -118,7 +118,7 @@
       "files": [
         "packages/design-system/src/generated/tokens.css"
       ],
-      "tokens": 126,
+      "tokens": 151,
       "fonts": [
         "Optimistic",
         "ui-monospace"

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
 <defs><filter id="rough-envio" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="78" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/></filter></defs>
 <g filter="url(#rough-envio)">
-<rect x="12" y="12" width="72" height="72" fill="#F2C230"/>
-<path d="M24 72L63.5 32.5" fill="none" stroke="#111111" stroke-width="10"/>
-<polygon points="72,24 70.6,39.6 56.4,25.4" fill="#111111"/>
+<rect x="12" y="12" width="72" height="72" fill="#1B1E6B"/>
+<path d="M24 72L63.5 32.5" fill="none" stroke="#F2C230" stroke-width="10"/>
+<polygon points="72,24 70.6,39.6 56.4,25.4" fill="#F2C230"/>
 </g></svg>

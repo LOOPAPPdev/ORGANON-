@@ -34,6 +34,7 @@ export function MockupStage({ designW, designH, crop = 'none', align = 'center',
       <div
         ref={ref}
         aria-hidden
+        lang="en"
         className={cn('mockup-root pointer-events-none relative w-full select-none', crop === 'bottom' && 'mask-fade-bottom', crop === 'top' && 'mask-fade-top', crop === 'edge' && 'overflow-visible')}
         style={{ height: h }}
       >

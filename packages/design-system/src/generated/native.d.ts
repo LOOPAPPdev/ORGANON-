@@ -166,6 +166,53 @@ export type OrganonNativeTheme = {
       readonly decel: readonly [number, number, number, number];
       readonly emphasized: readonly [number, number, number, number];
     };
+    readonly panel: {
+      readonly dur: number;
+      readonly ease: readonly [number, number, number, number];
+    };
+    readonly overlay: {
+      readonly dur: number;
+      readonly ease: readonly [number, number, number, number];
+    };
+    readonly segmented: {
+      readonly dur: number;
+      readonly ease: readonly [number, number, number, number];
+    };
+    readonly disclosure: {
+      readonly dur: number;
+      readonly chevron: number;
+      readonly ease: readonly [number, number, number, number];
+    };
+    readonly crossfade: number;
+  };
+  readonly shell: {
+    readonly rail: {
+      readonly w: number;
+      readonly wMin: number;
+      readonly wMax: number;
+    };
+    readonly sidebar: {
+      readonly w: number;
+      readonly wMin: number;
+      readonly wMax: number;
+    };
+    readonly inspector: {
+      readonly w: number;
+      readonly wMin: number;
+      readonly wMax: number;
+    };
+    readonly canvas: {
+      readonly wMin: number;
+    };
+    readonly toolbar: {
+      readonly h: number;
+      readonly hCompact: number;
+    };
+    readonly hitFine: number;
+    readonly backdrop: {
+      readonly blur: number;
+      readonly opacity: number;
+    };
   };
   readonly mobile: {
     readonly frame: {

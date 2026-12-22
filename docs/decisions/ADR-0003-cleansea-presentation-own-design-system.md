@@ -27,3 +27,17 @@ A versão anterior refez a apresentação CLEMA sobre `@organon/ui`. O resultado
 - **Dívida herdada do clema (fato, medido pelo axe no e2e):** `color-contrast` e `label` com impacto sério. O e2e pula o axe nessas 4 rotas. Corrigir exige mudar o protótipo de origem e clonar de novo.
 - O protótipo carrega o Leaflet de `unpkg.com` e o clima de `open-meteo.com` em tempo de execução, como no clema.
 - Atualizar: copiar de novo os arquivos da origem, regenerar `SOURCE.json` e rodar `pnpm --filter @organon/cleansea-presentation test`.
+
+## Emenda 2026-12-22 — camada de acessibilidade
+**Decisão (dono, "Corrija os 16"):** WCAG 2.1 AA vale mais que a fidelidade byte a byte da **saída**. O `src/` continua idêntico ao clema (sha256); o `build.mjs` aplica uma camada pequena e documentada:
+
+| Correção | Onde | Critério |
+|---|---|---|
+| Aviso vira `<aside aria-label>`; links com 44 px | todas as páginas | região (best practice), 2.5.8 / HIG |
+| `.tag`, `.main p`, links e `.who` com azul mais escuro | hub, roteiro | 1.4.3 |
+| Cor do ato "Inteligência e fecho" #2f8f9d → #23707b | hub, roteiro | 1.4.3 |
+| Botão de play #0062c4 | guiada | 1.4.3 |
+| Etapas sem `aria-label` divergente | hub | 2.5.3 |
+| `<html lang="pt-BR">` e `<title>` | protótipo | 3.1.1, 2.4.2 |
+
+**Fato (axe local, 2026-12-22):** `/apresentacao/`, `/guiada` e `/roteiro` sem violações A/AA. **Dívida que resta:** o protótipo `/apresentacao/app` liga `aria-selected`/`aria-pressed` como texto `{{ … }}` no motor de templates da origem (crítico no axe); corrigir exige mudar a origem. O e2e roda o axe nas três páginas e pula só o protótipo.

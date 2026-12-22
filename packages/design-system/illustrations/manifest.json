@@ -42,9 +42,9 @@
    "confianca": "média",
    "adaptacao_br": "",
    "uso_gov_br": "Governo digital, inclusão digital, internet",
-   "status": "aprovado",
+   "status": "rascunho",
    "origem": "lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22",
-   "aprovacao": "dono do produto, mensagem na sessão em 2026-12-22 (\"TODAS ESTÃO APROVADAS ... TODOS OK\")"
+   "revisao": "2026-12-22: contraste corrigido (auditoria P2, WCAG 1.4.11); arte mudou depois da aprovação, aguarda nova aprovação de pessoa"
   },
   {
    "id": "IMG7241-01-04",
@@ -1917,9 +1917,9 @@
    "confianca": "média",
    "adaptacao_br": "",
    "uso_gov_br": "Atendimento, ouvidoria, formulários, prazos, documentos",
-   "status": "aprovado",
+   "status": "rascunho",
    "origem": "lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22",
-   "aprovacao": "dono do produto, mensagem na sessão em 2026-12-22 (\"TODAS ESTÃO APROVADAS ... TODOS OK\")"
+   "revisao": "2026-12-22: contraste corrigido (auditoria P2, WCAG 1.4.11); arte mudou depois da aprovação, aguarda nova aprovação de pessoa"
   },
   {
    "id": "IMG7241-06-19",
@@ -1977,9 +1977,9 @@
    "confianca": "alta",
    "adaptacao_br": "",
    "uso_gov_br": "Bem-estar animal, fauna, zoonoses",
-   "status": "aprovado",
+   "status": "rascunho",
    "origem": "âncora autoral ORGANON, 2026-12-22",
-   "aprovacao": "dono do produto, mensagem na sessão em 2026-12-22 (\"TODAS ESTÃO APROVADAS ... TODOS OK\")"
+   "revisao": "2026-12-22: contraste corrigido (auditoria P2, WCAG 1.4.11); arte mudou depois da aprovação, aguarda nova aprovação de pessoa"
   },
   {
    "id": "IMG7241-06-28",
@@ -2112,9 +2112,9 @@
    "confianca": "alta",
    "adaptacao_br": "Ônibus escolar brasileiro é amarelo; ajustar",
    "uso_gov_br": "Educação básica e superior, leitura, bibliotecas",
-   "status": "aprovado",
+   "status": "rascunho",
    "origem": "lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22",
-   "aprovacao": "dono do produto, mensagem na sessão em 2026-12-22 (\"TODAS ESTÃO APROVADAS ... TODOS OK\")"
+   "revisao": "2026-12-22: contraste corrigido (auditoria P2, WCAG 1.4.11); arte mudou depois da aprovação, aguarda nova aprovação de pessoa"
   },
   {
    "id": "IMG7241-07-26",
@@ -2802,9 +2802,9 @@
    "confianca": "alta",
    "adaptacao_br": "",
    "uso_gov_br": "Atendimento, ouvidoria, formulários, prazos, documentos",
-   "status": "aprovado",
+   "status": "rascunho",
    "origem": "lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22",
-   "aprovacao": "dono do produto, mensagem na sessão em 2026-12-22 (\"TODAS ESTÃO APROVADAS ... TODOS OK\")"
+   "revisao": "2026-12-22: contraste corrigido (auditoria P2, WCAG 1.4.11); arte mudou depois da aprovação, aguarda nova aprovação de pessoa"
   },
   {
    "id": "IMG7241-13-28",

@@ -249,16 +249,16 @@ export default function ProjectsIndex() {
             <Input label="Identificador (igual a clients/<id>)" name="id" placeholder="prj-02-nome" required />
             <fieldset className="flex flex-col gap-2">
               <legend className="mb-2 text-cta font-[var(--weight-title)]">Modelo de interface</legend>
-              <label className="flex items-start gap-3 rounded-panel border border-line p-4 has-[:checked]:border-action has-[:checked]:bg-action-soft">
-                <input type="radio" name="template" value="" defaultChecked className="mt-1" />
+              <label className="flex items-start gap-3 rounded-panel border border-line p-4 has-[:checked]:border-action has-[:checked]:bg-action-soft cursor-pointer min-h-[var(--hit-min)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-action">
+                <input type="radio" name="template" value="" defaultChecked className="mt-0.5 size-5 shrink-0" />
                 <span className="text-body">
                   Só governança
                   <span className="block text-label text-muted">As 14 atividades, sem diagnóstico.</span>
                 </span>
               </label>
               {d.templates.map((t) => (
-                <label key={t.id} className="flex items-start gap-3 rounded-panel border border-line p-4 has-[:checked]:border-action has-[:checked]:bg-action-soft">
-                  <input type="radio" name="template" value={t.id} className="mt-1" />
+                <label key={t.id} className="flex items-start gap-3 rounded-panel border border-line p-4 has-[:checked]:border-action has-[:checked]:bg-action-soft cursor-pointer min-h-[var(--hit-min)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-action">
+                  <input type="radio" name="template" value={t.id} className="mt-0.5 size-5 shrink-0" />
                   <span className="text-body">
                     {t.name} <span className="text-label text-muted">v{t.version}</span>
                     <span className="block text-label text-muted">Abre o questionário ({t.stages} etapas, {t.fields} campos) como DIAG-01 do projeto.</span>

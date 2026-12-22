@@ -46,7 +46,7 @@ export function PipelineStepper({ phases, current, onSelect, label = 'Fases do w
                 onClick={() => !locked && onSelect(f.id)}
                 title={`${f.label} · ${f.name}`}
                 className={cn(
-                  'relative flex h-9 min-w-9 items-center gap-1.5 rounded-pill px-1 text-label font-[var(--weight-title)] transition-colors duration-[var(--dur-fast)]',
+                  'relative flex h-[var(--hit-min)] min-w-[var(--hit-min)] items-center gap-1.5 rounded-pill px-1 text-label font-[var(--weight-title)] transition-colors duration-[var(--dur-fast)]',
                   isCurrent ? 'xl:pr-3' : '2xl:pr-3',
                   isCurrent ? 'bg-action-soft text-action' : 'text-muted hover:bg-field hover:text-text',
                   locked && 'cursor-not-allowed hover:bg-transparent hover:text-muted',

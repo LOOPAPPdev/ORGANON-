@@ -40,14 +40,14 @@
   --mask-radial: radial-gradient(closest-side, #000 55%, transparent 100%); /* [der] */
   /* ---------- tokens/viz.json ---------- */
   --viz-1: #2965B0; /* [obs] */
-  --viz-2: #4A8BDB; /* [obs] */
-  --viz-3: #8DB6EC; /* [obs] */
-  --viz-4: #C0D8F4; /* [obs] */
+  --viz-2: color-mix(in srgb, #2965B0 80%, #FBFAFA); /* [der] */
+  --viz-3: color-mix(in srgb, #2965B0 50%, #FBFAFA); /* [der] */
+  --viz-4: color-mix(in srgb, #2965B0 25%, #FBFAFA); /* [der] */
   --viz-ink: #111112; /* [obs] */
   --viz-gray: #7A7A80; /* [obs] */
   /* ---------- tokens/illustration.json ---------- */
   --illus-red: #E2452F; /* [pro] */
-  --illus-blue: #2F55C9; /* [pro] */
+  --illus-blue: #2965B0; /* [der] */
   --illus-navy: #1B1E6B; /* [pro] */
   --illus-ink: #111111; /* [pro] */
   --illus-yellow: #F2C230; /* [pro] */
@@ -65,7 +65,7 @@
   --font-body-lg: 1.125rem; /* [pro] */
   --font-body: 1rem; /* [obs] */
   --font-cta: 0.875rem; /* [obs] */
-  --font-label: 0.75rem; /* [pro] */
+  --font-label: 0.8125rem; /* [pro] */
   --lh-display: 1.08; /* [pro] */
   --lh-h3: 1.15; /* [pro] */
   --lh-title-md: 1.4; /* [pro] */
@@ -124,6 +124,32 @@
   --ease-standard: cubic-bezier(0.2, 0, 0, 1); /* [pro] */
   --ease-decel: cubic-bezier(0, 0, 0, 1); /* [pro] */
   --ease-emphasized: cubic-bezier(0.3, 0, 0, 1.15); /* [pro] */
+  /* ---------- tokens/shell.json ---------- */
+  --shell-rail-w: 56px; /* [pro] */
+  --shell-rail-w-min: 48px; /* [pro] */
+  --shell-rail-w-max: 64px; /* [pro] */
+  --shell-sidebar-w: 260px; /* [pro] */
+  --shell-sidebar-w-min: 200px; /* [pro] */
+  --shell-sidebar-w-max: 320px; /* [pro] */
+  --shell-inspector-w: 280px; /* [pro] */
+  --shell-inspector-w-min: 240px; /* [pro] */
+  --shell-inspector-w-max: 360px; /* [pro] */
+  --shell-canvas-w-min: 480px; /* [pro] */
+  --shell-toolbar-h: 52px; /* [pro] */
+  --shell-toolbar-h-compact: 48px; /* [pro] */
+  --hit-min-fine: 32px; /* [pro] */
+  --shell-backdrop-blur: 8px; /* [pro] */
+  --shell-backdrop-opacity: 0.35; /* [pro] */
+  --dur-panel: 220ms; /* [pro] */
+  --ease-panel: cubic-bezier(0.2, 0, 0, 1); /* [pro] */
+  --dur-overlay: 260ms; /* [pro] */
+  --ease-overlay: cubic-bezier(0.16, 1, 0.3, 1); /* [pro] */
+  --dur-segmented: 180ms; /* [pro] */
+  --ease-segmented: cubic-bezier(0.25, 0.1, 0.25, 1); /* [pro] */
+  --dur-disclosure: 200ms; /* [pro] */
+  --dur-chevron: 180ms; /* [pro] */
+  --ease-disclosure: cubic-bezier(0, 0, 0.58, 1); /* [pro] */
+  --dur-crossfade: 120ms; /* [pro] */
   /* ---------- themes/mobile.json ---------- */
   --mobile-frame-w: 390px; /* [obs] */
   --mobile-frame-h: 844px; /* [obs] */
@@ -143,6 +169,7 @@
 @media (min-width: 1024px) { :root { --gutter: var(--space-8); } }
 @media (max-width: 767px) { :root { --section-y: var(--space-8); --nav-h: 56px; } }
 @media (max-width: 1023px) { :root { --gap-split: var(--space-6); } }
+@media (pointer: coarse) { :root { --shell-toolbar-h: 56px; } }
 
 /* Tema dark: themes/dark.json. Os derivados (action-soft, bg-subtle, border…) recalculam a partir destas sobrescritas. */
 [data-theme='dark'] {
@@ -161,6 +188,27 @@
   --viz-ink: #FBFAFA; /* [der] */
 }
 
+/* Tema do sistema: escuro quando o SO pede e a pessoa não escolheu "claro". */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --color-bg: #17171A; /* [der] */
+    --color-text: #FBFAFA; /* [der] */
+    --color-text-muted: rgba(252, 252, 252, 0.59); /* [der] */
+    --color-field: color-mix(in srgb, #FBFAFA 8%, #17171A); /* [der] */
+    --color-surface: color-mix(in srgb, #FBFAFA 4%, #17171A); /* [der] */
+    --color-action: color-mix(in srgb, #2965B0 64%, #FBFAFA); /* [apr] */
+    --color-on-action: #17171A; /* [apr] */
+    --color-action-hover: color-mix(in srgb, var(--color-action) 88%, #FBFAFA); /* [apr] */
+    --color-action-pressed: color-mix(in srgb, var(--color-action) 76%, #FBFAFA); /* [apr] */
+    --color-danger: color-mix(in srgb, #D70015 58%, #FBFAFA); /* [apr] */
+    --color-on-danger: #17171A; /* [apr] */
+    --color-warning: color-mix(in srgb, #B25000 72%, #FBFAFA); /* [apr] */
+    --viz-ink: #FBFAFA; /* [der] */
+  }
+}
+:root { color-scheme: light; } [data-theme='dark'] { color-scheme: dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { color-scheme: dark; } }
+
 @media (prefers-reduced-motion: reduce) {
-  :root { --dur-fast: 0.01ms; --dur-base: 0.01ms; --dur-slow: 0.01ms; }
+  :root { --dur-fast: 0.01ms; --dur-base: 0.01ms; --dur-slow: 0.01ms; --dur-panel: 120ms; --dur-overlay: 120ms; --dur-segmented: 120ms; --dur-disclosure: 120ms; --dur-chevron: 120ms; }
 }

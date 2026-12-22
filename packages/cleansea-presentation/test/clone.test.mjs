@@ -38,12 +38,15 @@ test('build: páginas e assets em /apresentacao, tokens e estilos sem mudança',
   assert.match(hub, /href="\/apresentacao\/guiada"/);
   assert.match(hub, /noindex/);
   assert.match(hub, /SIMULADO/);
+  assert.match(hub, /<aside aria-label="Aviso do protótipo"/);
+  assert.match(hub, /id="organon-a11y"/);
+  assert.doesNotMatch(hub, /aria-label="Etapa \$\{i\+1\}/);
   assert.doesNotMatch(hub, /["']\/(app|roteiro)["']/);
   const guiada = readFileSync(join(out, 'guiada.html'), 'utf8');
   assert.match(guiada, /<iframe[^>]+src="\/apresentacao\/app"/);
   // The prototype HTML differs from the source only by the notice and the robots meta.
   const app = readFileSync(join(out, 'app.html'), 'utf8');
   const original = readFileSync(join(SRC, 'app', 'Cleansea App.dc.html'), 'utf8');
-  const stripped = app.replace(/\n<meta name="robots" content="noindex, nofollow">/, '').replace(/<div role="note"[^]*?<\/div>/, '');
+  const stripped = app.replace(/\n<meta name="robots" content="noindex, nofollow">/, '').replace(/<aside aria-label="Aviso do protótipo"[^]*?<\/aside>/, '').replace(/<style id="organon-a11y">[^]*?<\/style>\n/, '').replace('<html lang="pt-BR">', '<html>').replace(/<title>Protótipo CleanSea[^<]*<\/title>\n/, '');
   assert.equal(stripped, original);
 });

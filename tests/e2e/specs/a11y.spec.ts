@@ -8,9 +8,10 @@ const BLOCKING = new Set(['serious', 'critical']);
 
 for (const r of PAGE_ROUTES) {
   test(`axe sem sérias/críticas: ${r.path}`, async ({ page, baseURL }) => {
-    // /apresentacao/* is the byte-for-byte clema clone (ADR-0003). Its known axe findings
-    // (color-contrast, label) are recorded there as debt of the source; fixing them here would break the clone.
-    test.skip(r.area === 'apresentacao', 'clone do clema (ADR-0003): dívida de a11y registrada, não corrigida no clone');
+    // /apresentacao/* is the clema clone (ADR-0003). Since the 2026-12-22 amendment the build adds an
+    // accessibility layer: hub, guiada and roteiro must pass. The prototype app keeps template-engine ARIA
+    // debt from the source (aria-* bound as "{{ }}"), recorded in ADR-0003.
+    test.skip(r.path === '/apresentacao/app', 'protótipo do clema (ADR-0003): dívida de ARIA do motor de templates, registrada');
     if (r.access === 'protected' && creds.adminPassword) await login(page.request, baseURL!, { password: creds.adminPassword });
     await page.goto(r.path, { waitUntil: 'load' });
     const result = await new AxeBuilder({ page })

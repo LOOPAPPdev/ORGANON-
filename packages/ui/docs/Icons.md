@@ -28,7 +28,7 @@ import { SemanticIcon, Illustration, resolveIcon } from '@organon/ui';
 - WHEN o ícone informa algo, THEN ele tem rótulo (role="img"). WHEN está ao lado de texto igual, THEN `decorative`.
 - WHEN falta um significado, THEN acrescente no JSON e rode `node scripts/icons.mjs`.
 
-## Inventário (343 chaves, 16 grupos)
+## Inventário (357 chaves, 17 grupos)
 
 ### pessoas (21) · fonte: ICON_COMPONENTS/IMG_6578 (People)
 
@@ -63,11 +63,11 @@ import { SemanticIcon, Illustration, resolveIcon } from '@organon/ui';
 | `natureza.coelho` | Coelho | `Rabbit` | — |
 | `natureza.tartaruga` | Tartaruga | `Turtle` | `biodiversidade-marinha` (aprovado) |
 | `natureza.cachorro` | Cachorro | `Dog` | `animais-domesticos-caes` (aprovado) |
-| `natureza.gato` | Gato | `Cat` | `animais-domesticos-gatos` (aprovado) |
+| `natureza.gato` | Gato | `Cat` | `animais-domesticos-gatos` (rascunho) |
 | `natureza.passaro` | Pássaro | `Bird` | `aves-fauna-silvestre` (aprovado) |
 | `natureza.inseto` | Inseto | `Bug` | — |
 | `natureza.peixe` | Peixe | `Fish` | `pesca` (aprovado) |
-| `natureza.pata` | Animal / pet | `PawPrint` | `animais-domesticos-gatos` (aprovado) |
+| `natureza.pata` | Animal / pet | `PawPrint` | `animais-domesticos-gatos` (rascunho) |
 | `natureza.folha` | Folha | `Leaf` | `vegetacao` (aprovado) |
 | `natureza.planeta` | Planeta / global | `Earth` | `relacoes-exteriores` (aprovado) |
 | `natureza.arvore` | Árvore | `TreeDeciduous` | `arvore` (aprovado) |
@@ -201,7 +201,7 @@ import { SemanticIcon, Illustration, resolveIcon } from '@organon/ui';
 | `objetos.som` | Som | `Volume2` | — |
 | `objetos.busca` | Buscar | `Search` | `busca` (aprovado) |
 | `objetos.microfone` | Microfone | `Mic` | — |
-| `objetos.enviar` | Enviar | `Send` | `envio` (aprovado) |
+| `objetos.enviar` | Enviar | `Send` | `envio` (rascunho) |
 | `objetos.caixa-entrada` | Caixa de entrada | `Inbox` | — |
 | `objetos.arquivo-morto` | Arquivar | `Archive` | `documentos-arquivo` (aprovado) |
 | `objetos.documento` | Documento | `File` | `documentos-telas` (aprovado) |
@@ -230,7 +230,7 @@ import { SemanticIcon, Illustration, resolveIcon } from '@organon/ui';
 | `objetos.calculadora` | Calculadora | `Calculator` | — |
 | `objetos.lanterna` | Lanterna | `Flashlight` | — |
 | `objetos.qrcode` | QR code | `QrCode` | — |
-| `objetos.codigo-barras` | Código de barras | `Barcode` | `codigo-de-barras` (aprovado) |
+| `objetos.codigo-barras` | Código de barras | `Barcode` | `codigo-de-barras` (rascunho) |
 | `objetos.camera` | Câmera | `Camera` | — |
 | `objetos.telefone` | Telefone | `Phone` | — |
 | `objetos.video` | Vídeo | `Video` | — |
@@ -291,8 +291,8 @@ import { SemanticIcon, Illustration, resolveIcon } from '@organon/ui';
 | `tecnologia.alto-falante` | Alto-falante | `Speaker` | — |
 | `tecnologia.tv` | Televisão | `Tv` | — |
 | `tecnologia.radio` | Rádio | `Radio` | — |
-| `tecnologia.satelite` | Satélite | `Satellite` | `telecomunicacoes` (aprovado) |
-| `tecnologia.antena` | Sinal / antena | `RadioTower` | `telecomunicacoes` (aprovado) |
+| `tecnologia.satelite` | Satélite | `Satellite` | `telecomunicacoes` (rascunho) |
+| `tecnologia.antena` | Sinal / antena | `RadioTower` | `telecomunicacoes` (rascunho) |
 | `tecnologia.wifi` | Conectividade | `Wifi` | `internet` (aprovado) |
 | `tecnologia.bateria` | Bateria | `BatteryFull` | — |
 | `tecnologia.banco-dados` | Dados | `Database` | — |
@@ -452,6 +452,25 @@ import { SemanticIcon, Illustration, resolveIcon } from '@organon/ui';
 | `politicas.diversidade` | Diversidade | `Users` | `comunidade-diversa` (aprovado) |
 | `politicas.infancia` | Infância | `Baby` | `familia-protecao-da-infancia` (aprovado) |
 | `politicas.bem-estar-animal` | Bem-estar animal | `PawPrint` | `cao-de-assistencia` (aprovado) |
+
+### navegacao (14) · fonte: Shell ORGANON (auditoria 2026-12-22: tab bar e menu da conta, Apple HIG)
+
+| Chave | Rótulo | Lucide | Ilustração |
+|---|---|---|---|
+| `navegacao.hub` | Hub | `LayoutGrid` | — |
+| `navegacao.polis` | POLIS | `Landmark` | — |
+| `navegacao.projetos` | Projetos | `FolderKanban` | — |
+| `navegacao.abap` | ABAP | `Bot` | — |
+| `navegacao.apresentacao` | Apresentação | `Presentation` | — |
+| `navegacao.administracao` | Administração | `Settings` | — |
+| `navegacao.design-system` | Design System | `Palette` | — |
+| `navegacao.mais` | Mais | `Ellipsis` | — |
+| `navegacao.conta` | Conta | `CircleUser` | — |
+| `navegacao.entrar` | Entrar | `LogIn` | — |
+| `navegacao.sair` | Sair | `LogOut` | — |
+| `navegacao.tema-sistema` | Tema do sistema | `SunMoon` | — |
+| `navegacao.tema-claro` | Tema claro | `Sun` | — |
+| `navegacao.tema-escuro` | Tema escuro | `Moon` | — |
 
 ## Fallback por categoria do kit (31)
 

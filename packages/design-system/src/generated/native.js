@@ -32,16 +32,16 @@ export const light = {
   },
   "viz": {
     "1": "#2965B0",
-    "2": "#4A8BDB",
-    "3": "#8DB6EC",
-    "4": "#C0D8F4",
+    "2": "#5383BF",
+    "3": "#92B0D5",
+    "4": "#C7D5E8",
     "ink": "#111112",
     "gray": "#7A7A80"
   },
   "illustration": {
     "color": {
       "red": "#E2452F",
-      "blue": "#2F55C9",
+      "blue": "#2965B0",
       "navy": "#1B1E6B",
       "ink": "#111111",
       "yellow": "#F2C230",
@@ -62,7 +62,7 @@ export const light = {
       "bodyLg": 18,
       "body": 16,
       "cta": 14,
-      "label": 12
+      "label": 13
     },
     "lineHeight": {
       "display": 1.08,
@@ -181,6 +181,73 @@ export const light = {
         0,
         1.15
       ]
+    },
+    "panel": {
+      "dur": 220,
+      "ease": [
+        0.2,
+        0,
+        0,
+        1
+      ]
+    },
+    "overlay": {
+      "dur": 260,
+      "ease": [
+        0.16,
+        1,
+        0.3,
+        1
+      ]
+    },
+    "segmented": {
+      "dur": 180,
+      "ease": [
+        0.25,
+        0.1,
+        0.25,
+        1
+      ]
+    },
+    "disclosure": {
+      "dur": 200,
+      "chevron": 180,
+      "ease": [
+        0,
+        0,
+        0.58,
+        1
+      ]
+    },
+    "crossfade": 120
+  },
+  "shell": {
+    "rail": {
+      "w": 56,
+      "wMin": 48,
+      "wMax": 64
+    },
+    "sidebar": {
+      "w": 260,
+      "wMin": 200,
+      "wMax": 320
+    },
+    "inspector": {
+      "w": 280,
+      "wMin": 240,
+      "wMax": 360
+    },
+    "canvas": {
+      "wMin": 480
+    },
+    "toolbar": {
+      "h": 56,
+      "hCompact": 48
+    },
+    "hitFine": 32,
+    "backdrop": {
+      "blur": 8,
+      "opacity": 0.35
     }
   },
   "mobile": {
@@ -243,8 +310,8 @@ export const light = {
       "fontWeight": "500"
     },
     "label": {
-      "fontSize": 12,
-      "lineHeight": 16,
+      "fontSize": 13,
+      "lineHeight": 17,
       "fontWeight": "500"
     }
   }
@@ -282,16 +349,16 @@ export const dark = {
   },
   "viz": {
     "1": "#2965B0",
-    "2": "#4A8BDB",
-    "3": "#8DB6EC",
-    "4": "#C0D8F4",
+    "2": "#5383BF",
+    "3": "#92B0D5",
+    "4": "#C7D5E8",
     "ink": "#FBFAFA",
     "gray": "#7A7A80"
   },
   "illustration": {
     "color": {
       "red": "#E2452F",
-      "blue": "#2F55C9",
+      "blue": "#2965B0",
       "navy": "#1B1E6B",
       "ink": "#111111",
       "yellow": "#F2C230",
@@ -312,7 +379,7 @@ export const dark = {
       "bodyLg": 18,
       "body": 16,
       "cta": 14,
-      "label": 12
+      "label": 13
     },
     "lineHeight": {
       "display": 1.08,
@@ -431,6 +498,73 @@ export const dark = {
         0,
         1.15
       ]
+    },
+    "panel": {
+      "dur": 220,
+      "ease": [
+        0.2,
+        0,
+        0,
+        1
+      ]
+    },
+    "overlay": {
+      "dur": 260,
+      "ease": [
+        0.16,
+        1,
+        0.3,
+        1
+      ]
+    },
+    "segmented": {
+      "dur": 180,
+      "ease": [
+        0.25,
+        0.1,
+        0.25,
+        1
+      ]
+    },
+    "disclosure": {
+      "dur": 200,
+      "chevron": 180,
+      "ease": [
+        0,
+        0,
+        0.58,
+        1
+      ]
+    },
+    "crossfade": 120
+  },
+  "shell": {
+    "rail": {
+      "w": 56,
+      "wMin": 48,
+      "wMax": 64
+    },
+    "sidebar": {
+      "w": 260,
+      "wMin": 200,
+      "wMax": 320
+    },
+    "inspector": {
+      "w": 280,
+      "wMin": 240,
+      "wMax": 360
+    },
+    "canvas": {
+      "wMin": 480
+    },
+    "toolbar": {
+      "h": 56,
+      "hCompact": 48
+    },
+    "hitFine": 32,
+    "backdrop": {
+      "blur": 8,
+      "opacity": 0.35
     }
   },
   "mobile": {
@@ -493,8 +627,8 @@ export const dark = {
       "fontWeight": "500"
     },
     "label": {
-      "fontSize": 12,
-      "lineHeight": 16,
+      "fontSize": 13,
+      "lineHeight": 17,
       "fontWeight": "500"
     }
   }

@@ -19,14 +19,14 @@ consumidores: @organon/ui · apps/web · apps/mobile · odoo-eop (sync-ds.mjs)
 
 | Métrica | Valor |
 |---|---|
-| Tokens (base + claro + móvel) | 139 |
+| Tokens (base + claro + móvel) | 164 |
 | Sobrescritas do tema dark | 13 |
-| Com variável CSS | 126 |
+| Com variável CSS | 151 |
 | Com utilitária Tailwind | 61 |
 | Nível `aprovado` | 16 |
-| Nível `derivado` | 23 |
-| Nível `observado` | 36 |
-| Nível `proposto` | 64 |
+| Nível `derivado` | 27 |
+| Nível `observado` | 33 |
+| Nível `proposto` | 88 |
 
 Níveis (ADR-0001): `observado` = medido no SOT · `derivado` = calculado de outro token · `proposto` = sugestão sem decisão · `aprovado` = decisão registrada de pessoa.
 
@@ -77,10 +77,10 @@ Níveis (ADR-0001): `observado` = medido no SOT · `derivado` = calculado de out
 | `color.palette.black` | — | — | `#000000` | `#000000` | = | aprovado | Canva DAHeZZXltuU (logo ÓRGANON), lido via conector em 2026-12-22 · BRAND-1 |
 | `color.palette.red` | — | — | `#D70015` | `#D70015` | = | aprovado | ORGANON docs/decisions/ADR-0001-organon-design-system.md · DS-1 |
 | `color.palette.amber` | — | — | `#B25000` | `#B25000` | = | aprovado | ORGANON docs/decisions/ADR-0001-organon-design-system.md · DS-2 |
-| `gradient.showcase` | `--gradient-showcase` | — | `radial-gradient(60% 70% at 95% 105%, color-mix(in srgb, {viz.3} 75%, {color.bg}) 0%, transparent 100%), linear-gradient(180deg, {color.bg} 30%, color-mix(in srgb, {viz.4} 70%, {color.bg}) 100%)` | `radial-gradient(60% 70% at 95% 105%, color-mix(in srgb, #8DB6EC 75%, #FBFAFA) 0%, transparent 100%), linear-gradient(180deg, #FBFAFA 30%, color-mix(in srgb, #C0D8F4 70%, #FBFAFA) 100%)` | `radial-gradient(60% 70% at 95% 105%, color-mix(in srgb, #8DB6EC 75%, #17171A) 0%, transparent 100%), linear-gradient(180deg, #17171A 30%, color-mix(in srgb, #C0D8F4 70%, #17171A) 100%)` | derivado | ADMIN_POLIS src/styles/tokens.css |
+| `gradient.showcase` | `--gradient-showcase` | — | `radial-gradient(60% 70% at 95% 105%, color-mix(in srgb, {viz.3} 75%, {color.bg}) 0%, transparent 100%), linear-gradient(180deg, {color.bg} 30%, color-mix(in srgb, {viz.4} 70%, {color.bg}) 100%)` | `radial-gradient(60% 70% at 95% 105%, color-mix(in srgb, color-mix(in srgb, #2965B0 50%, #FBFAFA) 75%, #FBFAFA) 0%, transparent 100%), linear-gradient(180deg, #FBFAFA 30%, color-mix(in srgb, color-mix(in srgb, #2965B0 25%, #FBFAFA) 70%, #FBFAFA) 100%)` | `radial-gradient(60% 70% at 95% 105%, color-mix(in srgb, color-mix(in srgb, #2965B0 50%, #FBFAFA) 75%, #17171A) 0%, transparent 100%), linear-gradient(180deg, #17171A 30%, color-mix(in srgb, color-mix(in srgb, #2965B0 25%, #FBFAFA) 70%, #17171A) 100%)` | derivado | ADMIN_POLIS src/styles/tokens.css |
 | `gradient.panel` | `--gradient-panel` | — | `linear-gradient(180deg, {color.bg}, color-mix(in srgb, {color.action} 14%, {color.bg}))` | `linear-gradient(180deg, #FBFAFA, color-mix(in srgb, #2965B0 14%, #FBFAFA))` | `linear-gradient(180deg, #17171A, color-mix(in srgb, color-mix(in srgb, #2965B0 64%, #FBFAFA) 14%, #17171A))` | derivado | ADMIN_POLIS src/styles/tokens.css |
-| `gradient.accent` | `--gradient-accent` | — | `linear-gradient(135deg, {viz.3} 0%, {viz.1} 50%, {viz.4} 100%)` | `linear-gradient(135deg, #8DB6EC 0%, #2965B0 50%, #C0D8F4 100%)` | = | derivado | ADMIN_POLIS src/styles/tokens.css |
-| `gradient.poster` | `--gradient-poster` | — | `linear-gradient(160deg, {viz.4} 0%, {color.actionSoft} 55%, {viz.3} 100%)` | `linear-gradient(160deg, #C0D8F4 0%, color-mix(in srgb, #2965B0 10%, #FBFAFA) 55%, #8DB6EC 100%)` | `linear-gradient(160deg, #C0D8F4 0%, color-mix(in srgb, color-mix(in srgb, #2965B0 64%, #FBFAFA) 10%, #17171A) 55%, #8DB6EC 100%)` | derivado | ADMIN_POLIS src/styles/tokens.css |
+| `gradient.accent` | `--gradient-accent` | — | `linear-gradient(135deg, {viz.3} 0%, {viz.1} 50%, {viz.4} 100%)` | `linear-gradient(135deg, color-mix(in srgb, #2965B0 50%, #FBFAFA) 0%, #2965B0 50%, color-mix(in srgb, #2965B0 25%, #FBFAFA) 100%)` | = | derivado | ADMIN_POLIS src/styles/tokens.css |
+| `gradient.poster` | `--gradient-poster` | — | `linear-gradient(160deg, {viz.4} 0%, {color.actionSoft} 55%, {viz.3} 100%)` | `linear-gradient(160deg, color-mix(in srgb, #2965B0 25%, #FBFAFA) 0%, color-mix(in srgb, #2965B0 10%, #FBFAFA) 55%, color-mix(in srgb, #2965B0 50%, #FBFAFA) 100%)` | `linear-gradient(160deg, color-mix(in srgb, #2965B0 25%, #FBFAFA) 0%, color-mix(in srgb, color-mix(in srgb, #2965B0 64%, #FBFAFA) 10%, #17171A) 55%, color-mix(in srgb, #2965B0 50%, #FBFAFA) 100%)` | derivado | ADMIN_POLIS src/styles/tokens.css |
 | `mask.fadeX` | `--mask-fade-x` | — | `linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%)` | `linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%)` | = | derivado | ADMIN_POLIS src/styles/tokens.css |
 | `mask.fadeBottom` | `--mask-fade-bottom` | — | `linear-gradient(180deg, #000 60%, transparent 100%)` | `linear-gradient(180deg, #000 60%, transparent 100%)` | = | derivado | ADMIN_POLIS src/styles/tokens.css |
 | `mask.fadeTop` | `--mask-fade-top` | — | `linear-gradient(0deg, #000 60%, transparent 100%)` | `linear-gradient(0deg, #000 60%, transparent 100%)` | = | derivado | ADMIN_POLIS src/styles/tokens.css |
@@ -91,9 +91,9 @@ Níveis (ADR-0001): `observado` = medido no SOT · `derivado` = calculado de out
 | Token | CSS | Tailwind | Valor (fonte) | Claro | Escuro | Nível | Origem · decisão |
 |---|---|---|---|---|---|---|---|
 | `viz.1` | `--viz-1` | `--color-viz-1` | `{color.palette.blue}` | `#2965B0` | = | observado | ADMIN_POLIS CLAUDE.md §4.2 |
-| `viz.2` | `--viz-2` | `--color-viz-2` | `#4A8BDB` | `#4A8BDB` | = | observado | ADMIN_POLIS CLAUDE.md §4.2 |
-| `viz.3` | `--viz-3` | `--color-viz-3` | `#8DB6EC` | `#8DB6EC` | = | observado | ADMIN_POLIS CLAUDE.md §4.2 |
-| `viz.4` | `--viz-4` | `--color-viz-4` | `#C0D8F4` | `#C0D8F4` | = | observado | ADMIN_POLIS CLAUDE.md §4.2 |
+| `viz.2` | `--viz-2` | `--color-viz-2` | `color-mix(in srgb, {color.palette.blue} 80%, {color.palette.white})` | `#5383BF` | = | derivado | Derivado do azul da marca (BRAND-1) a 80%; auditoria 2026-12-22 (P3/C1) · BRAND-1b (resolvido pelo dono em 2026-12-22: "Corrija os 16") |
+| `viz.3` | `--viz-3` | `--color-viz-3` | `color-mix(in srgb, {color.palette.blue} 50%, {color.palette.white})` | `#92B0D5` | = | derivado | Derivado do azul da marca (BRAND-1) a 50%; auditoria 2026-12-22 (P3/C1) · BRAND-1b (resolvido pelo dono em 2026-12-22: "Corrija os 16") |
+| `viz.4` | `--viz-4` | `--color-viz-4` | `color-mix(in srgb, {color.palette.blue} 25%, {color.palette.white})` | `#C7D5E8` | = | derivado | Derivado do azul da marca (BRAND-1) a 25%; auditoria 2026-12-22 (P3/C1) · BRAND-1b (resolvido pelo dono em 2026-12-22: "Corrija os 16") |
 | `viz.ink` | `--viz-ink` | `--color-ink` | `{color.palette.ink}` | `#111112` | `#FBFAFA` | observado | ADMIN_POLIS CLAUDE.md §4.2 |
 | `viz.gray` | `--viz-gray` | `--color-gray` | `#7A7A80` | `#7A7A80` | = | observado | ADMIN_POLIS CLAUDE.md §4.2 |
 
@@ -102,7 +102,7 @@ Níveis (ADR-0001): `observado` = medido no SOT · `derivado` = calculado de out
 | Token | CSS | Tailwind | Valor (fonte) | Claro | Escuro | Nível | Origem · decisão |
 |---|---|---|---|---|---|---|---|
 | `illustration.color.red` | `--illus-red` | — | `#E2452F` | `#E2452F` | = | proposto | Kit de ícones (Archive.zip → ICONS/tokens.css, 'valores sugeridos: confirmar com o vetor original'), recebido em 2026-12-22 · DS-ICON-1 (pendente) |
-| `illustration.color.blue` | `--illus-blue` | — | `#2F55C9` | `#2F55C9` | = | proposto | Kit de ícones (Archive.zip → ICONS/tokens.css, 'valores sugeridos: confirmar com o vetor original'), recebido em 2026-12-22 · DS-ICON-1 (pendente) |
+| `illustration.color.blue` | `--illus-blue` | — | `{color.palette.blue}` | `#2965B0` | = | derivado | Kit de ícones (Archive.zip → ICONS/tokens.css, 'valores sugeridos: confirmar com o vetor original'), recebido em 2026-12-22; alinhado ao azul da marca #2965B0 em 2026-12-22 (auditoria C1). O SVG-fonte continua com #2F55C9 (sourceHex) para preservar a proveniência C2PA dos originais. · DS-ICON-1 (resolvido pelo dono em 2026-12-22: alinhar ao azul da marca) |
 | `illustration.color.navy` | `--illus-navy` | — | `#1B1E6B` | `#1B1E6B` | = | proposto | Kit de ícones (Archive.zip → ICONS/tokens.css, 'valores sugeridos: confirmar com o vetor original'), recebido em 2026-12-22 · DS-ICON-1 (pendente) |
 | `illustration.color.ink` | `--illus-ink` | — | `#111111` | `#111111` | = | proposto | Kit de ícones (Archive.zip → ICONS/tokens.css, 'valores sugeridos: confirmar com o vetor original'), recebido em 2026-12-22 · DS-ICON-1 (pendente) |
 | `illustration.color.yellow` | `--illus-yellow` | — | `#F2C230` | `#F2C230` | = | proposto | Kit de ícones (Archive.zip → ICONS/tokens.css, 'valores sugeridos: confirmar com o vetor original'), recebido em 2026-12-22 · DS-ICON-1 (pendente) |
@@ -124,7 +124,7 @@ Níveis (ADR-0001): `observado` = medido no SOT · `derivado` = calculado de out
 | `font.size.bodyLg` | `--font-body-lg` | `--text-body-lg` | `1.125rem` | `1.125rem` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
 | `font.size.body` | `--font-body` | `--text-body` | `1rem` | `1rem` | = | observado | ADMIN_POLIS src/styles/tokens.css |
 | `font.size.cta` | `--font-cta` | `--text-cta` | `0.875rem` | `0.875rem` | = | observado | ADMIN_POLIS src/styles/tokens.css |
-| `font.size.label` | `--font-label` | `--text-label` | `0.75rem` | `0.75rem` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
+| `font.size.label` | `--font-label` | `--text-label` | `0.8125rem` | `0.8125rem` | = | proposto | ADMIN_POLIS src/styles/tokens.css; 0.75rem → 0.8125rem (13 px) em 2026-12-22: legibilidade de rótulos (auditoria Apple HIG H4/H5) |
 | `font.lineHeight.display` | `--lh-display` | `--text-display--line-height` | `1.08` | `1.08` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
 | `font.lineHeight.h3` | `--lh-h3` | `--text-h3--line-height` | `1.15` | `1.15` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
 | `font.lineHeight.titleMd` | `--lh-title-md` | `--text-title--line-height` | `1.4` | `1.4` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
@@ -209,7 +209,37 @@ Níveis (ADR-0001): `observado` = medido no SOT · `derivado` = calculado de out
 | `breakpoint.lg` | — | `--breakpoint-lg` | `64rem` | `64rem` | = | proposto | ADMIN_POLIS src/styles/globals.css @theme |
 | `breakpoint.xl` | — | `--breakpoint-xl` | `80rem` | `80rem` | = | proposto | ADMIN_POLIS src/styles/globals.css @theme |
 
-### 2.11 `themes/mobile.json` (12)
+### 2.11 `tokens/shell.json` (25)
+
+| Token | CSS | Tailwind | Valor (fonte) | Claro | Escuro | Nível | Origem · decisão |
+|---|---|---|---|---|---|---|---|
+| `shell.rail.w` | `--shell-rail-w` | — | `56px` | `56px` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `shell.rail.wMin` | `--shell-rail-w-min` | — | `48px` | `48px` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `shell.rail.wMax` | `--shell-rail-w-max` | — | `64px` | `64px` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `shell.sidebar.w` | `--shell-sidebar-w` | — | `260px` | `260px` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `shell.sidebar.wMin` | `--shell-sidebar-w-min` | — | `200px` | `200px` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `shell.sidebar.wMax` | `--shell-sidebar-w-max` | — | `320px` | `320px` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `shell.inspector.w` | `--shell-inspector-w` | — | `280px` | `280px` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `shell.inspector.wMin` | `--shell-inspector-w-min` | — | `240px` | `240px` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `shell.inspector.wMax` | `--shell-inspector-w-max` | — | `360px` | `360px` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `shell.canvas.wMin` | `--shell-canvas-w-min` | — | `480px` | `480px` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `shell.toolbar.h` | `--shell-toolbar-h` | — | `52px` | `52px` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `shell.toolbar.hCompact` | `--shell-toolbar-h-compact` | — | `48px` | `48px` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `shell.hitFine` | `--hit-min-fine` | — | `32px` | `32px` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `shell.backdrop.blur` | `--shell-backdrop-blur` | — | `8px` | `8px` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `shell.backdrop.opacity` | `--shell-backdrop-opacity` | — | `0.35` | `0.35` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `motion.panel.dur` | `--dur-panel` | — | `220ms` | `220ms` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `motion.panel.ease` | `--ease-panel` | — | `[0.2,0,0,1]` | `[0.2,0,0,1]` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `motion.overlay.dur` | `--dur-overlay` | — | `260ms` | `260ms` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `motion.overlay.ease` | `--ease-overlay` | — | `[0.16,1,0.3,1]` | `[0.16,1,0.3,1]` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `motion.segmented.dur` | `--dur-segmented` | — | `180ms` | `180ms` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `motion.segmented.ease` | `--ease-segmented` | — | `[0.25,0.1,0.25,1]` | `[0.25,0.1,0.25,1]` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `motion.disclosure.dur` | `--dur-disclosure` | — | `200ms` | `200ms` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `motion.disclosure.chevron` | `--dur-chevron` | — | `180ms` | `180ms` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `motion.disclosure.ease` | `--ease-disclosure` | — | `[0,0,0.58,1]` | `[0,0,0.58,1]` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `motion.crossfade` | `--dur-crossfade` | — | `120ms` | `120ms` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+
+### 2.12 `themes/mobile.json` (12)
 
 | Token | CSS | Tailwind | Valor (fonte) | Claro | Escuro | Nível | Origem · decisão |
 |---|---|---|---|---|---|---|---|
@@ -233,10 +263,15 @@ Níveis (ADR-0001): `observado` = medido no SOT · `derivado` = calculado de out
 | `brand/favicon.ico` | Ícone de app / favicon |
 | `brand/organon-icon-512.png` | Ícone de app / favicon |
 | `brand/organon-lockup-black.png` | Logo completo |
+| `brand/organon-lockup-black.svg` | Logo completo |
 | `brand/organon-lockup-blue.png` | Logo completo |
+| `brand/organon-lockup-blue.svg` | Logo completo |
 | `brand/organon-symbol-black.png` | Símbolo |
+| `brand/organon-symbol-black.svg` | Símbolo |
 | `brand/organon-symbol-blue.png` | Símbolo |
+| `brand/organon-symbol-blue.svg` | Símbolo |
 | `brand/organon-wordmark.png` | Palavra |
+| `brand/scripts` | Ícone de app / favicon |
 
 Componente: `<Logo variant="lockup|symbol|wordmark" tone="blue|black" />` (`@organon/ui`).
 
@@ -283,7 +318,7 @@ Paleta fechada: `--illus-red` #E2452F · `--illus-blue` #2F55C9 · `--illus-navy
 |---|---|---|---|
 | `casa-abrigo` | habitação | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
 | `aviacao` | transporte | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `telecomunicacoes` | tecnologia e conectividade | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `telecomunicacoes` | tecnologia e conectividade | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
 | `internet` | tecnologia e conectividade | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
 | `planejamento-tecnico` | trabalho e indústria | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
 | `leitura` | educação | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
@@ -408,11 +443,11 @@ Paleta fechada: `--illus-red` #E2452F · `--illus-blue` #2F55C9 · `--illus-navy
 | `frio` | energia e clima | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
 | `cuidado-saude-geral` | saúde | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
 | `maternidade` | saúde | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `envio` | serviços e atendimento | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `envio` | serviços e atendimento | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
 | `cidade` | habitação | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
 | `usuario` | pessoas e comunidade | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
 | `logistica` | transporte | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `animais-domesticos-gatos` | animais | aprovado | âncora autoral ORGANON, 2026-12-22 |
+| `animais-domesticos-gatos` | animais | rascunho | âncora autoral ORGANON, 2026-12-22 |
 | `pronto-atendimento` | saúde | aprovado | âncora autoral ORGANON, 2026-12-22 |
 | `aves-fauna-silvestre` | animais | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
 | `gestacao` | saúde | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
@@ -421,7 +456,7 @@ Paleta fechada: `--illus-red` #E2452F · `--illus-blue` #2F55C9 · `--illus-navy
 | `edificio-institucional` | instituições e governo | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
 | `ajuda` | assistência social | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
 | `pesquisa` | ciência e tecnologia | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `transporte-escolar` | educação | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `transporte-escolar` | educação | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
 | `transporte-publico-urbano` | transporte | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
 | `cidade-portuaria` | território | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
 | `incendio-defesa-civil` | desastres e emergências | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
@@ -467,7 +502,7 @@ Paleta fechada: `--illus-red` #E2452F · `--illus-blue` #2F55C9 · `--illus-navy
 | `lavoura-campo-2` | agropecuária | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
 | `cao-de-assistencia` | animais | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
 | `saude-mental-identidade` | saúde | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `codigo-de-barras` | serviços e atendimento | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `codigo-de-barras` | serviços e atendimento | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
 | `seta-direcional` | interface | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
 | `apoio` | saúde | aprovado | kit (Archive.zip), C2PA: Claude |
 | `montanhas` | meio ambiente | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
@@ -488,11 +523,35 @@ Lista completa dos 200 slugs: `illustrations/manifest.json`. Uso: `<Illustration
 
 Os ícones de UI vêm de Lucide (ISC), escolhidos por chave semântica em `packages/ui/src/icons/semantic-icons.json`. O inventário completo está em `packages/ui/docs/Icons.md`.
 
-## 6. Pendências de decisão
+## 6. App Shell (diretriz Apple HIG + Microsoft Fluent)
+
+Especificação completa: `docs/design-system/app-shell.md`. Tokens: `tokens/shell.json`. Implementação: `AppShell` em `@organon/ui`.
+
+```text
++---------------------------------------------------------------+
+| Toolbar (--shell-toolbar-h 52 · 56 no toque)  [≡] título  [◫]  |
++----+-------------+----------------------------+----------------+
+|Rail| Sidebar     | Main Canvas (1fr)          | Inspector      |
+| 56 | 260 (200–320)| mín. 480                  | 280 (240–360)  |
++----+-------------+----------------------------+----------------+
+```
+
+| Breakpoint | Sidebar | Inspector | Navegação |
+|---|---|---|---|
+| `xl` ≥ 1280 | fixa | fixo | sidebar (rail opcional) |
+| `lg` 1024–1279 | fixa | overlay (sheet) | sidebar |
+| `md` 768–1023 | overlay (drawer) | overlay (sheet) | toolbar + drawer |
+| `sm` < 768 | sheet "Mais" | bottom sheet | **tab bar** (4 + "Mais") |
+
+Movimento: painel 220 ms `--ease-panel`; overlay 260 ms `--ease-overlay`, scrim com blur 8 px e opacidade 0,35; segmented 180 ms; disclosure 200 ms (chevron 90° em 180 ms). Com Reduce Motion, tudo vira cross-fade de 120 ms.
+
+## 7. Pendências de decisão
 
 | Id | Pergunta | Estado |
 |---|---|---|
-| DS-ICON-1 | Paleta das ilustrações: manter os valores sugeridos do kit (#2F55C9) ou alinhar ao azul da marca (#2965B0)? | pendente (pessoa) |
-| DS-ICON-2 | Aprovar as 200 ilustrações (etapa 5 do kit) | **aprovado** pelo dono em 2026-12-22 |
+| DS-ICON-1 | Paleta das ilustrações: kit (#2F55C9) ou azul da marca (#2965B0)? | **resolvido**: azul da marca (dono, 2026-12-22, "Corrija os 16") |
+| DS-ICON-2 | Aprovar as 200 ilustrações (etapa 5 do kit) | **aprovado** pelo dono em 2026-12-22; 5 redesenhadas por contraste voltaram a `rascunho` |
 | BRAND-1a | Nome da fonte do logo (Canva só expõe o fontRef) | pendente |
-| BRAND-1b | Rampa `--viz-2..4` ainda derivada do azul antigo | pendente |
+| BRAND-1b | Rampa `--viz-2..4` derivada do azul antigo | **resolvido**: derivada do azul da marca (80/50/25 %) |
+| SHELL-1 | Aprovar os tokens de `shell.json` (diretriz do dono) | proposto: aguarda aprovação de pessoa |
+| TOKENS-1 | Aprovar os tokens `proposto` usados em produção (auditoria C7) | pendente (pessoa); lista em `docs/design-system/audits/2026-12-22-tokens-para-aprovar.md` |

@@ -17,14 +17,15 @@
       },
       "blue": {
         "$type": "color",
-        "$value": "#2F55C9",
+        "$value": "{color.palette.blue}",
         "$description": "Corpo dos ícones: água, saúde",
         "$extensions": {
           "organon": {
-            "level": "proposto",
-            "source": "Kit de ícones (Archive.zip → ICONS/tokens.css, 'valores sugeridos: confirmar com o vetor original'), recebido em 2026-12-22",
-            "decision": "DS-ICON-1 (pendente)",
-            "css": "--illus-blue"
+            "level": "derivado",
+            "source": "Kit de ícones (Archive.zip → ICONS/tokens.css, 'valores sugeridos: confirmar com o vetor original'), recebido em 2026-12-22; alinhado ao azul da marca #2965B0 em 2026-12-22 (auditoria C1). O SVG-fonte continua com #2F55C9 (sourceHex) para preservar a proveniência C2PA dos originais.",
+            "decision": "DS-ICON-1 (resolvido pelo dono em 2026-12-22: alinhar ao azul da marca)",
+            "css": "--illus-blue",
+            "sourceHex": "#2F55C9"
           }
         }
       },

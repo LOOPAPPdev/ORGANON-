@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
 <defs><filter id="rough-animais-domesticos-gatos" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/></filter></defs>
 <g filter="url(#rough-animais-domesticos-gatos)">
-<path d="M30 46l4-16 8 10h12l8-10 4 16v6a18 18 0 0 1-36 0z" fill="#F2C230"/>
-<path d="M28 60h40l6 24H22z" fill="#F2C230"/>
-<path d="M70 78c10 0 14-6 14-14" fill="none" stroke="#F2C230" stroke-width="6"/>
+<path d="M30 46l4-16 8 10h12l8-10 4 16v6a18 18 0 0 1-36 0z" fill="#F2C230" stroke="#111111" stroke-width="2"/>
+<path d="M28 60h40l6 24H22z" fill="#1B1E6B"/>
+<path d="M70 78c10 0 14-6 14-14" fill="none" stroke="#1B1E6B" stroke-width="6"/>
 <rect x="38" y="46" width="5" height="5" fill="#111111"/>
 <rect x="53" y="46" width="5" height="5" fill="#111111"/>
 </g></svg>

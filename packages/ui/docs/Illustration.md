@@ -10,6 +10,9 @@ Archive.zip
 - **Fato:** as capturas de ICON_COMPONENTS mostram uma biblioteca de símbolos de terceiros. A arte não foi copiada; cada significado usa um ícone Lucide (ISC).
 - **Fato:** 200 de 200 ilustrações têm SVG: 2 do kit, 5 âncoras e 193 dos lotes 1–10 (`illustrations/batch/`). Todas passam no lint.
 - **Fato:** o dono aprovou as 200 em 2026-12-22 (status `aprovado`, campo `aprovacao` no manifest). O agente só registrou.
+- **Fato:** na auditoria de 2026-12-22 (P2), 5 artes tinham pouco contraste no fundo claro (`envio`, `codigo-de-barras`, `transporte-escolar`, `telecomunicacoes`, `animais-domesticos-gatos`). Foram redesenhadas e voltaram a `rascunho` (campo `revisao`): aguardam nova aprovação de pessoa.
+- **Fato:** a ilustração é desenhada sobre uma placa `--illus-bg` (branca) em qualquer tema: no escuro, o azul-marinho e a tinta sumiriam (P1).
+- **Fato:** `--illus-blue` agora referencia o azul da marca #2965B0 (DS-ICON-1). O SVG-fonte guarda #2F55C9 (`sourceHex`) para manter a proveniência C2PA dos originais.
 - **Fato:** o sprite é inserido uma vez na página (`ensureIllustrationSprite`). Com `<use>` para arquivo externo, o Safari não resolve o filtro `url(#rough-…)` e não desenha nada.
 - **Fato:** 47 chaves novas (`governo.*`, `politicas.*`) ligam políticas públicas às ilustrações.
 

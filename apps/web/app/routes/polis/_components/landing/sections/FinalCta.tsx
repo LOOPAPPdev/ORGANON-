@@ -1,5 +1,5 @@
 import { Button, Container, Heading, Reveal } from '@organon/ui';
-import { finalCta } from '../content/site';
+import { LINKS, finalCta } from '../content/site';
 
 /** FinalCTA Muse: título centralizado + um botão primário. */
 export function FinalCta() {
@@ -8,7 +8,7 @@ export function FinalCta() {
       <Container size="narrow" className="flex flex-col items-center text-center">
         <Reveal className="flex flex-col items-center">
           <Heading id="cta-title" level={2} size="h1">{finalCta.title.text}</Heading>
-          <Button href="#top" size="lg" className="mt-8 w-72 max-w-full">{finalCta.cta.text}</Button>
+          <Button href={LINKS.app} size="lg" className="mt-8 w-72 max-w-full">{finalCta.cta.text}</Button>
         </Reveal>
       </Container>
     </section>

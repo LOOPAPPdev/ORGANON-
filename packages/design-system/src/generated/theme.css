@@ -97,6 +97,27 @@ body {
 :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 }
 
+/* ---------- Apple HIG (auditoria 2026-12-22) ---------- */
+/* Dynamic Type: no iOS/iPadOS a raiz segue o "Tamanho do Texto" do sistema; os tokens em rem escalam junto.
+   Só em toque (-webkit-touch-callout): no macOS o -apple-system-body é 13 px e encolheria a interface. */
+@supports (font: -apple-system-body) and (-webkit-touch-callout: none) {
+  html { font: -apple-system-body; }
+}
+/* Alvos de toque ≥ 44 pt quando o ponteiro é o dedo (HIG; WCAG 2.5.5). */
+@media (pointer: coarse) {
+  :root { --control-h-sm: var(--hit-min); }
+}
+/* App Shell (docs/design-system/app-shell.md): entrada dos overlays; com Reduce Motion vira cross-fade (SH-8). */
+@keyframes shell-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes shell-in-left { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes shell-in-right { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes shell-in-up { from { transform: translateY(100%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  [class*='shell-in-'] { animation-name: shell-fade !important; animation-duration: var(--dur-crossfade) !important; }
+}
+/* Controles nativos na cor de ação (marca, contraste ≥ 3:1). */
+input[type='checkbox'], input[type='radio'] { accent-color: var(--color-action); }
+
 .tabular { font-variant-numeric: tabular-nums; }
 .mockup-root { overflow: hidden; contain: layout paint; isolation: isolate; }
 .mask-fade-bottom { mask-image: var(--mask-fade-bottom); -webkit-mask-image: var(--mask-fade-bottom); }

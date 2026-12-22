@@ -1,11 +1,11 @@
-import lockupBlue from '@organon/design-system/brand/organon-lockup-blue.png';
-import lockupBlack from '@organon/design-system/brand/organon-lockup-black.png';
-import symbolBlue from '@organon/design-system/brand/organon-symbol-blue.png';
-import symbolBlack from '@organon/design-system/brand/organon-symbol-black.png';
+import lockupBlue from '@organon/design-system/brand/organon-lockup-blue.svg';
+import lockupBlack from '@organon/design-system/brand/organon-lockup-black.svg';
+import symbolBlue from '@organon/design-system/brand/organon-symbol-blue.svg';
+import symbolBlack from '@organon/design-system/brand/organon-symbol-black.svg';
 import wordmark from '@organon/design-system/brand/organon-wordmark.png';
 import { cn } from '../lib/cn';
 
-/** Marca ÓRGANON (BRAND-1). Ativos únicos em @organon/design-system/brand. */
+/** Marca ÓRGANON (BRAND-1). Ativos únicos em @organon/design-system/brand (SVG vetorizado; o wordmark segue em PNG). */
 export const LOGO_SOURCES = {
   lockup: { blue: lockupBlue, black: lockupBlack },
   symbol: { blue: symbolBlue, black: symbolBlack },

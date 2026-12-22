@@ -50,7 +50,9 @@ export interface IllustrationProps extends Omit<SVGProps<SVGSVGElement>, 'name'>
 export function Illustration({ name, size = 'md', label, decorative = false, className, style, ...rest }: IllustrationProps) {
   const meta = ILLUSTRATIONS[name];
   useEffect(() => { void ensureIllustrationSprite(); }, []);
-  const dim: CSSProperties = { width: ILLUSTRATION_SIZES[size], height: ILLUSTRATION_SIZES[size], ...style };
+  // Placa clara (--illus-bg) sempre: a arte foi desenhada para fundo claro; no tema escuro o
+  // azul-marinho e a tinta sumiriam (auditoria P1, WCAG 1.4.11).
+  const dim: CSSProperties = { width: ILLUSTRATION_SIZES[size], height: ILLUSTRATION_SIZES[size], background: 'var(--illus-bg)', ...style };
   const a11y = decorative ? { 'aria-hidden': true as const } : { role: 'img' as const, 'aria-label': label ?? meta.alt };
   if (meta.status === 'pendente') {
     const Fallback = CATEGORY_ICONS[meta.categoria];
@@ -61,7 +63,7 @@ export function Illustration({ name, size = 'md', label, decorative = false, cla
     );
   }
   return (
-    <svg viewBox="0 0 96 96" focusable="false" data-illustration={name} data-status={meta.status} className={cn('inline-block shrink-0', className)} style={dim} {...a11y} {...rest}>
+    <svg viewBox="0 0 96 96" focusable="false" data-illustration={name} data-status={meta.status} className={cn('inline-block shrink-0 rounded-field', className)} style={dim} {...a11y} {...rest}>
       <use href={`#${name}`} />
     </svg>
   );

@@ -1,6 +1,7 @@
 import { useId, useRef, type KeyboardEvent } from 'react';
 import { motion } from 'motion/react';
 import { cn } from '../lib/cn';
+import { cssDur } from '../lib/css-dur';
 import { dur, ease } from '@organon/design-system/tokens';
 
 export interface SegmentItem<T extends string> { id: T; label: string }
@@ -42,7 +43,7 @@ export function SegmentedControl<T extends string>({
             tabIndex={selected ? 0 : -1}
             onClick={() => onChange(it.id)}
             className={cn(
-              'relative h-[var(--control-h-sm)] min-w-24 rounded-pill px-5 text-cta font-[var(--weight-title)] transition-colors duration-[var(--dur-fast)]',
+              'relative h-[var(--control-h-sm)] min-w-24 rounded-pill px-5 text-cta font-[var(--weight-title)] transition-colors duration-[var(--dur-segmented)] ease-[var(--ease-segmented)]',
               selected ? 'text-action' : 'text-muted hover:text-text',
             )}
           >
@@ -51,7 +52,7 @@ export function SegmentedControl<T extends string>({
                 layoutId={`${base}-indicator`}
                 aria-hidden
                 className="absolute inset-0 rounded-pill bg-surface shadow-sm"
-                transition={{ duration: dur.base, ease: ease.standard }}
+                transition={{ duration: cssDur('--dur-segmented', dur.fast), ease: [0.25, 0.1, 0.25, 1] }}
               />
             )}
             <span className="relative truncate">{it.label}</span>

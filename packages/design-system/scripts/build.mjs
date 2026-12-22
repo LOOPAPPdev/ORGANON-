@@ -69,6 +69,10 @@ function buildTokensCss() {
   L.push('', "/* Tema dark: themes/dark.json. Os derivados (action-soft, bg-subtle, border…) recalculam a partir destas sobrescritas. */", "[data-theme='dark'] {");
   for (const e of src.dark) L.push(decl(e));
   L.push('}', '');
+  // Apple HIG / WCAG: segue o tema do sistema, salvo escolha explícita (data-theme="light").
+  L.push('/* Tema do sistema: escuro quando o SO pede e a pessoa não escolheu "claro". */', "@media (prefers-color-scheme: dark) {", "  :root:not([data-theme='light']) {");
+  for (const e of src.dark) L.push('  ' + decl(e));
+  L.push('  }', '}', ":root { color-scheme: light; } [data-theme='dark'] { color-scheme: dark; }", "@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { color-scheme: dark; } }", '');
   const rm = emitted.filter((e) => org(e.token).reducedMotion);
   L.push('@media (prefers-reduced-motion: reduce) {', `  :root { ${rm.map((e) => `${org(e.token).css}: ${org(e.token).reducedMotion};`).join(' ')} }`, '}', '');
   return L.join('\n');

@@ -8,7 +8,7 @@ export type EvidenceKind = 'extraido' | 'inferido' | 'simulado' | 'validado';
 const STYLE: Record<EvidenceKind, string> = {
   extraido: 'border border-viz-1 bg-viz-1 text-on-action',
   inferido: 'border border-dashed border-viz-2 text-action bg-transparent',
-  simulado: 'border border-viz-3 text-text hatch-dots',
+  simulado: 'border border-viz-2 text-text hatch-dots',
   validado: 'border border-ink bg-ink text-bg',
 };
 

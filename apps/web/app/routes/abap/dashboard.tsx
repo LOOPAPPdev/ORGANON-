@@ -35,7 +35,7 @@ function SyncBanner({ b, projectId }: { b: Banner; projectId: string }) {
         {failed && <span className="mr-2 text-danger" aria-hidden>!</span>}
         {bannerText(b)}
       </p>
-      <Link className="text-cta text-action underline" to={projectPath(projectId, '/sheets')}>
+      <Link className="inline-flex min-h-[var(--hit-min)] items-center text-cta text-action underline" to={projectPath(projectId, '/sheets')}>
         Ver planilha
       </Link>
     </Card>

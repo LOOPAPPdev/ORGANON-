@@ -63,6 +63,10 @@ const lines = [
   `$organon-font-mono: ${fonts('font.family.mono')};`,
   `$organon-radius-pill: ${raw('radius.pill')};`,
   `$organon-radius-panel: ${raw('radius.panel')};`,
+  // Auditoria 2026-12-22 (C5): alvo de toque (Apple HIG), anel de foco e tempos de painel do App Shell.
+  `$organon-hit-min: ${raw('control.hitMin')};`,
+  `$organon-focus: ${hex('color.focus')};`,
+  `$organon-dur-panel: ${raw('motion.panel.dur')};`,
   '',
 ].join('\n');
 
@@ -75,5 +79,5 @@ if (process.argv.includes('--check')) {
   writeFileSync(out, lines);
   mkdirSync(BRAND_OUT, { recursive: true });
   for (const f of BRAND_FILES) copyFileSync(join(BRAND_DIR, f), join(BRAND_OUT, f));
-  console.log(`sync-ds: ${Object.keys(COLORS).length + Object.keys(DIMS).length + 8} variáveis -> ${out}`);
+  console.log(`sync-ds: ${Object.keys(COLORS).length + Object.keys(DIMS).length + 11} variáveis -> ${out}`);
 }

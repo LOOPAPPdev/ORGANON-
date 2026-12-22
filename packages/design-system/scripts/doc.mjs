@@ -82,12 +82,20 @@ export function buildDoc(src, header) {
 
   L.push('## 5. Ícones de interface (roteamento semântico)', '');
   L.push('Os ícones de UI vêm de Lucide (ISC), escolhidos por chave semântica em `packages/ui/src/icons/semantic-icons.json`. O inventário completo está em `packages/ui/docs/Icons.md`.', '');
-  L.push('## 6. Pendências de decisão', '');
+  L.push('## 6. App Shell (diretriz Apple HIG + Microsoft Fluent)', '');
+  L.push('Especificação completa: `docs/design-system/app-shell.md`. Tokens: `tokens/shell.json`. Implementação: `AppShell` em `@organon/ui`.', '');
+  L.push('```text', '+---------------------------------------------------------------+', '| Toolbar (--shell-toolbar-h 52 · 56 no toque)  [≡] título  [◫]  |', '+----+-------------+----------------------------+----------------+', '|Rail| Sidebar     | Main Canvas (1fr)          | Inspector      |', '| 56 | 260 (200–320)| mín. 480                  | 280 (240–360)  |', '+----+-------------+----------------------------+----------------+', '```', '');
+  L.push('| Breakpoint | Sidebar | Inspector | Navegação |', '|---|---|---|---|');
+  L.push('| `xl` ≥ 1280 | fixa | fixo | sidebar (rail opcional) |', '| `lg` 1024–1279 | fixa | overlay (sheet) | sidebar |', '| `md` 768–1023 | overlay (drawer) | overlay (sheet) | toolbar + drawer |', '| `sm` < 768 | sheet "Mais" | bottom sheet | **tab bar** (4 + "Mais") |', '');
+  L.push('Movimento: painel 220 ms `--ease-panel`; overlay 260 ms `--ease-overlay`, scrim com blur 8 px e opacidade 0,35; segmented 180 ms; disclosure 200 ms (chevron 90° em 180 ms). Com Reduce Motion, tudo vira cross-fade de 120 ms.', '');
+  L.push('## 7. Pendências de decisão', '');
   L.push('| Id | Pergunta | Estado |', '|---|---|---|');
-  L.push('| DS-ICON-1 | Paleta das ilustrações: manter os valores sugeridos do kit (#2F55C9) ou alinhar ao azul da marca (#2965B0)? | pendente (pessoa) |');
-  L.push('| DS-ICON-2 | Aprovar as 200 ilustrações (etapa 5 do kit) | **aprovado** pelo dono em 2026-12-22 |');
+  L.push('| DS-ICON-1 | Paleta das ilustrações: kit (#2F55C9) ou azul da marca (#2965B0)? | **resolvido**: azul da marca (dono, 2026-12-22, "Corrija os 16") |');
+  L.push('| DS-ICON-2 | Aprovar as 200 ilustrações (etapa 5 do kit) | **aprovado** pelo dono em 2026-12-22; 5 redesenhadas por contraste voltaram a `rascunho` |');
   L.push('| BRAND-1a | Nome da fonte do logo (Canva só expõe o fontRef) | pendente |');
-  L.push('| BRAND-1b | Rampa `--viz-2..4` ainda derivada do azul antigo | pendente |');
+  L.push('| BRAND-1b | Rampa `--viz-2..4` derivada do azul antigo | **resolvido**: derivada do azul da marca (80/50/25 %) |');
+  L.push('| SHELL-1 | Aprovar os tokens de `shell.json` (diretriz do dono) | proposto: aguarda aprovação de pessoa |');
+  L.push('| TOKENS-1 | Aprovar os tokens `proposto` usados em produção (auditoria C7) | pendente (pessoa); lista em `docs/design-system/audits/2026-12-22-tokens-para-aprovar.md` |');
   L.push('');
   return L.join('\n');
 }

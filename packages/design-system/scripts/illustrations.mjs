@@ -14,7 +14,8 @@ const STATUS = new Set(['pendente', 'rascunho', 'aprovado']);
 /** Paleta fechada = tokens illustration.color.* (hex → var css). */
 export function palette(src = loadSources()) {
   const map = new Map();
-  for (const e of src.entries) if (e.path.startsWith('illustration.color.')) map.set(String(e.token.$value).toUpperCase(), org(e.token).css);
+  // Chave = hex do SVG-fonte (sourceHex, quando o token passou a referenciar outra cor) ou o próprio valor.
+  for (const e of src.entries) if (e.path.startsWith('illustration.color.')) map.set(String(org(e.token).sourceHex ?? e.token.$value).toUpperCase(), org(e.token).css);
   return map;
 }
 
@@ -63,7 +64,7 @@ export function buildSprite(src = loadSources()) {
     const slug = f.slice(0, -4);
     const raw = stripMeta(readFileSync(join(DIR, 'svg', f), 'utf8'));
     const inner = raw.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').trim()
-      .replace(/\b(fill|stroke)="(#[0-9A-Fa-f]{6})"/g, (_, a, hex) => `style="${a}:var(${pal.get(hex.toUpperCase())}, ${hex.toUpperCase()})"`);
+      .replace(/\b(fill|stroke)="(#[0-9A-Fa-f]{6})"/g, (_, a, hex) => `style="${a}:var(${pal.get(hex.toUpperCase())})"`);
     symbols.push(`<symbol id="${slug}" viewBox="0 0 96 96">${inner.replace(/\n/g, '')}</symbol>`);
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><!-- GERADO por scripts/illustrations.mjs. Não edite. -->${symbols.join('')}</svg>\n`;

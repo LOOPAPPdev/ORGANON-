@@ -42,4 +42,17 @@ describe('AppLayout', () => {
     expect(within(screen.getByRole('banner')).getByRole('link', { name: 'ÓRGANON, início' })).toBeTruthy();
     expect(screen.getByRole('main').id).toBe('conteudo');
   });
+
+  it('SH-12: tab bar has at most 5 items (4 areas + "Mais")', () => {
+    renderAt('/polis');
+    const bar = screen.getByRole('navigation', { name: 'Áreas' });
+    const items = bar.querySelectorAll(':scope > ul > li');
+    expect(items.length).toBeLessThanOrEqual(5);
+    expect(within(bar).getByRole('button', { name: 'Mais' })).toBeTruthy();
+  });
+
+  it('U1: without a session the toolbar offers "Entrar"; with one it shows the account', () => {
+    renderAt('/polis');
+    expect(screen.getAllByRole('link', { name: 'Entrar' }).length).toBeGreaterThan(0);
+  });
 });

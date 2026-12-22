@@ -1,5 +1,5 @@
 {
-  "$description": "Rampa de dataviz observada nos gráficos Muse (aprox.). Azul para magnitude/ordem; tinta e cinza para categorias neutras. Sem novos matizes.",
+  "$description": "Rampa de dataviz observada nos gráficos Muse (aprox.). Azul para magnitude/ordem; tinta e cinza para categorias neutras. Sem novos matizes. Regra (WCAG 1.4.11): viz-3 e viz-4 são só preenchimento; traço, borda e marcador usam viz-1 ou viz-2 (≥ 3:1).",
   "viz": {
     "1": {
       "$type": "color",
@@ -17,43 +17,46 @@
     },
     "2": {
       "$type": "color",
-      "$value": "#4A8BDB",
+      "$value": "color-mix(in srgb, {color.palette.blue} 80%, {color.palette.white})",
       "$extensions": {
         "organon": {
-          "level": "observado",
-          "source": "ADMIN_POLIS CLAUDE.md §4.2",
+          "level": "derivado",
+          "source": "Derivado do azul da marca (BRAND-1) a 80%; auditoria 2026-12-22 (P3/C1)",
           "css": "--viz-2",
           "tw": [
             "--color-viz-2"
-          ]
+          ],
+          "decision": "BRAND-1b (resolvido pelo dono em 2026-12-22: \"Corrija os 16\")"
         }
       }
     },
     "3": {
       "$type": "color",
-      "$value": "#8DB6EC",
+      "$value": "color-mix(in srgb, {color.palette.blue} 50%, {color.palette.white})",
       "$extensions": {
         "organon": {
-          "level": "observado",
-          "source": "ADMIN_POLIS CLAUDE.md §4.2",
+          "level": "derivado",
+          "source": "Derivado do azul da marca (BRAND-1) a 50%; auditoria 2026-12-22 (P3/C1)",
           "css": "--viz-3",
           "tw": [
             "--color-viz-3"
-          ]
+          ],
+          "decision": "BRAND-1b (resolvido pelo dono em 2026-12-22: \"Corrija os 16\")"
         }
       }
     },
     "4": {
       "$type": "color",
-      "$value": "#C0D8F4",
+      "$value": "color-mix(in srgb, {color.palette.blue} 25%, {color.palette.white})",
       "$extensions": {
         "organon": {
-          "level": "observado",
-          "source": "ADMIN_POLIS CLAUDE.md §4.2",
+          "level": "derivado",
+          "source": "Derivado do azul da marca (BRAND-1) a 25%; auditoria 2026-12-22 (P3/C1)",
           "css": "--viz-4",
           "tw": [
             "--color-viz-4"
-          ]
+          ],
+          "decision": "BRAND-1b (resolvido pelo dono em 2026-12-22: \"Corrija os 16\")"
         }
       }
     },

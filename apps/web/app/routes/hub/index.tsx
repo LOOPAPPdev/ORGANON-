@@ -15,14 +15,15 @@ export function loader({ context }: LoaderFunctionArgs) {
   return null;
 }
 
-const ACCESS_LABEL: Record<HubLink['access'], string> = { publica: 'Pública', login: 'Login' };
+const ACCESS_LABEL: Record<HubLink['access'], string> = { publica: 'Pública', login: 'Requer login' };
 
 function HubCard({ link }: { link: HubLink }) {
   const body = (
     <Card interactive className="flex h-full min-h-[var(--hit-min)] flex-col gap-2 p-5">
       <span className="flex items-center justify-between gap-3">
         <span className="truncate text-body font-[var(--weight-title)] text-text">{link.title}</span>
-        <Chip tone={link.access === 'publica' ? 'field' : 'neutral'}>{ACCESS_LABEL[link.access]}</Chip>
+        {/* Quem vê o hub já entrou: só "Pública" informa algo (auditoria U2). */}
+        {link.access === 'publica' && <Chip tone="field" className="shrink-0">{ACCESS_LABEL[link.access]}</Chip>}
       </span>
       <span className="line-clamp-2 text-cta text-muted">{link.desc}</span>
       <code className="truncate text-label text-muted">{link.href}</code>

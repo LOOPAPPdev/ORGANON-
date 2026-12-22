@@ -11,10 +11,13 @@ COMP = {**A, **Bc}
 
 doc = json.loads(MAN.read_text(encoding='utf-8'))
 force = '--force' in sys.argv
+only = set(next((a for a in sys.argv if a.startswith('--only=')), '--only=').split('=', 1)[1].split(',')) - {''}
 written, missing = [], []
 for it in doc['items']:
     s = it['slug']
     out = SVG / f'{s}.svg'
+    if only and s not in only:
+        continue
     if out.exists() and not (force and s in COMP and it['origem'].startswith('lote')):
         continue
     if s not in COMP:

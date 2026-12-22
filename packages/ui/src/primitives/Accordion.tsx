@@ -1,15 +1,30 @@
-import { useId, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import { Minus, Plus } from 'lucide-react';
+import { useEffect, useId, useState } from 'react';
+import { ChevronRight } from 'lucide-react';
 import { cn } from '../lib/cn';
-import { dur, ease } from '@organon/design-system/tokens';
 
 export interface AccordionItem { q: string; a: string }
 
-/** Um item aberto por vez (single). Botão com aria-expanded/controls; painel role=region. */
-export function Accordion({ items, defaultOpen = 0, className }: { items: AccordionItem[]; defaultOpen?: number | null; className?: string }) {
-  const [open, setOpen] = useState<number | null>(defaultOpen);
+/**
+ * Disclosure group (App Shell §4): um item aberto por vez. Botão com aria-expanded/controls; painel role=region.
+ * Cabeçalho ≥ 36 px com mouse e ≥ 44 px com toque (--control-h-sm); chevron gira 90° em --dur-chevron;
+ * altura anima com --dur-disclosure (Reduce Motion: 120 ms). Com `persistKey`, o item aberto fica no localStorage.
+ */
+export function Accordion({ items, defaultOpen = 0, persistKey, className }: {
+  items: AccordionItem[]; defaultOpen?: number | null; persistKey?: string; className?: string;
+}) {
+  const [open, setOpenState] = useState<number | null>(defaultOpen);
   const base = useId();
+  useEffect(() => {
+    if (!persistKey) return;
+    try {
+      const raw = localStorage.getItem(persistKey);
+      if (raw !== null) setOpenState(raw === 'null' ? null : Number(raw));
+    } catch { /* sem storage */ }
+  }, [persistKey]);
+  const setOpen = (v: number | null) => {
+    setOpenState(v);
+    if (persistKey) try { localStorage.setItem(persistKey, String(v)); } catch { /* sem storage */ }
+  };
   return (
     <div className={cn('border-t border-line', className)}>
       {items.map((it, i) => {
@@ -29,26 +44,24 @@ export function Accordion({ items, defaultOpen = 0, className }: { items: Accord
               >
                 <span className="line-clamp-2" title={it.q}>{it.q}</span>
                 <span aria-hidden className="inline-flex size-8 shrink-0 items-center justify-center rounded-pill bg-field">
-                  {isOpen ? <Minus className="size-4" /> : <Plus className="size-4" />}
+                  <ChevronRight className={cn('size-4 transition-transform duration-[var(--dur-chevron)] ease-[var(--ease-disclosure)]', isOpen && 'rotate-90')} />
                 </span>
               </button>
             </h3>
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  id={panelId}
-                  role="region"
-                  aria-labelledby={btnId}
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: 'auto', opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: dur.base, ease: ease.standard }}
-                  className="overflow-hidden"
-                >
-                  <p className="pb-5 pr-12 text-body text-muted line-clamp-6" title={it.a}>{it.a}</p>
-                </motion.div>
+            <div
+              id={panelId}
+              role="region"
+              aria-labelledby={btnId}
+              inert={!isOpen || undefined}
+              className={cn(
+                'grid transition-[grid-template-rows,opacity] duration-[var(--dur-disclosure)] ease-[var(--ease-disclosure)]',
+                isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0',
               )}
-            </AnimatePresence>
+            >
+              <div className="min-h-0 overflow-hidden">
+                <p className="pb-5 pr-12 text-body text-muted line-clamp-6" title={it.a}>{it.a}</p>
+              </div>
+            </div>
           </div>
         );
       })}

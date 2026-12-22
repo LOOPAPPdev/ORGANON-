@@ -83,3 +83,30 @@ app web  ──►  axe: 0 violações  ──►  alvos < 44 pt          ─►
 
 ## Próximo teste manual (não feito)
 VoiceOver no iPad e no iPhone (rotor, ordem de leitura, anúncios), zoom de 200% no Safari e o ajuste de Tamanho do Texto no iOS.
+
+## 5. Situação após a correção (2026-12-22, pedido do dono: "Corrija os 16")
+| # | Achado | Situação | Onde |
+|---|---|---|---|
+| O1/H7 | Navegação móvel | ✅ tab bar (4 + "Mais") < 768; drawer 768–1023; sidebar fixa ≥ 1024 | `AppShell`, `app-layout.tsx` |
+| P1 | Ilustrações no escuro | ✅ placa `--illus-bg` sempre | `Illustration.tsx` |
+| H1 | Alvos < 44 pt | ✅ `--control-h-sm` = 44 com toque; stepper, links e rádios ≥ 44 | `base.css`, `PipelineStepper`, telas |
+| H2 | Dark Mode do sistema | ✅ `prefers-color-scheme` + escolha Sistema/Claro/Escuro salva | `build.mjs`, `lib/theme.ts` |
+| H3/H5 | Dynamic Type / corpo 17 pt | ✅ no iOS/iPadOS a raiz segue o Tamanho do Texto (17 pt padrão) — **não testado em aparelho** | `base.css` |
+| P2 | Ilustrações só amarelas | ✅ 5 redesenhadas (≥ 50 % da área com 3:1); voltaram a `rascunho` | `illustrations/` |
+| P3 | viz-3/viz-4 | ✅ rampa derivada do azul da marca; traço/borda só viz-1/viz-2 (≥ 3:1, testado) | `viz.json` |
+| U1 | "Entrar" com sessão | ✅ menu da conta (nome, Sair, tema) | `app-layout.tsx` |
+| P5/C6 | Inglês e lorem no POLIS | ✅ copy pt-BR real, links reais; mockups ilustrativos marcados `lang="en"` (pendente: trocar por telas do POLIS) | `landing/content/site.ts` |
+| P4/R1 | `/apresentacao` | ✅ hub, guiada e roteiro sem violações A/AA; ⚠️ protótipo `/app` mantém dívida de ARIA do motor de templates | ADR-0003 (emenda) |
+| H6 | Safe areas | ✅ `viewport-fit=cover` + insets em toolbar, laterais, tab bar e overlays | `root.tsx`, `AppShell` |
+| O2 | Alvos < 24 px | ✅ rádios 20 px com rótulo de 44; links com 44 de altura; redimensionador 24 px | telas, `AppShell` |
+| U2 | Rótulo "Login" | ✅ só "Pública" aparece (quem vê o hub já entrou) | `hub/index.tsx` |
+| H4 | Texto 12 px | ✅ `--font-label` 13 px | `typography.json` |
+| P6 | Logo raster | ✅ SVG vetorizado do PNG oficial (diferença 0,3–1,6 % dos pixels); ⚠️ não é o vetor original do Canva | `brand/*.svg` |
+| C1 | Três azuis | ✅ um azul-mãe #2965B0 (DS-ICON-1, BRAND-1b) | tokens |
+| C2 | Duas marcas | ✅ símbolo ÓRGANON + descritor "POLIS" na landing e no dashboard | `landing/layout`, `dashboard` |
+| C3 | Três linguagens de ícone | ✅ regra: UI = Lucide (grupo `navegacao` novo), card/infográfico = ilustração | `semantic-icons.json`, `Illustration.md` |
+| C4 | DS paralelo | ✅ decisão registrada: acessibilidade vence a fidelidade da saída | ADR-0003 |
+| C5 | Odoo | ✅ foco visível e alvos de 44 com toque sincronizados do DS; ⚠️ não testado no Odoo (core fora deste container) | `sync-ds.mjs`, `backend.scss` |
+| C7 | Maturidade dos tokens | ⚠️ lista pronta para aprovação de pessoa (`2026-12-22-tokens-para-aprovar.md`); o agente não aprova | — |
+
+**Diretriz App Shell (HIG + Fluent):** incorporada em `tokens/shell.json`, `docs/design-system/app-shell.md` e `AppShell` (SH-1…SH-12, testes em `packages/ui/test/layouts.test.tsx`).

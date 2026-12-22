@@ -38,6 +38,18 @@ const BRAND_VARS = ['--color-brand-blue', '--color-brand-black', '--color-brand-
 const rebrand = (seed) => new Map([...seed].map(([k, v]) => [k, BRAND_1_VARS[k] ?? BRAND_1.reduce((acc, [re, to]) => acc.replace(re, to), v)]));
 const isBrand = (k) => BRAND_VARS.some((b) => k.endsWith(`|${b}`));
 
+// AUDIT-1 (auditoria WCAG/HIG de 2026-12-22, correção pedida pelo dono: "Corrija os 16"). Só estas vars
+// podem divergir da semente; o valor gerado tem de ser exatamente o esperado.
+const AUDIT_1_VARS = {
+  '--viz-2': 'color-mix(in srgb, #2965B0 80%, #FBFAFA)',
+  '--viz-3': 'color-mix(in srgb, #2965B0 50%, #FBFAFA)',
+  '--viz-4': 'color-mix(in srgb, #2965B0 25%, #FBFAFA)',
+  '--font-label': '0.8125rem',
+  '--text-label': '0.8125rem',
+};
+const audit = (seed) => new Map([...seed].map(([k, v]) => { const n = k.slice(k.indexOf('|') + 1); return [k, n in AUDIT_1_VARS && v !== 'var(--font-label)' && !v.startsWith('var(') ? AUDIT_1_VARS[n] : v]; }));
+const HIG_BLOCK = /\/\* -{10} Apple HIG[\s\S]*?\n(?=\.tabular)/;
+
 test('schema: todo token tem $value, level válido e source', () => {
   for (const e of [...src.entries, ...src.dark]) {
     const o = org(e.token);
@@ -49,7 +61,7 @@ test('schema: todo token tem $value, level válido e source', () => {
 });
 
 test('valores do SOT idênticos à semente (todas as vars, todos os contextos)', () => {
-  const seed = rebrand(cssVars(read('./fixtures/seed-tokens.css')));
+  const seed = audit(rebrand(cssVars(read('./fixtures/seed-tokens.css'))));
   const out = cssVars(gen('tokens.css'));
   for (const b of BRAND_VARS) assert.ok(out.has(`:root|${b}`), `falta ${b}`);
   const diffs = [...seed].filter(([k, v]) => out.get(k) !== v).map(([k, v]) => `${k}: semente=${v} gerado=${out.get(k)}`);
@@ -58,12 +70,13 @@ test('valores do SOT idênticos à semente (todas as vars, todos os contextos)',
 });
 
 test('@theme e base idênticos à semente', () => {
-  const seed = rebrand(cssVars(read('./fixtures/seed-theme.css')));
+  const seed = audit(rebrand(cssVars(read('./fixtures/seed-theme.css'))));
   const out = cssVars(gen('theme.css'));
   for (const b of BRAND_VARS) assert.ok(out.has(`@theme inline|${b}`), `@theme sem ${b}`);
   assert.deepEqual(new Map([...out].filter(([k]) => k.startsWith('@theme') && !isBrand(k))), new Map([...seed].filter(([k]) => k.startsWith('@theme'))));
   const base = (s) => s.slice(s.indexOf('@layer base'));
-  assert.equal(base(gen('theme.css')), base(read('./fixtures/seed-theme.css')));
+  assert.match(gen('theme.css'), HIG_BLOCK, 'bloco Apple HIG ausente');
+  assert.equal(base(gen('theme.css').replace(HIG_BLOCK, '')), base(read('./fixtures/seed-theme.css')));
 });
 
 test('tokens.ts preserva os exports da semente', () => {
@@ -136,4 +149,16 @@ test('--check: em dia passa; desatualizado falha', () => {
     process.exit(status);
   `]);
   assert.equal(r.status, 1);
+});
+
+test('AUDIT-1: viz-1/viz-2 (traço e borda) e ilustrações ≥ 3:1 contra o fundo claro (WCAG 1.4.11)', () => {
+  const m = valueMap(src, 'light');
+  const bg = parseColor(resolveValue(m, 'color.bg'));
+  const native = read('../src/generated/native.js');
+  const viz2 = native.match(/"viz": \{[\s\S]*?"2": "(#[0-9A-F]{6})"/)[1];
+  assert.ok(contrast(parseColor(viz2), bg) >= 3, `viz-2 ${viz2}`);
+  for (const k of ['red', 'blue', 'navy', 'ink', 'green']) {
+    const c = parseColor(resolveValue(m, `illustration.color.${k}`));
+    assert.ok(contrast(c, bg) >= 3, `illus ${k}`);
+  }
 });

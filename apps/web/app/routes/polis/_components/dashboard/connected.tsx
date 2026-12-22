@@ -4,7 +4,7 @@ import {
 } from '@organon/ui/workspace';
 import { counters, faseLabel } from '@organon/workflows';
 import * as E from '@organon/workflows/engine';
-import { Monogram } from '../landing/layout/Logo';
+import { Logo } from '@organon/ui';
 import { formatPautaId } from '../lib/format';
 import { useWorkspace } from './context';
 import { VIZ } from './viz/data';
@@ -77,10 +77,10 @@ export function ConnectedHeader() {
   });
   return (
     <WorkspaceHeader
-      brand={<Monogram size={28} />}
+      brand={<Logo variant="symbol" tone="blue" label="" className="h-7 w-auto" />}
       brandName={m.wf.meta.nome}
       brandHref="/polis"
-      brandLabel="POLIS Engine, voltar à página inicial"
+      brandLabel="ÓRGANON · POLIS, voltar à página inicial do POLIS"
       meta={`${formatPautaId(pauta.id)} · ${pauta.orgao}`}
       title={pauta.titulo}
       progress={{ done: p.feitas, total: p.total, pct: p.pct }}
