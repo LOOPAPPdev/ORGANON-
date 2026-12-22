@@ -16,7 +16,7 @@ app web  ──►  axe: 0 violações  ──►  alvos < 44 pt          ─►
 | 🟠 Maior | 8 | Alvos < 44 pt, Dark Mode, Dynamic Type, contraste de ilustração e dataviz, cabeçalho "Entrar" logado, inglês/lorem, `/apresentacao` |
 | 🟡 Menor | 6 | Safe area, checkbox 13 px, links baixos, rótulo "Login", texto 12 px, raster do logo |
 
-**Limites (fato):** não testei com VoiceOver nem em WebKit/Safari real; o Odoo (`odoo-eop`) não está publicado e ficou fora. Achados de leitor de tela são inferidos do DOM.
+**Limites (fato):** não testei com VoiceOver nem em WebKit/Safari real. Achados de leitor de tela são inferidos do DOM.
 
 ## 1. WCAG 2.1 AA
 ### Perceptível
@@ -67,7 +67,6 @@ app web  ──►  axe: 0 violações  ──►  alvos < 44 pt          ─►
 | C2 | **Duas marcas no mesmo fluxo**: lockup ÓRGANON no shell, símbolo "P." do POLIS no dashboard | shell · POLIS Engine | 🟠 | Regra de arquitetura de marca: subproduto usa "ÓRGANON · POLIS" ou o símbolo Ó com descritor |
 | C3 | **Três linguagens de ícone**: Lucide (traço), ilustrações (colagem chapada), referência SF Symbols | `@organon/ui` · `illustrations/` | 🟡 | Regra já escrita (UI = Lucide, card/infográfico = ilustração); proibir os dois no mesmo componente |
 | C4 | **DS paralelo** em `/apresentacao` (fontes em px, sem rem, contraste reprovado) | ADR-0003 × ADR-0001 | 🟠 | Decidir se a exceção visual inclui acessibilidade; se não, corrigir só contraste e nomes |
-| C5 | **Odoo** com Bootstrap próprio, tematizado só por variáveis | `eop_theme` × DS | 🟡 | Auditar quando o Odoo for publicado; o `sync-ds` cobre só cores, fontes e raios |
 | C6 | **Idiomas misturados**: pt-BR no shell, inglês no POLIS ("Systems Thinking", "Log in") | conteúdo legado do SOT | 🟠 | Glossário pt-BR; manter termos técnicos só com tradução |
 | C7 | **Maturidade dos tokens**: 64 `proposto` contra 16 `aprovado` (de 139) | `TOKENS.md` | 🟡 | Rodada de aprovação dos tokens usados em produção |
 
