@@ -1,4 +1,4 @@
-import { useId, type ComponentProps, type ReactNode } from 'react';
+import { useId, useState, type ComponentProps, type ReactNode } from 'react';
 import { CircleAlert } from 'lucide-react';
 import { cn } from '../lib/cn';
 
@@ -10,15 +10,19 @@ export interface InputProps extends Omit<ComponentProps<'input'>, 'size'> {
   leadingIcon?: ReactNode;
   trailing?: ReactNode;
   size?: 'md' | 'lg';
+  /** Confere ao sair do campo; devolve como corrigir. Depois do primeiro erro, confere a cada tecla. */
+  validate?: (value: string) => string | undefined;
 }
 
 /**
  * Field Muse: fundo --color-field, sem borda, 16px, pílula.
  * Estados: default, hover, focus (anel action), error (anel ink + ícone + texto), disabled.
  */
-export function Input({ label, hideLabel, hint, error, leadingIcon, trailing, size = 'md', className, id, ...rest }: InputProps) {
+export function Input({ label, hideLabel, hint, error: outerError, validate, leadingIcon, trailing, size = 'md', className, id, ...rest }: InputProps) {
   const autoId = useId();
   const inputId = id ?? autoId;
+  const [own, setOwn] = useState<string>();
+  const error = own ?? outerError;
   const hintId = `${inputId}-hint`;
   const errId = `${inputId}-err`;
   const describedBy = [error ? errId : null, hint ? hintId : null].filter(Boolean).join(' ') || undefined;
@@ -43,6 +47,8 @@ export function Input({ label, hideLabel, hint, error, leadingIcon, trailing, si
           aria-describedby={describedBy}
           className="h-full w-full truncate bg-transparent text-text outline-none placeholder:text-muted"
           {...rest}
+          onBlur={(e) => { rest.onBlur?.(e); if (validate && e.currentTarget.value) setOwn(validate(e.currentTarget.value)); }}
+          onChange={(e) => { rest.onChange?.(e); if (validate && own) setOwn(validate(e.currentTarget.value)); }}
         />
         {trailing}
       </div>

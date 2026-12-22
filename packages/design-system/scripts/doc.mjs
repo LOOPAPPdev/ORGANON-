@@ -104,7 +104,7 @@ export function buildDoc(src, header) {
   L.push('| BRAND-1a | Nome da fonte do logo | **resolvido**: Copperplate Gothic LT Pro 31AB (lido no PDF do Canva) |');
   L.push('| BRAND-1b | Rampa `--viz-2..4` derivada do azul antigo | **resolvido**: derivada do azul da marca (80/50/25 %) |');
   L.push('| SHELL-1 | Aprovar os tokens de `shell.json` (diretriz do dono) | proposto: aguarda aprovação de pessoa |');
-  L.push('| GRID-1 | Aprovar grid, densidade, tipografia, raios, camadas e tokens semânticos (adendo do dono) | proposto: aguarda aprovação de pessoa |');
+  L.push('| GRID-1 | Aprovar grid, densidade, tipografia, raios, camadas e tokens semânticos (adendo do dono) | **aprovado** pelo dono em 2026-12-22 ("aprovo") |');
   L.push('| TOKENS-1 | Aprovar os tokens `proposto` usados em produção (auditoria C7) | pendente (pessoa); lista em `docs/design-system/audits/2026-12-22-tokens-para-aprovar.md` |');
   L.push('');
   return L.join('\n');

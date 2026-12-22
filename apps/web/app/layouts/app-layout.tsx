@@ -3,6 +3,9 @@ import { NavLink, Outlet, useLocation, useMatches, useNavigate, type LoaderFunct
 import { Search } from 'lucide-react';
 import { AppShell, BottomSheet, Button, CommandPalette, Logo, OfflineBanner, SemanticIcon, cn, type Command, type SemanticIconName } from '@organon/ui';
 import { NAV, type NavItem, type ShellAccount, type ShellHandle } from './nav';
+import { NavProgress, OfflineGate, SessionGuard } from './guards';
+import { NotificationCenter } from './notifications';
+import { useShellIndex } from './shell-index';
 import { applyDensity, applyTheme, readDensity, readTheme, type DensityChoice, type ThemeChoice } from '../lib/theme';
 
 const MAIN_ID = 'conteudo';
@@ -134,19 +137,30 @@ function DensityPicker() {
   );
 }
 
-/** ⌘/Ctrl + K: áreas, temas e conta. O botão na toolbar serve a quem não usa teclado. */
+/** Qualquer tela pode abrir a busca com este evento. */
+export const OPEN_SEARCH = 'organon:open-search';
+
+/** ⌘/Ctrl + K: áreas, projetos, atividades, aparência e conta. O botão na toolbar serve a quem não usa teclado. */
 function GlobalSearch({ account }: { account: ShellAccount | null }) {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
   const go = (to: string, document?: boolean) => { if (document) window.location.assign(to); else void navigate(to); };
+  const { index } = useShellIndex(open && account !== null);
+  useEffect(() => {
+    const on = () => setOpen(true);
+    window.addEventListener(OPEN_SEARCH, on);
+    return () => window.removeEventListener(OPEN_SEARCH, on);
+  }, []);
   const icon = (name: SemanticIconName) => <SemanticIcon name={name} decorative className="size-5" />;
   const commands: Command[] = [
     ...NAV.map((i): Command => ({ id: i.to, label: i.label, hint: 'Área', icon: icon(i.icon), onSelect: () => go(i.to, i.document) })),
+    ...index.projects.map((p): Command => ({ id: `project-${p.id}`, label: p.label, hint: 'Projeto', keywords: p.id, icon: icon('navegacao.projetos'), onSelect: () => go(`/projects/${encodeURIComponent(p.id)}`) })),
     ...THEMES.map((t): Command => ({ id: `theme-${t.id}`, label: `Tema: ${t.label}`, hint: 'Aparência', icon: icon(t.icon), onSelect: () => applyTheme(t.id) })),
     ...DENSITIES.map((d): Command => ({ id: `density-${d.id}`, label: `Densidade: ${d.label}`, hint: 'Aparência', onSelect: () => applyDensity(d.id) })),
     account
       ? { id: 'logout', label: 'Sair', hint: 'Conta', icon: icon('navegacao.sair'), onSelect: () => go('/logout', true) }
       : { id: 'login', label: 'Entrar', hint: 'Conta', icon: icon('navegacao.entrar'), onSelect: () => go('/login', true) },
+    ...index.activities.map((a): Command => ({ id: `activity-${a.projectId}-${a.id}`, label: `${a.id} · ${a.title}`, hint: a.project, onSelect: () => go(`/projects/${encodeURIComponent(a.projectId)}/activities/${a.id}`) })),
   ];
   return (
     <>
@@ -331,7 +345,7 @@ export default function AppLayout({ loaderData }: { loaderData?: { account: Shel
         <>
           <Brand />
           <AreaContext />
-          <div className="ml-auto"><GlobalSearch account={account} /></div>
+          <div className="ml-auto flex items-center"><GlobalSearch account={account} />{account && <NotificationCenter />}</div>
           <div className="hidden md:block">
             <AccountMenu account={account} />
           </div>
@@ -345,8 +359,11 @@ export default function AppLayout({ loaderData }: { loaderData?: { account: Shel
       nav={<AreaNav />}
       tabBar={<TabBar account={account} />}
     >
+      <NavProgress />
       <RouteAnnouncer />
       <OfflineBanner />
+      <OfflineGate />
+      {account?.canLogout && <SessionGuard />}
       <Outlet />
     </AppShell>
   );

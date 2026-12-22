@@ -9,8 +9,11 @@ export const THEME_KEY = 'organon-theme';
 export type DensityChoice = 'comfortable' | 'compact';
 export const DENSITY_KEY = 'organon-density';
 
+/** Primeiros passos dispensados: some antes da pintura, sem salto de layout. */
+export const START_KEY = 'organon-start';
+
 /** Roda no <head> antes da pintura, para não piscar o tema errado. */
-export const THEME_BOOT = `try{var t=localStorage.getItem('${THEME_KEY}');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;if(localStorage.getItem('${DENSITY_KEY}')==='compact')document.documentElement.dataset.density='compact'}catch(e){}`;
+export const THEME_BOOT = `try{var t=localStorage.getItem('${THEME_KEY}');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;if(localStorage.getItem('${DENSITY_KEY}')==='compact')document.documentElement.dataset.density='compact';if(/"skipped":true/.test(localStorage.getItem('${START_KEY}')||''))document.documentElement.dataset.start='off'}catch(e){}`;
 
 export function readTheme(): ThemeChoice {
   try {

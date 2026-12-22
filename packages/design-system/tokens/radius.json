@@ -50,7 +50,7 @@
       "$value": "8px",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
           "css": "--radius-field",
           "tw": [
@@ -65,7 +65,7 @@
       "$value": "12px",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
           "css": "--radius-panel",
           "tw": [
@@ -82,7 +82,7 @@
       "$description": "Modal, sheet, mídia grande.",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
           "css": "--radius-media",
           "tw": [
@@ -97,7 +97,7 @@
       "$value": "24px",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
           "css": "--radius-xl",
           "tw": [
@@ -113,7 +113,7 @@
       "$description": "Item ativo da sidebar.",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
           "css": "--radius-item",
           "tw": [
@@ -129,7 +129,7 @@
       "$description": "Tooltip, badge, tag.",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
           "css": "--radius-tag",
           "tw": [

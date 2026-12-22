@@ -1,8 +1,10 @@
 // `/hub` — central dashboard with every route of ORGANON (owner decision 2026-12-21).
 // Staff only: a guest goes to their studio (same rule as homeFor). Visual only from @organon/ui.
 import { Link, redirect, type LoaderFunctionArgs } from 'react-router';
-import { Card, Chip, Col, Grid, PageHeader } from '@organon/ui';
+import { Button, Card, Chip, Col, GettingStarted, Grid, PageHeader, useStoredState } from '@organon/ui';
 import { homeFor } from '@organon/permissions';
+import { START_KEY } from '../../lib/theme';
+import { OPEN_SEARCH } from '../../layouts/app-layout';
 import { HUB_GROUPS, HUB_LINKS, type HubLink } from './catalog';
 
 export function meta() {
@@ -37,6 +39,27 @@ function HubCard({ link }: { link: HubLink }) {
   );
 }
 
+interface StartState { done: string[]; skipped: boolean }
+
+function Start() {
+  const [state, setState] = useStoredState<StartState>(START_KEY, { done: [], skipped: false });
+  if (state.skipped) return null;
+  const mark = (id: string) => setState({ ...state, done: [...new Set([...state.done, id])] });
+  return (
+    <div data-start-card>
+      <GettingStarted
+        done={new Set(state.done)}
+        onSkip={() => setState({ ...state, skipped: true })}
+        steps={[
+          { id: 'project', title: 'Abra um projeto', desc: 'Cada cliente tem o seu, com dados isolados.', action: <Button href="/projects" variant="outline" size="sm" className="mt-[var(--space-2)]" onClick={() => mark('project')}>Ver projetos</Button> },
+          { id: 'search', title: 'Busque sem o mouse', desc: '⌘K ou Ctrl+K acha áreas, projetos e atividades.', action: <Button variant="outline" size="sm" className="mt-[var(--space-2)]" onClick={() => { mark('search'); window.dispatchEvent(new Event(OPEN_SEARCH)); }}>Abrir a busca</Button> },
+          { id: 'evidence', title: 'Registre uma evidência', desc: 'Sem ela, uma atividade não pode ser concluída.', action: <Button href="/projects/default/activities" variant="outline" size="sm" className="mt-[var(--space-2)]" onClick={() => mark('evidence')}>Ver atividades</Button> },
+        ]}
+      />
+    </div>
+  );
+}
+
 export default function Hub() {
   const total = HUB_LINKS.length;
   const publicas = HUB_LINKS.filter((l) => l.access === 'publica').length;
@@ -47,6 +70,7 @@ export default function Hub() {
         title="Hub central"
         subtitle={`${total} rotas em ${HUB_GROUPS.length} áreas · ${publicas} públicas, ${total - publicas} com login.`}
       />
+      <Start />
       {HUB_GROUPS.map((g) => (
         <section key={g.id} aria-labelledby={`hub-${g.id}`} className="flex flex-col gap-4" data-testid={`hub-${g.id}`}>
           <div className="flex flex-col gap-1">

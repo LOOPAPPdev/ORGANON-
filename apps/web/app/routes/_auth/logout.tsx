@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { redirect } from 'react-router';
 import { Button, Card, Container, Heading, Text } from '@organon/ui';
+import { clearDrafts } from '../../lib/drafts';
 import type { AppUser } from '@organon/auth';
 
 /**
@@ -32,7 +33,7 @@ export default function Logout({ loaderData }: { loaderData: { email: string | n
           <Text variant="body-sm">
             {loaderData.email ? `Encerrar a sessão de ${loaderData.email}?` : 'Encerrar a sessão atual?'}
           </Text>
-          <form method="post" action={LOGOUT_ACTION} onSubmit={() => setSubmitting(true)}>
+          <form method="post" action={LOGOUT_ACTION} onSubmit={() => { clearDrafts(); setSubmitting(true); }}>
             <Button type="submit" fullWidth loading={submitting}>Sair</Button>
           </form>
         </section>

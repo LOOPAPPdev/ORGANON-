@@ -1,4 +1,4 @@
-import { useEffect, type RefObject } from 'react';
+import { useEffect, useRef, type RefObject } from 'react';
 
 export const FOCUSABLE =
   'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
@@ -8,6 +8,9 @@ export const FOCUSABLE =
  * foco devolvido ao gatilho ao fechar e scroll do body travado enquanto ativo.
  */
 export function useFocusTrap(ref: RefObject<HTMLElement | null>, active: boolean, onEscape: () => void) {
+  // Um `onEscape` novo a cada render não refaz o efeito (senão o foco volta ao primeiro item).
+  const esc = useRef(onEscape);
+  esc.current = onEscape;
   useEffect(() => {
     if (!active) return;
     const prev = document.activeElement as HTMLElement | null;
@@ -17,7 +20,7 @@ export function useFocusTrap(ref: RefObject<HTMLElement | null>, active: boolean
     const first = root?.querySelector<HTMLElement>(FOCUSABLE);
     (first ?? root)?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') { e.preventDefault(); onEscape(); return; }
+      if (e.key === 'Escape') { e.preventDefault(); esc.current(); return; }
       if (e.key !== 'Tab' || !ref.current) return;
       const els = Array.from(ref.current.querySelectorAll<HTMLElement>(FOCUSABLE));
       const a = els[0];
@@ -32,5 +35,5 @@ export function useFocusTrap(ref: RefObject<HTMLElement | null>, active: boolean
       document.body.style.overflow = prevOverflow;
       prev?.focus();
     };
-  }, [ref, active, onEscape]);
+  }, [ref, active]);
 }

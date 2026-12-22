@@ -11,3 +11,4 @@ export * from './Diagram';
 export * from './CommandPalette';
 export * from './Feedback';
 export * from './DataTools';
+export * from './GettingStarted';

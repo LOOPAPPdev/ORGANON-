@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 
-/** Estado lembrado entre sessões (localStorage). Lê depois da montagem, para o HTML do servidor não divergir. */
-export function useStoredState<T>(key: string, initial: T): [T, (v: T) => void] {
+/** Estado lembrado entre sessões (localStorage). `null` = só em memória. Lê depois da montagem, para o HTML do servidor não divergir. */
+export function useStoredState<T>(key: string | null, initial: T): [T, (v: T) => void] {
   const [value, setValue] = useState<T>(initial);
   useEffect(() => {
+    if (key === null) return;
     try {
       const raw = localStorage.getItem(key);
       if (raw !== null) setValue(JSON.parse(raw) as T);
@@ -11,6 +12,7 @@ export function useStoredState<T>(key: string, initial: T): [T, (v: T) => void] 
   }, [key]);
   const set = useCallback((v: T) => {
     setValue(v);
+    if (key === null) return;
     try { localStorage.setItem(key, JSON.stringify(v)); } catch { /* modo privado */ }
   }, [key]);
   return [value, set];

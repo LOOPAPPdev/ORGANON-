@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { data, Form, Link, redirect, useActionData, useLoaderData, useLocation, type ActionFunctionArgs, type LoaderFunctionArgs } from 'react-router';
-import { Button, Card, Dialog, EmptyState, Heading, Input, PageHeader, Table, type TableColumn } from '@organon/ui';
+import { Button, Card, Dialog, EmptyState, Heading, Input, PageHeader, Table, useStoredState, type TableColumn } from '@organon/ui';
 import { ActionNotice, LoadingRows, Notice, ProjectRouteError } from './components/feedback';
 import { actorFrom, modelsFrom, ProjectDeleteError, ProjectExistsError, projectsFrom } from '@organon/abap-core/server';
 import { getTemplate, TEMPLATES } from '@organon/abap-core/models';
-import { DEFAULT_PROJECT, driveFolderUrl, newProjectSchema, parseDriveFolderId, parseSpreadsheetId, projectIdSchema, spreadsheetUrl } from '@organon/abap-core/projects';
+import { DEFAULT_PROJECT, driveFolderUrl, newProjectSchema, parseDriveFolderId, projectCodeSchema, parseSpreadsheetId, projectIdSchema, spreadsheetUrl } from '@organon/abap-core/projects';
 import { mayDo, maySee, requireCan, requireProject } from './lib/access.server';
+import { LAST_SECTION_KEY } from './lib/last-section';
 import { isoMinute, projectLabel, projectPath } from './lib/labels';
 import { usePending } from './lib/use-pending';
 
@@ -181,6 +182,7 @@ export default function ProjectsIndex() {
   const d = useLoaderData<typeof loader>();
   const actionData = useActionData<typeof action>();
   const { busy, reloading } = usePending();
+  const [section] = useStoredState(LAST_SECTION_KEY, 'activities');
   const location = useLocation();
   const [dialog, setDialog] = useState<{ kind: 'links' | 'delete'; id: string } | null>(null);
   const open = dialog ? d.projects.find((p) => p.id === dialog.id) ?? null : null;
@@ -191,8 +193,8 @@ export default function ProjectsIndex() {
   useEffect(() => setDialog(null), [location.search]);
 
   const columns: TableColumn<ProjectRow>[] = [
-    { id: 'code', header: 'Código', cell: (p) => <span className="font-mono">{p.code ?? '—'}</span> },
-    { id: 'name', header: 'Projeto', cell: (p) => <Link className="inline-flex min-h-[var(--hit-min)] items-center text-action underline" to={projectPath(p.id, 'activities')}>{p.name}</Link> },
+    { id: 'code', header: 'Código', sortValue: (p) => p.code ?? '', cell: (p) => <span className="font-mono">{p.code ?? '—'}</span> },
+    { id: 'name', header: 'Projeto', sortValue: (p) => p.name, cell: (p) => <Link className="inline-flex min-h-[var(--hit-min)] items-center text-action underline" to={projectPath(p.id, section)}>{p.name}</Link> },
     { id: 'id', header: 'Identificador', cell: (p) => <span className="font-mono text-label">{p.id}</span> },
     { id: 'sheet', header: 'Planilha', cell: (p) => <LinkCell url={p.sheetUrl} fallback={p.usesServerSheet ? 'padrão do servidor' : 'não vinculada'} /> },
     { id: 'drive', header: 'Pasta do Drive', cell: (p) => <LinkCell url={p.driveUrl} fallback="não vinculada" /> },
@@ -234,7 +236,7 @@ export default function ProjectsIndex() {
       ) : d.projects.length === 0 ? (
         <EmptyState title="Nenhum projeto visível" description={d.staff ? 'Crie o primeiro projeto de cliente abaixo.' : 'Nenhum projeto convidou esta conta ainda.'} />
       ) : (
-        <Table caption="Projetos" columns={columns} rows={d.projects} rowKey={(p) => p.id} data-testid="project-list" />
+        <Table caption="Projetos" columns={columns} rows={d.projects} rowKey={(p) => p.id} storageKey="projects" pageSize={25} />
       )}
 
       {d.staff && (
@@ -243,10 +245,10 @@ export default function ProjectsIndex() {
           <Form method="post" className="flex flex-col gap-4">
             <input type="hidden" name="intent" value="create" />
             <div className="grid gap-[var(--grid-gutter)] md:grid-cols-3">
-              <Input label="Código" name="code" placeholder="PRJ-02" required pattern="PRJ-\d{2,3}" />
-              <Input label="Nome do cliente" name="name" placeholder="Nome" required className="md:col-span-2" />
+              <Input label="Código" name="code" placeholder="PRJ-02" required pattern="PRJ-\d{2,3}" validate={(v) => (projectCodeSchema.safeParse(v).success ? undefined : 'Use PRJ, hífen e 2 ou 3 números. Ex.: PRJ-02.')} />
+              <Input label="Nome do cliente" name="name" placeholder="Nome" required validate={(v) => (v.trim().length >= 2 ? undefined : 'Escreva pelo menos 2 letras.')} className="md:col-span-2" />
             </div>
-            <Input label="Identificador (igual a clients/<id>)" name="id" placeholder="prj-02-nome" required />
+            <Input label="Identificador (igual a clients/<id>)" name="id" placeholder="prj-02-nome" required validate={(v) => (projectIdSchema.safeParse(v).success ? undefined : 'Use minúsculas, números e hífens. Ex.: prj-02-nome.')} />
             <fieldset className="flex flex-col gap-2">
               <legend className="mb-2 text-cta font-[var(--weight-title)]">Modelo de interface</legend>
               <label className="flex items-start gap-3 rounded-panel border border-line p-4 has-[:checked]:border-action has-[:checked]:bg-action-soft cursor-pointer min-h-[var(--hit-min)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-action">

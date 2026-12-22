@@ -1,6 +1,7 @@
-import type { ReactNode } from 'react';
-import { data, Form, Link, useActionData, useLoaderData, type ActionFunctionArgs, type LoaderFunctionArgs } from 'react-router';
-import { Button, Card, Field, Heading, Input, PageHeader, Select, StatusPill } from '@organon/ui';
+import { FormDraft } from '../../lib/drafts';
+import { useEffect, useRef, type ReactNode } from 'react';
+import { data, Form, Link, useActionData, useLoaderData, useSubmit, type ActionFunctionArgs, type LoaderFunctionArgs } from 'react-router';
+import { Button, Card, Field, Heading, HelpTip, Input, LockedAction, PageHeader, Select, StatusPill, useToast } from '@organon/ui';
 import { HistoryList, Notice, ProjectRouteError } from './components/feedback';
 import { FlagChip } from './$projectId.activities';
 import type { AppLoadContext } from 'react-router';
@@ -37,7 +38,7 @@ export async function loader({ context, params }: LoaderFunctionArgs) {
   };
 }
 
-type ActionResult = { intent: string; errors: string[]; warnings: string[] };
+type ActionResult = { intent: string; errors: string[]; warnings: string[]; from?: string; to?: string; undo?: boolean };
 
 export async function action({ context, params, request }: ActionFunctionArgs) {
   const { project, service, detail } = await load(context, params.projectId, params.activityId);
@@ -53,7 +54,7 @@ export async function action({ context, params, request }: ActionFunctionArgs) {
       return data<ActionResult>({ intent: 'status', errors: [`${parsed.data.status} exige pelo menos uma evidência registrada. Adicione a evidência antes.`], warnings: [] }, { status: 400 });
     try {
       const result = await service.changeStatus(detail.activity.id, parsed.data.status, actor);
-      return { intent: 'status', warnings: result.warnings, errors: [] } satisfies ActionResult;
+      return { intent: 'status', warnings: result.warnings, errors: [], from: detail.activity.status, to: parsed.data.status, undo: form.undo === '1' } satisfies ActionResult;
     } catch (e) {
       // ADR-0002: the service refuses DONE/VERIFIED without evidence (e.g. evidence removed meanwhile). 400, never 500.
       if (e instanceof EvidenceRequiredError) return data<ActionResult>({ intent: 'status', errors: [e.message], warnings: [] }, { status: 400 });
@@ -89,6 +90,17 @@ export default function ActivityDetail() {
   const { busy } = usePending();
   const a = d.activity;
   const hasEvidence = a.evidenceCount > 0;
+  const submit = useSubmit();
+  const toast = useToast();
+  const told = useRef<unknown>(null);
+  useEffect(() => {
+    if (!actionData || told.current === actionData || actionData.errors.length > 0 || actionData.intent !== 'status') return;
+    told.current = actionData;
+    const { from, to, undo } = actionData;
+    if (!from || !to || from === to) { toast.show('Status salvo.', { tone: 'success' }); return; }
+    if (undo) { toast.show(`Desfeito. Status: ${to}.`, { tone: 'success' }); return; }
+    toast.show(`Status salvo: ${to}.`, { tone: 'success', action: { label: 'Desfazer', onClick: () => void submit({ intent: 'status', status: from, undo: '1' }, { method: 'post' }) } });
+  }, [actionData, submit, toast]);
   const path = (id: string) => projectPath(d.projectId, `activities/${id}`);
 
   return (
@@ -111,8 +123,8 @@ export default function ActivityDetail() {
       {actionData?.warnings.map((w) => (
         <Notice key={w} tone="error">Status salvo, mas a atividade ficou com o alerta {w}.</Notice>
       ))}
-      {actionData && actionData.errors.length === 0 && actionData.warnings.length === 0 && (
-        <Notice tone="ok">{actionData.intent === 'evidence' ? 'Evidência registrada.' : 'Status salvo.'}</Notice>
+      {actionData && actionData.errors.length === 0 && actionData.warnings.length === 0 && actionData.intent === 'evidence' && (
+        <Notice tone="ok">Evidência registrada.</Notice>
       )}
 
       <div className="grid gap-[var(--grid-gutter)] lg:grid-cols-3">
@@ -155,6 +167,7 @@ export default function ActivityDetail() {
         </Card>
       </div>
 
+      {!d.canWrite && <LockedAction label="Mudar status" reason="Sua conta só lê este projeto. Peça a mudança à equipe responsável." />}
       {d.canWrite && (
       <div className="grid items-start gap-4 md:grid-cols-2">
         <Card pad="density" className="flex flex-col gap-4">
@@ -188,7 +201,7 @@ export default function ActivityDetail() {
           </Form>
         </Card>
         <Card pad="density" className="flex flex-col gap-4">
-          <Heading level={2} size="h3">Adicionar evidência</Heading>
+          <div className="flex items-center"><Heading level={2} size="h3">Adicionar evidência</Heading><HelpTip term="evidência">A prova do trabalho: um link, um commit, um arquivo ou um texto. DONE e VERIFIED exigem pelo menos uma.</HelpTip></div>
           <Form method="post" className="flex flex-col gap-4" key={d.evidence.length}>
             <input type="hidden" name="intent" value="evidence" />
             <Field label="Tipo">
@@ -201,6 +214,7 @@ export default function ActivityDetail() {
             <div>
               <Button type="submit" variant="secondary" loading={busy} disabled={busy}>Adicionar evidência</Button>
             </div>
+            <FormDraft id={`evidence-${d.projectId}-${a.id}`} version={String(d.evidence.length)} />
           </Form>
         </Card>
       </div>

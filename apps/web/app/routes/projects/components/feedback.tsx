@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { isRouteErrorResponse, Link, useRouteError } from 'react-router';
+import { isRouteErrorResponse, Link, useRevalidator, useRouteError } from 'react-router';
 import { Card, ErrorState, Skeleton } from '@organon/ui';
 
 /** Resultado de uma ação: `role=status` (ok) ou `role=alert` (erro). Estado por texto + forma, não só cor. */
@@ -60,6 +60,7 @@ function messageOf(error: unknown): string | null {
 /** ErrorBoundary compartilhado: 403 → "Sem acesso a este projeto"; 404 → não encontrado; resto → falha. */
 export function ProjectRouteError() {
   const error = useRouteError();
+  const { revalidate } = useRevalidator();
   const status = isRouteErrorResponse(error) ? error.status : null;
   const back = <Link className="text-cta text-action underline" to="/projects">Voltar a Projetos</Link>;
   if (status === 403)
@@ -78,7 +79,7 @@ export function ProjectRouteError() {
     );
   return (
     <div className="flex flex-col items-center gap-4" data-testid="route-error">
-      <ErrorState title="Algo falhou ao carregar esta tela" description="Tente de novo em instantes." detail={messageOf(error) ?? undefined} />
+      <ErrorState title="Algo falhou ao carregar esta tela" description="Tente de novo em instantes." onRetry={() => void revalidate()} detail={messageOf(error) ?? undefined} />
       {back}
     </div>
   );

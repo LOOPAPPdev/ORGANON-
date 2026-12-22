@@ -23,10 +23,10 @@ consumidores: @organon/ui · apps/web · apps/mobile · odoo-eop (sync-ds.mjs)
 | Sobrescritas do tema dark | 20 |
 | Com variável CSS | 200 |
 | Com utilitária Tailwind | 67 |
-| Nível `aprovado` | 15 |
+| Nível `aprovado` | 92 |
 | Nível `derivado` | 27 |
 | Nível `observado` | 32 |
-| Nível `proposto` | 139 |
+| Nível `proposto` | 62 |
 
 Níveis (ADR-0001): `observado` = medido no SOT · `derivado` = calculado de outro token · `proposto` = sugestão sem decisão · `aprovado` = decisão registrada de pessoa.
 
@@ -116,27 +116,27 @@ Níveis (ADR-0001): `observado` = medido no SOT · `derivado` = calculado de out
 
 | Token | CSS | Tailwind | Valor (fonte) | Claro | Escuro | Nível | Origem · decisão |
 |---|---|---|---|---|---|---|---|
-| `font.family.sans` | `--font-sans` | `--font-sans` | `["Inter","Segoe UI","system-ui","-apple-system","sans-serif"]` | `["Inter","Segoe UI","system-ui","-apple-system","sans-serif"]` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `font.family.mono` | `--font-mono` | `--font-mono` | `["JetBrains Mono","Cascadia Code","Consolas","monospace"]` | `["JetBrains Mono","Cascadia Code","Consolas","monospace"]` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `font.family.sans` | `--font-sans` | `--font-sans` | `["Inter","Segoe UI","system-ui","-apple-system","sans-serif"]` | `["Inter","Segoe UI","system-ui","-apple-system","sans-serif"]` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `font.family.mono` | `--font-mono` | `--font-mono` | `["JetBrains Mono","Cascadia Code","Consolas","monospace"]` | `["JetBrains Mono","Cascadia Code","Consolas","monospace"]` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
 | `font.size.display` | `--font-display` | `--text-display` | `clamp(2.5rem, 1.6rem + 3vw, 3.9028rem)` | `clamp(2.5rem, 1.6rem + 3vw, 3.9028rem)` | = | observado | ADMIN_POLIS src/styles/tokens.css |
 | `font.size.h3` | `--font-h3` | `--text-h3` | `clamp(2rem, 1.7rem + 1vw, 2.5rem)` | `clamp(2rem, 1.7rem + 1vw, 2.5rem)` | = | observado | ADMIN_POLIS src/styles/tokens.css |
-| `font.size.titleMd` | `--font-title-md` | `--text-title` | `1.125rem` | `1.125rem` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `font.size.titleMd` | `--font-title-md` | `--text-title` | `1.125rem` | `1.125rem` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
 | `font.size.bodyLg` | `--font-body-lg` | `--text-body-lg` | `1.125rem` | `1.125rem` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
-| `font.size.body` | `--font-body` | `--text-body` | `0.875rem` | `0.875rem` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `font.size.body` | `--font-body` | `--text-body` | `0.875rem` | `0.875rem` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
 | `font.size.cta` | `--font-cta` | `--text-cta` | `0.875rem` | `0.875rem` | = | observado | ADMIN_POLIS src/styles/tokens.css |
 | `font.size.label` | `--font-label` | `--text-label` | `0.8125rem` | `0.8125rem` | = | proposto | ADMIN_POLIS src/styles/tokens.css; 0.75rem → 0.8125rem (13 px) em 2026-12-22: legibilidade de rótulos (auditoria Apple HIG H4/H5) |
-| `font.size.page` | `--font-page` | `--text-page` | `1.5rem` | `1.5rem` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `font.size.caption` | `--font-caption` | `--text-caption` | `0.75rem` | `0.75rem` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `font.size.page` | `--font-page` | `--text-page` | `1.5rem` | `1.5rem` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `font.size.caption` | `--font-caption` | `--text-caption` | `0.75rem` | `0.75rem` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
 | `font.lineHeight.display` | `--lh-display` | `--text-display--line-height` | `1.08` | `1.08` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
 | `font.lineHeight.h3` | `--lh-h3` | `--text-h3--line-height` | `1.15` | `1.15` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
-| `font.lineHeight.titleMd` | `--lh-title-md` | `--text-title--line-height` | `1.33` | `1.33` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `font.lineHeight.body` | `--lh-body` | `--text-body-lg--line-height` `--text-body--line-height` | `1.5` | `1.5` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `font.lineHeight.label` | `--lh-label` | `--text-cta--line-height` `--text-label--line-height` | `1.38` | `1.38` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `font.lineHeight.page` | `--lh-page` | `--text-page--line-height` | `1.25` | `1.25` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `font.lineHeight.caption` | `--lh-caption` | `--text-caption--line-height` | `1.33` | `1.33` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `font.lineHeight.titleMd` | `--lh-title-md` | `--text-title--line-height` | `1.33` | `1.33` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `font.lineHeight.body` | `--lh-body` | `--text-body-lg--line-height` `--text-body--line-height` | `1.5` | `1.5` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `font.lineHeight.label` | `--lh-label` | `--text-cta--line-height` `--text-label--line-height` | `1.38` | `1.38` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `font.lineHeight.page` | `--lh-page` | `--text-page--line-height` | `1.25` | `1.25` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `font.lineHeight.caption` | `--lh-caption` | `--text-caption--line-height` | `1.33` | `1.33` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
 | `font.weight.title` | `--weight-title` | — | `500` | `500` | = | observado | ADMIN_POLIS src/styles/tokens.css |
 | `font.weight.body` | `--weight-body` | — | `400` | `400` | = | observado | ADMIN_POLIS src/styles/tokens.css |
-| `font.weight.heading` | `--weight-heading` | — | `600` | `600` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `font.weight.heading` | `--weight-heading` | — | `600` | `600` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
 
 ### 2.6 `tokens/radius.json` (9)
 
@@ -145,34 +145,34 @@ Níveis (ADR-0001): `observado` = medido no SOT · `derivado` = calculado de out
 | `radius.pill` | `--radius-pill` | `--radius-pill` | `999px` | `999px` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
 | `radius.hair` | `--radius-hair` | `--radius-hair` | `3px` | `3px` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
 | `radius.tile` | `--radius-tile` | `--radius-tile` | `14px` | `14px` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
-| `radius.field` | `--radius-field` | `--radius-field` | `8px` | `8px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `radius.panel` | `--radius-panel` | `--radius-panel` | `12px` | `12px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `radius.media` | `--radius-media` | `--radius-media` | `16px` | `16px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `radius.xl` | `--radius-xl` | `--radius-xl` | `24px` | `24px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `radius.item` | `--radius-item` | `--radius-item` | `8px` | `8px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `radius.tag` | `--radius-tag` | `--radius-tag` | `6px` | `6px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `radius.field` | `--radius-field` | `--radius-field` | `8px` | `8px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `radius.panel` | `--radius-panel` | `--radius-panel` | `12px` | `12px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `radius.media` | `--radius-media` | `--radius-media` | `16px` | `16px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `radius.xl` | `--radius-xl` | `--radius-xl` | `24px` | `24px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `radius.item` | `--radius-item` | `--radius-item` | `8px` | `8px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `radius.tag` | `--radius-tag` | `--radius-tag` | `6px` | `6px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
 
 ### 2.7 `tokens/spacing.json` (32)
 
 | Token | CSS | Tailwind | Valor (fonte) | Claro | Escuro | Nível | Origem · decisão |
 |---|---|---|---|---|---|---|---|
-| `space.1` | `--space-1` | — | `4px` | `4px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `space.2` | `--space-2` | — | `8px` | `8px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `space.3` | `--space-3` | — | `12px` | `12px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `space.4` | `--space-4` | — | `16px` | `16px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `space.5` | `--space-5` | — | `20px` | `20px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `space.6` | `--space-6` | — | `24px` | `24px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `space.7` | `--space-7` | — | `28px` | `28px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `space.8` | `--space-8` | — | `32px` | `32px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `space.9` | `--space-9` | — | `36px` | `36px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `space.10` | `--space-10` | — | `40px` | `40px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `space.12` | `--space-12` | — | `48px` | `48px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `space.16` | `--space-16` | — | `64px` | `64px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `space.24` | `--space-24` | — | `96px` | `96px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `layout.gutter` | `--gutter` | — | `{space.8}` | `32px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `layout.sectionY` | `--section-y` | — | `{space.24}` | `96px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `space.1` | `--space-1` | — | `4px` | `4px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `space.2` | `--space-2` | — | `8px` | `8px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `space.3` | `--space-3` | — | `12px` | `12px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `space.4` | `--space-4` | — | `16px` | `16px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `space.5` | `--space-5` | — | `20px` | `20px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `space.6` | `--space-6` | — | `24px` | `24px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `space.7` | `--space-7` | — | `28px` | `28px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `space.8` | `--space-8` | — | `32px` | `32px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `space.9` | `--space-9` | — | `36px` | `36px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `space.10` | `--space-10` | — | `40px` | `40px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `space.12` | `--space-12` | — | `48px` | `48px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `space.16` | `--space-16` | — | `64px` | `64px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `space.24` | `--space-24` | — | `96px` | `96px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `layout.gutter` | `--gutter` | — | `{space.8}` | `32px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `layout.sectionY` | `--section-y` | — | `{space.24}` | `96px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
 | `layout.gapCard` | `--gap-card` | — | `{space.4}` | `16px` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
-| `layout.gapSplit` | `--gap-split` | — | `{space.16}` | `64px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `layout.gapSplit` | `--gap-split` | — | `{space.16}` | `64px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
 | `layout.container` | `--container` | — | `1200px` | `1200px` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
 | `layout.containerNarrow` | `--container-narrow` | — | `720px` | `720px` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
 | `layout.containerWide` | `--container-wide` | — | `1360px` | `1360px` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
@@ -186,53 +186,53 @@ Níveis (ADR-0001): `observado` = medido no SOT · `derivado` = calculado de out
 | `layout.heroFieldW` | `--hero-field-w` | — | `28.75rem` | `28.75rem` | = | observado | ADMIN_POLIS src/styles/tokens.css |
 | `control.hitMin` | `--hit-min` | — | `44px` | `44px` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
 | `control.sm` | `--control-h-sm` | — | `36px` | `36px` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
-| `control.md` | `--control-h-md` | — | `40px` | `40px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `control.lg` | `--control-h-lg` | — | `48px` | `48px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `control.md` | `--control-h-md` | — | `40px` | `40px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `control.lg` | `--control-h-lg` | — | `48px` | `48px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
 
 ### 2.8 `tokens/grid.json` (17)
 
 | Token | CSS | Tailwind | Valor (fonte) | Claro | Escuro | Nível | Origem · decisão |
 |---|---|---|---|---|---|---|---|
-| `grid.cols` | `--grid-cols` | — | `12` | `12` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `grid.gutter` | `--grid-gutter` | — | `{space.6}` | `24px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `grid.maxW` | `--grid-max-w` | — | `1440px` | `1440px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `grid.readW` | `--grid-read-w` | — | `960px` | `960px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `grid.measure` | `--measure` | — | `70ch` | `70ch` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `grid.masterW` | `--grid-master-w` | — | `360px` | `360px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `grid.kpiH` | `--kpi-h` | — | `112px` | `112px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `density.rowH` | `--density-row-h` | — | `{space.12}` | `48px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `density.cardPad` | `--density-card-pad` | — | `{space.5}` | `20px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `density.gap` | `--density-gap` | — | `{space.6}` | `24px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `density.compactRowH` | `--density-compact-row-h` | — | `{space.9}` | `36px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `density.compactCardPad` | `--density-compact-card-pad` | — | `{space.4}` | `16px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `density.compactGap` | `--density-compact-gap` | — | `{space.4}` | `16px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `logo.sm` | `--logo-h-sm` | — | `{space.4}` | `16px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `logo.md` | `--logo-h-md` | — | `{space.5}` | `20px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `logo.lg` | `--logo-h-lg` | — | `{space.7}` | `28px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `logo.xl` | `--logo-h-xl` | — | `{space.12}` | `48px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `grid.cols` | `--grid-cols` | — | `12` | `12` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `grid.gutter` | `--grid-gutter` | — | `{space.6}` | `24px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `grid.maxW` | `--grid-max-w` | — | `1440px` | `1440px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `grid.readW` | `--grid-read-w` | — | `960px` | `960px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `grid.measure` | `--measure` | — | `70ch` | `70ch` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `grid.masterW` | `--grid-master-w` | — | `360px` | `360px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `grid.kpiH` | `--kpi-h` | — | `112px` | `112px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `density.rowH` | `--density-row-h` | — | `{space.12}` | `48px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `density.cardPad` | `--density-card-pad` | — | `{space.5}` | `20px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `density.gap` | `--density-gap` | — | `{space.6}` | `24px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `density.compactRowH` | `--density-compact-row-h` | — | `{space.9}` | `36px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `density.compactCardPad` | `--density-compact-card-pad` | — | `{space.4}` | `16px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `density.compactGap` | `--density-compact-gap` | — | `{space.4}` | `16px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `logo.sm` | `--logo-h-sm` | — | `{space.4}` | `16px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `logo.md` | `--logo-h-md` | — | `{space.5}` | `20px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `logo.lg` | `--logo-h-lg` | — | `{space.7}` | `28px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `logo.xl` | `--logo-h-xl` | — | `{space.12}` | `48px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
 
 ### 2.9 `tokens/semantic.json` (18)
 
 | Token | CSS | Tailwind | Valor (fonte) | Claro | Escuro | Nível | Origem · decisão |
 |---|---|---|---|---|---|---|---|
-| `surface.canvas` | `--surface-canvas` | — | `{color.bg}` | `#FBFAFA` | `#17171A` | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `surface.card` | `--surface-card` | — | `{color.surface}` | `#FFFFFF` | `#202023` | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `surface.raised` | `--surface-raised` | — | `{color.surface}` | `#FFFFFF` | `#202023` | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `surface.muted` | `--surface-muted` | — | `{color.bgSubtle}` | `#F4F4F4` | `#222225` | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `role.textPrimary` | `--text-primary` | — | `{color.text}` | `#000000` | `#FBFAFA` | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `role.textSecondary` | `--text-secondary` | — | `{color.textMuted}` | `#00040996` | `#FCFCFC96` | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `role.borderSubtle` | `--border-subtle` | — | `{color.border}` | `#0000001A` | `#FBFAFA1A` | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `role.accent` | `--accent` | — | `{color.action}` | `#2965B0` | `#759BCB` | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `role.success` | `--status-success` | — | `{color.success}` | `#2965B0` | `#759BCB` | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `role.warning` | `--status-warning` | — | `{color.warning}` | `#B25000` | `#C68046` | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `role.danger` | `--status-danger` | — | `{color.danger}` | `#D70015` | `#E66975` | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `diagram.surface` | `--diagram-surface` | — | `#FFFFFF` | `#FFFFFF` | `#202023` | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `diagram.root` | `--diagram-root` | — | `#F3F4F6` | `#F3F4F6` | `#29292C` | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `diagram.border` | `--diagram-border` | — | `#E5E7EB` | `#E5E7EB` | `#FBFAFA1A` | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `diagram.core` | `--diagram-core` | — | `#4B5563` | `#4B5563` | `#FCFCFC96` | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `diagram.coreW` | `--diagram-core-w` | — | `1.5px` | `1.5px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `diagram.text` | `--diagram-text` | — | `#111112` | `#111112` | `#FBFAFA` | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `diagram.muted` | `--diagram-muted` | — | `#4B5563` | `#4B5563` | `#FCFCFC96` | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `surface.canvas` | `--surface-canvas` | — | `{color.bg}` | `#FBFAFA` | `#17171A` | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `surface.card` | `--surface-card` | — | `{color.surface}` | `#FFFFFF` | `#202023` | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `surface.raised` | `--surface-raised` | — | `{color.surface}` | `#FFFFFF` | `#202023` | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `surface.muted` | `--surface-muted` | — | `{color.bgSubtle}` | `#F4F4F4` | `#222225` | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `role.textPrimary` | `--text-primary` | — | `{color.text}` | `#000000` | `#FBFAFA` | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `role.textSecondary` | `--text-secondary` | — | `{color.textMuted}` | `#00040996` | `#FCFCFC96` | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `role.borderSubtle` | `--border-subtle` | — | `{color.border}` | `#0000001A` | `#FBFAFA1A` | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `role.accent` | `--accent` | — | `{color.action}` | `#2965B0` | `#759BCB` | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `role.success` | `--status-success` | — | `{color.success}` | `#2965B0` | `#759BCB` | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `role.warning` | `--status-warning` | — | `{color.warning}` | `#B25000` | `#C68046` | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `role.danger` | `--status-danger` | — | `{color.danger}` | `#D70015` | `#E66975` | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `diagram.surface` | `--diagram-surface` | — | `#FFFFFF` | `#FFFFFF` | `#202023` | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `diagram.root` | `--diagram-root` | — | `#F3F4F6` | `#F3F4F6` | `#29292C` | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `diagram.border` | `--diagram-border` | — | `#E5E7EB` | `#E5E7EB` | `#FBFAFA1A` | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `diagram.core` | `--diagram-core` | — | `#4B5563` | `#4B5563` | `#FCFCFC96` | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `diagram.coreW` | `--diagram-core-w` | — | `1.5px` | `1.5px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `diagram.text` | `--diagram-text` | — | `#111112` | `#111112` | `#FBFAFA` | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `diagram.muted` | `--diagram-muted` | — | `#4B5563` | `#4B5563` | `#FCFCFC96` | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
 
 ### 2.10 `tokens/elevation.json` (9)
 
@@ -241,12 +241,12 @@ Níveis (ADR-0001): `observado` = medido no SOT · `derivado` = calculado de out
 | `shadow.sm` | `--shadow-sm` | `--shadow-sm` | `{"offsetX":"0","offsetY":"1px","blur":"2px","color":"rgba(17, 17, 18, 0.06)"}` | `{"offsetX":"0","offsetY":"1px","blur":"2px","color":"rgba(17, 17, 18, 0.06)"}` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
 | `shadow.float` | `--shadow-float` | `--shadow-float` | `{"offsetX":"0","offsetY":"8px","blur":"24px","color":"rgba(17, 17, 18, 0.08)"}` | `{"offsetX":"0","offsetY":"8px","blur":"24px","color":"rgba(17, 17, 18, 0.08)"}` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
 | `shadow.overlay` | `--shadow-overlay` | `--shadow-overlay` | `{"offsetX":"0","offsetY":"24px","blur":"64px","color":"rgba(17, 17, 18, 0.14)"}` | `{"offsetX":"0","offsetY":"24px","blur":"64px","color":"rgba(17, 17, 18, 0.14)"}` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
-| `z.nav` | `--z-nav` | — | `10` | `10` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `z.sheet` | `--z-sheet` | — | `30` | `30` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `z.modal` | `--z-modal` | — | `40` | `40` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `z.dropdown` | `--z-dropdown` | — | `20` | `20` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `z.toast` | `--z-toast` | — | `50` | `50` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `z.tooltip` | `--z-tooltip` | — | `60` | `60` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `z.nav` | `--z-nav` | — | `10` | `10` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `z.sheet` | `--z-sheet` | — | `30` | `30` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `z.modal` | `--z-modal` | — | `40` | `40` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `z.dropdown` | `--z-dropdown` | — | `20` | `20` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `z.toast` | `--z-toast` | — | `50` | `50` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
+| `z.tooltip` | `--z-tooltip` | — | `60` | `60` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
 
 ### 2.11 `tokens/motion.json` (6)
 
@@ -645,5 +645,5 @@ Diagramas: plano e monocromático. Raiz cinza → módulos brancos em duas colun
 | BRAND-1a | Nome da fonte do logo | **resolvido**: Copperplate Gothic LT Pro 31AB (lido no PDF do Canva) |
 | BRAND-1b | Rampa `--viz-2..4` derivada do azul antigo | **resolvido**: derivada do azul da marca (80/50/25 %) |
 | SHELL-1 | Aprovar os tokens de `shell.json` (diretriz do dono) | proposto: aguarda aprovação de pessoa |
-| GRID-1 | Aprovar grid, densidade, tipografia, raios, camadas e tokens semânticos (adendo do dono) | proposto: aguarda aprovação de pessoa |
+| GRID-1 | Aprovar grid, densidade, tipografia, raios, camadas e tokens semânticos (adendo do dono) | **aprovado** pelo dono em 2026-12-22 ("aprovo") |
 | TOKENS-1 | Aprovar os tokens `proposto` usados em produção (auditoria C7) | pendente (pessoa); lista em `docs/design-system/audits/2026-12-22-tokens-para-aprovar.md` |

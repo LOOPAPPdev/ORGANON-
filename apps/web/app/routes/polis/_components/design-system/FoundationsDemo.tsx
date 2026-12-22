@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import {
-  Banner, BulkActionBar, Button, Card, Col, ConfirmDialog, Diagram, FileDrop, FilterBar, Grid, HelpTip, LockedAction, ReorderList, SaveStatus, Table, Text,
+  Banner, BulkActionBar, Button, Card, Col, ConfirmDialog, Diagram, FileDrop, FilterBar, GettingStarted, Grid, HelpTip, Input, LockedAction, ReorderList, SaveStatus, Table, Text,
   type FilterChip, type ReorderItem, type UploadItem,
 } from '@organon/ui';
 
@@ -51,12 +51,21 @@ export function PatternsDemo() {
   const [confirm, setConfirm] = useState(false);
   return (
     <Grid>
+      <Col>
+        <GettingStarted
+          title="Primeiros passos (exemplo)"
+          done={new Set(['1'])}
+          onSkip={() => undefined}
+          steps={[{ id: '1', title: 'Passo feito', desc: 'Marca e texto oculto "feito".', action: null }, { id: '2', title: 'Próximo passo', desc: 'Uma frase e uma ação.', action: null }]}
+        />
+      </Col>
       <Col span={6} className="flex flex-col gap-4">
         <Banner>Aviso que fica no contexto.</Banner>
         <Banner tone="warning">Atenção: ícone e texto, nunca só cor.</Banner>
         <div className="flex flex-wrap items-center gap-6"><SaveStatus state="saving" /><SaveStatus state="saved" /><SaveStatus state="error" /></div>
         <LockedAction label="Exportar" reason="Só administradores exportam." />
         <p className="flex items-center text-body text-text">Densidade <HelpTip term="densidade">Altura das linhas e espaço interno dos cards.</HelpTip></p>
+        <Input label="Código de exemplo" placeholder="PRJ-02" validate={(v) => (/^PRJ-\d{2,3}$/.test(v) ? undefined : 'Use PRJ, hífen e 2 ou 3 números. Ex.: PRJ-02.')} />
         <div>
           <Button variant="secondary" onClick={() => setConfirm(true)}>Excluir exemplo</Button>
           <ConfirmDialog open={confirm} onClose={() => setConfirm(false)} onConfirm={() => setConfirm(false)} title="Excluir exemplo" description="Demonstração: nada é apagado." confirmLabel="Excluir exemplo" />
@@ -69,7 +78,7 @@ export function PatternsDemo() {
           accept={['.pdf', '.png']}
           maxBytes={5 * 1024 * 1024}
           items={files}
-          onFiles={(fs) => setFiles([...files, ...fs.map((f) => ({ id: `${f.name}-${f.lastModified}`, name: f.name }))])}
+          onFiles={(fs) => setFiles([...files, ...fs.map((f) => ({ id: `${f.name}-${f.lastModified}`, name: f.name, file: f }))])}
           onCancel={(id) => setFiles(files.filter((f) => f.id !== id))}
         />
       </Col>
@@ -79,6 +88,8 @@ export function PatternsDemo() {
           caption="Tabela de exemplo"
           rows={ROWS}
           rowKey={(r) => r.id}
+          pageSize={2}
+          resizable
           selection={{ keys, onChange: setKeys, rowLabel: (r) => r.name }}
           columns={[
             { id: 'name', header: 'Nome', rowHeader: true, sortValue: (r) => r.name },

@@ -1,3 +1,4 @@
+import { FormDraft } from '../../lib/drafts';
 import { useMemo, useState } from 'react';
 import { data, Form, Link, useActionData, useLoaderData, useSearchParams, type ActionFunctionArgs, type LoaderFunctionArgs } from 'react-router';
 import { Button, Card, Field, Heading, Input, PageHeader, SegmentedControl, Table, Tabs, Textarea, type TableColumn } from '@organon/ui';
@@ -204,6 +205,7 @@ function DiagnosticView({ model, busy, canWrite }: { model: Diagnostic; busy: bo
             {canWrite && <Button type="submit" loading={busy} disabled={busy}>Salvar etapa</Button>}
             {idx < stages.length - 1 && <Button type="button" variant="secondary" onClick={() => goStage(stages[idx + 1]!.id)}>Próxima etapa</Button>}
           </div>
+          {canWrite && <FormDraft id={`model-${model.projectId}-${model.id}-${stage.id}`} version={model.updatedAt} />}
         </Form>
         {extras.length > 0 && (
           <details className="text-body">

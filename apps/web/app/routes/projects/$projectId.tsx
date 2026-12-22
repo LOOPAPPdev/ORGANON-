@@ -1,5 +1,7 @@
-import { NavLink, Outlet, useLoaderData, type LoaderFunctionArgs } from 'react-router';
+import { useEffect } from 'react';
+import { NavLink, Outlet, useLoaderData, useLocation, type LoaderFunctionArgs } from 'react-router';
 import { cn } from '@organon/ui';
+import { LAST_SECTION_KEY } from './lib/last-section';
 import { ProjectRouteError } from './components/feedback';
 import { mayDo, requireProject } from './lib/access.server';
 import { projectPath } from './lib/labels';
@@ -22,6 +24,13 @@ const SECTIONS = [
 
 export default function ProjectLayout() {
   const { project, staff } = useLoaderData<typeof loader>();
+  const { pathname } = useLocation();
+  // Lembra a última seção: a lista de projetos volta para ela.
+  useEffect(() => {
+    const section = pathname.split('/')[3] ?? '';
+    if (!staff || !SECTIONS.some((s) => s.to === section)) return;
+    try { localStorage.setItem(LAST_SECTION_KEY, JSON.stringify(section)); } catch { /* modo privado */ }
+  }, [pathname, staff]);
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-3">

@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { ArrowDown, ArrowUp, FileText, GripVertical, Upload, X } from 'lucide-react';
 import { cn } from '../lib/cn';
 import { Button } from '../primitives/Button';
@@ -11,13 +11,13 @@ export function FilterBar({ filters, onRemove, onClear, count, noun = ['resultad
 }) {
   return (
     <div className="flex flex-wrap items-center gap-[var(--space-2)]">
-      {children}
       {filters.map((f) => (
         <button key={f.id} type="button" onClick={() => onRemove(f.id)} aria-label={`Remover filtro ${f.label}`} className="inline-flex min-h-[var(--control-h-sm)] items-center gap-[var(--space-2)] rounded-pill bg-action-soft px-[var(--space-3)] text-label font-[var(--weight-title)] text-action">
           {f.label}<X aria-hidden className="size-4" />
         </button>
       ))}
       {filters.length > 0 && <Button variant="ghost" size="sm" onClick={onClear}>Limpar todos</Button>}
+      {children}
       <p role="status" className="ml-auto text-label text-muted tabular">{`${new Intl.NumberFormat('pt-BR').format(count)} ${count === 1 ? noun[0] : noun[1]}`}</p>
     </div>
   );
@@ -26,7 +26,7 @@ export function FilterBar({ filters, onRemove, onClear, count, noun = ['resultad
 /** Barra de ações em lote: aparece com ≥ 1 item. Ação destrutiva deve abrir `ConfirmDialog`. */
 export function BulkActionBar({ count, onClear, children }: { count: number; onClear: () => void; children: ReactNode }) {
   return (
-    <div role="region" aria-label="Ações em lote" hidden={count === 0} className="sticky bottom-[var(--space-4)] z-[var(--z-nav)] rounded-panel border border-line bg-surface p-[var(--space-3)] shadow-float">
+    <div role="region" aria-label="Ações em lote" hidden={count === 0} className="sticky bottom-[calc(var(--spacing)*20+env(safe-area-inset-bottom))] md:bottom-[var(--space-4)] z-[var(--z-nav)] rounded-panel border border-line bg-surface p-[var(--space-3)] shadow-float">
       <div className="flex flex-wrap items-center gap-[var(--space-3)]">
         <p role="status" className="text-cta font-[var(--weight-title)] text-text">{count === 1 ? '1 item selecionado' : `${count} itens selecionados`}</p>
         <Button variant="ghost" size="sm" onClick={onClear}>Limpar seleção</Button>
@@ -78,7 +78,18 @@ export function ReorderList({ items, onChange, label }: { items: readonly Reorde
   );
 }
 
-export interface UploadItem { id: string; name: string; /** 0–100 */ progress?: number; error?: string }
+export interface UploadItem { id: string; name: string; /** 0–100 */ progress?: number; error?: string; /** Com o arquivo, imagens ganham miniatura. */ file?: File }
+
+function Thumb({ file }: { file?: File }) {
+  const [url, setUrl] = useState<string>();
+  useEffect(() => {
+    if (!file?.type.startsWith('image/')) return;
+    const u = URL.createObjectURL(file);
+    setUrl(u);
+    return () => URL.revokeObjectURL(u);
+  }, [file]);
+  return url ? <img src={url} alt="" className="size-10 rounded-tag object-cover" /> : <FileText aria-hidden className="size-4 text-muted" />;
+}
 
 const mb = (b: number) => `${new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 }).format(b / 1048576)} MB`;
 
@@ -119,7 +130,7 @@ export function FileDrop({ label, accept, maxBytes, multiple = true, onFiles, it
         <ul className="flex flex-col gap-[var(--space-2)]">
           {items.map((f) => (
             <li key={f.id} className="flex items-center gap-[var(--space-3)] rounded-field border border-line px-[var(--space-3)]">
-              <FileText aria-hidden className="size-4 text-muted" />
+              <Thumb file={f.file} />
               <span className="min-w-0 flex-1 truncate text-body text-text">{f.name}</span>
               {f.error ? <span className="text-label text-danger">{f.error}</span> : f.progress !== undefined && <progress aria-label={`Envio de ${f.name}`} max={100} value={f.progress} className="w-24 accent-action" />}
               {onCancel && <button type="button" onClick={() => onCancel(f.id)} aria-label={`Cancelar ${f.name}`} className="inline-flex size-[var(--hit-min)] items-center justify-center rounded-pill hover:bg-field"><X aria-hidden className="size-4" /></button>}

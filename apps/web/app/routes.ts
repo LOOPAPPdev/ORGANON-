@@ -11,6 +11,7 @@ import polis from './routes/polis/routes';
 
 export default [
   index('routes/_index.tsx'),
+  route('shell-index', 'routes/shell-index.ts'),
   layout('layouts/app-layout.tsx', [
     ...auth,
     route('hub', 'routes/hub/index.tsx'),

@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { createRoutesStub } from 'react-router';
+import { ToastProvider } from '@organon/ui';
 import AppLayout from '../app/layouts/app-layout';
 import { NAV } from '../app/layouts/nav';
 
@@ -10,7 +11,7 @@ function renderAt(url: string, handle?: unknown) {
   const Stub = createRoutesStub([
     { Component: AppLayout, children: [{ path: '/polis/*', handle, Component: () => <p>conteudo</p> }, { path: '*', Component: () => null }] },
   ]);
-  return render(<Stub initialEntries={[url]} />);
+  return render(<ToastProvider><Stub initialEntries={[url]} /></ToastProvider>);
 }
 
 describe('AppLayout', () => {

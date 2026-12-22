@@ -27,7 +27,7 @@ function Mark({ text, q }: { text: string; q: string }) {
 }
 
 /** Paleta de comandos (⌘/Ctrl + K): combobox + listbox; ↑/↓, Home/End, Enter; Esc fecha. Sem busca, mostra os recentes primeiro. */
-export function CommandPalette({ open, onOpenChange, commands, label = 'Buscar e navegar', placeholder = 'Buscar área ou ação', storageKey = 'organon-command-recent' }: {
+export function CommandPalette({ open, onOpenChange, commands, label = 'Buscar e navegar', placeholder = 'Buscar área, projeto ou atividade', storageKey = 'organon-command-recent' }: {
   open: boolean; onOpenChange: (open: boolean) => void; commands: readonly Command[]; label?: string; placeholder?: string; storageKey?: string;
 }) {
   const [text, setText] = useState('');
@@ -109,7 +109,7 @@ export function CommandPalette({ open, onOpenChange, commands, label = 'Buscar e
           ))}
         </ul>
         <p role="status" className={cn('px-[var(--space-4)] pb-[var(--space-4)] text-cta text-muted', found.length > 0 && 'sr-only')}>
-          {found.length === 0 ? `Nada encontrado para “${q}”. Tente o nome de uma área.` : `${found.length} resultados`}
+          {found.length === 0 ? `Nada encontrado para “${q}”. Tente o nome de uma área, projeto ou atividade.` : `${found.length} resultados`}
         </p>
       </div>
     </div>,

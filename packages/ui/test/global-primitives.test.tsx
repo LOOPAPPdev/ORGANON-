@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { useState } from 'react';
 import {
-  BulkActionBar, Col, CommandPalette, ConfirmDialog, Diagram, FileDrop, FilterBar, Grid, HelpTip, LockedAction, OfflineBanner, ReorderList, SaveStatus, Table,
+  BulkActionBar, Col, GettingStarted, Input, Dialog, toCsv, CommandPalette, ConfirmDialog, Diagram, FileDrop, FilterBar, Grid, HelpTip, LockedAction, OfflineBanner, ReorderList, SaveStatus, Table,
   type Command, type ReorderItem,
 } from '../src';
 import { axeViolations } from './axe';
@@ -111,5 +111,68 @@ describe('Dados', () => {
     expect(on.mock.calls[0]?.[0]).toHaveLength(1);
     expect(screen.getByRole('alert')).toHaveTextContent('formato não aceito');
     expect(await axeViolations()).toEqual([]);
+  });
+});
+
+describe('Table: páginas, larguras e memória', () => {
+  const rows = Array.from({ length: 60 }, (_, i) => ({ id: `r${String(i).padStart(2, '0')}` }));
+  const view = () => render(<Table caption="Itens" rows={rows} rowKey={(r) => r.id} columns={[{ id: 'id', header: 'Id', sortValue: (r) => r.id }]} pageSize={25} resizable storageKey="t" />);
+  it('mostra 25 por vez; a última página tem 10', async () => {
+    view();
+    expect(screen.getAllByRole('row')).toHaveLength(26);
+    fireEvent.click(screen.getByRole('button', { name: 'Próxima página' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Próxima página' }));
+    expect(screen.getByRole('status')).toHaveTextContent('51–60 de 60');
+    expect(screen.getByRole('button', { name: 'Próxima página' })).toBeDisabled();
+    expect(await axeViolations()).toEqual([]);
+  });
+  it('setas mudam a largura; ordem e largura voltam depois', () => {
+    const { unmount } = view();
+    const sep = screen.getByRole('separator', { name: 'Largura da coluna Id' });
+    fireEvent.keyDown(sep, { key: 'ArrowRight' });
+    fireEvent.keyDown(sep, { key: 'ArrowRight' });
+    const w = Number(sep.getAttribute('aria-valuenow'));
+    expect(w).toBeGreaterThan(64);
+    fireEvent.click(screen.getByRole('button', { name: /^Id/ }));
+    fireEvent.click(screen.getByRole('button', { name: /^Id/ }));
+    unmount();
+    view();
+    expect(screen.getByRole('columnheader', { name: /Id/ })).toHaveAttribute('aria-sort', 'descending');
+    expect(screen.getByRole('separator')).toHaveAttribute('aria-valuenow', String(w));
+  });
+});
+
+describe('CSV', () => {
+  it('escapa separador, aspas e quebra; neutraliza fórmula; decimal com vírgula', () => {
+    expect(toCsv(['A', 'B'], [['a;b', 1.5], ['x "y"', null], ['=1+1', 'l1\nl2']])).toBe('A;B\r\n"a;b";1,5\r\n"x ""y""";\r\n\'=1+1;"l1\nl2"');
+  });
+});
+
+describe('GettingStarted, validação e foco', () => {
+  it('mostra progresso e deixa pular', async () => {
+    const skip = vi.fn();
+    render(<GettingStarted steps={[{ id: 'a', title: 'A', desc: 'a', action: null }, { id: 'b', title: 'B', desc: 'b', action: null }]} done={new Set(['a'])} onSkip={skip} />);
+    expect(screen.getByText('1 de 2')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Pular' }));
+    expect(skip).toHaveBeenCalled();
+    expect(await axeViolations()).toEqual([]);
+  });
+  it('valida ao sair do campo e limpa quando corrige', () => {
+    render(<Input label="Código" validate={(v) => (v === 'ok' ? undefined : 'Use ok.')} />);
+    const i = screen.getByLabelText('Código');
+    fireEvent.change(i, { target: { value: 'no' } });
+    expect(screen.queryByText('Use ok.')).toBeNull();
+    fireEvent.blur(i);
+    expect(i).toHaveAccessibleDescription(/Use ok/);
+    fireEvent.change(i, { target: { value: 'ok' } });
+    expect(screen.queryByText('Use ok.')).toBeNull();
+  });
+  it('Dialog não rouba o foco quando o pai renderiza de novo', () => {
+    const D = () => { const [v, s] = useState(''); return <Dialog open onClose={() => s('')} title="T" closeLabel="Fechar"><input aria-label="campo" value={v} onChange={(e) => s(e.target.value)} /></Dialog>; };
+    render(<D />);
+    const f = screen.getByLabelText('campo');
+    f.focus();
+    fireEvent.change(f, { target: { value: 'a' } });
+    expect(f).toHaveFocus();
   });
 });

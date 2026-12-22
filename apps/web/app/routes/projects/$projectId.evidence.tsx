@@ -1,6 +1,7 @@
 import { Link, useLoaderData, type LoaderFunctionArgs } from 'react-router';
 import { EmptyState, PageHeader, Table, type TableColumn } from '@organon/ui';
 import { serviceFrom } from '@organon/abap-core/server';
+import { ExportActions } from './components/export-actions';
 import { ProjectRouteError } from './components/feedback';
 import { requireCan, requireProject } from './lib/access.server';
 import { projectPath } from './lib/labels';
@@ -38,8 +39,8 @@ export async function loader({ context, params }: LoaderFunctionArgs) {
 export default function Evidence() {
   const d = useLoaderData<typeof loader>();
   const columns: TableColumn<EvidenceRow>[] = [
-    { id: 'activity', header: 'Atividade', rowHeader: true, cell: (e) => <Link className="inline-flex min-h-[var(--hit-min)] min-w-[var(--hit-min)] items-center whitespace-nowrap font-mono text-action underline" to={projectPath(d.projectId, `activities/${e.activityId}`)}>{e.activityId}</Link> },
-    { id: 'kind', header: 'Tipo', cell: (e) => e.kind },
+    { id: 'activity', header: 'Atividade', rowHeader: true, sortValue: (e) => e.activityId, cell: (e) => <Link className="inline-flex min-h-[var(--hit-min)] min-w-[var(--hit-min)] items-center whitespace-nowrap font-mono text-action underline" to={projectPath(d.projectId, `activities/${e.activityId}`)}>{e.activityId}</Link> },
+    { id: 'kind', header: 'Tipo', sortValue: (e) => e.kind, cell: (e) => e.kind },
     { id: 'ref', header: 'Referência', cell: (e) => (
       <span className="break-all">
         {e.ref}
@@ -50,7 +51,9 @@ export default function Evidence() {
   ];
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title="Evidências" subtitle="Todos os registros deste projeto, mais recentes primeiro. Adicione evidência na página da atividade." />
+      <PageHeader title="Evidências" subtitle="Todos os registros deste projeto, mais recentes primeiro. Adicione evidência na página da atividade."
+        actions={d.evidence.length > 0 ? <ExportActions filename={`evidencias-${d.projectId}.csv`} headers={['Atividade', 'Tipo', 'Referência', 'Nota', 'Por', 'Quando']} rows={() => d.evidence.map((e) => [e.activityId, e.kind, e.ref, e.note, e.createdBy, e.createdAt])} /> : undefined}
+      />
       {d.evidence.length === 0 ? (
         <EmptyState
           title="Nenhuma evidência registrada"
@@ -58,7 +61,7 @@ export default function Evidence() {
           action={<Link className="inline-flex min-h-[var(--hit-min)] items-center text-cta text-action underline" to={projectPath(d.projectId, 'activities')}>Ir para Atividades</Link>}
         />
       ) : (
-        <Table caption="Evidências do projeto" columns={columns} rows={d.evidence} rowKey={(e) => String(e.id)} />
+        <Table caption="Evidências do projeto" columns={columns} rows={d.evidence} rowKey={(e) => String(e.id)} storageKey="evidence" pageSize={25} resizable />
       )}
     </div>
   );

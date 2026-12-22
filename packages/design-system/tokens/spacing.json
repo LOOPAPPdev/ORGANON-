@@ -6,7 +6,7 @@
       "$value": "4px",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
           "css": "--space-1",
           "decision": "GRID-1"
@@ -18,7 +18,7 @@
       "$value": "8px",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
           "css": "--space-2",
           "decision": "GRID-1"
@@ -30,7 +30,7 @@
       "$value": "12px",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
           "css": "--space-3",
           "decision": "GRID-1"
@@ -42,7 +42,7 @@
       "$value": "16px",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
           "css": "--space-4",
           "decision": "GRID-1"
@@ -54,7 +54,7 @@
       "$value": "20px",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
           "css": "--space-5",
           "decision": "GRID-1"
@@ -66,7 +66,7 @@
       "$value": "24px",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
           "css": "--space-6",
           "decision": "GRID-1"
@@ -78,7 +78,7 @@
       "$value": "28px",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
           "css": "--space-7",
           "decision": "GRID-1"
@@ -90,7 +90,7 @@
       "$value": "32px",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
           "css": "--space-8",
           "decision": "GRID-1"
@@ -102,7 +102,7 @@
       "$value": "36px",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
           "css": "--space-9",
           "decision": "GRID-1"
@@ -114,7 +114,7 @@
       "$value": "40px",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
           "css": "--space-10",
           "decision": "GRID-1"
@@ -126,7 +126,7 @@
       "$value": "48px",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
           "css": "--space-12",
           "decision": "GRID-1"
@@ -138,7 +138,7 @@
       "$value": "64px",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
           "css": "--space-16",
           "decision": "GRID-1"
@@ -150,7 +150,7 @@
       "$value": "96px",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
           "css": "--space-24",
           "decision": "GRID-1"
@@ -164,7 +164,7 @@
       "$value": "{space.8}",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
           "css": "--gutter",
           "responsive": [
@@ -191,7 +191,7 @@
       "$value": "{space.24}",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
           "css": "--section-y",
           "responsive": [
@@ -220,7 +220,7 @@
       "$value": "{space.16}",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
           "css": "--gap-split",
           "responsive": [
@@ -398,7 +398,7 @@
       "$description": "Alvo padrão (Material 48dp)",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
           "css": "--control-h-md",
           "decision": "GRID-1"
@@ -410,7 +410,7 @@
       "$value": "48px",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
           "css": "--control-h-lg",
           "decision": "GRID-1"

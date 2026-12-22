@@ -3,7 +3,7 @@
  * (PageHeader, EmptyState, ErrorState, Chip, Skeleton) and @theme utilities.
  */
 import type { ReactNode } from 'react';
-import { isRouteErrorResponse, Link, useNavigation, useRouteError } from 'react-router';
+import { isRouteErrorResponse, Link, useNavigation, useRevalidator, useRouteError } from 'react-router';
 import { Card, Chip, EmptyState, ErrorState, PageHeader, Skeleton } from '@organon/ui';
 import type { ProjectRef } from './abap.server';
 
@@ -36,6 +36,7 @@ export function Empty({ title, description, action }: { title: string; descripti
 /** Route ErrorBoundary body: 403/404 from the services keep their meaning. */
 export function RouteError() {
   const error = useRouteError();
+  const { revalidate } = useRevalidator();
   const title = isRouteErrorResponse(error)
     ? error.status === 403
       ? 'Sem acesso a este projeto'
@@ -50,7 +51,8 @@ export function RouteError() {
     : error instanceof Error
       ? error.message
       : undefined;
-  return <ErrorState title={title} description={description} />;
+  const retry = isRouteErrorResponse(error) && error.status < 500 ? undefined : () => void revalidate();
+  return <ErrorState title={title} description={description} onRetry={retry} />;
 }
 
 /** Project selector: links only (the project lives in the URL, never in a cookie). */

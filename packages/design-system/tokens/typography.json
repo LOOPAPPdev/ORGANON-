@@ -14,7 +14,7 @@
         "$description": "Optimistic sem licença: renderiza system-ui",
         "$extensions": {
           "organon": {
-            "level": "proposto",
+            "level": "aprovado",
             "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
             "css": "--font-sans",
             "tw": [
@@ -35,7 +35,7 @@
         "$description": "Só endereços/hashes em mockups",
         "$extensions": {
           "organon": {
-            "level": "proposto",
+            "level": "aprovado",
             "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
             "css": "--font-mono",
             "tw": [
@@ -83,7 +83,7 @@
         "$description": "Section Heading (H2): 18/24, 600.",
         "$extensions": {
           "organon": {
-            "level": "proposto",
+            "level": "aprovado",
             "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
             "css": "--font-title-md",
             "tw": [
@@ -114,7 +114,7 @@
         "$description": "Texto corrido: 14 com mouse; 16 com toque (evita o zoom do iOS e mantém a correção H3 da auditoria).",
         "$extensions": {
           "organon": {
-            "level": "proposto",
+            "level": "aprovado",
             "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
             "css": "--font-body",
             "tw": [
@@ -166,7 +166,7 @@
         "$description": "Page Title (H1) do canvas: 24/30, 600.",
         "$extensions": {
           "organon": {
-            "level": "proposto",
+            "level": "aprovado",
             "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
             "css": "--font-page",
             "tw": [
@@ -182,7 +182,7 @@
         "$description": "Metadados e cabeçalho de tabela: 12/16.",
         "$extensions": {
           "organon": {
-            "level": "proposto",
+            "level": "aprovado",
             "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
             "css": "--font-caption",
             "tw": [
@@ -227,7 +227,7 @@
         "$value": 1.33,
         "$extensions": {
           "organon": {
-            "level": "proposto",
+            "level": "aprovado",
             "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
             "css": "--lh-title-md",
             "tw": [
@@ -242,7 +242,7 @@
         "$value": 1.5,
         "$extensions": {
           "organon": {
-            "level": "proposto",
+            "level": "aprovado",
             "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
             "css": "--lh-body",
             "tw": [
@@ -258,7 +258,7 @@
         "$value": 1.38,
         "$extensions": {
           "organon": {
-            "level": "proposto",
+            "level": "aprovado",
             "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
             "css": "--lh-label",
             "tw": [
@@ -274,7 +274,7 @@
         "$value": 1.25,
         "$extensions": {
           "organon": {
-            "level": "proposto",
+            "level": "aprovado",
             "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
             "css": "--lh-page",
             "tw": [
@@ -289,7 +289,7 @@
         "$value": 1.33,
         "$extensions": {
           "organon": {
-            "level": "proposto",
+            "level": "aprovado",
             "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
             "css": "--lh-caption",
             "tw": [
@@ -330,7 +330,7 @@
         "$description": "H1–H3 (SemiBold).",
         "$extensions": {
           "organon": {
-            "level": "proposto",
+            "level": "aprovado",
             "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
             "css": "--weight-heading",
             "decision": "GRID-1"
