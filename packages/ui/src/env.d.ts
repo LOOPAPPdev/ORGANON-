@@ -2,3 +2,9 @@
 interface ImportMeta {
   readonly env: { readonly DEV: boolean };
 }
+
+// Ativos de imagem importados pelo Vite (ex.: @organon/design-system/brand/*.png).
+declare module '*.png' {
+  const src: string;
+  export default src;
+}

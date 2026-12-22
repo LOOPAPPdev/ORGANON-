@@ -20,7 +20,7 @@ O dono quer usar o Odoo Community (LGPL-3) como infraestrutura empresarial e con
 - A UI do Odoo (OWL) é uma segunda superfície, separada de `apps/web` (React Router). Integração entre as duas: pendente (hipótese: `@organon/auth` como provedor OAuth para `auth_oauth`).
 - Módulos Enterprise (Documents, Helpdesk, Knowledge) não existem no Community.
 
-## Hospedagem na Cloudflare (proposta, não decidida)
+## Hospedagem na Cloudflare (proposta; banco decidido: Neon)
 Fato: o Odoo é um processo Python de longa duração com PostgreSQL. Ele não roda dentro de um Worker.
 
 ```mermaid
@@ -28,14 +28,14 @@ flowchart LR
   U[Navegador] --> W["Worker (rota erp.*)<br/>Access, cache de /web/assets"]
   W --> DO[Durable Object 'odoo-main']
   DO --> C["Cloudflare Container<br/>odoo-bin + addons eop_*"]
-  C -->|TCP + TLS| PG[("PostgreSQL gerenciado<br/>externo")]
+  C -->|TCP + TLS| PG[("Neon Postgres<br/>(escolhido)")]
   C -->|FUSE ou S3| R2[(R2: filestore)]
 ```
 
 | Peça do Odoo | Onde roda | Observação |
 |---|---|---|
 | `odoo-bin` (HTTP, websocket, cron) | Cloudflare Container (limite padrão: 8 vCPU, 24 GiB, 40 GB) | Uma instância. Sem timeout de inatividade, porque o cron interno precisa ficar ativo |
-| Banco | PostgreSQL externo (ex.: PlanetScale Postgres, Neon) | A Cloudflare não hospeda PostgreSQL. Hyperdrive serve Workers, não o container |
+| Banco | **Neon Postgres** (decisão do dono, 2026-12-22) | A Cloudflare não hospeda PostgreSQL. Hyperdrive serve Workers, não o container |
 | Anexos (filestore) | R2 por FUSE, ou `ir_attachment.location = db` | O disco do container é efêmero |
 | Sessões | Banco ou R2 | Sem isso, reiniciar o container desloga os usuários |
 | Borda | Worker + Cloudflare Access | Login de equipe, cache e roteamento |
@@ -43,6 +43,5 @@ flowchart LR
 Fontes: developers.cloudflare.com/containers (limites, FAQ de disco efêmero, montagem do R2 por FUSE, exemplo de websocket).
 
 ## Pendências
-- Escolher o provedor de PostgreSQL.
 - Escolher o filestore: R2 por FUSE ou anexos no banco.
 - Confirmar o significado de "EOP".

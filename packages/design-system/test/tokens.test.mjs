@@ -30,6 +30,14 @@ function cssVars(css) {
 
 const src = loadSources();
 
+// BRAND-1 (marca ÓRGANON, Canva DAHeZZXltuU, aprovada pelo dono em 2026-12-22): a semente do SOT
+// continua intacta; o teste aplica só estas trocas antes de comparar. Qualquer outra diferença falha.
+const BRAND_1 = [[/#FCFCFC/g, '#FBFAFA'], [/#005AC0/g, '#2965B0']];
+const BRAND_1_VARS = { ':root|--color-text': '#000000' };
+const BRAND_VARS = ['--color-brand-blue', '--color-brand-black', '--color-brand-canvas', '--color-brand-on-blue', '--color-brand-on-black', '--color-brand-wordmark'];
+const rebrand = (seed) => new Map([...seed].map(([k, v]) => [k, BRAND_1_VARS[k] ?? BRAND_1.reduce((acc, [re, to]) => acc.replace(re, to), v)]));
+const isBrand = (k) => BRAND_VARS.some((b) => k.endsWith(`|${b}`));
+
 test('schema: todo token tem $value, level válido e source', () => {
   for (const e of [...src.entries, ...src.dark]) {
     const o = org(e.token);
@@ -41,17 +49,19 @@ test('schema: todo token tem $value, level válido e source', () => {
 });
 
 test('valores do SOT idênticos à semente (todas as vars, todos os contextos)', () => {
-  const seed = cssVars(read('./fixtures/seed-tokens.css'));
+  const seed = rebrand(cssVars(read('./fixtures/seed-tokens.css')));
   const out = cssVars(gen('tokens.css'));
+  for (const b of BRAND_VARS) assert.ok(out.has(`:root|${b}`), `falta ${b}`);
   const diffs = [...seed].filter(([k, v]) => out.get(k) !== v).map(([k, v]) => `${k}: semente=${v} gerado=${out.get(k)}`);
   assert.deepEqual(diffs, []);
   assert.equal([...seed.keys()].filter((k) => k.startsWith(':root|')).length, 98);
 });
 
 test('@theme e base idênticos à semente', () => {
-  const seed = cssVars(read('./fixtures/seed-theme.css'));
+  const seed = rebrand(cssVars(read('./fixtures/seed-theme.css')));
   const out = cssVars(gen('theme.css'));
-  assert.deepEqual(new Map([...out].filter(([k]) => k.startsWith('@theme'))), new Map([...seed].filter(([k]) => k.startsWith('@theme'))));
+  for (const b of BRAND_VARS) assert.ok(out.has(`@theme inline|${b}`), `@theme sem ${b}`);
+  assert.deepEqual(new Map([...out].filter(([k]) => k.startsWith('@theme') && !isBrand(k))), new Map([...seed].filter(([k]) => k.startsWith('@theme'))));
   const base = (s) => s.slice(s.indexOf('@layer base'));
   assert.equal(base(gen('theme.css')), base(read('./fixtures/seed-theme.css')));
 });
@@ -92,8 +102,8 @@ for (const theme of ['light', 'dark']) {
 
 test('native: light/dark/mobile com números e cores #RRGGBB(AA)', async () => {
   const n = await import('../src/generated/native.js');
-  assert.equal(n.light.color.action, '#005AC0');
-  assert.equal(n.light.color.actionSoft, '#E3ECF6');
+  assert.equal(n.light.color.action, '#2965B0');
+  assert.equal(n.light.color.actionSoft, '#E6EBF3');
   assert.equal(n.dark.color.bg, '#17171A');
   assert.equal(n.light.space[4], 16);
   assert.equal(n.light.layout.navH, 56); // responsivo em 390

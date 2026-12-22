@@ -22,6 +22,12 @@ export type OrganonNativeTheme = {
     readonly warning: string;
     readonly success: string;
     readonly onDanger: string;
+    readonly brandBlue: string;
+    readonly brandBlack: string;
+    readonly brandCanvas: string;
+    readonly brandOnBlue: string;
+    readonly brandOnBlack: string;
+    readonly brandWordmark: string;
   };
   readonly viz: {
     readonly '1': string;

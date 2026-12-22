@@ -14,3 +14,8 @@ pre,
 .font-monospace {
     font-family: $organon-font-mono;
 }
+
+.o_eop_navbar_logo img {
+    height: $o-navbar-height * 0.6;
+    width: auto;
+}

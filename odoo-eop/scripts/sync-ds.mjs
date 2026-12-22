@@ -3,13 +3,18 @@
 // The DS is the only visual source: this file only resolves tokens; it writes no own values.
 // Output is gitignored and rebuilt by run.sh / test.sh.
 // Usage: node odoo-eop/scripts/sync-ds.mjs [--check]
-import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readFileSync, existsSync, copyFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadSources, valueMap, resolveValue, parseColor, toHex } from '../../packages/design-system/scripts/lib.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const out = join(here, '..', 'addons', 'eop_theme', 'static', 'src', 'scss', 'generated', '_organon_tokens.scss');
+
+// Brand assets (BRAND-1) copied from the DS: logo, symbol, favicon. Also gitignored.
+const BRAND_DIR = join(here, '..', '..', 'packages', 'design-system', 'brand');
+const BRAND_OUT = join(here, '..', 'addons', 'eop_theme', 'static', 'src', 'img', 'generated');
+const BRAND_FILES = ['organon-lockup-blue.png', 'organon-symbol-blue.png', 'organon-wordmark.png', 'organon-icon-512.png', 'favicon.ico'];
 
 const src = loadSources();
 const map = valueMap(src, 'light');
@@ -32,6 +37,7 @@ const COLORS = {
   'o-main-text-color': 'color.text',
   'o-view-background-color': 'color.surface',
   'o-webclient-background-color': 'color.bg',
+  'o-gray-100': 'color.bg', // Odoo's bg-100 (login, sheets) = brand canvas
   // Navbar: neutral surface, action color stays scarce (ADR-0001).
   'o-navbar-background': 'color.surface',
   'o-navbar-entry-color': 'color.text',
@@ -67,5 +73,7 @@ if (process.argv.includes('--check')) {
 } else {
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, lines);
+  mkdirSync(BRAND_OUT, { recursive: true });
+  for (const f of BRAND_FILES) copyFileSync(join(BRAND_DIR, f), join(BRAND_OUT, f));
   console.log(`sync-ds: ${Object.keys(COLORS).length + Object.keys(DIMS).length + 8} variáveis -> ${out}`);
 }

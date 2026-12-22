@@ -2,10 +2,17 @@ import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration }
 import { Container, Heading, Text, ToastProvider } from '@organon/ui';
 import type { Route } from './+types/root';
 import './app.css';
+import favicon from '@organon/design-system/brand/favicon.ico';
+import appIcon from '@organon/design-system/brand/organon-icon-512.png';
+
+export const links: Route.LinksFunction = () => [
+  { rel: 'icon', href: favicon, sizes: 'any' },
+  { rel: 'apple-touch-icon', href: appIcon },
+];
 
 export const meta: Route.MetaFunction = () => [
   { title: 'ORGANON' },
-  { name: 'description', content: 'ORGANON — plataforma única: POLIS e ABAP.' },
+  { name: 'description', content: 'ÓRGANON — plataforma única. Subprodutos: POLIS, ABAP e EOP.' },
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {

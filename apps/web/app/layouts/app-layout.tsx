@@ -1,13 +1,13 @@
 import { NavLink, Outlet, useMatches } from 'react-router';
-import { AppShell, Button, cn } from '@organon/ui';
+import { AppShell, Button, Logo, cn } from '@organon/ui';
 import { NAV, type ShellHandle } from './nav';
 
 const MAIN_ID = 'conteudo';
 
 function Brand() {
   return (
-    <a href="/" className="shrink-0 rounded-field text-cta font-[var(--weight-title)] text-text" aria-label="ORGANON, início">
-      ORGANON
+    <a href="/" className="inline-flex shrink-0 items-center rounded-field" aria-label="ÓRGANON, início">
+      <Logo variant="lockup" tone="blue" label="" className="h-8" />
     </a>
   );
 }

@@ -15,10 +15,13 @@
         "web.assets_backend": [
             "eop_theme/static/src/scss/backend.scss",
             "eop_theme/static/src/js/title_patch.js",
+            "eop_theme/static/src/js/brand_patch.js",
+            "eop_theme/static/src/xml/navbar.xml",
         ],
         "web.assets_frontend": [
             "eop_theme/static/src/scss/login.scss",
         ],
     },
+    "post_init_hook": "post_init_hook",
     "installable": True,
 }

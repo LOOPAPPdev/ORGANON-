@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { createRoutesStub } from 'react-router';
 import AppLayout from '../app/layouts/app-layout';
@@ -39,7 +39,7 @@ describe('AppLayout', () => {
 
   it('uses AppShell landmarks (banner, nav, main)', () => {
     renderAt('/polis');
-    expect(screen.getByRole('banner').textContent).toContain('ORGANON');
+    expect(within(screen.getByRole('banner')).getByRole('link', { name: 'ÓRGANON, início' })).toBeTruthy();
     expect(screen.getByRole('main').id).toBe('conteudo');
   });
 });

@@ -7,6 +7,18 @@
         </xpath>
     </template>
 
+    <template id="layout_favicon" inherit_id="web.layout" name="ORGANON: favicon">
+        <xpath expr="//link[@rel='shortcut icon']" position="attributes">
+            <attribute name="t-att-href">x_icon or '/eop_theme/static/src/img/generated/favicon.ico'</attribute>
+        </xpath>
+    </template>
+
+    <template id="login_layout_logo" inherit_id="web.login_layout" name="ORGANON: login logo">
+        <xpath expr="//img[contains(@t-attf-src, 'company_logo')]" position="replace">
+            <img src="/eop_theme/static/src/img/generated/organon-lockup-blue.png" alt="ÓRGANON" class="o_eop_login_logo"/>
+        </xpath>
+    </template>
+
     <template id="login_layout_brand" inherit_id="web.login_layout" name="ORGANON: login footer">
         <xpath expr="//a[contains(@href, 'odoo.com')]" position="replace">
             <span class="o_eop_powered">ORGANON EOP</span>
