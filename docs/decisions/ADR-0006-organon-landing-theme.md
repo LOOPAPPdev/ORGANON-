@@ -1,4 +1,4 @@
-# ADR-0004 — Landing ORGANON em `/organon`, com tema próprio do design system
+# ADR-0006 — Landing ORGANON em `/organon`, com tema próprio do design system
 
 - **Estado:** aceito
 - **Data:** 2026-12-22

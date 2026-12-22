@@ -17,7 +17,7 @@ responsivo: coluna única < lg; rail + main ≥ lg; main 70 / aside 30 ≥ xl (a
 Landmarks nativos (`banner`, `navigation`, `main`, `complementary`, `contentinfo`), skip link para `#mainId`.
 
 ## Medidas
-Só tokens: `--space-*` (header `min-h` = `--space-8`; rail `lg` = `calc(var(--space-8)*4)`, derivado, sem token próprio), `--gutter`.
+Só tokens: `--space-*` (header `min-h` = `--space-16`; rail `lg` = `calc(var(--space-16)*4)`, derivado, sem token próprio), `--gutter`.
 
 ## Do
 O app passa a marca e o menu; o shell não conhece rotas.

@@ -58,7 +58,7 @@ export function Diagnosis() {
         </Card>
       </div>
       <Appear className="flex max-w-3xl flex-col gap-6">
-        <Accordion items={[diagnosis.more]} defaultOpen={null} clamp={false} keepMounted />
+        <Accordion items={[diagnosis.more]} defaultOpen={null} clamp={false} />
         <Button href={`#${FORM_ID}`} className="self-start max-[400px]:w-full">{diagnosis.cta}</Button>
       </Appear>
     </Band>

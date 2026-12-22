@@ -1,5 +1,5 @@
 {
-  "$description": "Tema da landing ORGANON ([data-theme='organon'], ADR-0004). Só sobrescritas; o build reemite os derivados do tema base neste escopo.",
+  "$description": "Tema da landing ORGANON ([data-theme='organon'], ADR-0006). Só sobrescritas; o build reemite os derivados do tema base neste escopo.",
   "color": {
     "bg": {
       "$type": "color",

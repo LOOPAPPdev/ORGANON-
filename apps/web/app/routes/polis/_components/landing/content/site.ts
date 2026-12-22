@@ -1,87 +1,101 @@
 /**
- * TODA a copy da landing. CONTENT_MODE = 'lorem': copy provisória.
- * Trocar por copy real = editar só este arquivo (os limites continuam validando).
+ * TODA a copy da landing. CONTENT_MODE = 'real': copy em pt-BR (auditoria 2026-12-22, P5/C6).
+ * Os limites de LIMITS continuam validando cada texto. Os mockups ilustrativos (mock-data.ts)
+ * ainda são da referência Muse, em inglês: ficam marcados com lang="en" até virarem telas do POLIS.
  */
-import { LIMITS, type LimitKey } from '@organon/ui';
-import { fit, lorem, type LoremMode } from './lorem';
+import type { LimitKey } from '@organon/ui';
 
-export const CONTENT_MODE = 'lorem' as const;
+export const CONTENT_MODE = 'real' as const;
 
-export const siteConfig = { name: 'POLIS', domain: 'app.polis.xyz', email: 'hello@polis.xyz' } as const;
+export const siteConfig = { name: 'POLIS', brand: 'ÓRGANON', domain: 'organon.app/polis' } as const;
 
-/** Texto lorem tipado por limite (usa 90% do máximo). */
-const t = (key: LimitKey, seed: number, mode: LoremMode = 'sentence') => lorem(fit(LIMITS[key].max), { seed, mode });
-const title = (key: LimitKey, seed: number) => t(key, seed, 'title');
+/** Destinos reais (nada de âncora vazia). O dashboard pede login quando preciso. */
+export const LINKS = {
+  app: '/polis/dashboard',
+  hub: '/hub',
+  ds: '/design-system',
+  presentation: '/apresentacao/',
+} as const;
 
 /** Texto com chave de limite associada — o teste de limites percorre todos. */
 export interface Copy { text: string; limit: LimitKey }
 const c = (text: string, limit: LimitKey): Copy => ({ text, limit });
 
 export const nav = {
-  cta: c('Log in', 'navCta'),
-  skip: c('Skip to content', 'chip'),
+  cta: c('Abrir', 'navCta'),
+  back: c('Hub ÓRGANON', 'chip'),
+  skip: c('Pular para o conteúdo', 'chip'),
 };
 
 export const hero = {
   /** Título em 2 linhas: glifo após a 1ª palavra e no fim (como os stickers da referência). */
-  titleParts: ['Lorem', ', ipsum dolor', 'sit amet elit sed'] as const,
-  title: c('Lorem, ipsum dolor sit amet elit sed', 'heroTitle'),
-  accessCaption: c('Log in or create an account', 'legal'),
-  inputLabel: c('Wallet address or email', 'formLabel'),
-  placeholder: c('Wallet address or email', 'placeholder'),
-  cta: c('Continue', 'button'),
-  legal: c('You may receive lorem notifications from us by using your wallet address.', 'legal'),
-  legalLink: c('Learn more', 'splitLink'),
-  success: c('Check your inbox to continue.', 'formError'),
-  error: c('Enter a valid email or 0x address.', 'formError'),
-  scrollHint: c('Learn more', 'chip'),
+  titleParts: ['Problemas', ' públicos,', 'vistos como sistema'] as const,
+  title: c('Problemas públicos, vistos como sistema', 'heroTitle'),
+  accessCaption: c('Entre com a sua conta ÓRGANON para abrir o motor de análise.', 'legal'),
+  cta: c('Abrir o POLIS', 'button'),
+  secondary: c('Ver como funciona', 'button'),
+  legal: c('Cada cliente tem os dados isolados no próprio projeto.', 'legal'),
+  scrollHint: c('Saiba mais', 'chip'),
 };
 
 export const showcase = {
-  title: c('Lorem ipsum around your whole life', 'sectionTitle'),
-  sub: c(t('sectionSub', 22), 'sectionSub'),
-  srMockup: c(`Gradient panel with the ${siteConfig.name} wordmark.`, 'legal'),
+  title: c('Do diagnóstico à intervenção, em um só lugar', 'sectionTitle'),
+  sub: c('Seis fases guiadas, 48 tarefas e evidências ligadas a cada decisão. A pessoa decide; o motor organiza.', 'sectionSub'),
+  srMockup: c(`Painel em gradiente com a marca ${siteConfig.name}.`, 'legal'),
 };
 
 export const splits = {
-  blocks: [61, 62, 63, 64, 65, 66].map((s) => ({
-    title: c(title('splitTitle', s), 'splitTitle'),
-    body: c(t('splitBody', s + 100), 'splitBody'),
-  })),
-  vaultLink: c(`See how ${siteConfig.name} protects you`, 'splitLink'),
+  blocks: [
+    ['Um assistente que conduz cada fase', 'O POLIS propõe a próxima tarefa, explica o método e mostra o que falta para avançar, do pensamento sistêmico à dinâmica de sistemas.'],
+    ['Evidências ligadas a cada afirmação', 'Documentos, dados e entrevistas ficam presos à conclusão que sustentam. Inferido e simulado aparecem marcados como tal.'],
+    ['Nada avança sem uma pessoa aprovar', 'O motor sugere; quem aprova é sempre uma pessoa. Nenhuma tarefa vira concluída ou verificada por conta própria.'],
+    ['Dados de cada cliente isolados', 'Cada projeto guarda os próprios dados. Escrita em pastas externas só acontece com aprovação explícita.'],
+    ['Metas, alavancas e próximos passos', 'Os pontos de alavancagem viram um plano com metas, responsáveis e critérios de verificação.'],
+    ['Do diagrama ao modelo do sistema', 'Iceberg, laços causais e estoques e fluxos conectados: a mesma estrutura do diagnóstico até a simulação.'],
+  ].map(([t, b]) => ({ title: c(t!, 'splitTitle'), body: c(b!, 'splitBody') })),
+  vaultLink: c('Ver as regras de governança', 'splitLink'),
   srMockups: [
-    'Assistant chat with a route picker card and floating coins.',
-    'Two chat screens: a document card and an abstract companion.',
-    'Chat screen with a transaction approval: Allow and Deny.',
-    'Read-only key vault card with masked fields.',
-    'Goal list next to a card of suggested ideas.',
-    'Grid of abstract network tiles fading at the edges.',
+    'Conversa com o assistente, com um cartão de escolha de caminho.',
+    'Duas telas de conversa: um cartão de documento e um companheiro abstrato.',
+    'Tela de conversa com um pedido de aprovação: Permitir e Negar.',
+    'Cartão de cofre somente leitura, com campos mascarados.',
+    'Lista de metas ao lado de um cartão de ideias sugeridas.',
+    'Grade de blocos de rede que se apagam nas bordas.',
   ].map((s) => c(s, 'legal')),
 };
 
 export const video = {
-  title: c(`Get the most out of your ${siteConfig.name}`, 'sectionTitle'),
-  sub: c('A guided lorem tour, from a first goal to seeing it through.', 'sectionSub'),
-  play: c('Play video', 'chip'),
-  pause: c('Pause video', 'chip'),
+  title: c(`Como usar o ${siteConfig.name}`, 'sectionTitle'),
+  sub: c('Um passeio guiado: da primeira pergunta ao plano de intervenção.', 'sectionSub'),
+  play: c('Reproduzir vídeo', 'chip'),
+  pause: c('Pausar vídeo', 'chip'),
 };
 
 export const learn = {
-  title: c(`Learn more about ${siteConfig.name}`, 'sectionTitle'),
-  sub: c(`Explore the choices behind ${siteConfig.name} and how it is built to deserve your trust.`, 'sectionSub'),
-  link: c(`Read more on the ${siteConfig.name} blog`, 'splitLink'),
-  rows: [112, 113, 114, 115].map((s) => ({ title: c(title('rowTitle', s), 'rowTitle'), desc: c(t('rowDesc', s + 100), 'rowDesc') })),
+  title: c(`Por dentro do ${siteConfig.name}`, 'sectionTitle'),
+  sub: c(`As escolhas por trás do ${siteConfig.name} e as regras que protegem quem o usa.`, 'sectionSub'),
+  link: c('Ver a apresentação guiada', 'splitLink'),
+  rows: [
+    ['Método em seis fases', 'Pensamento sistêmico, modelagem e dinâmica de sistemas, em ordem.', LINKS.app],
+    ['Evidência rastreável', 'Toda conclusão aponta para a fonte que a sustenta.', LINKS.app],
+    ['Governança humana', 'Aprovar, concluir e excluir são sempre decisões de pessoas.', LINKS.presentation],
+    ['Um só design system', 'POLIS, ABAP e EOP usam a mesma base visual do ÓRGANON.', LINKS.ds],
+  ].map(([t, d, href]) => ({ title: c(t!, 'rowTitle'), desc: c(d!, 'rowDesc'), href: href! })),
 };
 
 export const finalCta = {
-  title: c(`Ready to try ${siteConfig.name}?`, 'sectionTitle'),
-  cta: c('Log in', 'button'),
+  title: c(`Pronto para usar o ${siteConfig.name}?`, 'sectionTitle'),
+  cta: c('Abrir o POLIS', 'button'),
 };
 
 export const footer = {
-  links: ['Privacy Policy', 'Cookie Policy', 'Terms'].map((s) => ({ label: c(s, 'footerLink'), href: '#top' })),
-  copyright: c(`© ${siteConfig.name} 2026`, 'footerLink'),
-  from: c('from', 'footerLink'),
+  links: [
+    ['Hub ÓRGANON', LINKS.hub],
+    ['Design System', LINKS.ds],
+    ['Apresentação', LINKS.presentation],
+  ].map(([label, href]) => ({ label: c(label!, 'footerLink'), href: href! })),
+  copyright: c(`© ${siteConfig.brand} 2026`, 'footerLink'),
+  from: c('um produto', 'footerLink'),
 };
 
 /** Usado pelo teste de limites: todas as cópias da página. */

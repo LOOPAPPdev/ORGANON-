@@ -30,6 +30,9 @@ function staticPaths(entries: RouteConfigEntry[], base = ''): string[] {
   }).filter((p) => !p.includes(':'));
 }
 
+// Rotas de dados do shell, sem tela.
+const DATA_ONLY = new Set(['/shell-index']);
+
 describe('/hub — catálogo central de rotas', () => {
   it('cada link do hub aponta para uma rota real (fora /health, servida pelo Worker)', () => {
     // /health (Worker) and /apresentacao/* (static clema clone, ADR-0003) live outside React Router.
@@ -41,7 +44,7 @@ describe('/hub — catálogo central de rotas', () => {
 
   it('toda rota estática do app está no hub (exceto / e o próprio /hub)', () => {
     const listed = new Set(HUB_LINKS.map((l) => l.href));
-    const missing = staticPaths(routes as RouteConfigEntry[]).filter((p) => p !== '/' && p !== '/hub' && !listed.has(p));
+    const missing = staticPaths(routes as RouteConfigEntry[]).filter((p) => p !== '/' && p !== '/hub' && !DATA_ONLY.has(p) && !listed.has(p));
     expect(missing).toEqual([]);
   });
 

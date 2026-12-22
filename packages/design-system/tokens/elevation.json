@@ -11,7 +11,7 @@
       },
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "ADMIN_POLIS src/styles/tokens.css",
           "css": "--shadow-sm",
           "tw": [
@@ -30,7 +30,7 @@
       },
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "ADMIN_POLIS src/styles/tokens.css",
           "css": "--shadow-float",
           "tw": [
@@ -49,7 +49,7 @@
       },
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "ADMIN_POLIS src/styles/tokens.css",
           "css": "--shadow-overlay",
           "tw": [
@@ -62,34 +62,75 @@
   "z": {
     "nav": {
       "$type": "number",
-      "$value": 50,
+      "$value": 10,
       "$extensions": {
         "organon": {
-          "level": "proposto",
-          "source": "ADMIN_POLIS src/styles/tokens.css",
-          "css": "--z-nav"
+          "level": "aprovado",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--z-nav",
+          "decision": "GRID-1"
+        }
+      },
+      "$description": "sticky"
+    },
+    "sheet": {
+      "$type": "number",
+      "$value": 30,
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--z-sheet",
+          "decision": "GRID-1"
+        }
+      },
+      "$description": "drawer / overlay"
+    },
+    "modal": {
+      "$type": "number",
+      "$value": 40,
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--z-modal",
+          "decision": "GRID-1"
         }
       }
     },
-    "sheet": {
+    "dropdown": {
+      "$type": "number",
+      "$value": 20,
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--z-dropdown",
+          "decision": "GRID-1"
+        }
+      }
+    },
+    "toast": {
+      "$type": "number",
+      "$value": 50,
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--z-toast",
+          "decision": "GRID-1"
+        }
+      }
+    },
+    "tooltip": {
       "$type": "number",
       "$value": 60,
       "$extensions": {
         "organon": {
-          "level": "proposto",
-          "source": "ADMIN_POLIS src/styles/tokens.css",
-          "css": "--z-sheet"
-        }
-      }
-    },
-    "modal": {
-      "$type": "number",
-      "$value": 70,
-      "$extensions": {
-        "organon": {
-          "level": "proposto",
-          "source": "ADMIN_POLIS src/styles/tokens.css",
-          "css": "--z-modal"
+          "level": "aprovado",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--z-tooltip",
+          "decision": "GRID-1"
         }
       }
     }

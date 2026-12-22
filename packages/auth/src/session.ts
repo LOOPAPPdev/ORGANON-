@@ -51,6 +51,12 @@ export async function readSession(token: string | undefined, secret: string, now
   return { email: p.email, name: p.name, ...(p.provider ? { provider: p.provider } : {}), ...(p.credentialVersion ? { credentialVersion: p.credentialVersion } : {}) };
 }
 
+/** Expiry (ms) of a valid session cookie; null when missing, forged or expired. */
+export async function sessionExpiresAt(token: string | undefined, secret: string, now = Date.now()): Promise<number | null> {
+  if (!(await readSession(token, secret, now))) return null;
+  return (await verifyJson<SessionPayload>(token, secret))!.exp * 1000;
+}
+
 /** Only same-site relative paths are allowed as return targets (no open redirect). */
 export function safeReturnTo(value: string | null | undefined): string {
   return value && /^\/(?!\/)[^\s\\]*$/.test(value) ? value : STAFF_HOME;

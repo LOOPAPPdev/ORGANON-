@@ -126,7 +126,7 @@ export default function Studio() {
             </ul>
           </nav>
           {d.selected && (
-            <Card className="flex flex-col gap-4 p-6">
+            <Card pad="density" className="flex flex-col gap-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="flex flex-col gap-2">
                   <Heading level={2} size="h3">{d.selected.title}</Heading>
@@ -162,7 +162,7 @@ export default function Studio() {
       )}
 
       {d.staff && (
-        <Card className="flex flex-col gap-4 p-6">
+        <Card pad="density" className="flex flex-col gap-4">
           <Heading level={2} size="h3">Membros convidados</Heading>
           <p className="text-body text-muted">
             Convidados entram com a conta Google do e-mail convidado e veem só este studio. A equipe (lista de acesso do app) não precisa de convite.

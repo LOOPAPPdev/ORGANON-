@@ -7,22 +7,25 @@ const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select,t
 
 /**
  * Overlay (elevação permitida só aqui). role=dialog aria-modal, focus trap, Esc fecha,
- * devolve o foco ao gatilho, trava o scroll do body.
+ * foco inicial em `[data-autofocus]` ou no primeiro item, devolve o foco ao gatilho, trava o scroll do body.
  */
 export function Dialog({ open, onClose, title, closeLabel, children, variant = 'center', className }: {
   open: boolean; onClose: () => void; title: string; closeLabel: string; children: ReactNode; variant?: 'center' | 'sheet'; className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const titleId = useId();
+  // Um `onClose` novo a cada render não pode refazer o efeito: o foco saltaria do campo enquanto a pessoa digita.
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
   useEffect(() => {
     if (!open) return;
     const prev = document.activeElement as HTMLElement | null;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    const first = ref.current?.querySelector<HTMLElement>(FOCUSABLE);
+    const first = ref.current?.querySelector<HTMLElement>('[data-autofocus]') ?? ref.current?.querySelector<HTMLElement>(FOCUSABLE);
     first?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') { e.preventDefault(); onClose(); return; }
+      if (e.key === 'Escape') { e.preventDefault(); closeRef.current(); return; }
       if (e.key !== 'Tab' || !ref.current) return;
       const els = Array.from(ref.current.querySelectorAll<HTMLElement>(FOCUSABLE));
       const a = els[0];
@@ -37,7 +40,7 @@ export function Dialog({ open, onClose, title, closeLabel, children, variant = '
       document.body.style.overflow = prevOverflow;
       prev?.focus();
     };
-  }, [open, onClose]);
+  }, [open]);
 
   if (!open) return null;
   return createPortal(
@@ -54,8 +57,8 @@ export function Dialog({ open, onClose, title, closeLabel, children, variant = '
           className,
         )}
       >
-        <div className="flex items-center justify-between gap-4 px-6 pt-5">
-          <h2 id={titleId} className="truncate text-title">{title}</h2>
+        <div className="flex items-center justify-between gap-4 px-[var(--space-6)] pt-[var(--space-5)]">
+          <h2 id={titleId} className="truncate text-title font-[var(--weight-heading)]">{title}</h2>
           <button type="button" onClick={onClose} aria-label={closeLabel} className="inline-flex size-11 shrink-0 items-center justify-center rounded-pill hover:bg-field">
             <X aria-hidden className="size-5" />
           </button>

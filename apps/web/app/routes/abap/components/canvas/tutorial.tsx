@@ -35,7 +35,7 @@ export function TutorialView({ graph, projection, selectedId, onSelect }: { grap
           })}
         </ol>
       </nav>
-      <Card className="flex flex-col gap-4 p-6" data-component-id="stepper" aria-live="polite">
+      <Card pad="density" className="flex flex-col gap-4" data-component-id="stepper" aria-live="polite">
         <p className="text-label font-[var(--weight-title)] text-muted" data-testid="tutorial-position">
           Etapa {index + 1} de {seq.length} · {TYPE_META[node.type].label}
           {group ? ` · ${group.label}` : ''}

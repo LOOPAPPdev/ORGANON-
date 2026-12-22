@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+<defs><filter id="rough-escola-estudante" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="13" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/></filter></defs>
+<g filter="url(#rough-escola-estudante)">
+<rect x="30" y="10" width="7" height="30" fill="#E2452F"/>
+<path d="M30 10l3.5-6 3.5 6z" fill="#111111"/>
+<rect x="40" y="14" width="7" height="26" fill="#E2452F"/>
+<path d="M40 14l3.5-6 3.5 6z" fill="#111111"/>
+<path d="M22 44a14 14 0 0 1 14-14h24a14 14 0 0 1 14 14v40H22z" fill="#2F55C9"/>
+<rect x="32" y="56" width="32" height="18" fill="#1B1E6B"/>
+<rect x="44" y="62" width="8" height="4" fill="#F2C230"/>
+</g></svg>

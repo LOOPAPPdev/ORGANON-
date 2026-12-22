@@ -40,7 +40,7 @@ export async function clientAction({ serverAction }: ClientActionFunctionArgs): 
   }
 }
 
-/** /organon: landing ORGANON · Corporate AI Literacy (ADR-0004). */
+/** /organon: landing ORGANON · Corporate AI Literacy (ADR-0006). */
 export default function OrganonLanding() {
   return (
     <div data-theme={THEME.light} className="bg-bg">

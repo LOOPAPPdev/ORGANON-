@@ -95,7 +95,7 @@ export const Region = forwardRef<HTMLButtonElement, RegionProps>(function Region
             aria-expanded={p.selected}
             onClick={p.onSelect}
             onFocus={p.onFocusIndex}
-            className="group flex w-full min-w-0 items-start gap-3 rounded-field text-left"
+            className="group flex min-h-[var(--hit-min)] w-full min-w-0 items-start gap-3 rounded-field text-left"
           >
             <span
               aria-hidden

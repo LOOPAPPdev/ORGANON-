@@ -25,6 +25,12 @@
   --color-warning: var(--color-warning);
   --color-success: var(--color-success);
   --color-on-danger: var(--color-on-danger);
+  --color-brand-blue: var(--color-brand-blue);
+  --color-brand-black: var(--color-brand-black);
+  --color-brand-canvas: var(--color-brand-canvas);
+  --color-brand-on-blue: var(--color-brand-on-blue);
+  --color-brand-on-black: var(--color-brand-on-black);
+  --color-brand-wordmark: var(--color-brand-wordmark);
   --color-viz-1: var(--viz-1);
   --color-viz-2: var(--viz-2);
   --color-viz-3: var(--viz-3);
@@ -42,6 +48,8 @@
   --text-body: var(--font-body);
   --text-cta: var(--font-cta);
   --text-label: var(--font-label);
+  --text-page: var(--font-page);
+  --text-caption: var(--font-caption);
   --text-display--line-height: var(--lh-display);
   --text-h3--line-height: var(--lh-h3);
   --text-title--line-height: var(--lh-title-md);
@@ -49,6 +57,8 @@
   --text-body--line-height: var(--lh-body);
   --text-cta--line-height: var(--lh-label);
   --text-label--line-height: var(--lh-label);
+  --text-page--line-height: var(--lh-page);
+  --text-caption--line-height: var(--lh-caption);
 
   --radius-pill: var(--radius-pill);
   --radius-hair: var(--radius-hair);
@@ -57,6 +67,8 @@
   --radius-panel: var(--radius-panel);
   --radius-media: var(--radius-media);
   --radius-xl: var(--radius-xl);
+  --radius-item: var(--radius-item);
+  --radius-tag: var(--radius-tag);
 
   --shadow-sm: var(--shadow-sm);
   --shadow-float: var(--shadow-float);
@@ -89,6 +101,55 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+}
+
+/* ---------- Apple HIG (auditoria 2026-12-22) ---------- */
+/* Dynamic Type: no iOS/iPadOS a raiz segue o "Tamanho do Texto" do sistema; os tokens em rem escalam junto.
+   Só em toque (-webkit-touch-callout): no macOS o -apple-system-body é 13 px e encolheria a interface. */
+@supports (font: -apple-system-body) and (-webkit-touch-callout: none) {
+  html { font: -apple-system-body; }
+}
+/* Alvos de toque ≥ 44 pt quando o ponteiro é o dedo (HIG; WCAG 2.5.5). */
+@media (pointer: coarse) {
+  :root { --control-h-sm: var(--hit-min); }
+}
+/* App Shell (docs/design-system/app-shell.md): entrada dos overlays; com Reduce Motion vira cross-fade (SH-8). */
+@keyframes shell-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes shell-in-left { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes shell-in-right { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes shell-in-up { from { transform: translateY(100%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  [class*='shell-in-'] { animation-name: shell-fade !important; animation-duration: var(--dur-crossfade) !important; }
+}
+/* Controles nativos na cor de ação (marca, contraste ≥ 3:1). */
+input[type='checkbox'], input[type='radio'] { accent-color: var(--color-action); }
+
+/* ---------- Grid, densidade e tipografia (GRID-1) ---------- */
+/* Fontes próprias (OFL), subconjunto latino, pesos 100–900. Caminho relativo a src/generated/theme.css. */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('../../fonts/inter-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 100 800; font-display: swap; src: url('../../fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2'); }
+@layer base {
+  h1, h2, h3 { font-weight: var(--weight-heading); }
+  code, kbd, pre, samp { font-family: var(--font-mono); }
+}
+/* iOS dá zoom em campos com menos de 16 px. */
+@media (pointer: coarse) {
+  :root { --control-h-md: var(--hit-min); --density-compact-row-h: var(--hit-min); }
+  input, select, textarea { font-size: max(1rem, 16px); }
+}
+/* Densidade: Comfortable (padrão) ou Compact em qualquer nível da árvore. */
+[data-density='compact'] { --density-row-h: var(--density-compact-row-h); --density-card-pad: var(--density-compact-card-pad); --density-gap: var(--density-compact-gap); }
+/* Alto contraste do sistema: bordas e texto secundário sobem ao texto principal. */
+@media (prefers-contrast: more) {
+  :root:root:root { --color-border: var(--color-text); --color-text-muted: var(--color-text); }
+}
+/* Impressão / PDF: só o canvas, fundo branco, blocos inteiros. */
+@media print {
+  :root:root:root { --color-bg: white; --color-surface: white; --color-text: black; --color-text-muted: black; }
+  [data-shell-chrome], [data-print='hide'] { display: none !important; }
+  [data-shell], [data-shell] main { display: block !important; height: auto !important; overflow: visible !important; padding: 0 !important; }
+  h1, h2, h3 { break-after: avoid; }
+  table, tr, figure, [data-print='block'] { break-inside: avoid; }
 }
 
 .tabular { font-variant-numeric: tabular-nums; }

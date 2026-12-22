@@ -1,0 +1,5 @@
+.core/
+addons/*/static/src/scss/generated/
+addons/*/static/src/img/generated/
+*.pyc
+__pycache__/

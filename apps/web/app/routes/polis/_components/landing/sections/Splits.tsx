@@ -1,7 +1,7 @@
 import { ChevronRight } from 'lucide-react';
 import { cn } from '@organon/ui';
 import { Container, Heading, Reveal, Text } from '@organon/ui';
-import { splits } from '../content/site';
+import { LINKS, splits } from '../content/site';
 import { FEATURE_SCENES, G, MockupStage } from '../mockups';
 
 /**
@@ -22,7 +22,7 @@ export function Splits() {
                 <Heading id={id} level={2} size="h2" className="max-w-[36rem] leading-[1.3]">{b.title.text}</Heading>
                 <Text variant="body-lg" limit="splitBody" className="max-w-[38rem]">{b.body.text}</Text>
                 {i === 3 && (
-                  <a href="#learn" className="inline-flex min-h-[var(--hit-min)] max-w-full items-center gap-1 self-start text-cta text-action hover:underline">
+                  <a href={LINKS.presentation} className="inline-flex min-h-[var(--hit-min)] max-w-full items-center gap-1 self-start text-cta text-action hover:underline">
                     <span className="truncate">{splits.vaultLink.text}</span><ChevronRight aria-hidden className="size-4" />
                   </a>
                 )}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+<defs><filter id="rough-pecuaria" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="84" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/></filter></defs>
+<g filter="url(#rough-pecuaria)">
+<polygon points="14,84 48,30 82,84" fill="#E2452F"/>
+<path d="M30 26c-8 0-14-6-14-14 4 4 10 6 16 6h32c6 0 12-2 16-6 0 8-6 14-14 14v20c0 10-8 16-18 16s-18-6-18-16z" fill="#2F55C9"/>
+<rect x="38" y="34" width="5" height="5" fill="#111111"/>
+<rect x="53" y="34" width="5" height="5" fill="#111111"/>
+</g></svg>

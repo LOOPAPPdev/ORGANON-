@@ -1,12 +1,12 @@
 {
-  "$description": "Raios: pílula para ação/estado, raio grande para contêineres (DNA Muse §4.5). Conferir no site Muse (decisão aberta 1).",
+  "$description": "Raios concêntricos (interno = externo − padding): modal 16, card 12, campo 8, item 6, tag 6.",
   "radius": {
     "pill": {
       "$type": "dimension",
       "$value": "999px",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "ADMIN_POLIS src/styles/tokens.css",
           "css": "--radius-pill",
           "tw": [
@@ -21,7 +21,7 @@
       "$description": "Células de grade e checkbox nos mockups",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "ADMIN_POLIS src/styles/tokens.css",
           "css": "--radius-hair",
           "tw": [
@@ -36,7 +36,7 @@
       "$description": "Ícones de app/rede nos mockups",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "ADMIN_POLIS src/styles/tokens.css",
           "css": "--radius-tile",
           "tw": [
@@ -47,58 +47,95 @@
     },
     "field": {
       "$type": "dimension",
-      "$value": "12px",
+      "$value": "8px",
       "$extensions": {
         "organon": {
-          "level": "proposto",
-          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "level": "aprovado",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
           "css": "--radius-field",
           "tw": [
             "--radius-field"
-          ]
+          ],
+          "decision": "GRID-1"
         }
       }
     },
     "panel": {
       "$type": "dimension",
-      "$value": "16px",
+      "$value": "12px",
       "$extensions": {
         "organon": {
-          "level": "proposto",
-          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "level": "aprovado",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
           "css": "--radius-panel",
           "tw": [
             "--radius-panel"
-          ]
+          ],
+          "decision": "GRID-1"
         }
-      }
+      },
+      "$description": "Card, tabela, painel."
     },
     "media": {
       "$type": "dimension",
-      "$value": "24px",
-      "$description": "Vídeo, mockup, grade",
+      "$value": "16px",
+      "$description": "Modal, sheet, mídia grande.",
       "$extensions": {
         "organon": {
-          "level": "proposto",
-          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "level": "aprovado",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
           "css": "--radius-media",
           "tw": [
             "--radius-media"
-          ]
+          ],
+          "decision": "GRID-1"
         }
       }
     },
     "xl": {
       "$type": "dimension",
-      "$value": "32px",
+      "$value": "24px",
       "$extensions": {
         "organon": {
-          "level": "proposto",
-          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "level": "aprovado",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
           "css": "--radius-xl",
           "tw": [
             "--radius-xl"
-          ]
+          ],
+          "decision": "GRID-1"
+        }
+      }
+    },
+    "item": {
+      "$type": "dimension",
+      "$value": "8px",
+      "$description": "Item ativo da sidebar.",
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--radius-item",
+          "tw": [
+            "--radius-item"
+          ],
+          "decision": "GRID-1"
+        }
+      }
+    },
+    "tag": {
+      "$type": "dimension",
+      "$value": "6px",
+      "$description": "Tooltip, badge, tag.",
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--radius-tag",
+          "tw": [
+            "--radius-tag"
+          ],
+          "decision": "GRID-1"
         }
       }
     }

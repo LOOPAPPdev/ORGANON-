@@ -1,4 +1,4 @@
-import { cleanup, screen } from '@testing-library/react';
+import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@organon/abap-core/server', () => import('./server-mock'));
@@ -13,7 +13,7 @@ beforeEach(() => vi.clearAllMocks());
 
 const row = (id: string, over: Record<string, unknown> = {}) => ({ id, title: `Atividade ${id}`, area: 'Product', dependencyId: null, status: 'NOT STARTED', evidenceCount: 0, flag: null, ...over });
 const listData = (activities = [row('ACT-01'), row('ACT-02', { status: 'BLOCKED', flag: 'BLOCKED' })]) => ({
-  projectId: 'prj-02-acme', total: 14, activities, area: '', flag: '', areas: ['Product', 'Design'], flags: ['BLOCKED', 'NO EVIDENCE'],
+  projectId: 'prj-02-acme', total: 14, activities, area: '', flag: '', areas: ['Product', 'Design'], flags: ['BLOCKED', 'NO EVIDENCE'], bulkStatuses: ['NOT STARTED', 'IN PROGRESS', 'BLOCKED'], canWrite: true,
 });
 
 describe('/projects/:projectId/activities (A-R05)', () => {
@@ -32,6 +32,36 @@ describe('/projects/:projectId/activities (A-R05)', () => {
   it('403 vira "Sem acesso a este projeto"', async () => {
     renderRoute('/projects/:projectId/activities', '/projects/prj-09/activities', list, forbidden);
     expect(await screen.findByText('Sem acesso a este projeto')).toBeTruthy();
+  });
+
+  it('lote: DONE/VERIFIED não aparecem e a troca oferece Desfazer', async () => {
+    const sent = vi.fn();
+    renderRoute('/projects/:projectId/activities', '/projects/prj-02-acme/activities', list, () => listData(), () => { sent(); return { changed: [{ id: 'ACT-01', from: 'NOT STARTED', to: 'IN PROGRESS' }], skipped: [], undo: false }; });
+    fireEvent.click(await screen.findByRole('checkbox', { name: /ACT-01/ }));
+    const options = within(screen.getByLabelText('Novo status')).getAllByRole('option').map((o) => o.textContent);
+    expect(options).not.toContain('DONE');
+    fireEvent.click(screen.getByRole('button', { name: 'Mudar status' }));
+    await waitFor(() => expect(sent).toHaveBeenCalledTimes(1));
+    expect(await screen.findByText(/Status salvo em 1 atividade/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Desfazer' }));
+    await waitFor(() => expect(sent).toHaveBeenCalledTimes(2));
+  });
+
+  const bulk = (changes: unknown) => list.action({ context: ctx(), params: { projectId: 'prj-02-acme' }, request: formRequest('/x', { changes: JSON.stringify(changes) }) } as never);
+  it('lote: o servidor recusa DONE e VERIFIED, id e status inválidos, sem gravar nada', async () => {
+    for (const c of [[{ id: 'ACT-01', status: 'DONE' }], [{ id: 'ACT-02', status: 'BLOCKED' }, { id: 'ACT-01', status: 'VERIFIED' }], [{ id: 'x', status: 'BLOCKED' }], [], 'x']) expect(statusOf(await bulk(c))).toBe(400);
+    expect(governance.changeStatus).not.toHaveBeenCalled();
+  });
+  it('lote: atividade já concluída fica como está; as outras mudam com autor', async () => {
+    governance.listEvaluated.mockResolvedValue([row('ACT-01'), row('ACT-02', { status: 'DONE' })]);
+    const r = await bulk([{ id: 'ACT-01', status: 'BLOCKED' }, { id: 'ACT-02', status: 'BLOCKED' }]);
+    expect(bodyOf(r)).toMatchObject({ changed: [{ id: 'ACT-01', from: 'NOT STARTED', to: 'BLOCKED' }], skipped: ['ACT-02'] });
+    expect(governance.changeStatus.mock.calls).toEqual([['ACT-01', 'BLOCKED', 'pessoa@exemplo.test']]);
+  });
+  it('lote: convidado de outro projeto não grava', async () => {
+    const thrown = await Promise.resolve(list.action({ context: ctx('guest', ['prj-09-x']), params: { projectId: 'prj-02-acme' }, request: formRequest('/x', { changes: '[]' }) } as never)).catch((e: unknown) => e);
+    expect(statusOf(thrown)).toBe(403);
+    expect(governance.changeStatus).not.toHaveBeenCalled();
   });
 
   it('loader só lê o projeto do parâmetro (projectFrom recebe params.projectId)', async () => {

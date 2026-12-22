@@ -6,7 +6,7 @@
       "$value": "40rem",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "ADMIN_POLIS src/styles/globals.css @theme",
           "tw": [
             "--breakpoint-sm"
@@ -19,7 +19,7 @@
       "$value": "48rem",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "ADMIN_POLIS src/styles/globals.css @theme",
           "tw": [
             "--breakpoint-md"
@@ -32,7 +32,7 @@
       "$value": "64rem",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "ADMIN_POLIS src/styles/globals.css @theme",
           "tw": [
             "--breakpoint-lg"
@@ -45,7 +45,7 @@
       "$value": "80rem",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "ADMIN_POLIS src/styles/globals.css @theme",
           "tw": [
             "--breakpoint-xl"

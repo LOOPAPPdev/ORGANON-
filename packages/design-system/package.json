@@ -16,17 +16,27 @@
       "default": "./src/generated/native.js"
     },
     "./tokens/*.json": "./tokens/*.json",
-    "./themes/*.json": "./themes/*.json"
+    "./themes/*.json": "./themes/*.json",
+    "./brand": "./src/generated/brand.ts",
+    "./brand/*": "./brand/*",
+    "./illustrations": "./src/generated/illustrations.ts",
+    "./illustrations.svg": "./src/generated/illustrations.svg",
+    "./illustrations/manifest.json": "./illustrations/manifest.json"
   },
   "files": [
     "src",
     "tokens",
     "themes",
     "foundations",
-    "EXCEPTIONS.md"
+    "EXCEPTIONS.md",
+    "brand",
+    "fonts",
+    "illustrations",
+    "TOKENS.md"
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
+    "illustrations:lint": "node scripts/illustrations.mjs",
     "check": "node scripts/build.mjs --check",
     "test": "node scripts/build.mjs --check && node --test test/*.test.mjs"
   },

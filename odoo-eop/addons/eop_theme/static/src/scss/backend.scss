@@ -1,0 +1,38 @@
+// Only references to DS-derived variables (see generated/_organon_tokens.scss). No raw values.
+// Navbar colors come from $o-navbar-* in the generated tokens.
+.btn {
+    border-radius: $organon-radius-pill;
+}
+
+.o_form_view .o_form_sheet_bg > .o_form_sheet,
+.o_kanban_record {
+    border-radius: $organon-radius-panel;
+}
+
+code,
+pre,
+.font-monospace {
+    font-family: $organon-font-mono;
+}
+
+.o_eop_navbar_logo img {
+    height: $o-navbar-height * 0.4;
+    width: auto;
+}
+
+// Auditoria WCAG/HIG 2026-12-22 (C5): foco visível e alvos de 44 pt com toque.
+// Reduce Motion: o Bootstrap do Odoo já respeita prefers-reduced-motion ($enable-reduced-motion).
+:focus-visible {
+    outline: $border-width * 2 solid $organon-focus;
+    outline-offset: $border-width * 2;
+}
+
+@media (pointer: coarse) {
+    .btn,
+    .o_menu_sections .dropdown-toggle,
+    .o_menu_sections .o_nav_entry,
+    .o_pager button {
+        min-height: $organon-hit-min;
+        min-width: $organon-hit-min;
+    }
+}

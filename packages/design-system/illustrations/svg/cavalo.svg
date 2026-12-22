@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+<defs><filter id="rough-cavalo" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="6" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/></filter></defs>
+<g filter="url(#rough-cavalo)">
+<path d="M34 84V58c-8-6-14-18-8-30l8-14 4 8c10 0 22 8 26 18l8 10-6 6-10-4-6 6v26z" fill="#E2452F"/>
+<rect x="34" y="28" width="4" height="4" fill="#111111"/>
+<path d="M40 18c8-4 16 0 20 8l-8 4z" fill="#1B1E6B"/>
+</g></svg>

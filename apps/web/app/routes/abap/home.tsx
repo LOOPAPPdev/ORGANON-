@@ -32,7 +32,7 @@ export default function AbapHome() {
   return (
     <Screen id="abap-home" eyebrow="ABAP" title="Plataforma de serviços" subtitle="Governança dos projetos de clientes: escolha por onde começar.">
       <nav aria-label="Atalhos do ABAP">
-        <ul className="grid gap-4 md:grid-cols-2" data-testid="abap-shortcuts">
+        <ul className="grid gap-[var(--grid-gutter)] md:grid-cols-2" data-testid="abap-shortcuts">
           {SHORTCUTS.map((s) => (
             <li key={s.href}>
               <LinkCard to={s.href} title={s.title} desc={s.desc} />

@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { cn } from '@organon/ui';
 import { Button, Container } from '@organon/ui';
-import { nav } from '../content/site';
+import { LINKS, nav } from '../content/site';
 import { Logo } from './Logo';
 
-/** TopBar Muse: logo pequeno à esquerda, "Log in" pílula à direita. Borda hairline após scrollY > 8. */
+/** TopBar Muse: marca ÓRGANON · POLIS à esquerda; "Hub ÓRGANON" e "Abrir" à direita (a landing não tem o shell global). Borda hairline após scrollY > 8. */
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -22,7 +22,10 @@ export function Navbar() {
     >
       <Container size="site" className="flex h-[var(--nav-h)] items-center justify-between gap-4">
         <Logo size="sm" />
-        <Button href="#top" size="sm">{nav.cta.text}</Button>
+        <div className="flex items-center gap-[var(--space-2)]">
+          <Button href={LINKS.hub} size="sm" variant="ghost" className="hidden sm:inline-flex">{nav.back.text}</Button>
+          <Button href={LINKS.app} size="sm" className="shrink-0">{nav.cta.text}</Button>
+        </div>
       </Container>
     </header>
   );

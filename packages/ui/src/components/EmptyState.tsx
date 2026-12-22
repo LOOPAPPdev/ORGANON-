@@ -9,17 +9,29 @@ export interface EmptyStateProps {
   icon?: ReactNode;
   /** Uma ação (ex.: "Carregar pauta"). */
   action?: ReactNode;
+  /** Centra no Main Canvas (vertical e horizontal), sem caixa (App Shell §4). */
+  fill?: boolean;
   className?: string;
 }
 
-/** Vazio (SOT §10): ícone neutro + título + texto + uma ação. Nunca um gráfico ou tabela vazios. */
-export function EmptyState({ title, description, icon, action, className }: EmptyStateProps) {
+/**
+ * Vazio (SOT §10 + App Shell §4): ícone/ilustração neutra + título curto (18 px) + descrição de uma
+ * linha (14 px) + ação primária opcional. Nunca um gráfico ou tabela vazios.
+ */
+export function EmptyState({ title, description, icon, action, fill = false, className }: EmptyStateProps) {
   return (
-    <div className={cn('flex flex-col items-center gap-3 rounded-panel bg-bg-subtle p-8 text-center', className)} data-state="empty">
+    <div
+      className={cn(
+        'flex flex-col items-center gap-3 text-center',
+        fill ? 'min-h-[60dvh] justify-center p-[var(--space-6)]' : 'rounded-panel bg-bg-subtle p-8',
+        className,
+      )}
+      data-state="empty"
+    >
       <span aria-hidden className="flex size-12 items-center justify-center rounded-pill bg-field text-muted">
         {icon ?? <Inbox className="size-5" />}
       </span>
-      <h3 className="text-title text-text">{title}</h3>
+      <h3 className="text-body-lg font-[var(--weight-title)] text-text">{title}</h3>
       {description && <p className="max-w-md text-cta text-muted">{description}</p>}
       {action && <div className="pt-1">{action}</div>}
     </div>

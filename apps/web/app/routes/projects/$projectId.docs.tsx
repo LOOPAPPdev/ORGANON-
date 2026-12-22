@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { data, Form, Link, useActionData, useLoaderData, type ActionFunctionArgs, type AppLoadContext, type LoaderFunctionArgs } from 'react-router';
-import { Button, Card, ErrorState, EmptyState, Field, Heading, Input, PageHeader, Table, Textarea, type TableColumn } from '@organon/ui';
+import { Button, Card, EmptyState, ErrorState, Field, FileDrop, Heading, Input, LockedAction, PageHeader, Table, Textarea, type TableColumn } from '@organon/ui';
+import { FormDraft } from '../../lib/drafts';
 import { actorFrom, DriveService, DriveUnavailableError, MIME, newDocumentSchema, projectsFrom, systemClock, type DriveFile, type Project } from '@organon/abap-core/server';
 import { driveFolderUrl } from '@organon/abap-core/projects';
 import { HistoryList, LoadingRows, Notice, ProjectRouteError } from './components/feedback';
@@ -72,16 +73,25 @@ export async function action({ context, params, request }: ActionFunctionArgs) {
 
 type FileRow = Awaited<ReturnType<typeof loader>>['files'][number];
 
+const MAX_TEXT_BYTES = 1024 * 1024;
+
 /** Formulário de publicação: o botão só habilita com a confirmação marcada (aprovação explícita). */
-export function PublishForm({ busy }: { busy: boolean }) {
+export function PublishForm({ busy, draftId = 'publish', version = '0' }: { busy: boolean; draftId?: string; version?: string }) {
   const [confirmed, setConfirmed] = useState(false);
+  const text = useRef<HTMLTextAreaElement>(null);
+  const load = async (file: File | undefined) => {
+    if (!file || !text.current) return;
+    text.current.value = await file.text();
+    text.current.dispatchEvent(new Event('input', { bubbles: true }));
+  };
   return (
     <Form method="post" className="flex flex-col gap-4" data-testid="publish-form">
       <input type="hidden" name="intent" value="publish" />
       <Input label="Título" name="title" required minLength={3} maxLength={120} placeholder="01 — Project Charter v0.1" />
       <Field label="Conteúdo (Markdown)" required>
-        <Textarea name="markdown" rows={8} className="font-mono" />
+        <Textarea ref={text} name="markdown" rows={8} className="font-mono" />
       </Field>
+      <FileDrop label="Usar um arquivo de texto" accept={['.md', '.txt']} maxBytes={MAX_TEXT_BYTES} multiple={false} onFiles={(f) => void load(f[0])} />
       <label className="flex min-h-[var(--hit-min)] items-start gap-3 text-body">
         <input type="checkbox" name="confirm" required className="mt-1 size-5" checked={confirmed} onChange={(e) => setConfirmed(e.currentTarget.checked)} />
         <span>Confirmo a criação de um <strong className="font-[var(--weight-title)]">novo</strong> Google Doc na pasta do cliente. Nada existente é alterado.</span>
@@ -89,12 +99,15 @@ export function PublishForm({ busy }: { busy: boolean }) {
       <div>
         <Button type="submit" loading={busy} disabled={busy || !confirmed}>Publicar no Drive</Button>
       </div>
+      <FormDraft id={draftId} version={version} />
     </Form>
   );
 }
 
 export default function Docs() {
   const d = useLoaderData<typeof loader>();
+  // Muda a cada publicação: limpa o formulário e descarta o rascunho já enviado (a lista tem teto de 10).
+  const lastEvent = d.events[0]?.at ?? 'nenhum';
   const actionData = useActionData<typeof action>();
   const { busy, reloading } = usePending();
   const docsPath = projectPath(d.project.id, 'docs');
@@ -108,8 +121,8 @@ export default function Docs() {
       align: 'end',
       cell: (f) => (
         <span className="flex justify-end gap-3 whitespace-nowrap">
-          {f.isDoc && <Link className="text-action underline" to={`${docsPath}?file=${encodeURIComponent(f.id)}`}>Ver</Link>}
-          {f.webViewLink && <a className="text-action underline" href={f.webViewLink} target="_blank" rel="noreferrer">Abrir no Drive</a>}
+          {f.isDoc && <Link className="inline-flex min-h-[var(--hit-min)] items-center text-action underline" to={`${docsPath}?file=${encodeURIComponent(f.id)}`}>Ver</Link>}
+          {f.webViewLink && <a className="inline-flex min-h-[var(--hit-min)] items-center text-action underline" href={f.webViewLink} target="_blank" rel="noreferrer">Abrir no Drive</a>}
         </span>
       ),
     },
@@ -125,14 +138,14 @@ export default function Docs() {
       {actionData && 'error' in actionData && <Notice tone="error">{actionData.error}</Notice>}
       {actionData && 'ok' in actionData && (
         <Notice tone="ok">
-          {actionData.ok} {actionData.link && <a className="text-action underline" href={actionData.link} target="_blank" rel="noreferrer">Abrir</a>}
+          {actionData.ok} {actionData.link && <a className="inline-flex min-h-[var(--hit-min)] items-center text-action underline" href={actionData.link} target="_blank" rel="noreferrer">Abrir</a>}
         </Notice>
       )}
 
       {d.error ? (
         <div className="flex flex-col items-center gap-4" data-testid="drive-error">
           <ErrorState title="Drive indisponível para este projeto" description={d.error} />
-          {d.reason === 'not_linked' && <Link className="text-cta text-action underline" to="/projects">Vincular a pasta em Projetos</Link>}
+          {d.reason === 'not_linked' && <Link className="inline-flex min-h-[var(--hit-min)] items-center text-cta text-action underline" to="/projects">Vincular a pasta em Projetos</Link>}
           {(d.reason === 'not_connected' || d.reason === 'scope_missing') && <Button href={d.connectUrl}>Conectar Google (Sheets + Drive)</Button>}
         </div>
       ) : reloading ? (
@@ -146,7 +159,7 @@ export default function Docs() {
           )}
 
           {d.opened && (
-            <Card className="flex flex-col gap-3 p-6">
+            <Card pad="density" className="flex flex-col gap-3">
               <Heading level={2} size="h3">{d.opened.file.name}</Heading>
               <pre className="max-h-[60vh] overflow-auto whitespace-pre-wrap rounded-field bg-field p-4 font-mono text-label" data-testid="doc-markdown">
                 {d.opened.markdown ?? 'Só Google Docs podem ser exibidos aqui.'}
@@ -154,15 +167,16 @@ export default function Docs() {
             </Card>
           )}
 
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-[var(--grid-gutter)] md:grid-cols-2">
             {d.canWrite && (
-              <Card className="flex flex-col gap-4 p-6">
+              <Card pad="density" className="flex flex-col gap-4">
                 <Heading level={2} size="h3">Publicar documento na pasta do cliente</Heading>
-                <PublishForm busy={busy} />
+                <PublishForm key={lastEvent} busy={busy} draftId={`publish-${d.project.id}`} version={lastEvent} />
               </Card>
             )}
+            {!d.canWrite && <LockedAction label="Publicar documento" reason="Sua conta só lê esta pasta. Peça acesso à equipe responsável." />}
             {d.canLink && (
-              <Card className="flex flex-col gap-4 p-6">
+              <Card pad="density" className="flex flex-col gap-4">
                 <Heading level={2} size="h3">Planilha do projeto</Heading>
                 <p className="text-body text-muted">Procura a planilha de governança dentro da pasta e vincula ao projeto quando houver exatamente uma.</p>
                 <Form method="post">
@@ -175,7 +189,7 @@ export default function Docs() {
         </>
       )}
 
-      <Card className="flex flex-col gap-3 p-6">
+      <Card pad="density" className="flex flex-col gap-3">
         <Heading level={2} size="h3">Histórico do Drive neste projeto</Heading>
         <HistoryList events={d.events} />
       </Card>

@@ -40,6 +40,11 @@
         "^build"
       ]
     },
+    "@organon/design-system#test": {
+      "dependsOn": [
+        "build"
+      ]
+    },
     "test": {
       "dependsOn": [
         "^build"

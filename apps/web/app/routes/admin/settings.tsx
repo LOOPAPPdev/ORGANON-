@@ -89,7 +89,7 @@ function Row({ k, children }: { k: string; children: ReactNode }) {
 
 function Panel({ id, title, children, ...rest }: { id: string; title: string; children: ReactNode; 'data-component-id'?: string }) {
   return (
-    <Card tone="outline" radius="md" className="p-[var(--space-5)]" {...rest}>
+    <Card tone="outline" radius="md" className="p-[var(--space-6)]" {...rest}>
       <section aria-labelledby={id} className="flex flex-col gap-[var(--space-4)]">
         <Heading id={id} level={2} size="h3">{title}</Heading>
         {children}
@@ -167,7 +167,7 @@ export default function Settings({ loaderData: d, actionData }: { loaderData: Se
   const scopes = grantedScopes(d.connection?.scope);
 
   return (
-    <Container size="wide" className="flex flex-col gap-[var(--space-6)] py-[var(--space-6)]" aria-busy={busy || undefined}>
+    <Container size="wide" className="flex flex-col gap-[var(--space-8)] py-[var(--space-8)]" aria-busy={busy || undefined}>
       <PageHeader title="Configurações" subtitle="Acesso, conexão com o Google e tokens de API." />
 
       <Panel id="settings-access" title="Acesso">
@@ -205,7 +205,7 @@ export default function Settings({ loaderData: d, actionData }: { loaderData: Se
           </Row>
           <Row k="Modo de sincronização">
             {d.mode === 'auto' ? 'Automático ao abrir' : 'Prévia + Aplicar'} ·{' '}
-            <Link className="text-action underline" to={sheetsPath(d.project.id)}>alterar na página Planilha</Link>
+            <Link className="inline-flex min-h-[var(--hit-min)] items-center text-action underline" to={sheetsPath(d.project.id)}>alterar na página Planilha</Link>
           </Row>
         </dl>
         {d.auth === 'password' && d.googleConfigured && (
@@ -284,7 +284,7 @@ export function ErrorBoundary() {
         ? 'Projeto não encontrado.'
         : 'Não foi possível carregar as configurações. Tente novamente.';
   return (
-    <Container size="wide" className="flex flex-col gap-[var(--space-4)] py-[var(--space-6)]">
+    <Container size="wide" className="flex flex-col gap-[var(--space-4)] py-[var(--space-8)]">
       <PageHeader title="Configurações" />
       <ErrorState title="Não foi possível abrir as configurações" description={message} detail={status ? `HTTP ${status}` : undefined} />
     </Container>

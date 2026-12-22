@@ -1,0 +1,230 @@
+{
+  "$description": "Papéis semânticos de superfície, texto, borda e status (aliases; nunca hex solto) e a paleta monocromática dos diagramas.",
+  "surface": {
+    "canvas": {
+      "$type": "color",
+      "$value": "{color.bg}",
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--surface-canvas",
+          "decision": "GRID-1"
+        }
+      }
+    },
+    "card": {
+      "$type": "color",
+      "$value": "{color.surface}",
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--surface-card",
+          "decision": "GRID-1"
+        }
+      }
+    },
+    "raised": {
+      "$type": "color",
+      "$value": "{color.surface}",
+      "$description": "Só overlays, com sombra.",
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--surface-raised",
+          "decision": "GRID-1"
+        }
+      }
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{color.bgSubtle}",
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--surface-muted",
+          "decision": "GRID-1"
+        }
+      }
+    }
+  },
+  "role": {
+    "textPrimary": {
+      "$type": "color",
+      "$value": "{color.text}",
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--text-primary",
+          "decision": "GRID-1"
+        }
+      }
+    },
+    "textSecondary": {
+      "$type": "color",
+      "$value": "{color.textMuted}",
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--text-secondary",
+          "decision": "GRID-1"
+        }
+      }
+    },
+    "borderSubtle": {
+      "$type": "color",
+      "$value": "{color.border}",
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--border-subtle",
+          "decision": "GRID-1"
+        }
+      }
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "{color.action}",
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--accent",
+          "decision": "GRID-1"
+        }
+      }
+    },
+    "success": {
+      "$type": "color",
+      "$value": "{color.success}",
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--status-success",
+          "decision": "GRID-1"
+        }
+      }
+    },
+    "warning": {
+      "$type": "color",
+      "$value": "{color.warning}",
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--status-warning",
+          "decision": "GRID-1"
+        }
+      }
+    },
+    "danger": {
+      "$type": "color",
+      "$value": "{color.danger}",
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--status-danger",
+          "decision": "GRID-1"
+        }
+      }
+    }
+  },
+  "diagram": {
+    "surface": {
+      "$type": "color",
+      "$value": "#FFFFFF",
+      "$description": "Contêiner e módulos.",
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--diagram-surface",
+          "decision": "GRID-1"
+        }
+      }
+    },
+    "root": {
+      "$type": "color",
+      "$value": "#F3F4F6",
+      "$description": "Nó raiz / cabeçalho.",
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--diagram-root",
+          "decision": "GRID-1"
+        }
+      }
+    },
+    "border": {
+      "$type": "color",
+      "$value": "#E5E7EB",
+      "$description": "Borda sutil de 1 px.",
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--diagram-border",
+          "decision": "GRID-1"
+        }
+      }
+    },
+    "core": {
+      "$type": "color",
+      "$value": "#4B5563",
+      "$description": "Borda da camada de base (1,5 px).",
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--diagram-core",
+          "decision": "GRID-1"
+        }
+      }
+    },
+    "coreW": {
+      "$type": "dimension",
+      "$value": "1.5px",
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--diagram-core-w",
+          "decision": "GRID-1"
+        }
+      }
+    },
+    "text": {
+      "$type": "color",
+      "$value": "#111112",
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--diagram-text",
+          "decision": "GRID-1"
+        }
+      }
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "#4B5563",
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--diagram-muted",
+          "decision": "GRID-1"
+        }
+      }
+    }
+  }
+}

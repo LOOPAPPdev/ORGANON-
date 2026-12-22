@@ -1,0 +1,358 @@
+{
+  "$description": "App Shell: zonas (rail, sidebar, canvas, inspector, toolbar), larguras redimensionáveis e movimento dos painéis. Modelo Persistent → Overlay → Stacked por breakpoint (docs/design-system/app-shell.md).",
+  "shell": {
+    "rail": {
+      "w": {
+        "$type": "dimension",
+        "$value": "56px",
+        "$description": "App Rail (troca de módulo). Fixo 48–64 px.",
+        "$extensions": {
+          "organon": {
+            "level": "aprovado",
+            "source": "Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22",
+            "css": "--shell-rail-w"
+          }
+        }
+      },
+      "wMin": {
+        "$type": "dimension",
+        "$value": "48px",
+        "$description": "Rail compacto.",
+        "$extensions": {
+          "organon": {
+            "level": "aprovado",
+            "source": "Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22",
+            "css": "--shell-rail-w-min"
+          }
+        }
+      },
+      "wMax": {
+        "$type": "dimension",
+        "$value": "64px",
+        "$description": "Rail largo.",
+        "$extensions": {
+          "organon": {
+            "level": "aprovado",
+            "source": "Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22",
+            "css": "--shell-rail-w-max"
+          }
+        }
+      }
+    },
+    "sidebar": {
+      "w": {
+        "$type": "dimension",
+        "$value": "260px",
+        "$description": "Primary Sidebar (leading), largura padrão.",
+        "$extensions": {
+          "organon": {
+            "level": "aprovado",
+            "source": "Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22",
+            "css": "--shell-sidebar-w"
+          }
+        }
+      },
+      "wMin": {
+        "$type": "dimension",
+        "$value": "200px",
+        "$description": "Mínimo ao redimensionar.",
+        "$extensions": {
+          "organon": {
+            "level": "aprovado",
+            "source": "Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22",
+            "css": "--shell-sidebar-w-min"
+          }
+        }
+      },
+      "wMax": {
+        "$type": "dimension",
+        "$value": "320px",
+        "$description": "Máximo ao redimensionar.",
+        "$extensions": {
+          "organon": {
+            "level": "aprovado",
+            "source": "Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22",
+            "css": "--shell-sidebar-w-max"
+          }
+        }
+      }
+    },
+    "inspector": {
+      "w": {
+        "$type": "dimension",
+        "$value": "300px",
+        "$description": "Inspector: 22 % em 1440 (20 : 58 : 22).",
+        "$extensions": {
+          "organon": {
+            "level": "aprovado",
+            "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+            "css": "--shell-inspector-w"
+          }
+        }
+      },
+      "wMin": {
+        "$type": "dimension",
+        "$value": "240px",
+        "$description": "Mínimo ao redimensionar.",
+        "$extensions": {
+          "organon": {
+            "level": "aprovado",
+            "source": "Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22",
+            "css": "--shell-inspector-w-min"
+          }
+        }
+      },
+      "wMax": {
+        "$type": "dimension",
+        "$value": "360px",
+        "$description": "Máximo ao redimensionar.",
+        "$extensions": {
+          "organon": {
+            "level": "aprovado",
+            "source": "Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22",
+            "css": "--shell-inspector-w-max"
+          }
+        }
+      }
+    },
+    "canvas": {
+      "wMin": {
+        "$type": "dimension",
+        "$value": "480px",
+        "$description": "Main Canvas: largura mínima no desktop; recolher painéis nunca quebra o layout.",
+        "$extensions": {
+          "organon": {
+            "level": "aprovado",
+            "source": "Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22",
+            "css": "--shell-canvas-w-min"
+          }
+        }
+      }
+    },
+    "toolbar": {
+      "h": {
+        "$type": "dimension",
+        "$value": "52px",
+        "$description": "Toolbar / Top App Bar. 56 px com toque (pointer: coarse).",
+        "$extensions": {
+          "organon": {
+            "level": "aprovado",
+            "source": "Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22",
+            "css": "--shell-toolbar-h",
+            "responsive": [
+              {
+                "media": "(pointer: coarse)",
+                "value": "56px"
+              }
+            ]
+          }
+        }
+      },
+      "hCompact": {
+        "$type": "dimension",
+        "$value": "48px",
+        "$description": "Toolbar compacta.",
+        "$extensions": {
+          "organon": {
+            "level": "aprovado",
+            "source": "Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22",
+            "css": "--shell-toolbar-h-compact"
+          }
+        }
+      }
+    },
+    "hitFine": {
+      "$type": "dimension",
+      "$value": "32px",
+      "$description": "Alvo mínimo com mouse (Fluent). Com toque vale --hit-min (44 px, HIG).",
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22",
+          "css": "--hit-min-fine"
+        }
+      }
+    },
+    "backdrop": {
+      "blur": {
+        "$type": "dimension",
+        "$value": "8px",
+        "$description": "Desfoque do fundo de overlay/drawer.",
+        "$extensions": {
+          "organon": {
+            "level": "aprovado",
+            "source": "Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22",
+            "css": "--shell-backdrop-blur"
+          }
+        }
+      },
+      "opacity": {
+        "$type": "number",
+        "$value": 0.35,
+        "$description": "Opacidade do scrim de overlay/drawer.",
+        "$extensions": {
+          "organon": {
+            "level": "aprovado",
+            "source": "Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22",
+            "css": "--shell-backdrop-opacity"
+          }
+        }
+      }
+    }
+  },
+  "motion": {
+    "panel": {
+      "dur": {
+        "$type": "duration",
+        "$value": "220ms",
+        "$description": "Abrir/recolher painel (width, transform, opacity).",
+        "$extensions": {
+          "organon": {
+            "level": "aprovado",
+            "source": "Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22",
+            "css": "--dur-panel",
+            "reducedMotion": "120ms"
+          }
+        }
+      },
+      "ease": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.2,
+          0,
+          0,
+          1
+        ],
+        "$description": "Easing do toggle de painel.",
+        "$extensions": {
+          "organon": {
+            "level": "aprovado",
+            "source": "Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22",
+            "css": "--ease-panel"
+          }
+        }
+      }
+    },
+    "overlay": {
+      "dur": {
+        "$type": "duration",
+        "$value": "260ms",
+        "$description": "Entrada de drawer/sheet em overlay.",
+        "$extensions": {
+          "organon": {
+            "level": "aprovado",
+            "source": "Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22",
+            "css": "--dur-overlay",
+            "reducedMotion": "120ms"
+          }
+        }
+      },
+      "ease": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.16,
+          1,
+          0.3,
+          1
+        ],
+        "$description": "Easing de overlay (spring curto).",
+        "$extensions": {
+          "organon": {
+            "level": "aprovado",
+            "source": "Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22",
+            "css": "--ease-overlay"
+          }
+        }
+      }
+    },
+    "segmented": {
+      "dur": {
+        "$type": "duration",
+        "$value": "180ms",
+        "$description": "Pílula do Segmented Control.",
+        "$extensions": {
+          "organon": {
+            "level": "aprovado",
+            "source": "Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22",
+            "css": "--dur-segmented",
+            "reducedMotion": "120ms"
+          }
+        }
+      },
+      "ease": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.25,
+          0.1,
+          0.25,
+          1
+        ],
+        "$description": "Easing da pílula.",
+        "$extensions": {
+          "organon": {
+            "level": "aprovado",
+            "source": "Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22",
+            "css": "--ease-segmented"
+          }
+        }
+      }
+    },
+    "disclosure": {
+      "dur": {
+        "$type": "duration",
+        "$value": "200ms",
+        "$description": "Disclosure/Accordion; o chevron gira 90° em 180 ms.",
+        "$extensions": {
+          "organon": {
+            "level": "aprovado",
+            "source": "Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22",
+            "css": "--dur-disclosure",
+            "reducedMotion": "120ms"
+          }
+        }
+      },
+      "chevron": {
+        "$type": "duration",
+        "$value": "180ms",
+        "$description": "Rotação do chevron.",
+        "$extensions": {
+          "organon": {
+            "level": "aprovado",
+            "source": "Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22",
+            "css": "--dur-chevron",
+            "reducedMotion": "120ms"
+          }
+        }
+      },
+      "ease": {
+        "$type": "cubicBezier",
+        "$value": [
+          0,
+          0,
+          0.58,
+          1
+        ],
+        "$description": "ease-out.",
+        "$extensions": {
+          "organon": {
+            "level": "aprovado",
+            "source": "Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22",
+            "css": "--ease-disclosure"
+          }
+        }
+      }
+    },
+    "crossfade": {
+      "$type": "duration",
+      "$value": "120ms",
+      "$description": "Reduce Motion: troca deslize por cross-fade.",
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22",
+          "css": "--dur-crossfade"
+        }
+      }
+    }
+  }
+}

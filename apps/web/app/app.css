@@ -2,3 +2,6 @@
 @import '@organon/design-system/tokens.css';
 @import '@organon/design-system/theme.css';
 @source '../../../packages/ui/src';
+
+/* Primeiros passos dispensados (lib/theme.ts): escondido antes da hidratação. */
+[data-start='off'] [data-start-card] { display: none; }

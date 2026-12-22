@@ -6,7 +6,7 @@ import { randomToken, signJson, verifyJson } from "./crypto";
 import { adminCredentialVersion, tokenMatches } from "./middleware";
 import { buildAuthUrl, exchangeCode, GoogleError, readIdToken, SCOPE_DRIVE, SCOPE_LOGIN, SCOPE_SHEETS, type Fetch } from "./google";
 import type { AuthVariables } from "./middleware";
-import { clearCookie, cookie, createSession, OAUTH_COOKIE, readCookie, safeReturnTo, SESSION_COOKIE, SESSION_TTL_S, type OAuthState } from "./session";
+import { clearCookie, cookie, createSession, OAUTH_COOKIE, readCookie, sessionExpiresAt, safeReturnTo, SESSION_COOKIE, SESSION_TTL_S, type OAuthState } from "./session";
 
 const STATE_TTL_S = 600;
 
@@ -127,6 +127,17 @@ export function createAuthRoutes(deps: { fetch?: Fetch; now?: () => number } = {
       console.error("oauth callback failed", e instanceof GoogleError ? e.message : e);
       return fail("oauth");
     }
+  });
+
+  // Session probe for the re-login dialog. Public path, answers only about the caller's own cookie.
+  auth.get("/session", async (c) => {
+    const cfg = c.get("cfg");
+    const user = c.get("user");
+    c.header("Cache-Control", "no-store");
+    const askUser = cfg.auth === "password" && !!cfg.accessUser;
+    if (!user) return c.json({ active: false, expiresAt: null, askUser });
+    const expiresAt = cfg.sessionSecret ? await sessionExpiresAt(readCookie(c.req.header("cookie"), SESSION_COOKIE), cfg.sessionSecret, now()) : null;
+    return c.json({ active: true, expiresAt, askUser });
   });
 
   auth.post("/logout", (c) => {

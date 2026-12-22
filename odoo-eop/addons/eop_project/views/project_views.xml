@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="edit_project_eop" model="ir.ui.view">
+        <field name="name">project.project.form.eop</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="eop_client_code" invisible="not partner_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_project_project_filter_eop" model="ir.ui.view">
+        <field name="name">project.project.search.eop</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.view_project_project_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="eop_client_code"/>
+            </xpath>
+        </field>
+    </record>
+
+    <menuitem id="menu_eop_projects" name="Projects" parent="eop_core.menu_eop_root"
+              action="project.open_view_project_all" sequence="10"/>
+</odoo>

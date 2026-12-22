@@ -8,6 +8,8 @@ import {
   ROOT, LEVELS, NATIVE_VIEWPORT, loadSources, org, valueMap, resolveValue, refsOf,
   parseColor, toHex, toPx, toMs, mediaMatches, SCOPED_THEMES, scopedEntries,
 } from './lib.mjs';
+import { buildSprite, buildRegistry, lint } from './illustrations.mjs';
+import { buildDoc } from './doc.mjs';
 
 const OUT = join(ROOT, 'src', 'generated');
 const HEADER = 'GERADO por packages/design-system/scripts/build.mjs a partir de tokens/*.json e themes/*.json. Não edite: altere a fonte DTCG e rode o build.';
@@ -72,6 +74,10 @@ function buildTokensCss() {
   L.push('', "/* Tema dark: themes/dark.json. Os derivados (action-soft, bg-subtle, border…) recalculam a partir destas sobrescritas. */", "[data-theme='dark'] {");
   for (const e of src.dark) L.push(decl(e));
   L.push('}', '');
+  // Apple HIG / WCAG: segue o tema do sistema, salvo escolha explícita (data-theme="light").
+  L.push('/* Tema do sistema: escuro quando o SO pede e a pessoa não escolheu "claro". */', "@media (prefers-color-scheme: dark) {", "  :root:not([data-theme='light']) {");
+  for (const e of src.dark) L.push('  ' + decl(e));
+  L.push('  }', '}', ":root { color-scheme: light; } [data-theme='dark'] { color-scheme: dark; }", "@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { color-scheme: dark; } }", '');
   const rm = emitted.filter((e) => org(e.token).reducedMotion);
   L.push('@media (prefers-reduced-motion: reduce) {', `  :root { ${rm.map((e) => `${org(e.token).css}: ${org(e.token).reducedMotion};`).join(' ')} }`, '}', '');
   return L.join('\n');
@@ -160,6 +166,15 @@ ${obj([['danger', q(cssOf('color.danger'))], ['warning', q(cssOf('color.warning'
 `;
 }
 
+// ---------------------------------------------------------------- marca
+/** Wordmark oficial (brand/organon-wordmark.svg) como dados, para o SVG inline do <Logo> herdar cor e tema. */
+function buildBrandTs() {
+  const svg = readFileSync(join(ROOT, 'brand', 'organon-wordmark.svg'), 'utf8');
+  const [, w, h] = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+  const [, d] = svg.match(/ d="([^"]+)"/);
+  return `/** ${HEADER.replace('tokens/*.json e themes/*.json', 'brand/organon-wordmark.svg')} */\nexport const WORDMARK = { width: ${w}, height: ${h}, d: '${d}' } as const;\n`;
+}
+
 // ---------------------------------------------------------------- React Native
 const SKIP_NATIVE = new Set(['gradient', 'mask', 'breakpoint']);
 function nativeValue(e, map) {
@@ -170,7 +185,7 @@ function nativeValue(e, map) {
   const tmp = new Map(map); tmp.set('__', v);
   const val = typeof v === 'string' ? resolveValue(tmp, '__') : v;
   if (t === 'color') return toHex(parseColor(val));
-  if (t === 'dimension') return toPx(val);
+  if (t === 'dimension') return String(val).endsWith('ch') ? undefined : toPx(val);
   if (t === 'duration') return toMs(val);
   if (t === 'number') return val;
   if (t === 'fontWeight') return String(val);
@@ -228,19 +243,29 @@ export declare const mobile: OrganonNativeMobile;
 }
 
 // ---------------------------------------------------------------- escrita / --check
+const lintFails = lint(src).filter((r) => r.errors.length);
+if (lintFails.length) throw new Error(`ilustrações com erro: ${lintFails.map((r) => `${r.slug} (${r.errors.join('; ')})`).join(', ')}`);
 const native = buildNative();
 const files = {
+  'illustrations.svg': buildSprite(src),
+  'illustrations.ts': buildRegistry(HEADER),
   'tokens.css': buildTokensCss(),
   'theme.css': buildThemeCss(),
   'tokens.ts': buildTokensTs(),
   'theme-organon.css': buildScopedCss(),
   'theme-organon.ts': buildScopedTs(),
+  'brand.ts': buildBrandTs(),
   'native.js': native.js,
   'native.d.ts': native.d,
 };
 
+const DOC = join(ROOT, 'TOKENS.md');
+const doc = buildDoc(src, HEADER.replace('Não edite', 'Não edite à mão'));
+
 if (process.argv.includes('--check')) {
+  const docStale = !existsSync(DOC) || readFileSync(DOC, 'utf8') !== doc;
   const stale = Object.entries(files).filter(([f, c]) => !existsSync(join(OUT, f)) || readFileSync(join(OUT, f), 'utf8') !== c).map(([f]) => f);
+  if (docStale) stale.push('TOKENS.md');
   if (stale.length) {
     console.error(`design-system --check: desatualizado(s): ${stale.join(', ')}. Rode: pnpm --filter @organon/design-system build`);
     process.exit(1);
@@ -249,5 +274,6 @@ if (process.argv.includes('--check')) {
 } else {
   mkdirSync(OUT, { recursive: true });
   for (const [f, c] of Object.entries(files)) writeFileSync(join(OUT, f), c);
+  writeFileSync(DOC, doc);
   console.log(`design-system build: ${Object.keys(files).map((f) => `src/generated/${f}`).join(', ')}`);
 }

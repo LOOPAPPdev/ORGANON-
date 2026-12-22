@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+<defs><filter id="rough-familia-cuidado" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/></filter></defs>
+<g filter="url(#rough-familia-cuidado)">
+<circle cx="38" cy="26" r="11" fill="#E2452F"/>
+<path d="M20 84V56a18 18 0 0 1 36 0v28z" fill="#E2452F"/>
+<circle cx="60" cy="36" r="10" fill="#2F55C9"/>
+<path d="M44 84V64a16 16 0 0 1 32 0v20z" fill="#2F55C9"/>
+</g></svg>

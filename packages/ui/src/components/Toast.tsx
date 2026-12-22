@@ -20,10 +20,18 @@ export interface ToastItem extends Required<Pick<ToastOptions, 'tone' | 'duratio
 export interface ToastApi {
   show: (message: string, options?: ToastOptions) => number;
   dismiss: (id: number) => void;
+  /** Últimos avisos desta página (mais novo primeiro), para a central de avisos. */
+  history: readonly ToastRecord[];
 }
+
+export interface ToastRecord { id: number; message: string; tone: ToastTone; at: Date }
+
+const MAX_HISTORY = 20;
 
 /** Comportamento do CLEMA (README do handoff): auto-dismiss em 3,2 s. Segundos, como `dur` dos tokens. */
 const AUTO_DISMISS_S = 3.2;
+/** Com ação (ex.: "Desfazer") o aviso fica mais tempo: 5–8 s. */
+const UNDO_S = 7;
 
 /** Estado nunca só por cor: cada tom tem ícone + rótulo para leitores de tela. */
 const TONE: Record<ToastTone, { icon: ReactNode; sr: string; cls: string }> = {
@@ -50,7 +58,7 @@ export function Toast({ item, onDismiss, dismissLabel = 'Fechar aviso' }: { item
       <span aria-hidden className="shrink-0">{t.icon}</span>
       <p className="min-w-0 flex-1"><span className="sr-only">{`${t.sr}: `}</span>{item.message}</p>
       {item.action && (
-        <button type="button" onClick={item.action.onClick} className="min-h-[var(--hit-min)] shrink-0 rounded-pill px-3 font-[var(--weight-title)] underline underline-offset-2">
+        <button type="button" onClick={() => { item.action?.onClick(); onDismiss(); }} className="min-h-[var(--hit-min)] shrink-0 rounded-pill px-3 font-[var(--weight-title)] underline underline-offset-2">
           {item.action.label}
         </button>
       )}
@@ -67,6 +75,7 @@ export function Toast({ item, onDismiss, dismissLabel = 'Fechar aviso' }: { item
  */
 export function ToastProvider({ children, max = 3, className }: { children: ReactNode; max?: number; className?: string }) {
   const [items, setItems] = useState<ToastItem[]>([]);
+  const [history, setHistory] = useState<ToastRecord[]>([]);
   const seq = useRef(0);
   const timers = useRef(new Map<number, ReturnType<typeof setTimeout>>());
 
@@ -80,8 +89,9 @@ export function ToastProvider({ children, max = 3, className }: { children: Reac
   const show = useCallback((message: string, o: ToastOptions = {}) => {
     seq.current += 1;
     const id = seq.current;
-    const item: ToastItem = { id, message, tone: o.tone ?? 'info', duration: o.duration ?? AUTO_DISMISS_S, action: o.action };
+    const item: ToastItem = { id, message, tone: o.tone ?? 'info', duration: o.duration ?? (o.action ? UNDO_S : AUTO_DISMISS_S), action: o.action };
     setItems((xs) => [...xs, item].slice(-max));
+    setHistory((xs) => [{ id, message, tone: item.tone, at: new Date() }, ...xs].slice(0, MAX_HISTORY));
     if (item.duration > 0) timers.current.set(id, setTimeout(() => dismiss(id), item.duration * 1000));
     return id;
   }, [dismiss, max]);
@@ -91,7 +101,7 @@ export function ToastProvider({ children, max = 3, className }: { children: Reac
     return () => { map.forEach(clearTimeout); map.clear(); };
   }, []);
 
-  const api = useMemo(() => ({ show, dismiss }), [show, dismiss]);
+  const api = useMemo(() => ({ show, dismiss, history }), [show, dismiss, history]);
   const region = (assertive: boolean) => (
     <div
       role={assertive ? 'alert' : 'status'}
@@ -105,7 +115,7 @@ export function ToastProvider({ children, max = 3, className }: { children: Reac
   return (
     <Ctx.Provider value={api}>
       {children}
-      <div className={cn('pointer-events-none fixed inset-x-0 bottom-20 z-[var(--z-modal)] mx-auto flex w-full max-w-md flex-col gap-2 px-[var(--gutter)]', className)}>
+      <div className={cn('pointer-events-none fixed inset-x-0 bottom-20 z-[var(--z-toast)] mx-auto flex w-full max-w-md flex-col gap-2 px-[var(--gutter)]', className)}>
         {region(true)}
         {region(false)}
       </div>

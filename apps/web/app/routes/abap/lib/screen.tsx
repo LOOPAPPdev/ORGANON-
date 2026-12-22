@@ -3,7 +3,7 @@
  * (PageHeader, EmptyState, ErrorState, Chip, Skeleton) and @theme utilities.
  */
 import type { ReactNode } from 'react';
-import { isRouteErrorResponse, Link, useNavigation, useRouteError } from 'react-router';
+import { isRouteErrorResponse, Link, useNavigation, useRevalidator, useRouteError } from 'react-router';
 import { Card, Chip, EmptyState, ErrorState, PageHeader, Skeleton } from '@organon/ui';
 import type { ProjectRef } from './abap.server';
 
@@ -36,6 +36,7 @@ export function Empty({ title, description, action }: { title: string; descripti
 /** Route ErrorBoundary body: 403/404 from the services keep their meaning. */
 export function RouteError() {
   const error = useRouteError();
+  const { revalidate } = useRevalidator();
   const title = isRouteErrorResponse(error)
     ? error.status === 403
       ? 'Sem acesso a este projeto'
@@ -50,7 +51,8 @@ export function RouteError() {
     : error instanceof Error
       ? error.message
       : undefined;
-  return <ErrorState title={title} description={description} />;
+  const retry = isRouteErrorResponse(error) && error.status < 500 ? undefined : () => void revalidate();
+  return <ErrorState title={title} description={description} onRetry={retry} />;
 }
 
 /** Project selector: links only (the project lives in the URL, never in a cookie). */
@@ -64,7 +66,7 @@ export function ProjectSwitcher({ projects, current, path }: { projects: Project
           key={p.id}
           to={`${path}?project=${encodeURIComponent(p.id)}`}
           aria-current={p.id === current ? 'page' : undefined}
-          className="rounded-pill focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
+          className="inline-flex min-h-[var(--hit-min)] items-center rounded-pill focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
         >
           <Chip tone={p.id === current ? 'action' : 'neutral'}>{p.code ? `${p.code} · ${p.name}` : p.name}</Chip>
         </Link>
@@ -76,7 +78,7 @@ export function ProjectSwitcher({ projects, current, path }: { projects: Project
 /** Link list item: title 500 + muted description + chevron, on a flat Card (DNA Muse). */
 export function LinkCard({ to, title, desc }: { to: string; title: string; desc: string }) {
   return (
-    <Link to={to} className="block rounded-media focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">
+    <Link to={to} className="block rounded-panel focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">
       <Card interactive className="flex min-h-[var(--hit-min)] items-center gap-4 p-5">
         <span className="flex min-w-0 flex-1 flex-col gap-1">
           <span className="truncate text-body font-[var(--weight-title)] text-text">{title}</span>

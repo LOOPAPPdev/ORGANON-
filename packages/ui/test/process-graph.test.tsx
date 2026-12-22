@@ -25,20 +25,16 @@ describe('ProcessGraph', () => {
   });
 });
 
-describe('Accordion · keepMounted e clamp', () => {
+describe('Accordion · onOpenChange e clamp', () => {
   it('mantém o painel fechado no HTML, inerte, e avisa a abertura', () => {
     const onOpenChange = vi.fn();
-    render(<Accordion items={[{ q: 'P', a: 'Resposta' }]} defaultOpen={null} keepMounted clamp={false} onOpenChange={onOpenChange} />);
-    const panel = screen.getByText('Resposta').parentElement!;
+    render(<Accordion items={[{ q: 'P', a: 'Resposta' }]} defaultOpen={null} clamp={false} onOpenChange={onOpenChange} />);
+    const panel = screen.getByText('Resposta').closest('[data-accordion-panel]')!;
     expect(panel).toHaveAttribute('inert');
     expect(screen.getByText('Resposta').className).not.toMatch(/line-clamp/);
     fireEvent.click(screen.getByRole('button', { name: 'P' }));
     expect(onOpenChange).toHaveBeenCalledWith(0);
     expect(panel).not.toHaveAttribute('inert');
-  });
-  it('padrão segue igual: painel fechado fora do HTML', () => {
-    render(<Accordion items={[{ q: 'P', a: 'Resposta' }]} defaultOpen={null} />);
-    expect(screen.queryByText('Resposta')).toBeNull();
   });
 });
 

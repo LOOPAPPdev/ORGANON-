@@ -1,5 +1,5 @@
 import { Check, Minus } from 'lucide-react';
-import { Accordion, Card, cn, Container } from '@organon/ui';
+import { Accordion, Card, cn, Container, Logo } from '@organon/ui';
 import { a11y, brand, company, criteria, deliverables, faq, followUp, footer, scope } from '../content/pt-BR';
 import { track } from '../lib/analytics';
 import { CRITERIA_ART, DOCS } from './miniatures';
@@ -24,7 +24,7 @@ export function Criteria() {
           ))}
         </ul>
       </Appear>
-      <Appear className="max-w-3xl"><Accordion items={[criteria.more]} defaultOpen={null} clamp={false} keepMounted /></Appear>
+      <Appear className="max-w-3xl"><Accordion items={[criteria.more]} defaultOpen={null} clamp={false} /></Appear>
     </Band>
   );
 }
@@ -113,7 +113,7 @@ export function Faq() {
   return (
     <Band id="perguntas" title={faq.title}>
       <Appear className="max-w-3xl">
-        <Accordion items={faq.items} clamp={false} keepMounted onOpenChange={(i) => { if (i !== null) track('faq_expand', String(i + 1)); }} />
+        <Accordion items={faq.items} clamp={false} onOpenChange={(i) => { if (i !== null) track('faq_expand', String(i + 1)); }} />
       </Appear>
     </Band>
   );
@@ -126,7 +126,7 @@ export function LandingFooter() {
     <footer className="border-t border-line bg-bg pt-10 pb-28 md:pb-10">
       <Container className="flex flex-col gap-6 text-cta text-muted">
         <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          <li className="font-[var(--weight-title)] text-text">{brand.name}</li>
+          <li><Logo size="sm" label={brand.name} /></li>
           {facts.map((f) => <li key={f}>{f}</li>)}
           {/* Sem documento publicado não há link: o rótulo fica como texto. */}
           {legal.map((l) => <li key={l.label}>{l.href ? <a href={l.href} className="inline-flex min-h-[var(--hit-min)] items-center underline underline-offset-2 hover:text-text">{l.label}</a> : l.label}</li>)}

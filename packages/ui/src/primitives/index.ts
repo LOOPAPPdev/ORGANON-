@@ -6,6 +6,7 @@ export * from './Chip';
 export * from './Container';
 export * from './Dialog';
 export * from './GradientBorderCard';
+export * from './Grid';
 export * from './Heading';
 export * from './IconTile';
 export * from './InlineGlyph';

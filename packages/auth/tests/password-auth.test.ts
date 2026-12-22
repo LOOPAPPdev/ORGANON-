@@ -172,4 +172,17 @@ describe("Feature: shared login with user name (owner decision 2026-12-21)", () 
     const page = await request("/dashboard", { headers: { cookie } }, { ...WEAK, ABAP_ACCESS_USER: "other" });
     expect(await page.text()).not.toBe("password");
   });
+
+  it("GIVEN a session cookie WHEN the probe runs THEN it reports the expiry, and nothing about other accounts", async () => {
+    const none = await request("/auth/session");
+    expect(await none.json()).toEqual({ active: false, expiresAt: null, askUser: false });
+    const login = await request("/auth/password/login", submit(PASSWORD));
+    const jar = login.headers.get("set-cookie")!.split(";")[0]!;
+    const res = await request("/auth/session", { headers: { cookie: jar } });
+    const body = (await res.json()) as { active: boolean; expiresAt: number };
+    expect(res.headers.get("cache-control")).toBe("no-store");
+    expect(Object.keys(body).sort()).toEqual(["active", "askUser", "expiresAt"]);
+    expect(body.active).toBe(true);
+    expect(body.expiresAt).toBeGreaterThan(Date.now());
+  });
 });

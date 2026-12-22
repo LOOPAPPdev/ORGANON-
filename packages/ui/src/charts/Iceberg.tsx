@@ -48,7 +48,7 @@ export function Iceberg({ spec, fraction = 1, label }: VizProps<Spec>) {
     <figure ref={ref} aria-label={label} className="relative size-full" data-viz="iceberg" data-mode={g?.mode}>
       {g && (
         <svg width={w} height={h} className="absolute inset-0 block overflow-visible" aria-hidden>
-          <line x1={0} x2={w} y1={g.waterY} y2={g.waterY} stroke="var(--viz-3)" strokeDasharray="4 4" />
+          <line x1={0} x2={w} y1={g.waterY} y2={g.waterY} stroke="var(--viz-2)" strokeDasharray="4 4" />
           {shapes.slice(0, shown).map((s) => {
             const hot = !!brushed && spec.layers[s.i]?.items.some((it) => it.span === brushed);
             const right = g.mode === 'side' || (g.mode === 'full' && s.i % 2 === 0);

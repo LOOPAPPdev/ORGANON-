@@ -18,7 +18,10 @@ function collect(node: unknown, path: string, out: Found[]) {
 const all = collect(ALL_CONTENT, 'site', []);
 
 describe('content limits (Guidelines §4)', () => {
-  it('modo de conteúdo é lorem', () => expect(CONTENT_MODE).toBe('lorem'));
+  it('modo de conteúdo é real (pt-BR, sem lorem)', () => expect(CONTENT_MODE).toBe('real'));
+  it('nenhum texto lorem nem em inglês de interface', () => {
+    for (const f of all) expect(f.text).not.toMatch(/\b(lorem|ipsum|Log in|Learn more|Terms|Privacy)\b/i);
+  });
   it('encontra a copy da página', () => expect(all.length).toBeGreaterThan(30));
   it.each(all.map((f) => [f.path, f] as const))('%s respeita o limite', (_p, f) => {
     expect(LIMITS[f.limit]).toBeDefined();

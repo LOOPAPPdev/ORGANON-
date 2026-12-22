@@ -6,7 +6,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-export const TOKEN_FILES = ['colors', 'viz', 'typography', 'radius', 'spacing', 'elevation', 'motion', 'breakpoints'];
+export const TOKEN_FILES = ['colors', 'viz', 'illustration', 'typography', 'radius', 'spacing', 'grid', 'semantic', 'elevation', 'motion', 'breakpoints', 'shell'];
 export const LEVELS = new Set(['observado', 'derivado', 'proposto', 'aprovado']);
 /** Contexto de avaliação nativa: frame móvel de referência (CLEMA 390×844), 1rem = 16px. */
 export const NATIVE_VIEWPORT = { width: 390, height: 844, rem: 16 };
@@ -40,7 +40,7 @@ export function loadSources(root = ROOT) {
     if (seen.has(e.path)) throw new Error(`token duplicado: ${e.path} (${seen.get(e.path).file} e ${e.file})`);
     seen.set(e.path, e);
   }
-  // Temas de produto por escopo ([data-theme]): sobrescritas + nomes novos, fora de tokens.css (ADR-0004).
+  // Temas de produto por escopo ([data-theme]): sobrescritas + nomes novos, fora de tokens.css (ADR-0006).
   const scoped = Object.fromEntries(SCOPED_THEMES.map((n) => [n, flatten(readJson(join(root, 'themes', `${n}.json`)), `themes/${n}.json`)]));
   return { entries: all, byPath: seen, dark, scoped };
 }

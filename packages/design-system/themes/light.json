@@ -6,26 +6,28 @@
       "$value": "{color.palette.white}",
       "$extensions": {
         "organon": {
-          "level": "observado",
-          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "level": "aprovado",
+          "source": "Canva DAHeZZXltuU (logo ÓRGANON), lido via conector em 2026-12-22",
           "css": "--color-bg",
           "tw": [
             "--color-bg"
-          ]
+          ],
+          "decision": "BRAND-1"
         }
       }
     },
     "text": {
       "$type": "color",
-      "$value": "{color.palette.ink}",
+      "$value": "{color.palette.black}",
       "$extensions": {
         "organon": {
-          "level": "observado",
-          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "level": "aprovado",
+          "source": "Canva DAHeZZXltuU (logo ÓRGANON), lido via conector em 2026-12-22",
           "css": "--color-text",
           "tw": [
             "--color-text"
-          ]
+          ],
+          "decision": "BRAND-1"
         }
       }
     },
@@ -35,12 +37,13 @@
       "$description": "Ação primária, seleção, foco. Escasso.",
       "$extensions": {
         "organon": {
-          "level": "observado",
-          "source": "ADMIN_POLIS src/styles/tokens.css",
+          "level": "aprovado",
+          "source": "Canva DAHeZZXltuU (logo ÓRGANON), lido via conector em 2026-12-22",
           "css": "--color-action",
           "tw": [
             "--color-action"
-          ]
+          ],
+          "decision": "BRAND-1"
         }
       }
     },
@@ -102,7 +105,7 @@
       "$value": "{color.palette.paper}",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "ADMIN_POLIS src/styles/tokens.css",
           "css": "--color-surface",
           "tw": [
@@ -292,6 +295,102 @@
             "--color-on-danger"
           ],
           "decision": "DS-1"
+        }
+      }
+    },
+    "brandBlue": {
+      "$type": "color",
+      "$value": "{color.palette.blue}",
+      "$description": "Fundo da variante azul do logo",
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "Canva DAHeZZXltuU (logo ÓRGANON), lido via conector em 2026-12-22",
+          "decision": "BRAND-1",
+          "css": "--color-brand-blue",
+          "tw": [
+            "--color-brand-blue"
+          ]
+        }
+      }
+    },
+    "brandBlack": {
+      "$type": "color",
+      "$value": "{color.palette.black}",
+      "$description": "Fundo da variante preta do logo",
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "Canva DAHeZZXltuU (logo ÓRGANON), lido via conector em 2026-12-22",
+          "decision": "BRAND-1",
+          "css": "--color-brand-black",
+          "tw": [
+            "--color-brand-black"
+          ]
+        }
+      }
+    },
+    "brandCanvas": {
+      "$type": "color",
+      "$value": "{color.palette.white}",
+      "$description": "Fundo da folha do logo e do tile na variante azul",
+      "$extensions": {
+        "organon": {
+          "level": "aprovado",
+          "source": "Canva DAHeZZXltuU (logo ÓRGANON), lido via conector em 2026-12-22",
+          "decision": "BRAND-1",
+          "css": "--color-brand-canvas",
+          "tw": [
+            "--color-brand-canvas"
+          ]
+        }
+      }
+    },
+    "brandOnBlue": {
+      "$type": "color",
+      "$value": "color-mix(in srgb, {color.palette.paper} 57%, {color.palette.blue})",
+      "$description": "Wordmark sobre azul: branco com opacidade 0,57 (Canva)",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "Canva DAHeZZXltuU (logo ÓRGANON), lido via conector em 2026-12-22",
+          "decision": "BRAND-1",
+          "css": "--color-brand-on-blue",
+          "tw": [
+            "--color-brand-on-blue"
+          ]
+        }
+      }
+    },
+    "brandOnBlack": {
+      "$type": "color",
+      "$value": "color-mix(in srgb, {color.palette.paper} 57%, {color.palette.black})",
+      "$description": "Wordmark sobre preto: branco com opacidade 0,57 (Canva)",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "Canva DAHeZZXltuU (logo ÓRGANON), lido via conector em 2026-12-22",
+          "decision": "BRAND-1",
+          "css": "--color-brand-on-black",
+          "tw": [
+            "--color-brand-on-black"
+          ]
+        }
+      }
+    },
+    "brandWordmark": {
+      "$type": "color",
+      "$value": "color-mix(in srgb, {color.palette.black} 57%, {color.palette.white})",
+      "$description": "Wordmark solto: preto com opacidade 0,57 sobre o fundo (Canva)",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "Canva DAHeZZXltuU (logo ÓRGANON), lido via conector em 2026-12-22",
+          "decision": "BRAND-1",
+          "css": "--color-brand-wordmark",
+          "tw": [
+            "--color-brand-wordmark"
+          ]
         }
       }
     }

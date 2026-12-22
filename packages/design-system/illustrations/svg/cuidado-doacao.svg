@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+<defs><filter id="rough-cuidado-doacao" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="45" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/></filter></defs>
+<g filter="url(#rough-cuidado-doacao)">
+<path d="M48 74C18 52 26 28 40 28c4 0 8 4 8 8z" fill="#2F55C9"/>
+<path d="M48 74c30-22 22-46 8-46-4 0-8 4-8 8z" fill="#E2452F"/>
+</g></svg>

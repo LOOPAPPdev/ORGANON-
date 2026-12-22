@@ -27,31 +27,31 @@ export default function ProjectOverview() {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader title={projectLabel(d.project)} subtitle="Governança, documentos, modelos e studio deste cliente. Os dados não se misturam com outros projetos." />
-      <div className="grid gap-4 md:grid-cols-2">
-        <Card className="flex flex-col gap-3 p-6">
+      <div className="grid gap-[var(--grid-gutter)] md:grid-cols-2">
+        <Card pad="density" className="flex flex-col gap-3">
           <Heading level={2} size="h3">Vínculos</Heading>
           <p className="text-body">
             Planilha:{' '}
-            {d.sheetUrl ? <a className="text-action underline" href={d.sheetUrl} target="_blank" rel="noreferrer">vinculada</a> : 'não vinculada'}
+            {d.sheetUrl ? <a className="inline-flex min-h-[var(--hit-min)] items-center text-action underline" href={d.sheetUrl} target="_blank" rel="noreferrer">vinculada</a> : 'não vinculada'}
           </p>
           <p className="text-body">
             Pasta do Drive:{' '}
-            {d.driveUrl ? <a className="text-action underline" href={d.driveUrl} target="_blank" rel="noreferrer">vinculada</a> : 'não vinculada'}
+            {d.driveUrl ? <a className="inline-flex min-h-[var(--hit-min)] items-center text-action underline" href={d.driveUrl} target="_blank" rel="noreferrer">vinculada</a> : 'não vinculada'}
           </p>
           <p className="text-label text-muted">
             Altere os vínculos em <Link className="underline" to="/projects">Projetos</Link>.
           </p>
         </Card>
-        <Card className="flex flex-col gap-3 p-6">
+        <Card pad="density" className="flex flex-col gap-3">
           <Heading level={2} size="h3">Atalhos</Heading>
           <ul className="flex flex-col gap-2 text-body">
-            <li><Link className="text-action underline" to={projectPath(d.project.id, 'activities')}>Atividades ACT-01…ACT-14</Link></li>
-            <li><Link className="text-action underline" to={projectPath(d.project.id, 'sheets')}>Sincronizar a planilha</Link></li>
-            <li><Link className="text-action underline" to={projectPath(d.project.id, 'models')}>Modelos (DIAG/ORG/FLW)</Link></li>
+            <li><Link className="inline-flex min-h-[var(--hit-min)] items-center text-action underline" to={projectPath(d.project.id, 'activities')}>Atividades ACT-01…ACT-14</Link></li>
+            <li><Link className="inline-flex min-h-[var(--hit-min)] items-center text-action underline" to={projectPath(d.project.id, 'sheets')}>Sincronizar a planilha</Link></li>
+            <li><Link className="inline-flex min-h-[var(--hit-min)] items-center text-action underline" to={projectPath(d.project.id, 'models')}>Modelos (DIAG/ORG/FLW)</Link></li>
           </ul>
         </Card>
       </div>
-      <Card className="flex flex-col gap-3 p-6">
+      <Card pad="density" className="flex flex-col gap-3">
         <Heading level={2} size="h3">Histórico do projeto</Heading>
         <HistoryList events={d.events} />
       </Card>

@@ -2,6 +2,7 @@ import { configure, render, type RenderResult } from '@testing-library/react';
 import { createRoutesStub } from 'react-router';
 import type { AppLoadContext } from 'react-router';
 import type { ComponentType } from 'react';
+import { ToastProvider } from '@organon/ui';
 
 // Margem para máquinas carregadas (CI com builds em paralelo).
 configure({ asyncUtilTimeout: 5000 });
@@ -32,7 +33,7 @@ export function renderRoute(path: string, url: string, mod: Mod, loader: () => u
     { path, Component: mod.default, ErrorBoundary: mod.ErrorBoundary, loader, action },
     { path: '*', Component: () => null },
   ]);
-  return render(<Stub initialEntries={[url]} />);
+  return render(<ToastProvider><Stub initialEntries={[url]} /></ToastProvider>);
 }
 
 export const forbidden = () => {

@@ -114,41 +114,48 @@
       ]
     },
     {
-      "label": "ORGANON @organon/cleansea-tokens",
+      "label": "ORGANON @organon/design-system (src/generated/tokens.css)",
       "files": [
-        "packages/cleansea-tokens/dist/tokens.css"
+        "packages/design-system/src/generated/tokens.css"
       ],
-      "tokens": 83,
+      "tokens": 200,
       "fonts": [
-        "-apple-system",
-        "ui-monospace"
+        "Inter",
+        "JetBrains Mono"
       ],
       "topPrefixes": [
         [
-          "--color-accent",
-          10
+          "--color-brand",
+          6
         ],
         [
-          "--color-neutral",
-          9
+          "--color-action",
+          4
         ],
         [
-          "--color-section",
+          "--logo-h",
+          4
+        ],
+        [
+          "--mobile-touch",
+          4
+        ],
+        [
+          "--color-bg",
           3
         ],
         [
-          "--action-primary",
+          "--mask-fade",
           3
-        ],
-        [
-          "--color-surface",
-          2
-        ],
-        [
-          "--color-text",
-          2
         ]
       ]
+    },
+    {
+      "label": "ORGANON @organon/cleansea-tokens (transitório)",
+      "files": [],
+      "tokens": 0,
+      "fonts": [],
+      "topPrefixes": []
     }
   ],
   "adminPolisSharedSource": {
@@ -319,9 +326,11 @@
     {
       "app": "mobile",
       "declares": [
-        "@organon/cleansea-tokens"
+        "@organon/design-system"
       ],
-      "imports": [],
+      "imports": [
+        "@organon/design-system/native"
+      ],
       "hexLiterals": 0
     },
     {
@@ -334,9 +343,36 @@
         "@organon/permissions",
         "@organon/types",
         "@organon/ui",
-        "@organon/workflows"
+        "@organon/workflows",
+        "@organon/cleansea-presentation"
       ],
-      "imports": [],
+      "imports": [
+        "@organon/design-system/tokens.css",
+        "@organon/design-system/theme.css",
+        "@organon/ui",
+        "@organon/design-system/brand/favicon.ico",
+        "@organon/design-system/brand/organon-icon-512.png",
+        "@organon/auth",
+        "@organon/abap-core/agents",
+        "@organon/ui/charts",
+        "@organon/abap-core/server",
+        "@organon/types",
+        "@organon/abap-core/diagram",
+        "@organon/abap-core/models",
+        "@organon/database",
+        "@organon/permissions",
+        "@organon/design-system/organon",
+        "@organon/design-system/organon-fonts",
+        "@organon/design-system/tokens",
+        "@organon/ui/workspace",
+        "@organon/workflows",
+        "@organon/workflows/engine",
+        "@organon/workflows/machine",
+        "@organon/workflows/load",
+        "@organon/abap-core/projects",
+        "@organon/abap-core/governance",
+        "@organon/abap-core/studio"
+      ],
       "hexLiterals": 0
     }
   ]

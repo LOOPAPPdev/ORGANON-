@@ -76,16 +76,16 @@ function ErrorNotice({ message, missing }: { message: string; missing: string[] 
 export default function Login({ loaderData: d }: { loaderData: LoginData }) {
   const [submitting, setSubmitting] = useState(false);
   return (
-    <Container size="narrow" className="py-[var(--space-8)]">
+    <Container size="narrow" className="py-[var(--space-16)]">
       <Card
         tone="outline"
         radius="lg"
-        className="mx-auto flex max-w-md flex-col gap-[var(--space-5)] p-[var(--space-6)]"
+        className="mx-auto flex max-w-md flex-col gap-[var(--space-6)] p-[var(--space-8)]"
         data-component-id="login-panel"
       >
-        <section aria-labelledby="login-h" className="flex flex-col gap-[var(--space-5)]">
+        <section aria-labelledby="login-h" className="flex flex-col gap-[var(--space-6)]">
           <div className="flex flex-col gap-2">
-            <Heading id="login-h" level={1} size="h3">Entrar</Heading>
+            <Heading id="login-h" level={1} size="page">Entrar</Heading>
             <Text variant="body-sm">
               {d.auth === 'password' ? 'Acesso protegido por senha.' : 'Acesso restrito às contas autorizadas.'}
             </Text>
@@ -149,7 +149,7 @@ export function ErrorBoundary() {
   const error = useRouteError();
   const detail = isRouteErrorResponse(error) ? `HTTP ${error.status}` : undefined;
   return (
-    <Container size="narrow" className="py-[var(--space-8)]">
+    <Container size="narrow" className="py-[var(--space-16)]">
       <ErrorState title="Não foi possível abrir a tela de login" description="Tente novamente em instantes." detail={detail} />
     </Container>
   );

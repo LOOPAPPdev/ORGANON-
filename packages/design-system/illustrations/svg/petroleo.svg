@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+<defs><filter id="rough-petroleo" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="43" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/></filter></defs>
+<g filter="url(#rough-petroleo)">
+<path d="M48 18C70.4 46.8 70.4 56.4 70.4 59.6a22.4 22.4 0 0 1 -44.8 0c0-2 0-8 22.4 -41.6z" fill="#111111"/>
+<rect x="24" y="84" width="48" height="4" fill="#1B1E6B"/>
+</g></svg>

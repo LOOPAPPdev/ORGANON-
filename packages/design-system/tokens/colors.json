@@ -4,12 +4,13 @@
     "palette": {
       "white": {
         "$type": "color",
-        "$value": "#FCFCFC",
-        "$description": "Fundo Muse",
+        "$value": "#FBFAFA",
+        "$description": "Fundo da marca ÓRGANON (fundo do Canva). Antes: #FCFCFC (Muse)",
         "$extensions": {
           "organon": {
-            "level": "observado",
-            "source": "ADMIN_POLIS src/styles/tokens.css --color-bg"
+            "level": "aprovado",
+            "source": "Canva DAHeZZXltuU (logo ÓRGANON), lido via conector em 2026-12-22",
+            "decision": "BRAND-1"
           }
         }
       },
@@ -26,12 +27,13 @@
       },
       "blue": {
         "$type": "color",
-        "$value": "#005AC0",
-        "$description": "Azul de ação Muse",
+        "$value": "#2965B0",
+        "$description": "Azul da marca ÓRGANON. Antes: #005AC0 (Muse)",
         "$extensions": {
           "organon": {
-            "level": "observado",
-            "source": "ADMIN_POLIS src/styles/tokens.css --color-action"
+            "level": "aprovado",
+            "source": "Canva DAHeZZXltuU (logo ÓRGANON), lido via conector em 2026-12-22",
+            "decision": "BRAND-1"
           }
         }
       },
@@ -63,7 +65,7 @@
         "$description": "Superfície de cards e mockups",
         "$extensions": {
           "organon": {
-            "level": "proposto",
+            "level": "aprovado",
             "source": "ADMIN_POLIS src/styles/tokens.css --color-surface"
           }
         }
@@ -71,11 +73,12 @@
       "black": {
         "$type": "color",
         "$value": "#000000",
-        "$description": "Base de escurecimento de hover/pressed",
+        "$description": "Preto da marca ÓRGANON",
         "$extensions": {
           "organon": {
-            "level": "derivado",
-            "source": "ADMIN_POLIS src/styles/tokens.css --color-action-hover"
+            "level": "aprovado",
+            "source": "Canva DAHeZZXltuU (logo ÓRGANON), lido via conector em 2026-12-22",
+            "decision": "BRAND-1"
           }
         }
       },

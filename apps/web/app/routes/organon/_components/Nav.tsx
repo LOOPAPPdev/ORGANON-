@@ -1,22 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { Button, cn, Container, useFocusTrap, useMedia } from '@organon/ui';
-import { a11y, brand, nav } from '../content/pt-BR';
+import { Button, cn, Container, Logo, useFocusTrap, useMedia } from '@organon/ui';
+import { a11y, nav } from '../content/pt-BR';
 import { useActiveSection } from './hooks';
 import { FORM_ID } from './shared';
 
 const IDS = nav.links.map((l) => l.id);
 
+/** The brand wordmark is always the vector logo (ADR-0005). */
 export function Wordmark() {
   return (
-    <a href="#topo" aria-label={a11y.home} className="inline-flex min-h-[var(--hit-min)] items-center gap-2 rounded-field text-body font-[var(--weight-title)] text-text">
-      <svg aria-hidden viewBox="0 0 24 24" className="size-6">
-        <path d="M6 7l12 0M6 7l6 11M18 7l-6 11" className="stroke-action" strokeWidth="1.5" />
-        <circle cx="6" cy="7" r="3.5" className="fill-action" />
-        <circle cx="18" cy="7" r="3.5" className="fill-viz-3" />
-        <circle cx="12" cy="18" r="3.5" className="fill-success" />
-      </svg>
-      {brand.name}
+    <a href="#topo" aria-label={a11y.home} className="inline-flex min-h-[var(--hit-min)] items-center rounded-field">
+      <Logo size="md" label="" />
     </a>
   );
 }

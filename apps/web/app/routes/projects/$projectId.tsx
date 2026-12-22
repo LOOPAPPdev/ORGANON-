@@ -1,5 +1,7 @@
-import { NavLink, Outlet, useLoaderData, type LoaderFunctionArgs } from 'react-router';
+import { useEffect } from 'react';
+import { NavLink, Outlet, useLoaderData, useLocation, type LoaderFunctionArgs } from 'react-router';
 import { cn } from '@organon/ui';
+import { LAST_SECTION_KEY } from './lib/last-section';
 import { ProjectRouteError } from './components/feedback';
 import { mayDo, requireProject } from './lib/access.server';
 import { projectPath } from './lib/labels';
@@ -22,16 +24,23 @@ const SECTIONS = [
 
 export default function ProjectLayout() {
   const { project, staff } = useLoaderData<typeof loader>();
+  const { pathname } = useLocation();
+  // Lembra a última seção: a lista de projetos volta para ela.
+  useEffect(() => {
+    const section = pathname.split('/')[3] ?? '';
+    if (!staff || !SECTIONS.some((s) => s.to === section)) return;
+    try { localStorage.setItem(LAST_SECTION_KEY, JSON.stringify(section)); } catch { /* modo privado */ }
+  }, [pathname, staff]);
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-3">
         <p className="text-label text-muted">
-          <NavLink to="/projects" className="underline">Projetos</NavLink> · <span className="font-mono">{project.code ?? project.id}</span>
+          <NavLink to="/projects" className="inline-flex min-h-[var(--hit-min)] items-center underline">Projetos</NavLink> · <span className="font-mono">{project.code ?? project.id}</span>
         </p>
         <nav aria-label={`Seções do projeto ${project.name}`} className="-mx-1 overflow-x-auto">
           <ul className="flex gap-1 px-1">
             {SECTIONS.filter((s) => staff || !s.staffOnly).map((s) => (
-              <li key={s.label}>
+              <li key={s.label} className="shrink-0">
                 <NavLink
                   to={projectPath(project.id, s.to)}
                   end={'end' in s ? s.end : false}

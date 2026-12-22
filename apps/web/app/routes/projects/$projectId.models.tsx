@@ -81,7 +81,7 @@ export default function Models() {
         {d.models.length === 0 ? (
           <EmptyState title="Nenhum modelo ainda" description="Comece pelo modelo de interface abaixo ou importe um JSON." />
         ) : (
-          <ul className="grid gap-4 md:grid-cols-3" data-testid="model-list">
+          <ul className="grid gap-[var(--grid-gutter)] md:grid-cols-3" data-testid="model-list">
             {d.models.map((m) => (
               <li key={m.id}>
                 <Link to={projectPath(d.project.id, `models/${encodeURIComponent(m.id)}`)} className="block h-full rounded-panel border border-line bg-surface p-5 hover:border-action hover:bg-action-soft">
@@ -96,8 +96,8 @@ export default function Models() {
       </section>
 
       {d.canWrite && (
-        <div className="grid gap-4 md:grid-cols-2">
-          <Card className="flex flex-col gap-4 p-6">
+        <div className="grid gap-[var(--grid-gutter)] md:grid-cols-2">
+          <Card pad="density" className="flex flex-col gap-4">
             <Heading level={2} size="h3">Modelos de interface disponíveis</Heading>
             {d.templates.map((t) => (
               <Form method="post" key={t.id} className="flex flex-col gap-2">
@@ -112,7 +112,7 @@ export default function Models() {
               </Form>
             ))}
           </Card>
-          <Card className="flex flex-col gap-4 p-6">
+          <Card pad="density" className="flex flex-col gap-4">
             <Heading level={2} size="h3">Importar modelo (JSON)</Heading>
             <Form method="post" encType="multipart/form-data" className="flex flex-col gap-4">
               <input type="hidden" name="intent" value="import" />

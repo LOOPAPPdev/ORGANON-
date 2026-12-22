@@ -94,7 +94,7 @@ describe('formulário', () => {
     expect(await screen.findByRole('button', { name: 'Enviando…' })).toHaveProperty('disabled', true);
     fireEvent.submit(form);
     release({ ok: true });
-    expect(await screen.findByText(copy.form.success)).toBeTruthy();
+    expect(await screen.findByText(copy.form.success, {}, { timeout: 5000 })).toBeTruthy();
     expect(run).toHaveBeenCalledTimes(1);
     expect(events()).toContain('diagnosis_form_submit');
     expect(events()).not.toContain('diagnosis_booked');

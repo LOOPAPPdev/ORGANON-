@@ -61,7 +61,7 @@ const COLUMNS: TableColumn<Row>[] = [
 function Entry({ id, name, family, children }: { id: string; name: string; family: string; children: ReactNode }) {
   return (
     <li id={`ui-${id}`}>
-      <Card className="flex flex-col gap-4 p-6" data-component={id}>
+      <Card pad="density" className="flex flex-col gap-4" data-component={id}>
         <div className="flex items-baseline justify-between gap-2">
           <Heading level={3} size="h3">{name}</Heading>
           <span className="text-label text-muted">{family}</span>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+<defs><filter id="rough-relacoes-exteriores" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="55" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/></filter></defs>
+<g filter="url(#rough-relacoes-exteriores)">
+<circle cx="48" cy="48" r="36" fill="#2F55C9"/>
+<path d="M30 22c8 4 10 12 6 18-4 4-12 2-14 8-1 6 6 10 4 16-6-4-12-14-12-24 4-8 10-14 16-18zM56 16c10 2 18 8 24 16-6 2-10 8-8 14 4 8 12 6 14 14-2 8-8 14-14 18-2-10-10-12-10-22 0-6 6-8 4-14-2-8-10-10-10-26z" fill="#E2452F"/>
+</g></svg>

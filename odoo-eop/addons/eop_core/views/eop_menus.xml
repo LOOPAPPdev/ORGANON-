@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_eop_agents" model="ir.actions.act_window">
+        <field name="name">Agents</field>
+        <field name="res_model">res.users</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain" eval="[('group_ids', 'in', [ref('eop_core.group_eop_agent')])]"/>
+    </record>
+
+    <menuitem id="menu_eop_root" name="ORGANON" sequence="1" groups="group_eop_user"
+              web_icon="eop_core,static/description/icon.png"/>
+    <menuitem id="menu_eop_config" name="Configuration" parent="menu_eop_root" sequence="100"
+              groups="group_eop_manager"/>
+    <menuitem id="menu_eop_agents" name="Agents" parent="menu_eop_config" action="action_eop_agents"/>
+</odoo>

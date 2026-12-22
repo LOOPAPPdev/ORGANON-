@@ -27,7 +27,7 @@ export function WorkspaceHeader({
   return (
     <header className="flex min-h-16 flex-wrap items-center gap-x-6 gap-y-2 border-b border-line bg-bg px-[var(--gutter)] py-2 lg:flex-nowrap">
       {(brand || brandName) && (
-        <a href={brandHref} className="flex min-h-[var(--hit-min)] shrink-0 items-center gap-2 rounded-field font-[var(--weight-title)] text-text" aria-label={brandLabel}>
+        <a href={brandHref} className="flex min-h-[var(--hit-min)] min-w-[var(--hit-min)] shrink-0 items-center justify-center gap-2 rounded-field font-[var(--weight-title)] text-text" aria-label={brandLabel}>
           {brand}
           {brandName && <span className="hidden text-cta sm:inline">{brandName}</span>}
         </a>

@@ -29,20 +29,21 @@ export const HUB_GROUPS: readonly HubGroup[] = [
   {
     id: 'organon',
     title: 'ORGANON',
-    desc: 'Página comercial do programa Corporate AI Literacy.',
+    desc: 'Marca central e design system único. POLIS, ABAP e EOP são subprodutos.',
     links: [
       { href: '/organon', title: 'ORGANON Landing Page', desc: 'Conversão: solicitação de diagnóstico gratuito.', access: 'login' },
+      { href: '/design-system', title: 'Design System ORGANON', desc: 'Marca, tokens, primitives, estados e docs.', access: 'login' },
+      { href: '/polis/design-system', title: 'Endereço antigo do DS', desc: 'Redireciona para /design-system.', access: 'login' },
     ],
   },
   {
     id: 'polis',
     title: 'POLIS',
-    desc: 'Landing e workspace da pauta legislativa (SOT).',
+    desc: 'Subproduto ORGANON: landing e workspace da pauta legislativa (SOT).',
     links: [
       { href: '/polis', title: 'Landing POLIS', desc: 'Página institucional do produto.', access: 'publica' },
       { href: '/polis/dashboard', title: 'Workspace POLIS', desc: 'As 6 fases da pauta PL 123/2025.', access: 'login' },
       { href: '/polis/app', title: 'Workspace (alias /app)', desc: 'Mesmo workspace, caminho legado.', access: 'login' },
-      { href: '/polis/design-system', title: 'Design system POLIS', desc: 'Catálogo de tokens, primitives e mockups.', access: 'login' },
     ],
   },
   {

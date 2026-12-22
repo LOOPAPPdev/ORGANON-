@@ -1,4 +1,4 @@
-// /organon (ADR-0004): critérios de aceite do briefing que dependem de navegador real.
+// /organon (ADR-0006): critérios de aceite do briefing que dependem de navegador real.
 import { test, expect, type Page } from '@playwright/test';
 import { creds, login } from '../auth';
 

@@ -7,7 +7,7 @@
         "$value": "150ms",
         "$extensions": {
           "organon": {
-            "level": "proposto",
+            "level": "aprovado",
             "source": "ADMIN_POLIS src/styles/tokens.css",
             "css": "--dur-fast",
             "reducedMotion": "0.01ms"
@@ -19,7 +19,7 @@
         "$value": "300ms",
         "$extensions": {
           "organon": {
-            "level": "proposto",
+            "level": "aprovado",
             "source": "ADMIN_POLIS src/styles/tokens.css",
             "css": "--dur-base",
             "reducedMotion": "0.01ms"
@@ -31,7 +31,7 @@
         "$value": "500ms",
         "$extensions": {
           "organon": {
-            "level": "proposto",
+            "level": "aprovado",
             "source": "ADMIN_POLIS src/styles/tokens.css",
             "css": "--dur-slow",
             "reducedMotion": "0.01ms"
@@ -50,7 +50,7 @@
         ],
         "$extensions": {
           "organon": {
-            "level": "proposto",
+            "level": "aprovado",
             "source": "ADMIN_POLIS src/styles/tokens.css",
             "css": "--ease-standard",
             "tw": [
@@ -69,7 +69,7 @@
         ],
         "$extensions": {
           "organon": {
-            "level": "proposto",
+            "level": "aprovado",
             "source": "ADMIN_POLIS src/styles/tokens.css",
             "css": "--ease-decel",
             "tw": [
@@ -88,7 +88,7 @@
         ],
         "$extensions": {
           "organon": {
-            "level": "proposto",
+            "level": "aprovado",
             "source": "ADMIN_POLIS src/styles/tokens.css",
             "css": "--ease-emphasized",
             "tw": [

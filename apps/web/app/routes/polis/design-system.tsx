@@ -1,9 +1,10 @@
-import type { MetaFunction } from 'react-router';
-import { DesignSystemPage } from './_components/design-system/DesignSystemPage';
+import { redirect } from 'react-router';
 
-export const meta: MetaFunction = () => [{ title: 'POLIS · Design System' }];
+/** /polis/design-system: endereço antigo. O design system é do ORGANON (marca central) e vive em /design-system. */
+export function loader() {
+  return redirect('/design-system', 301);
+}
 
-/** /polis/design-system: catálogo interno (tokens, primitivas, mockups, iceberg). */
-export default function PolisDesignSystem() {
-  return <DesignSystemPage />;
+export default function PolisDesignSystemRedirect() {
+  return null;
 }
