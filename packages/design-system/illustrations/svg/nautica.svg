@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+<defs><filter id="rough-nautica" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="20" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/></filter></defs>
+<g filter="url(#rough-nautica)">
+<polygon points="50,14 50,64 82,64" fill="#E2452F"/>
+<polygon points="46,22 46,64 20,64" fill="#2F55C9"/>
+<path d="M14 68h68l-8 10H22z" fill="#1B1E6B"/>
+<path d="M10 84q9.5-6 19 0t19 0t19 0t19 0" fill="none" stroke="#2F55C9" stroke-width="4"/>
+</g></svg>

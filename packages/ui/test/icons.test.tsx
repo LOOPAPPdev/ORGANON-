@@ -29,12 +29,16 @@ describe('roteamento semântico', () => {
     expect(screen.getAllByRole('img')).toHaveLength(1);
   });
 
-  it('illustration: usa o sprite quando há SVG e o tile da categoria quando está pendente', () => {
-    const pending = Object.entries(ILLUSTRATIONS).find(([, m]) => m.status === 'pendente')![0] as IllustrationSlug;
-    const { container } = render(<><SemanticIcon name="lugares.escola" variant="illustration" /><Illustration name={pending} /></>);
+  it('illustration: usa o sprite quando há SVG; o tile da categoria só aparece se houver pendente', () => {
+    const pending = Object.entries(ILLUSTRATIONS).find(([, m]) => m.status === 'pendente')?.[0] as IllustrationSlug | undefined;
+    const { container } = render(<><SemanticIcon name="lugares.escola" variant="illustration" />{pending ? <Illustration name={pending} /> : null}</>);
     expect(container.querySelector('[data-illustration="escola-estudante"] use')?.getAttribute('href')).toMatch(/#escola-estudante$/);
-    expect(container.querySelector(`[data-illustration="${pending}"]`)?.getAttribute('data-status')).toBe('pendente');
-    expect(screen.getByRole('img', { name: ILLUSTRATIONS[pending].alt })).toBeTruthy();
+    if (pending) {
+      expect(container.querySelector(`[data-illustration="${pending}"]`)?.getAttribute('data-status')).toBe('pendente');
+      expect(screen.getByRole('img', { name: ILLUSTRATIONS[pending].alt })).toBeTruthy();
+    } else {
+      expect(Object.values(ILLUSTRATIONS).every((m) => m.status !== 'pendente')).toBe(true);
+    }
   });
 
   it('o sprite tem um <symbol> por slug com SVG e usa as cores por token', () => {

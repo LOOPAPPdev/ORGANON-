@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+<defs><filter id="rough-biodiversidade-marinha" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="15" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/></filter></defs>
+<g filter="url(#rough-biodiversidade-marinha)">
+<path d="M48 24c14 0 22 12 22 26s-8 24-22 24-22-10-22-24 8-26 22-26z" fill="#2F55C9"/>
+<circle cx="48" cy="16" r="7" fill="#E2452F"/>
+<rect x="18" y="34" width="12" height="8" rx="4" fill="#E2452F"/>
+<rect x="66" y="34" width="12" height="8" rx="4" fill="#E2452F"/>
+<rect x="20" y="62" width="12" height="8" rx="4" fill="#E2452F"/>
+<rect x="64" y="62" width="12" height="8" rx="4" fill="#E2452F"/>
+<polygon points="48,30 58,42 48,54 38,42" fill="#1B1E6B"/>
+<polygon points="48,54 58,64 48,70 38,64" fill="#1B1E6B"/>
+</g></svg>

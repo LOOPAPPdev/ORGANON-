@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+<defs><filter id="rough-ilhas" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="76" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/></filter></defs>
+<g filter="url(#rough-ilhas)">
+<path d="M10 70c8-10 22-10 30 0zM52 70c8-12 26-12 34 0z" fill="#F2C230"/>
+<rect x="23" y="44" width="3" height="26" fill="#E2452F"/>
+<path d="M24 44c-6-6-12-4-14 0 6-2 10-2 14 0zm0 0c6-6 12-4 14 0-6-2-10-2-14 0z" fill="#E2452F"/>
+<rect x="68" y="40" width="3" height="30" fill="#E2452F"/>
+<path d="M69 40c-6-6-12-4-14 0 6-2 10-2 14 0zm0 0c6-6 12-4 14 0-6-2-10-2-14 0z" fill="#E2452F"/>
+<path d="M10 76q9.5-6 19 0t19 0t19 0t19 0" fill="none" stroke="#2F55C9" stroke-width="4"/>
+<path d="M10 85q9.5-6 19 0t19 0t19 0t19 0" fill="none" stroke="#2F55C9" stroke-width="4"/>
+</g></svg>

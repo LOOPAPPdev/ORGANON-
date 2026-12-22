@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+<defs><filter id="rough-rodovias" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="62" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/></filter></defs>
+<g filter="url(#rough-rodovias)">
+<polygon points="42,14 54,14 86,84 10,84" fill="#2F55C9"/>
+<polygon points="46,20 50,20 52,30 44,30" fill="#FFFFFF"/>
+<polygon points="44,40 52,40 54,54 42,54" fill="#FFFFFF"/>
+<polygon points="41,64 55,64 57,80 39,80" fill="#FFFFFF"/>
+<rect x="8" y="84" width="80" height="4" fill="#E2452F"/>
+</g></svg>

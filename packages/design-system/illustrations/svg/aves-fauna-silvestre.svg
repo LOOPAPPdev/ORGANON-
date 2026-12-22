@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+<defs><filter id="rough-aves-fauna-silvestre" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="66" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/></filter></defs>
+<g filter="url(#rough-aves-fauna-silvestre)">
+<rect x="22" y="70" width="52" height="14" fill="#2F55C9"/>
+<path d="M30 66c0-14 8-26 20-26 8 0 12 4 12 12v14z" fill="#111111"/>
+<path d="M56 40c14-4 26 2 30 10-8 0-18 0-28 4z" fill="#F2C230"/>
+<path d="M58 50c10 0 22 2 28 0-6 6-16 8-26 6z" fill="#E2452F"/>
+<circle cx="54" cy="46" r="2.5" fill="#FFFFFF"/>
+<path d="M36 54h20v12H36z" fill="#FFFFFF"/>
+</g></svg>

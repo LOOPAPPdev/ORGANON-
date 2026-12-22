@@ -6,7 +6,8 @@
    "itens": {
     "pessoa": {
      "rotulo": "Pessoa",
-     "lucide": "User"
+     "lucide": "User",
+     "ilustracao": "usuario"
     },
     "grupo": {
      "rotulo": "Grupo de pessoas",
@@ -15,19 +16,23 @@
     },
     "perfil": {
      "rotulo": "Perfil",
-     "lucide": "CircleUser"
+     "lucide": "CircleUser",
+     "ilustracao": "usuario"
     },
     "homem": {
      "rotulo": "Homem",
-     "lucide": "PersonStanding"
+     "lucide": "PersonStanding",
+     "ilustracao": "cidadao"
     },
     "mulher": {
      "rotulo": "Mulher",
-     "lucide": "PersonStanding"
+     "lucide": "PersonStanding",
+     "ilustracao": "mulher"
     },
     "gestante": {
      "rotulo": "Gestante",
-     "lucide": "Baby"
+     "lucide": "Baby",
+     "ilustracao": "gestacao"
     },
     "familia": {
      "rotulo": "Família",
@@ -36,7 +41,8 @@
     },
     "crianca": {
      "rotulo": "Criança",
-     "lucide": "Baby"
+     "lucide": "Baby",
+     "ilustracao": "infancia"
     },
     "acessibilidade": {
      "rotulo": "Acessibilidade",
@@ -48,11 +54,13 @@
     },
     "mente": {
      "rotulo": "Mente / cognição",
-     "lucide": "Brain"
+     "lucide": "Brain",
+     "ilustracao": "saude-mental-neurologia"
     },
     "saude-mental": {
      "rotulo": "Saúde mental",
-     "lucide": "BrainCircuit"
+     "lucide": "BrainCircuit",
+     "ilustracao": "saude-mental-cuidado"
     },
     "visao": {
      "rotulo": "Visão",
@@ -64,15 +72,18 @@
     },
     "respiracao": {
      "rotulo": "Respiração / pulmões",
-     "lucide": "Wind"
+     "lucide": "Wind",
+     "ilustracao": "saude-respiratoria"
     },
     "mao": {
      "rotulo": "Mão / pare",
-     "lucide": "Hand"
+     "lucide": "Hand",
+     "ilustracao": "ajuda"
     },
     "aprovar": {
      "rotulo": "Aprovar / curtir",
-     "lucide": "ThumbsUp"
+     "lucide": "ThumbsUp",
+     "ilustracao": "aprovacao"
     },
     "reprovar": {
      "rotulo": "Reprovar",
@@ -84,7 +95,8 @@
     },
     "acenar": {
      "rotulo": "Acenar / saudação",
-     "lucide": "Hand"
+     "lucide": "Hand",
+     "ilustracao": "voto"
     },
     "apoio": {
      "rotulo": "Apoio / cuidado",
@@ -102,11 +114,13 @@
     },
     "tartaruga": {
      "rotulo": "Tartaruga",
-     "lucide": "Turtle"
+     "lucide": "Turtle",
+     "ilustracao": "biodiversidade-marinha"
     },
     "cachorro": {
      "rotulo": "Cachorro",
-     "lucide": "Dog"
+     "lucide": "Dog",
+     "ilustracao": "animais-domesticos-caes"
     },
     "gato": {
      "rotulo": "Gato",
@@ -115,7 +129,8 @@
     },
     "passaro": {
      "rotulo": "Pássaro",
-     "lucide": "Bird"
+     "lucide": "Bird",
+     "ilustracao": "aves-fauna-silvestre"
     },
     "inseto": {
      "rotulo": "Inseto",
@@ -123,7 +138,8 @@
     },
     "peixe": {
      "rotulo": "Peixe",
-     "lucide": "Fish"
+     "lucide": "Fish",
+     "ilustracao": "pesca"
     },
     "pata": {
      "rotulo": "Animal / pet",
@@ -132,19 +148,23 @@
     },
     "folha": {
      "rotulo": "Folha",
-     "lucide": "Leaf"
+     "lucide": "Leaf",
+     "ilustracao": "vegetacao"
     },
     "planeta": {
      "rotulo": "Planeta / global",
-     "lucide": "Earth"
+     "lucide": "Earth",
+     "ilustracao": "relacoes-exteriores"
     },
     "arvore": {
      "rotulo": "Árvore",
-     "lucide": "TreeDeciduous"
+     "lucide": "TreeDeciduous",
+     "ilustracao": "arvore"
     },
     "floresta": {
      "rotulo": "Floresta",
-     "lucide": "Trees"
+     "lucide": "Trees",
+     "ilustracao": "florestas"
     },
     "flor": {
      "rotulo": "Flor",
@@ -152,11 +172,13 @@
     },
     "broto": {
      "rotulo": "Broto / plantio",
-     "lucide": "Sprout"
+     "lucide": "Sprout",
+     "ilustracao": "lavoura-campo-2"
     },
     "montanha": {
      "rotulo": "Montanha",
-     "lucide": "Mountain"
+     "lucide": "Mountain",
+     "ilustracao": "montanhas"
     },
     "agua": {
      "rotulo": "Água",
@@ -165,11 +187,13 @@
     },
     "ondas": {
      "rotulo": "Ondas / mar",
-     "lucide": "Waves"
+     "lucide": "Waves",
+     "ilustracao": "oceano"
     },
     "fogo": {
      "rotulo": "Fogo / queimada",
-     "lucide": "Flame"
+     "lucide": "Flame",
+     "ilustracao": "incendio-erupcao"
     },
     "atomo": {
      "rotulo": "Ciência / átomo",
@@ -182,15 +206,18 @@
    "itens": {
     "sol": {
      "rotulo": "Sol",
-     "lucide": "Sun"
+     "lucide": "Sun",
+     "ilustracao": "sol"
     },
     "nascer-do-sol": {
      "rotulo": "Nascer do sol",
-     "lucide": "Sunrise"
+     "lucide": "Sunrise",
+     "ilustracao": "sol-nascente"
     },
     "por-do-sol": {
      "rotulo": "Pôr do sol",
-     "lucide": "Sunset"
+     "lucide": "Sunset",
+     "ilustracao": "oceano"
     },
     "lua": {
      "rotulo": "Lua / noite",
@@ -202,7 +229,8 @@
     },
     "nuvem": {
      "rotulo": "Nublado",
-     "lucide": "Cloud"
+     "lucide": "Cloud",
+     "ilustracao": "clima"
     },
     "chuva": {
      "rotulo": "Chuva",
@@ -218,7 +246,8 @@
     },
     "parcialmente-nublado": {
      "rotulo": "Parcialmente nublado",
-     "lucide": "CloudSun"
+     "lucide": "CloudSun",
+     "ilustracao": "clima"
     },
     "vento": {
      "rotulo": "Vento",
@@ -226,7 +255,8 @@
     },
     "frio": {
      "rotulo": "Frio",
-     "lucide": "Snowflake"
+     "lucide": "Snowflake",
+     "ilustracao": "frio"
     },
     "tornado": {
      "rotulo": "Tornado",
@@ -234,7 +264,8 @@
     },
     "temperatura": {
      "rotulo": "Temperatura",
-     "lucide": "Thermometer"
+     "lucide": "Thermometer",
+     "ilustracao": "calor"
     },
     "arco-iris": {
      "rotulo": "Arco-íris",
@@ -247,7 +278,8 @@
    "itens": {
     "refeicao": {
      "rotulo": "Refeição",
-     "lucide": "Utensils"
+     "lucide": "Utensils",
+     "ilustracao": "alimentacao"
     },
     "colher": {
      "rotulo": "Colher",
@@ -275,15 +307,18 @@
     },
     "leite": {
      "rotulo": "Leite",
-     "lucide": "Milk"
+     "lucide": "Milk",
+     "ilustracao": "pecuaria-leiteira"
     },
     "fruta": {
      "rotulo": "Fruta",
-     "lucide": "Apple"
+     "lucide": "Apple",
+     "ilustracao": "alimentacao"
     },
     "legume": {
      "rotulo": "Legume",
-     "lucide": "Carrot"
+     "lucide": "Carrot",
+     "ilustracao": "hortifruti"
     },
     "cozinhar": {
      "rotulo": "Cozinhar",
@@ -340,7 +375,8 @@
     },
     "musica": {
      "rotulo": "Música",
-     "lucide": "Music"
+     "lucide": "Music",
+     "ilustracao": "musica"
     },
     "esporte-adaptado": {
      "rotulo": "Esporte adaptado",
@@ -348,7 +384,8 @@
     },
     "trofeu": {
      "rotulo": "Competição",
-     "lucide": "Trophy"
+     "lucide": "Trophy",
+     "ilustracao": "esporte"
     },
     "yoga": {
      "rotulo": "Yoga / meditação",
@@ -356,11 +393,13 @@
     },
     "pesca": {
      "rotulo": "Pesca",
-     "lucide": "Fish"
+     "lucide": "Fish",
+     "ilustracao": "pesca"
     },
     "vela": {
      "rotulo": "Vela / náutica",
-     "lucide": "Sailboat"
+     "lucide": "Sailboat",
+     "ilustracao": "nautica"
     }
    }
   },
@@ -369,7 +408,8 @@
    "itens": {
     "aviao": {
      "rotulo": "Avião",
-     "lucide": "Plane"
+     "lucide": "Plane",
+     "ilustracao": "aviacao"
     },
     "passagem": {
      "rotulo": "Passagem",
@@ -381,7 +421,8 @@
     },
     "carro": {
      "rotulo": "Carro",
-     "lucide": "Car"
+     "lucide": "Car",
+     "ilustracao": "transporte-individual"
     },
     "carro-eletrico": {
      "rotulo": "Carro elétrico",
@@ -389,11 +430,13 @@
     },
     "volante": {
      "rotulo": "Direção",
-     "lucide": "CarFront"
+     "lucide": "CarFront",
+     "ilustracao": "transporte-rodoviario"
     },
     "estrada": {
      "rotulo": "Estrada",
-     "lucide": "Route"
+     "lucide": "Route",
+     "ilustracao": "rodovias"
     },
     "desvio": {
      "rotulo": "Desvio",
@@ -409,27 +452,33 @@
     },
     "caminhao": {
      "rotulo": "Caminhão",
-     "lucide": "Truck"
+     "lucide": "Truck",
+     "ilustracao": "logistica"
     },
     "onibus": {
      "rotulo": "Ônibus",
-     "lucide": "BusFront"
+     "lucide": "BusFront",
+     "ilustracao": "transporte-coletivo"
     },
     "trem": {
      "rotulo": "Trem / metrô",
-     "lucide": "TrainFront"
+     "lucide": "TrainFront",
+     "ilustracao": "transporte-ferroviario"
     },
     "bonde": {
      "rotulo": "Bonde / VLT",
-     "lucide": "TramFront"
+     "lucide": "TramFront",
+     "ilustracao": "transporte-publico-urbano"
     },
     "barco": {
      "rotulo": "Barco",
-     "lucide": "Ship"
+     "lucide": "Ship",
+     "ilustracao": "transporte-maritimo"
     },
     "veleiro": {
      "rotulo": "Veleiro",
-     "lucide": "Sailboat"
+     "lucide": "Sailboat",
+     "ilustracao": "nautica"
     },
     "capacete": {
      "rotulo": "Capacete",
@@ -457,7 +506,8 @@
     },
     "foguete": {
      "rotulo": "Foguete / lançamento",
-     "lucide": "Rocket"
+     "lucide": "Rocket",
+     "ilustracao": "ciencia-e-tecnologia"
     },
     "ambulancia": {
      "rotulo": "Ambulância",
@@ -470,15 +520,18 @@
    "itens": {
     "mapa": {
      "rotulo": "Mapa",
-     "lucide": "Map"
+     "lucide": "Map",
+     "ilustracao": "mapa-nacional"
     },
     "local": {
      "rotulo": "Localização",
-     "lucide": "MapPin"
+     "lucide": "MapPin",
+     "ilustracao": "localizacao"
     },
     "casa": {
      "rotulo": "Casa / moradia",
-     "lucide": "House"
+     "lucide": "House",
+     "ilustracao": "casa"
     },
     "bairro": {
      "rotulo": "Bairro / cidade",
@@ -491,7 +544,8 @@
     },
     "predio": {
      "rotulo": "Prédio",
-     "lucide": "Building"
+     "lucide": "Building",
+     "ilustracao": "predio-residencial"
     },
     "escola": {
      "rotulo": "Escola",
@@ -505,19 +559,23 @@
     },
     "orgao-publico": {
      "rotulo": "Órgão público",
-     "lucide": "Landmark"
+     "lucide": "Landmark",
+     "ilustracao": "sede-de-governo"
     },
     "fabrica": {
      "rotulo": "Fábrica / indústria",
-     "lucide": "Factory"
+     "lucide": "Factory",
+     "ilustracao": "industria"
     },
     "fazenda": {
      "rotulo": "Fazenda",
-     "lucide": "Tractor"
+     "lucide": "Tractor",
+     "ilustracao": "casa-celeiro"
     },
     "acampamento": {
      "rotulo": "Abrigo temporário",
-     "lucide": "Tent"
+     "lucide": "Tent",
+     "ilustracao": "abrigo"
     }
    }
   },
@@ -526,7 +584,8 @@
    "itens": {
     "lapis": {
      "rotulo": "Editar",
-     "lucide": "Pencil"
+     "lucide": "Pencil",
+     "ilustracao": "escrita"
     },
     "tesoura": {
      "rotulo": "Recortar",
@@ -570,7 +629,8 @@
     },
     "busca": {
      "rotulo": "Buscar",
-     "lucide": "Search"
+     "lucide": "Search",
+     "ilustracao": "busca"
     },
     "microfone": {
      "rotulo": "Microfone",
@@ -578,7 +638,8 @@
     },
     "enviar": {
      "rotulo": "Enviar",
-     "lucide": "Send"
+     "lucide": "Send",
+     "ilustracao": "envio"
     },
     "caixa-entrada": {
      "rotulo": "Caixa de entrada",
@@ -586,15 +647,18 @@
     },
     "arquivo-morto": {
      "rotulo": "Arquivar",
-     "lucide": "Archive"
+     "lucide": "Archive",
+     "ilustracao": "documentos-arquivo"
     },
     "documento": {
      "rotulo": "Documento",
-     "lucide": "File"
+     "lucide": "File",
+     "ilustracao": "documentos-telas"
     },
     "prancheta": {
      "rotulo": "Formulário",
-     "lucide": "Clipboard"
+     "lucide": "Clipboard",
+     "ilustracao": "formulario"
     },
     "recibo": {
      "rotulo": "Recibo",
@@ -606,11 +670,13 @@
     },
     "livro": {
      "rotulo": "Livro / leitura",
-     "lucide": "BookOpen"
+     "lucide": "BookOpen",
+     "ilustracao": "leitura"
     },
     "biblioteca": {
      "rotulo": "Biblioteca",
-     "lucide": "Library"
+     "lucide": "Library",
+     "ilustracao": "biblioteca"
     },
     "jornal": {
      "rotulo": "Notícia",
@@ -623,11 +689,13 @@
     },
     "compasso": {
      "rotulo": "Projeto técnico",
-     "lucide": "DraftingCompass"
+     "lucide": "DraftingCompass",
+     "ilustracao": "planejamento-tecnico"
     },
     "globo": {
      "rotulo": "Globo / geografia",
-     "lucide": "Globe"
+     "lucide": "Globe",
+     "ilustracao": "relacoes-exteriores"
     },
     "cracha": {
      "rotulo": "Identificação",
@@ -639,11 +707,13 @@
     },
     "premio": {
      "rotulo": "Prêmio",
-     "lucide": "Award"
+     "lucide": "Award",
+     "ilustracao": "premio"
     },
     "trofeu": {
      "rotulo": "Troféu",
-     "lucide": "Trophy"
+     "lucide": "Trophy",
+     "ilustracao": "esporte"
     },
     "medalha": {
      "rotulo": "Medalha",
@@ -659,7 +729,8 @@
     },
     "megafone": {
      "rotulo": "Anúncio",
-     "lucide": "Megaphone"
+     "lucide": "Megaphone",
+     "ilustracao": "campanha"
     },
     "escudo": {
      "rotulo": "Segurança",
@@ -695,7 +766,8 @@
     },
     "codigo-barras": {
      "rotulo": "Código de barras",
-     "lucide": "Barcode"
+     "lucide": "Barcode",
+     "ilustracao": "codigo-de-barras"
     },
     "camera": {
      "rotulo": "Câmera",
@@ -727,11 +799,13 @@
     },
     "cartao": {
      "rotulo": "Cartão / pagamento",
-     "lucide": "CreditCard"
+     "lucide": "CreditCard",
+     "ilustracao": "pagamento-cartao"
     },
     "carteira": {
      "rotulo": "Carteira",
-     "lucide": "Wallet"
+     "lucide": "Wallet",
+     "ilustracao": "pagamento-cartao"
     },
     "presente": {
      "rotulo": "Presente",
@@ -784,7 +858,8 @@
     },
     "maleta": {
      "rotulo": "Trabalho",
-     "lucide": "Briefcase"
+     "lucide": "Briefcase",
+     "ilustracao": "emprego"
     },
     "kit-medico": {
      "rotulo": "Primeiros socorros",
@@ -813,7 +888,8 @@
     },
     "porta": {
      "rotulo": "Entrada",
-     "lucide": "DoorOpen"
+     "lucide": "DoorOpen",
+     "ilustracao": "acesso-entrada"
     },
     "janela": {
      "rotulo": "Janela",
@@ -826,7 +902,8 @@
     },
     "chuveiro": {
      "rotulo": "Chuveiro",
-     "lucide": "ShowerHead"
+     "lucide": "ShowerHead",
+     "ilustracao": "higiene"
     },
     "cama": {
      "rotulo": "Cama / leito",
@@ -846,7 +923,8 @@
     },
     "vaso-sanitario": {
      "rotulo": "Saneamento",
-     "lucide": "Toilet"
+     "lucide": "Toilet",
+     "ilustracao": "saneamento"
     },
     "festa": {
      "rotulo": "Festa",
@@ -879,11 +957,13 @@
     },
     "monitor": {
      "rotulo": "Monitor",
-     "lucide": "Monitor"
+     "lucide": "Monitor",
+     "ilustracao": "servicos-digitais"
     },
     "laptop": {
      "rotulo": "Notebook",
-     "lucide": "Laptop"
+     "lucide": "Laptop",
+     "ilustracao": "servicos-digitais"
     },
     "servidor": {
      "rotulo": "Servidor",
@@ -911,7 +991,8 @@
     },
     "atendimento": {
      "rotulo": "Atendimento",
-     "lucide": "Headset"
+     "lucide": "Headset",
+     "ilustracao": "atendimento-presencial"
     },
     "alto-falante": {
      "rotulo": "Alto-falante",
@@ -927,15 +1008,18 @@
     },
     "satelite": {
      "rotulo": "Satélite",
-     "lucide": "Satellite"
+     "lucide": "Satellite",
+     "ilustracao": "telecomunicacoes"
     },
     "antena": {
      "rotulo": "Sinal / antena",
-     "lucide": "RadioTower"
+     "lucide": "RadioTower",
+     "ilustracao": "telecomunicacoes"
     },
     "wifi": {
      "rotulo": "Conectividade",
-     "lucide": "Wifi"
+     "lucide": "Wifi",
+     "ilustracao": "internet"
     },
     "bateria": {
      "rotulo": "Bateria",
@@ -957,7 +1041,8 @@
     },
     "termometro": {
      "rotulo": "Febre",
-     "lucide": "Thermometer"
+     "lucide": "Thermometer",
+     "ilustracao": "calor"
     },
     "vacina": {
      "rotulo": "Vacinação",
@@ -973,19 +1058,23 @@
     },
     "remedio": {
      "rotulo": "Medicamento",
-     "lucide": "Pill"
+     "lucide": "Pill",
+     "ilustracao": "medicamentos"
     },
     "laboratorio": {
      "rotulo": "Laboratório",
-     "lucide": "FlaskConical"
+     "lucide": "FlaskConical",
+     "ilustracao": "pesquisa-cientifica"
     },
     "exames": {
      "rotulo": "Exames",
-     "lucide": "TestTubes"
+     "lucide": "TestTubes",
+     "ilustracao": "exames-de-imagem"
     },
     "frasco": {
      "rotulo": "Frasco de remédio",
-     "lucide": "Pill"
+     "lucide": "Pill",
+     "ilustracao": "medicamentos"
     },
     "coracao": {
      "rotulo": "Cardiologia",
@@ -1004,7 +1093,8 @@
    "itens": {
     "ampulheta": {
      "rotulo": "Prazo",
-     "lucide": "Hourglass"
+     "lucide": "Hourglass",
+     "ilustracao": "prazo"
     },
     "relogio": {
      "rotulo": "Horário",
@@ -1020,7 +1110,8 @@
     },
     "medidor": {
      "rotulo": "Indicador / desempenho",
-     "lucide": "Gauge"
+     "lucide": "Gauge",
+     "ilustracao": "desempenho"
     }
    }
   },
@@ -1029,15 +1120,18 @@
    "itens": {
     "coracao": {
      "rotulo": "Favorito",
-     "lucide": "Heart"
+     "lucide": "Heart",
+     "ilustracao": "cuidado-saude-geral"
     },
     "estrela": {
      "rotulo": "Destaque",
-     "lucide": "Star"
+     "lucide": "Star",
+     "ilustracao": "emblema"
     },
     "paz": {
      "rotulo": "Paz",
-     "lucide": "Leaf"
+     "lucide": "Leaf",
+     "ilustracao": "aves-paz"
     },
     "proibido": {
      "rotulo": "Proibido",
@@ -1061,7 +1155,8 @@
     },
     "raio": {
      "rotulo": "Energia / rápido",
-     "lucide": "Zap"
+     "lucide": "Zap",
+     "ilustracao": "energia-eletrica"
     },
     "brilho": {
      "rotulo": "Novo",
@@ -1085,7 +1180,8 @@
     },
     "seta-direita": {
      "rotulo": "Avançar",
-     "lucide": "ArrowRight"
+     "lucide": "ArrowRight",
+     "ilustracao": "seta-direcional"
     },
     "seta-cima": {
      "rotulo": "Subir",
@@ -1109,7 +1205,8 @@
     },
     "mesclar": {
      "rotulo": "Mesclar",
-     "lucide": "Merge"
+     "lucide": "Merge",
+     "ilustracao": "acesso-convergencia"
     },
     "play": {
      "rotulo": "Reproduzir",
@@ -1117,7 +1214,8 @@
     },
     "gravar": {
      "rotulo": "Gravar",
-     "lucide": "CircleDot"
+     "lucide": "CircleDot",
+     "ilustracao": "circulo"
     },
     "nota-musical": {
      "rotulo": "Áudio",
@@ -1137,7 +1235,8 @@
     },
     "verificado": {
      "rotulo": "Verificado",
-     "lucide": "BadgeCheck"
+     "lucide": "BadgeCheck",
+     "ilustracao": "aprovacao"
     },
     "checklist": {
      "rotulo": "Checklist",
@@ -1145,7 +1244,8 @@
     },
     "check": {
      "rotulo": "Confirmar",
-     "lucide": "Check"
+     "lucide": "Check",
+     "ilustracao": "aprovacao"
     },
     "x": {
      "rotulo": "Fechar",
@@ -1161,15 +1261,18 @@
     },
     "comentario": {
      "rotulo": "Comentário",
-     "lucide": "MessageSquare"
+     "lucide": "MessageSquare",
+     "ilustracao": "comunicacao"
     },
     "conversa": {
      "rotulo": "Conversa",
-     "lucide": "MessagesSquare"
+     "lucide": "MessagesSquare",
+     "ilustracao": "consulta-publica"
     },
     "citacao": {
      "rotulo": "Citação",
-     "lucide": "Quote"
+     "lucide": "Quote",
+     "ilustracao": "ouvidoria"
     },
     "grade": {
      "rotulo": "Grade",
@@ -1177,7 +1280,8 @@
     },
     "rede": {
      "rotulo": "Rede / conexões",
-     "lucide": "Network"
+     "lucide": "Network",
+     "ilustracao": "simbolo-de-linhas"
     },
     "rota": {
      "rotulo": "Fluxo / caminho",
@@ -1222,23 +1326,28 @@
     },
     "grafico-pizza": {
      "rotulo": "Proporção",
-     "lucide": "ChartPie"
+     "lucide": "ChartPie",
+     "ilustracao": "orcamento"
     },
     "grafico-barras": {
      "rotulo": "Comparação",
-     "lucide": "ChartColumn"
+     "lucide": "ChartColumn",
+     "ilustracao": "estatisticas"
     },
     "tabela": {
      "rotulo": "Tabela",
-     "lucide": "Table"
+     "lucide": "Table",
+     "ilustracao": "pagamento-beneficio"
     },
     "indicador": {
      "rotulo": "Indicador",
-     "lucide": "Activity"
+     "lucide": "Activity",
+     "ilustracao": "indicadores"
     },
     "painel": {
      "rotulo": "Painel",
-     "lucide": "LayoutDashboard"
+     "lucide": "LayoutDashboard",
+     "ilustracao": "indicadores"
     }
    }
   },
@@ -1247,7 +1356,8 @@
    "itens": {
     "sucesso": {
      "rotulo": "Sucesso",
-     "lucide": "CircleCheck"
+     "lucide": "CircleCheck",
+     "ilustracao": "aprovacao"
     },
     "erro": {
      "rotulo": "Erro",
@@ -1263,11 +1373,257 @@
     },
     "pendente": {
      "rotulo": "Pendente",
-     "lucide": "Clock"
+     "lucide": "Clock",
+     "ilustracao": "prazo"
     },
     "bloqueado": {
      "rotulo": "Bloqueado",
      "lucide": "Lock"
+    }
+   }
+  },
+  "governo": {
+   "fonte": "ICONS (kit de 200, categorias de política pública)",
+   "itens": {
+    "executivo": {
+     "rotulo": "Poder Executivo",
+     "lucide": "Landmark",
+     "ilustracao": "poder-executivo"
+    },
+    "legislativo": {
+     "rotulo": "Poder Legislativo",
+     "lucide": "Landmark",
+     "ilustracao": "poder-legislativo"
+    },
+    "judiciario": {
+     "rotulo": "Justiça",
+     "lucide": "Scale",
+     "ilustracao": "justica"
+    },
+    "tribunal": {
+     "rotulo": "Tribunal",
+     "lucide": "Gavel",
+     "ilustracao": "tribunal-banco"
+    },
+    "ouvidoria": {
+     "rotulo": "Ouvidoria",
+     "lucide": "MessageSquareWarning",
+     "ilustracao": "ouvidoria"
+    },
+    "voto": {
+     "rotulo": "Voto",
+     "lucide": "Vote",
+     "ilustracao": "voto"
+    },
+    "participacao": {
+     "rotulo": "Participação social",
+     "lucide": "MessagesSquare",
+     "ilustracao": "dialogo-participacao"
+    },
+    "consulta-publica": {
+     "rotulo": "Consulta pública",
+     "lucide": "MessageSquareText",
+     "ilustracao": "consulta-publica"
+    },
+    "parceria": {
+     "rotulo": "Parceria",
+     "lucide": "Handshake",
+     "ilustracao": "parceria"
+    },
+    "servidor": {
+     "rotulo": "Servidor público",
+     "lucide": "UserRound",
+     "ilustracao": "servidor-publico"
+    },
+    "forcas-armadas": {
+     "rotulo": "Forças Armadas",
+     "lucide": "Shield",
+     "ilustracao": "forcas-armadas"
+    },
+    "defesa-civil": {
+     "rotulo": "Defesa Civil",
+     "lucide": "Siren",
+     "ilustracao": "incendio-defesa-civil"
+    },
+    "sistema-prisional": {
+     "rotulo": "Sistema prisional",
+     "lucide": "Grid3x3",
+     "ilustracao": "sistema-prisional"
+    },
+    "relacoes-exteriores": {
+     "rotulo": "Relações exteriores",
+     "lucide": "Globe",
+     "ilustracao": "relacoes-exteriores"
+    },
+    "unidade-federativa": {
+     "rotulo": "Estado / UF",
+     "lucide": "Map",
+     "ilustracao": "unidade-federativa"
+    },
+    "patrimonio": {
+     "rotulo": "Patrimônio histórico",
+     "lucide": "Church",
+     "ilustracao": "patrimonio-historico"
+    }
+   }
+  },
+  "politicas": {
+   "fonte": "ICONS (kit de 200, categorias de política pública)",
+   "itens": {
+    "habitacao": {
+     "rotulo": "Habitação",
+     "lucide": "House",
+     "ilustracao": "moradia"
+    },
+    "saude": {
+     "rotulo": "Saúde",
+     "lucide": "HeartPulse",
+     "ilustracao": "cuidado-saude-geral"
+    },
+    "saude-mental": {
+     "rotulo": "Saúde mental",
+     "lucide": "Brain",
+     "ilustracao": "saude-mental-cuidado"
+    },
+    "saude-materna": {
+     "rotulo": "Saúde materno-infantil",
+     "lucide": "Baby",
+     "ilustracao": "saude-materna-e-infantil"
+    },
+    "educacao": {
+     "rotulo": "Educação",
+     "lucide": "GraduationCap",
+     "ilustracao": "escola-universidade-publica"
+    },
+    "assistencia-social": {
+     "rotulo": "Assistência social",
+     "lucide": "HandHeart",
+     "ilustracao": "ajuda"
+    },
+    "beneficio": {
+     "rotulo": "Benefício social",
+     "lucide": "HandCoins",
+     "ilustracao": "beneficio-financeiro"
+    },
+    "renda": {
+     "rotulo": "Renda / poupança",
+     "lucide": "PiggyBank",
+     "ilustracao": "poupanca"
+    },
+    "trabalho": {
+     "rotulo": "Trabalho e emprego",
+     "lucide": "Briefcase",
+     "ilustracao": "emprego"
+    },
+    "agricultura": {
+     "rotulo": "Agricultura",
+     "lucide": "Wheat",
+     "ilustracao": "lavoura-campo"
+    },
+    "agricultura-familiar": {
+     "rotulo": "Agricultura familiar",
+     "lucide": "Tractor",
+     "ilustracao": "trabalhador-rural"
+    },
+    "pecuaria": {
+     "rotulo": "Pecuária",
+     "lucide": "Beef",
+     "ilustracao": "pecuaria"
+    },
+    "meio-ambiente": {
+     "rotulo": "Meio ambiente",
+     "lucide": "Leaf",
+     "ilustracao": "florestas"
+    },
+    "semiarido": {
+     "rotulo": "Semiárido",
+     "lucide": "Sun",
+     "ilustracao": "clima-arido-semiarido"
+    },
+    "oceano": {
+     "rotulo": "Oceano e costa",
+     "lucide": "Waves",
+     "ilustracao": "biodiversidade-marinha"
+    },
+    "energia": {
+     "rotulo": "Energia",
+     "lucide": "Zap",
+     "ilustracao": "energia-eletrica"
+    },
+    "energia-solar": {
+     "rotulo": "Energia solar",
+     "lucide": "SunMedium",
+     "ilustracao": "energia-solar"
+    },
+    "petroleo-gas": {
+     "rotulo": "Petróleo e gás",
+     "lucide": "Fuel",
+     "ilustracao": "petroleo-e-gas"
+    },
+    "agua": {
+     "rotulo": "Água",
+     "lucide": "Droplet",
+     "ilustracao": "agua"
+    },
+    "saneamento": {
+     "rotulo": "Saneamento",
+     "lucide": "Droplets",
+     "ilustracao": "saneamento"
+    },
+    "mobilidade": {
+     "rotulo": "Mobilidade urbana",
+     "lucide": "BusFront",
+     "ilustracao": "transporte-publico-urbano"
+    },
+    "urbanismo": {
+     "rotulo": "Urbanismo",
+     "lucide": "Building2",
+     "ilustracao": "cidade-urbanismo"
+    },
+    "ciencia": {
+     "rotulo": "Ciência e tecnologia",
+     "lucide": "Microscope",
+     "ilustracao": "pesquisa-cientifica"
+    },
+    "governo-digital": {
+     "rotulo": "Governo digital",
+     "lucide": "MonitorSmartphone",
+     "ilustracao": "servicos-digitais"
+    },
+    "cultura": {
+     "rotulo": "Cultura",
+     "lucide": "Theater",
+     "ilustracao": "patrimonio-historico"
+    },
+    "esporte": {
+     "rotulo": "Esporte",
+     "lucide": "Trophy",
+     "ilustracao": "esporte"
+    },
+    "orcamento": {
+     "rotulo": "Orçamento",
+     "lucide": "ChartPie",
+     "ilustracao": "orcamento"
+    },
+    "transparencia": {
+     "rotulo": "Transparência e dados",
+     "lucide": "ChartColumn",
+     "ilustracao": "estatisticas"
+    },
+    "diversidade": {
+     "rotulo": "Diversidade",
+     "lucide": "Users",
+     "ilustracao": "comunidade-diversa"
+    },
+    "infancia": {
+     "rotulo": "Infância",
+     "lucide": "Baby",
+     "ilustracao": "familia-protecao-da-infancia"
+    },
+    "bem-estar-animal": {
+     "rotulo": "Bem-estar animal",
+     "lucide": "PawPrint",
+     "ilustracao": "cao-de-assistencia"
     }
    }
   }

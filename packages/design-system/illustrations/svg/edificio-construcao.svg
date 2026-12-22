@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+<defs><filter id="rough-edificio-construcao" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/></filter></defs>
+<g filter="url(#rough-edificio-construcao)">
+<polygon points="30,30 48,12 66,30" fill="#E2452F"/>
+<rect x="30" y="30" width="36" height="54" fill="#E2452F"/>
+<path d="M30 50l36-14M30 68l36-14" fill="none" stroke="#1B1E6B" stroke-width="4"/>
+<rect x="8" y="84" width="80" height="4" fill="#111111"/>
+</g></svg>

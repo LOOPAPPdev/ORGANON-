@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+<defs><filter id="rough-cao-de-assistencia" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="38" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/></filter></defs>
+<g filter="url(#rough-cao-de-assistencia)">
+<path d="M14 46c0-10 6-16 14-16h6v-8l10 6v8h28c8 0 12 6 12 14v8H14z" fill="#1B1E6B"/>
+<rect x="34" y="40" width="30" height="14" fill="#E2452F"/>
+<rect x="42" y="40" width="8" height="14" fill="#F2C230"/>
+<rect x="18" y="58" width="8" height="24" fill="#1B1E6B"/>
+<rect x="64" y="58" width="8" height="24" fill="#1B1E6B"/>
+<path d="M72 40l10-12" fill="none" stroke="#111111" stroke-width="3"/>
+</g></svg>
