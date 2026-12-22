@@ -1,6 +1,6 @@
 # App Shell ORGANON — especificação (Apple HIG + Microsoft Fluent)
 
-**Origem (fato):** diretriz técnica enviada pelo dono em 2026-12-22. **Tokens:** `packages/design-system/tokens/shell.json` (nível `proposto`, decisão SHELL-1). **Implementação:** `AppShell` (`packages/ui/src/layouts/AppShell.tsx`) e `apps/web/app/layouts/app-layout.tsx`.
+**Origem (fato):** diretriz técnica enviada pelo dono em 2026-12-22. **Tokens:** `packages/design-system/tokens/shell.json` (nível `aprovado` pelo dono em 2026-12-22, decisão SHELL-1). **Implementação:** `AppShell` (`packages/ui/src/layouts/AppShell.tsx`) e `apps/web/app/layouts/app-layout.tsx`.
 
 ## 1. Estrutura
 

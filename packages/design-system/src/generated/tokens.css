@@ -46,30 +46,30 @@
   --viz-ink: #111112; /* [obs] */
   --viz-gray: #7A7A80; /* [obs] */
   /* ---------- tokens/illustration.json ---------- */
-  --illus-red: #E2452F; /* [pro] */
+  --illus-red: #E2452F; /* [apr] */
   --illus-blue: #2965B0; /* [der] */
-  --illus-navy: #1B1E6B; /* [pro] */
-  --illus-ink: #111111; /* [pro] */
-  --illus-yellow: #F2C230; /* [pro] */
-  --illus-green: #3E7A4A; /* [pro] */
-  --illus-bg: #FFFFFF; /* [pro] */
-  --illus-size-sm: 32px; /* [pro] */
-  --illus-size-md: 64px; /* [pro] */
-  --illus-size-lg: 128px; /* [pro] */
+  --illus-navy: #1B1E6B; /* [apr] */
+  --illus-ink: #111111; /* [apr] */
+  --illus-yellow: #F2C230; /* [apr] */
+  --illus-green: #3E7A4A; /* [apr] */
+  --illus-bg: #FFFFFF; /* [apr] */
+  --illus-size-sm: 32px; /* [apr] */
+  --illus-size-md: 64px; /* [apr] */
+  --illus-size-lg: 128px; /* [apr] */
   /* ---------- tokens/typography.json ---------- */
   --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; /* [apr] */
   --font-mono: "JetBrains Mono", "Cascadia Code", "Consolas", monospace; /* [apr] */
   --font-display: clamp(2.5rem, 1.6rem + 3vw, 3.9028rem); /* [obs] */
   --font-h3: clamp(2rem, 1.7rem + 1vw, 2.5rem); /* [obs] */
   --font-title-md: 1.125rem; /* [apr] */
-  --font-body-lg: 1.125rem; /* [pro] */
+  --font-body-lg: 1.125rem; /* [apr] */
   --font-body: 0.875rem; /* [apr] */
   --font-cta: 0.875rem; /* [obs] */
-  --font-label: 0.8125rem; /* [pro] */
+  --font-label: 0.8125rem; /* [apr] */
   --font-page: 1.5rem; /* [apr] */
   --font-caption: 0.75rem; /* [apr] */
-  --lh-display: 1.08; /* [pro] */
-  --lh-h3: 1.15; /* [pro] */
+  --lh-display: 1.08; /* [apr] */
+  --lh-h3: 1.15; /* [apr] */
   --lh-title-md: 1.33; /* [apr] */
   --lh-body: 1.5; /* [apr] */
   --lh-label: 1.38; /* [apr] */
@@ -79,9 +79,9 @@
   --weight-body: 400; /* [obs] */
   --weight-heading: 600; /* [apr] */
   /* ---------- tokens/radius.json ---------- */
-  --radius-pill: 999px; /* [pro] */
-  --radius-hair: 3px; /* [pro] */
-  --radius-tile: 14px; /* [pro] */
+  --radius-pill: 999px; /* [apr] */
+  --radius-hair: 3px; /* [apr] */
+  --radius-tile: 14px; /* [apr] */
   --radius-field: 8px; /* [apr] */
   --radius-panel: 12px; /* [apr] */
   --radius-media: 16px; /* [apr] */
@@ -104,11 +104,11 @@
   --space-24: 96px; /* [apr] */
   --gutter: var(--space-8); /* [apr] */
   --section-y: var(--space-24); /* [apr] */
-  --gap-card: var(--space-4); /* [pro] */
+  --gap-card: var(--space-4); /* [apr] */
   --gap-split: var(--space-16); /* [apr] */
-  --container: 1200px; /* [pro] */
-  --container-narrow: 720px; /* [pro] */
-  --container-wide: 1360px; /* [pro] */
+  --container: 1200px; /* [apr] */
+  --container-narrow: 720px; /* [apr] */
+  --container-wide: 1360px; /* [apr] */
   --container-site: 1440px; /* [obs] */
   --container-media: 1074px; /* [obs] */
   --nav-h: 72px; /* [obs] */
@@ -117,8 +117,8 @@
   --feature-mock-h: 35.5rem; /* [obs] */
   --showcase-panel-h: 37.875rem; /* [obs] */
   --hero-field-w: 28.75rem; /* [obs] */
-  --hit-min: 44px; /* [pro] */
-  --control-h-sm: 36px; /* [pro] */
+  --hit-min: 44px; /* [apr] */
+  --control-h-sm: 36px; /* [apr] */
   --control-h-md: 40px; /* [apr] */
   --control-h-lg: 48px; /* [apr] */
   /* ---------- tokens/grid.json ---------- */
@@ -159,9 +159,9 @@
   --diagram-text: #111112; /* [apr] */
   --diagram-muted: #4B5563; /* [apr] */
   /* ---------- tokens/elevation.json ---------- */
-  --shadow-sm: 0 1px 2px rgba(17, 17, 18, 0.06); /* [pro] */
-  --shadow-float: 0 8px 24px rgba(17, 17, 18, 0.08); /* [pro] */
-  --shadow-overlay: 0 24px 64px rgba(17, 17, 18, 0.14); /* [pro] */
+  --shadow-sm: 0 1px 2px rgba(17, 17, 18, 0.06); /* [apr] */
+  --shadow-float: 0 8px 24px rgba(17, 17, 18, 0.08); /* [apr] */
+  --shadow-overlay: 0 24px 64px rgba(17, 17, 18, 0.14); /* [apr] */
   --z-nav: 10; /* [apr] */
   --z-sheet: 30; /* [apr] */
   --z-modal: 40; /* [apr] */
@@ -169,38 +169,38 @@
   --z-toast: 50; /* [apr] */
   --z-tooltip: 60; /* [apr] */
   /* ---------- tokens/motion.json ---------- */
-  --dur-fast: 150ms; /* [pro] */
-  --dur-base: 300ms; /* [pro] */
-  --dur-slow: 500ms; /* [pro] */
-  --ease-standard: cubic-bezier(0.2, 0, 0, 1); /* [pro] */
-  --ease-decel: cubic-bezier(0, 0, 0, 1); /* [pro] */
-  --ease-emphasized: cubic-bezier(0.3, 0, 0, 1.15); /* [pro] */
+  --dur-fast: 150ms; /* [apr] */
+  --dur-base: 300ms; /* [apr] */
+  --dur-slow: 500ms; /* [apr] */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1); /* [apr] */
+  --ease-decel: cubic-bezier(0, 0, 0, 1); /* [apr] */
+  --ease-emphasized: cubic-bezier(0.3, 0, 0, 1.15); /* [apr] */
   /* ---------- tokens/shell.json ---------- */
-  --shell-rail-w: 56px; /* [pro] */
-  --shell-rail-w-min: 48px; /* [pro] */
-  --shell-rail-w-max: 64px; /* [pro] */
-  --shell-sidebar-w: 260px; /* [pro] */
-  --shell-sidebar-w-min: 200px; /* [pro] */
-  --shell-sidebar-w-max: 320px; /* [pro] */
-  --shell-inspector-w: 300px; /* [pro] */
-  --shell-inspector-w-min: 240px; /* [pro] */
-  --shell-inspector-w-max: 360px; /* [pro] */
-  --shell-canvas-w-min: 480px; /* [pro] */
-  --shell-toolbar-h: 52px; /* [pro] */
-  --shell-toolbar-h-compact: 48px; /* [pro] */
-  --hit-min-fine: 32px; /* [pro] */
-  --shell-backdrop-blur: 8px; /* [pro] */
-  --shell-backdrop-opacity: 0.35; /* [pro] */
-  --dur-panel: 220ms; /* [pro] */
-  --ease-panel: cubic-bezier(0.2, 0, 0, 1); /* [pro] */
-  --dur-overlay: 260ms; /* [pro] */
-  --ease-overlay: cubic-bezier(0.16, 1, 0.3, 1); /* [pro] */
-  --dur-segmented: 180ms; /* [pro] */
-  --ease-segmented: cubic-bezier(0.25, 0.1, 0.25, 1); /* [pro] */
-  --dur-disclosure: 200ms; /* [pro] */
-  --dur-chevron: 180ms; /* [pro] */
-  --ease-disclosure: cubic-bezier(0, 0, 0.58, 1); /* [pro] */
-  --dur-crossfade: 120ms; /* [pro] */
+  --shell-rail-w: 56px; /* [apr] */
+  --shell-rail-w-min: 48px; /* [apr] */
+  --shell-rail-w-max: 64px; /* [apr] */
+  --shell-sidebar-w: 260px; /* [apr] */
+  --shell-sidebar-w-min: 200px; /* [apr] */
+  --shell-sidebar-w-max: 320px; /* [apr] */
+  --shell-inspector-w: 300px; /* [apr] */
+  --shell-inspector-w-min: 240px; /* [apr] */
+  --shell-inspector-w-max: 360px; /* [apr] */
+  --shell-canvas-w-min: 480px; /* [apr] */
+  --shell-toolbar-h: 52px; /* [apr] */
+  --shell-toolbar-h-compact: 48px; /* [apr] */
+  --hit-min-fine: 32px; /* [apr] */
+  --shell-backdrop-blur: 8px; /* [apr] */
+  --shell-backdrop-opacity: 0.35; /* [apr] */
+  --dur-panel: 220ms; /* [apr] */
+  --ease-panel: cubic-bezier(0.2, 0, 0, 1); /* [apr] */
+  --dur-overlay: 260ms; /* [apr] */
+  --ease-overlay: cubic-bezier(0.16, 1, 0.3, 1); /* [apr] */
+  --dur-segmented: 180ms; /* [apr] */
+  --ease-segmented: cubic-bezier(0.25, 0.1, 0.25, 1); /* [apr] */
+  --dur-disclosure: 200ms; /* [apr] */
+  --dur-chevron: 180ms; /* [apr] */
+  --ease-disclosure: cubic-bezier(0, 0, 0.58, 1); /* [apr] */
+  --dur-crossfade: 120ms; /* [apr] */
   /* ---------- themes/mobile.json ---------- */
   --mobile-frame-w: 390px; /* [obs] */
   --mobile-frame-h: 844px; /* [obs] */

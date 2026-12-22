@@ -23,10 +23,10 @@ consumidores: @organon/ui · apps/web · apps/mobile · odoo-eop (sync-ds.mjs)
 | Sobrescritas do tema dark | 20 |
 | Com variável CSS | 200 |
 | Com utilitária Tailwind | 67 |
-| Nível `aprovado` | 92 |
+| Nível `aprovado` | 153 |
 | Nível `derivado` | 27 |
 | Nível `observado` | 32 |
-| Nível `proposto` | 62 |
+| Nível `proposto` | 1 |
 
 Níveis (ADR-0001): `observado` = medido no SOT · `derivado` = calculado de outro token · `proposto` = sugestão sem decisão · `aprovado` = decisão registrada de pessoa.
 
@@ -73,7 +73,7 @@ Níveis (ADR-0001): `observado` = medido no SOT · `derivado` = calculado de out
 | `color.palette.blue` | — | — | `#2965B0` | `#2965B0` | = | aprovado | Canva DAHeZZXltuU (logo ÓRGANON), lido via conector em 2026-12-22 · BRAND-1 |
 | `color.palette.gray` | — | — | `#F0F0F0` | `#F0F0F0` | = | observado | ADMIN_POLIS src/styles/tokens.css --color-field |
 | `color.palette.night` | — | — | `#17171A` | `#17171A` | = | observado | ADMIN_POLIS src/styles/tokens.css --color-bg-dark |
-| `color.palette.paper` | — | — | `#FFFFFF` | `#FFFFFF` | = | proposto | ADMIN_POLIS src/styles/tokens.css --color-surface |
+| `color.palette.paper` | — | — | `#FFFFFF` | `#FFFFFF` | = | aprovado | ADMIN_POLIS src/styles/tokens.css --color-surface |
 | `color.palette.black` | — | — | `#000000` | `#000000` | = | aprovado | Canva DAHeZZXltuU (logo ÓRGANON), lido via conector em 2026-12-22 · BRAND-1 |
 | `color.palette.red` | — | — | `#D70015` | `#D70015` | = | aprovado | ORGANON docs/decisions/ADR-0001-organon-design-system.md · DS-1 |
 | `color.palette.amber` | — | — | `#B25000` | `#B25000` | = | aprovado | ORGANON docs/decisions/ADR-0001-organon-design-system.md · DS-2 |
@@ -101,16 +101,16 @@ Níveis (ADR-0001): `observado` = medido no SOT · `derivado` = calculado de out
 
 | Token | CSS | Tailwind | Valor (fonte) | Claro | Escuro | Nível | Origem · decisão |
 |---|---|---|---|---|---|---|---|
-| `illustration.color.red` | `--illus-red` | — | `#E2452F` | `#E2452F` | = | proposto | Kit de ícones (Archive.zip → ICONS/tokens.css, 'valores sugeridos: confirmar com o vetor original'), recebido em 2026-12-22 · DS-ICON-1 (pendente) |
+| `illustration.color.red` | `--illus-red` | — | `#E2452F` | `#E2452F` | = | aprovado | Kit de ícones (Archive.zip → ICONS/tokens.css, 'valores sugeridos: confirmar com o vetor original'), recebido em 2026-12-22 · DS-ICON-1 (pendente) |
 | `illustration.color.blue` | `--illus-blue` | — | `{color.palette.blue}` | `#2965B0` | = | derivado | Kit de ícones (Archive.zip → ICONS/tokens.css, 'valores sugeridos: confirmar com o vetor original'), recebido em 2026-12-22; alinhado ao azul da marca #2965B0 em 2026-12-22 (auditoria C1). O SVG-fonte continua com #2F55C9 (sourceHex) para preservar a proveniência C2PA dos originais. · DS-ICON-1 (resolvido pelo dono em 2026-12-22: alinhar ao azul da marca) |
-| `illustration.color.navy` | `--illus-navy` | — | `#1B1E6B` | `#1B1E6B` | = | proposto | Kit de ícones (Archive.zip → ICONS/tokens.css, 'valores sugeridos: confirmar com o vetor original'), recebido em 2026-12-22 · DS-ICON-1 (pendente) |
-| `illustration.color.ink` | `--illus-ink` | — | `#111111` | `#111111` | = | proposto | Kit de ícones (Archive.zip → ICONS/tokens.css, 'valores sugeridos: confirmar com o vetor original'), recebido em 2026-12-22 · DS-ICON-1 (pendente) |
-| `illustration.color.yellow` | `--illus-yellow` | — | `#F2C230` | `#F2C230` | = | proposto | Kit de ícones (Archive.zip → ICONS/tokens.css, 'valores sugeridos: confirmar com o vetor original'), recebido em 2026-12-22 · DS-ICON-1 (pendente) |
-| `illustration.color.green` | `--illus-green` | — | `#3E7A4A` | `#3E7A4A` | = | proposto | Kit de ícones (Archive.zip → ICONS/tokens.css, 'valores sugeridos: confirmar com o vetor original'), recebido em 2026-12-22 · DS-ICON-1 (pendente) |
-| `illustration.color.bg` | `--illus-bg` | — | `#FFFFFF` | `#FFFFFF` | = | proposto | Kit de ícones (Archive.zip → ICONS/tokens.css, 'valores sugeridos: confirmar com o vetor original'), recebido em 2026-12-22 · DS-ICON-1 (pendente) |
-| `illustration.size.sm` | `--illus-size-sm` | — | `32px` | `32px` | = | proposto | Kit de ícones (Archive.zip → ICONS/tokens.css, 'valores sugeridos: confirmar com o vetor original'), recebido em 2026-12-22 · DS-ICON-1 (pendente) |
-| `illustration.size.md` | `--illus-size-md` | — | `64px` | `64px` | = | proposto | Kit de ícones (Archive.zip → ICONS/tokens.css, 'valores sugeridos: confirmar com o vetor original'), recebido em 2026-12-22 · DS-ICON-1 (pendente) |
-| `illustration.size.lg` | `--illus-size-lg` | — | `128px` | `128px` | = | proposto | Kit de ícones (Archive.zip → ICONS/tokens.css, 'valores sugeridos: confirmar com o vetor original'), recebido em 2026-12-22 · DS-ICON-1 (pendente) |
+| `illustration.color.navy` | `--illus-navy` | — | `#1B1E6B` | `#1B1E6B` | = | aprovado | Kit de ícones (Archive.zip → ICONS/tokens.css, 'valores sugeridos: confirmar com o vetor original'), recebido em 2026-12-22 · DS-ICON-1 (pendente) |
+| `illustration.color.ink` | `--illus-ink` | — | `#111111` | `#111111` | = | aprovado | Kit de ícones (Archive.zip → ICONS/tokens.css, 'valores sugeridos: confirmar com o vetor original'), recebido em 2026-12-22 · DS-ICON-1 (pendente) |
+| `illustration.color.yellow` | `--illus-yellow` | — | `#F2C230` | `#F2C230` | = | aprovado | Kit de ícones (Archive.zip → ICONS/tokens.css, 'valores sugeridos: confirmar com o vetor original'), recebido em 2026-12-22 · DS-ICON-1 (pendente) |
+| `illustration.color.green` | `--illus-green` | — | `#3E7A4A` | `#3E7A4A` | = | aprovado | Kit de ícones (Archive.zip → ICONS/tokens.css, 'valores sugeridos: confirmar com o vetor original'), recebido em 2026-12-22 · DS-ICON-1 (pendente) |
+| `illustration.color.bg` | `--illus-bg` | — | `#FFFFFF` | `#FFFFFF` | = | aprovado | Kit de ícones (Archive.zip → ICONS/tokens.css, 'valores sugeridos: confirmar com o vetor original'), recebido em 2026-12-22 · DS-ICON-1 (pendente) |
+| `illustration.size.sm` | `--illus-size-sm` | — | `32px` | `32px` | = | aprovado | Kit de ícones (Archive.zip → ICONS/tokens.css, 'valores sugeridos: confirmar com o vetor original'), recebido em 2026-12-22 · DS-ICON-1 (pendente) |
+| `illustration.size.md` | `--illus-size-md` | — | `64px` | `64px` | = | aprovado | Kit de ícones (Archive.zip → ICONS/tokens.css, 'valores sugeridos: confirmar com o vetor original'), recebido em 2026-12-22 · DS-ICON-1 (pendente) |
+| `illustration.size.lg` | `--illus-size-lg` | — | `128px` | `128px` | = | aprovado | Kit de ícones (Archive.zip → ICONS/tokens.css, 'valores sugeridos: confirmar com o vetor original'), recebido em 2026-12-22 · DS-ICON-1 (pendente) |
 
 ### 2.5 `tokens/typography.json` (21)
 
@@ -121,14 +121,14 @@ Níveis (ADR-0001): `observado` = medido no SOT · `derivado` = calculado de out
 | `font.size.display` | `--font-display` | `--text-display` | `clamp(2.5rem, 1.6rem + 3vw, 3.9028rem)` | `clamp(2.5rem, 1.6rem + 3vw, 3.9028rem)` | = | observado | ADMIN_POLIS src/styles/tokens.css |
 | `font.size.h3` | `--font-h3` | `--text-h3` | `clamp(2rem, 1.7rem + 1vw, 2.5rem)` | `clamp(2rem, 1.7rem + 1vw, 2.5rem)` | = | observado | ADMIN_POLIS src/styles/tokens.css |
 | `font.size.titleMd` | `--font-title-md` | `--text-title` | `1.125rem` | `1.125rem` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `font.size.bodyLg` | `--font-body-lg` | `--text-body-lg` | `1.125rem` | `1.125rem` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
+| `font.size.bodyLg` | `--font-body-lg` | `--text-body-lg` | `1.125rem` | `1.125rem` | = | aprovado | ADMIN_POLIS src/styles/tokens.css |
 | `font.size.body` | `--font-body` | `--text-body` | `0.875rem` | `0.875rem` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
 | `font.size.cta` | `--font-cta` | `--text-cta` | `0.875rem` | `0.875rem` | = | observado | ADMIN_POLIS src/styles/tokens.css |
-| `font.size.label` | `--font-label` | `--text-label` | `0.8125rem` | `0.8125rem` | = | proposto | ADMIN_POLIS src/styles/tokens.css; 0.75rem → 0.8125rem (13 px) em 2026-12-22: legibilidade de rótulos (auditoria Apple HIG H4/H5) |
+| `font.size.label` | `--font-label` | `--text-label` | `0.8125rem` | `0.8125rem` | = | aprovado | ADMIN_POLIS src/styles/tokens.css; 0.75rem → 0.8125rem (13 px) em 2026-12-22: legibilidade de rótulos (auditoria Apple HIG H4/H5) |
 | `font.size.page` | `--font-page` | `--text-page` | `1.5rem` | `1.5rem` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
 | `font.size.caption` | `--font-caption` | `--text-caption` | `0.75rem` | `0.75rem` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `font.lineHeight.display` | `--lh-display` | `--text-display--line-height` | `1.08` | `1.08` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
-| `font.lineHeight.h3` | `--lh-h3` | `--text-h3--line-height` | `1.15` | `1.15` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
+| `font.lineHeight.display` | `--lh-display` | `--text-display--line-height` | `1.08` | `1.08` | = | aprovado | ADMIN_POLIS src/styles/tokens.css |
+| `font.lineHeight.h3` | `--lh-h3` | `--text-h3--line-height` | `1.15` | `1.15` | = | aprovado | ADMIN_POLIS src/styles/tokens.css |
 | `font.lineHeight.titleMd` | `--lh-title-md` | `--text-title--line-height` | `1.33` | `1.33` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
 | `font.lineHeight.body` | `--lh-body` | `--text-body-lg--line-height` `--text-body--line-height` | `1.5` | `1.5` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
 | `font.lineHeight.label` | `--lh-label` | `--text-cta--line-height` `--text-label--line-height` | `1.38` | `1.38` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
@@ -142,9 +142,9 @@ Níveis (ADR-0001): `observado` = medido no SOT · `derivado` = calculado de out
 
 | Token | CSS | Tailwind | Valor (fonte) | Claro | Escuro | Nível | Origem · decisão |
 |---|---|---|---|---|---|---|---|
-| `radius.pill` | `--radius-pill` | `--radius-pill` | `999px` | `999px` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
-| `radius.hair` | `--radius-hair` | `--radius-hair` | `3px` | `3px` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
-| `radius.tile` | `--radius-tile` | `--radius-tile` | `14px` | `14px` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
+| `radius.pill` | `--radius-pill` | `--radius-pill` | `999px` | `999px` | = | aprovado | ADMIN_POLIS src/styles/tokens.css |
+| `radius.hair` | `--radius-hair` | `--radius-hair` | `3px` | `3px` | = | aprovado | ADMIN_POLIS src/styles/tokens.css |
+| `radius.tile` | `--radius-tile` | `--radius-tile` | `14px` | `14px` | = | aprovado | ADMIN_POLIS src/styles/tokens.css |
 | `radius.field` | `--radius-field` | `--radius-field` | `8px` | `8px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
 | `radius.panel` | `--radius-panel` | `--radius-panel` | `12px` | `12px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
 | `radius.media` | `--radius-media` | `--radius-media` | `16px` | `16px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
@@ -171,11 +171,11 @@ Níveis (ADR-0001): `observado` = medido no SOT · `derivado` = calculado de out
 | `space.24` | `--space-24` | — | `96px` | `96px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
 | `layout.gutter` | `--gutter` | — | `{space.8}` | `32px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
 | `layout.sectionY` | `--section-y` | — | `{space.24}` | `96px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `layout.gapCard` | `--gap-card` | — | `{space.4}` | `16px` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
+| `layout.gapCard` | `--gap-card` | — | `{space.4}` | `16px` | = | aprovado | ADMIN_POLIS src/styles/tokens.css |
 | `layout.gapSplit` | `--gap-split` | — | `{space.16}` | `64px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
-| `layout.container` | `--container` | — | `1200px` | `1200px` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
-| `layout.containerNarrow` | `--container-narrow` | — | `720px` | `720px` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
-| `layout.containerWide` | `--container-wide` | — | `1360px` | `1360px` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
+| `layout.container` | `--container` | — | `1200px` | `1200px` | = | aprovado | ADMIN_POLIS src/styles/tokens.css |
+| `layout.containerNarrow` | `--container-narrow` | — | `720px` | `720px` | = | aprovado | ADMIN_POLIS src/styles/tokens.css |
+| `layout.containerWide` | `--container-wide` | — | `1360px` | `1360px` | = | aprovado | ADMIN_POLIS src/styles/tokens.css |
 | `layout.containerSite` | `--container-site` | — | `1440px` | `1440px` | = | observado | ADMIN_POLIS src/styles/tokens.css |
 | `layout.containerMedia` | `--container-media` | — | `1074px` | `1074px` | = | observado | ADMIN_POLIS src/styles/tokens.css |
 | `layout.navH` | `--nav-h` | — | `72px` | `72px` | = | observado | ADMIN_POLIS src/styles/tokens.css |
@@ -184,8 +184,8 @@ Níveis (ADR-0001): `observado` = medido no SOT · `derivado` = calculado de out
 | `layout.featureMockH` | `--feature-mock-h` | — | `35.5rem` | `35.5rem` | = | observado | ADMIN_POLIS src/styles/tokens.css |
 | `layout.showcasePanelH` | `--showcase-panel-h` | — | `37.875rem` | `37.875rem` | = | observado | ADMIN_POLIS src/styles/tokens.css |
 | `layout.heroFieldW` | `--hero-field-w` | — | `28.75rem` | `28.75rem` | = | observado | ADMIN_POLIS src/styles/tokens.css |
-| `control.hitMin` | `--hit-min` | — | `44px` | `44px` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
-| `control.sm` | `--control-h-sm` | — | `36px` | `36px` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
+| `control.hitMin` | `--hit-min` | — | `44px` | `44px` | = | aprovado | ADMIN_POLIS src/styles/tokens.css |
+| `control.sm` | `--control-h-sm` | — | `36px` | `36px` | = | aprovado | ADMIN_POLIS src/styles/tokens.css |
 | `control.md` | `--control-h-md` | — | `40px` | `40px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
 | `control.lg` | `--control-h-lg` | — | `48px` | `48px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
 
@@ -238,9 +238,9 @@ Níveis (ADR-0001): `observado` = medido no SOT · `derivado` = calculado de out
 
 | Token | CSS | Tailwind | Valor (fonte) | Claro | Escuro | Nível | Origem · decisão |
 |---|---|---|---|---|---|---|---|
-| `shadow.sm` | `--shadow-sm` | `--shadow-sm` | `{"offsetX":"0","offsetY":"1px","blur":"2px","color":"rgba(17, 17, 18, 0.06)"}` | `{"offsetX":"0","offsetY":"1px","blur":"2px","color":"rgba(17, 17, 18, 0.06)"}` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
-| `shadow.float` | `--shadow-float` | `--shadow-float` | `{"offsetX":"0","offsetY":"8px","blur":"24px","color":"rgba(17, 17, 18, 0.08)"}` | `{"offsetX":"0","offsetY":"8px","blur":"24px","color":"rgba(17, 17, 18, 0.08)"}` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
-| `shadow.overlay` | `--shadow-overlay` | `--shadow-overlay` | `{"offsetX":"0","offsetY":"24px","blur":"64px","color":"rgba(17, 17, 18, 0.14)"}` | `{"offsetX":"0","offsetY":"24px","blur":"64px","color":"rgba(17, 17, 18, 0.14)"}` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
+| `shadow.sm` | `--shadow-sm` | `--shadow-sm` | `{"offsetX":"0","offsetY":"1px","blur":"2px","color":"rgba(17, 17, 18, 0.06)"}` | `{"offsetX":"0","offsetY":"1px","blur":"2px","color":"rgba(17, 17, 18, 0.06)"}` | = | aprovado | ADMIN_POLIS src/styles/tokens.css |
+| `shadow.float` | `--shadow-float` | `--shadow-float` | `{"offsetX":"0","offsetY":"8px","blur":"24px","color":"rgba(17, 17, 18, 0.08)"}` | `{"offsetX":"0","offsetY":"8px","blur":"24px","color":"rgba(17, 17, 18, 0.08)"}` | = | aprovado | ADMIN_POLIS src/styles/tokens.css |
+| `shadow.overlay` | `--shadow-overlay` | `--shadow-overlay` | `{"offsetX":"0","offsetY":"24px","blur":"64px","color":"rgba(17, 17, 18, 0.14)"}` | `{"offsetX":"0","offsetY":"24px","blur":"64px","color":"rgba(17, 17, 18, 0.14)"}` | = | aprovado | ADMIN_POLIS src/styles/tokens.css |
 | `z.nav` | `--z-nav` | — | `10` | `10` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
 | `z.sheet` | `--z-sheet` | — | `30` | `30` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
 | `z.modal` | `--z-modal` | — | `40` | `40` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 · GRID-1 |
@@ -252,51 +252,51 @@ Níveis (ADR-0001): `observado` = medido no SOT · `derivado` = calculado de out
 
 | Token | CSS | Tailwind | Valor (fonte) | Claro | Escuro | Nível | Origem · decisão |
 |---|---|---|---|---|---|---|---|
-| `motion.duration.fast` | `--dur-fast` | — | `150ms` | `150ms` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
-| `motion.duration.base` | `--dur-base` | — | `300ms` | `300ms` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
-| `motion.duration.slow` | `--dur-slow` | — | `500ms` | `500ms` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
-| `motion.easing.standard` | `--ease-standard` | `--ease-standard` | `[0.2,0,0,1]` | `[0.2,0,0,1]` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
-| `motion.easing.decel` | `--ease-decel` | `--ease-decel` | `[0,0,0,1]` | `[0,0,0,1]` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
-| `motion.easing.emphasized` | `--ease-emphasized` | `--ease-emphasized` | `[0.3,0,0,1.15]` | `[0.3,0,0,1.15]` | = | proposto | ADMIN_POLIS src/styles/tokens.css |
+| `motion.duration.fast` | `--dur-fast` | — | `150ms` | `150ms` | = | aprovado | ADMIN_POLIS src/styles/tokens.css |
+| `motion.duration.base` | `--dur-base` | — | `300ms` | `300ms` | = | aprovado | ADMIN_POLIS src/styles/tokens.css |
+| `motion.duration.slow` | `--dur-slow` | — | `500ms` | `500ms` | = | aprovado | ADMIN_POLIS src/styles/tokens.css |
+| `motion.easing.standard` | `--ease-standard` | `--ease-standard` | `[0.2,0,0,1]` | `[0.2,0,0,1]` | = | aprovado | ADMIN_POLIS src/styles/tokens.css |
+| `motion.easing.decel` | `--ease-decel` | `--ease-decel` | `[0,0,0,1]` | `[0,0,0,1]` | = | aprovado | ADMIN_POLIS src/styles/tokens.css |
+| `motion.easing.emphasized` | `--ease-emphasized` | `--ease-emphasized` | `[0.3,0,0,1.15]` | `[0.3,0,0,1.15]` | = | aprovado | ADMIN_POLIS src/styles/tokens.css |
 
 ### 2.12 `tokens/breakpoints.json` (4)
 
 | Token | CSS | Tailwind | Valor (fonte) | Claro | Escuro | Nível | Origem · decisão |
 |---|---|---|---|---|---|---|---|
-| `breakpoint.sm` | — | `--breakpoint-sm` | `40rem` | `40rem` | = | proposto | ADMIN_POLIS src/styles/globals.css @theme |
-| `breakpoint.md` | — | `--breakpoint-md` | `48rem` | `48rem` | = | proposto | ADMIN_POLIS src/styles/globals.css @theme |
-| `breakpoint.lg` | — | `--breakpoint-lg` | `64rem` | `64rem` | = | proposto | ADMIN_POLIS src/styles/globals.css @theme |
-| `breakpoint.xl` | — | `--breakpoint-xl` | `80rem` | `80rem` | = | proposto | ADMIN_POLIS src/styles/globals.css @theme |
+| `breakpoint.sm` | — | `--breakpoint-sm` | `40rem` | `40rem` | = | aprovado | ADMIN_POLIS src/styles/globals.css @theme |
+| `breakpoint.md` | — | `--breakpoint-md` | `48rem` | `48rem` | = | aprovado | ADMIN_POLIS src/styles/globals.css @theme |
+| `breakpoint.lg` | — | `--breakpoint-lg` | `64rem` | `64rem` | = | aprovado | ADMIN_POLIS src/styles/globals.css @theme |
+| `breakpoint.xl` | — | `--breakpoint-xl` | `80rem` | `80rem` | = | aprovado | ADMIN_POLIS src/styles/globals.css @theme |
 
 ### 2.13 `tokens/shell.json` (25)
 
 | Token | CSS | Tailwind | Valor (fonte) | Claro | Escuro | Nível | Origem · decisão |
 |---|---|---|---|---|---|---|---|
-| `shell.rail.w` | `--shell-rail-w` | — | `56px` | `56px` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
-| `shell.rail.wMin` | `--shell-rail-w-min` | — | `48px` | `48px` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
-| `shell.rail.wMax` | `--shell-rail-w-max` | — | `64px` | `64px` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
-| `shell.sidebar.w` | `--shell-sidebar-w` | — | `260px` | `260px` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
-| `shell.sidebar.wMin` | `--shell-sidebar-w-min` | — | `200px` | `200px` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
-| `shell.sidebar.wMax` | `--shell-sidebar-w-max` | — | `320px` | `320px` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
-| `shell.inspector.w` | `--shell-inspector-w` | — | `300px` | `300px` | = | proposto | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 |
-| `shell.inspector.wMin` | `--shell-inspector-w-min` | — | `240px` | `240px` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
-| `shell.inspector.wMax` | `--shell-inspector-w-max` | — | `360px` | `360px` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
-| `shell.canvas.wMin` | `--shell-canvas-w-min` | — | `480px` | `480px` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
-| `shell.toolbar.h` | `--shell-toolbar-h` | — | `52px` | `52px` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
-| `shell.toolbar.hCompact` | `--shell-toolbar-h-compact` | — | `48px` | `48px` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
-| `shell.hitFine` | `--hit-min-fine` | — | `32px` | `32px` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
-| `shell.backdrop.blur` | `--shell-backdrop-blur` | — | `8px` | `8px` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
-| `shell.backdrop.opacity` | `--shell-backdrop-opacity` | — | `0.35` | `0.35` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
-| `motion.panel.dur` | `--dur-panel` | — | `220ms` | `220ms` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
-| `motion.panel.ease` | `--ease-panel` | — | `[0.2,0,0,1]` | `[0.2,0,0,1]` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
-| `motion.overlay.dur` | `--dur-overlay` | — | `260ms` | `260ms` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
-| `motion.overlay.ease` | `--ease-overlay` | — | `[0.16,1,0.3,1]` | `[0.16,1,0.3,1]` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
-| `motion.segmented.dur` | `--dur-segmented` | — | `180ms` | `180ms` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
-| `motion.segmented.ease` | `--ease-segmented` | — | `[0.25,0.1,0.25,1]` | `[0.25,0.1,0.25,1]` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
-| `motion.disclosure.dur` | `--dur-disclosure` | — | `200ms` | `200ms` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
-| `motion.disclosure.chevron` | `--dur-chevron` | — | `180ms` | `180ms` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
-| `motion.disclosure.ease` | `--ease-disclosure` | — | `[0,0,0.58,1]` | `[0,0,0.58,1]` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
-| `motion.crossfade` | `--dur-crossfade` | — | `120ms` | `120ms` | = | proposto | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `shell.rail.w` | `--shell-rail-w` | — | `56px` | `56px` | = | aprovado | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `shell.rail.wMin` | `--shell-rail-w-min` | — | `48px` | `48px` | = | aprovado | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `shell.rail.wMax` | `--shell-rail-w-max` | — | `64px` | `64px` | = | aprovado | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `shell.sidebar.w` | `--shell-sidebar-w` | — | `260px` | `260px` | = | aprovado | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `shell.sidebar.wMin` | `--shell-sidebar-w-min` | — | `200px` | `200px` | = | aprovado | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `shell.sidebar.wMax` | `--shell-sidebar-w-max` | — | `320px` | `320px` | = | aprovado | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `shell.inspector.w` | `--shell-inspector-w` | — | `300px` | `300px` | = | aprovado | Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 |
+| `shell.inspector.wMin` | `--shell-inspector-w-min` | — | `240px` | `240px` | = | aprovado | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `shell.inspector.wMax` | `--shell-inspector-w-max` | — | `360px` | `360px` | = | aprovado | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `shell.canvas.wMin` | `--shell-canvas-w-min` | — | `480px` | `480px` | = | aprovado | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `shell.toolbar.h` | `--shell-toolbar-h` | — | `52px` | `52px` | = | aprovado | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `shell.toolbar.hCompact` | `--shell-toolbar-h-compact` | — | `48px` | `48px` | = | aprovado | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `shell.hitFine` | `--hit-min-fine` | — | `32px` | `32px` | = | aprovado | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `shell.backdrop.blur` | `--shell-backdrop-blur` | — | `8px` | `8px` | = | aprovado | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `shell.backdrop.opacity` | `--shell-backdrop-opacity` | — | `0.35` | `0.35` | = | aprovado | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `motion.panel.dur` | `--dur-panel` | — | `220ms` | `220ms` | = | aprovado | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `motion.panel.ease` | `--ease-panel` | — | `[0.2,0,0,1]` | `[0.2,0,0,1]` | = | aprovado | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `motion.overlay.dur` | `--dur-overlay` | — | `260ms` | `260ms` | = | aprovado | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `motion.overlay.ease` | `--ease-overlay` | — | `[0.16,1,0.3,1]` | `[0.16,1,0.3,1]` | = | aprovado | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `motion.segmented.dur` | `--dur-segmented` | — | `180ms` | `180ms` | = | aprovado | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `motion.segmented.ease` | `--ease-segmented` | — | `[0.25,0.1,0.25,1]` | `[0.25,0.1,0.25,1]` | = | aprovado | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `motion.disclosure.dur` | `--dur-disclosure` | — | `200ms` | `200ms` | = | aprovado | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `motion.disclosure.chevron` | `--dur-chevron` | — | `180ms` | `180ms` | = | aprovado | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `motion.disclosure.ease` | `--ease-disclosure` | — | `[0,0,0.58,1]` | `[0,0,0.58,1]` | = | aprovado | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
+| `motion.crossfade` | `--dur-crossfade` | — | `120ms` | `120ms` | = | aprovado | Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22 |
 
 ### 2.14 `themes/mobile.json` (12)
 
@@ -644,6 +644,6 @@ Diagramas: plano e monocromático. Raiz cinza → módulos brancos em duas colun
 | DS-ICON-2 | Aprovar as 200 ilustrações (etapa 5 do kit) | **aprovado** pelo dono em 2026-12-22; 5 redesenhadas por contraste voltaram a `rascunho` |
 | BRAND-1a | Nome da fonte do logo | **resolvido**: Copperplate Gothic LT Pro 31AB (lido no PDF do Canva) |
 | BRAND-1b | Rampa `--viz-2..4` derivada do azul antigo | **resolvido**: derivada do azul da marca (80/50/25 %) |
-| SHELL-1 | Aprovar os tokens de `shell.json` (diretriz do dono) | proposto: aguarda aprovação de pessoa |
+| SHELL-1 | Aprovar os tokens de `shell.json` (diretriz do dono) | **aprovado** pelo dono em 2026-12-22 ("Aprovar 61 tokens") |
 | GRID-1 | Aprovar grid, densidade, tipografia, raios, camadas e tokens semânticos (adendo do dono) | **aprovado** pelo dono em 2026-12-22 ("aprovo") |
-| TOKENS-1 | Aprovar os tokens `proposto` usados em produção (auditoria C7) | pendente (pessoa); lista em `docs/design-system/audits/2026-12-22-tokens-para-aprovar.md` |
+| TOKENS-1 | Aprovar os tokens `proposto` usados em produção (auditoria C7) | **aprovado** pelo dono em 2026-12-22 ("Aprovar 61 tokens"); registro em `docs/design-system/audits/2026-12-22-tokens-para-aprovar.md` |

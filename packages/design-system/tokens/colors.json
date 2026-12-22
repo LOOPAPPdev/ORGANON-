@@ -65,7 +65,7 @@
         "$description": "Superfície de cards e mockups",
         "$extensions": {
           "organon": {
-            "level": "proposto",
+            "level": "aprovado",
             "source": "ADMIN_POLIS src/styles/tokens.css --color-surface"
           }
         }

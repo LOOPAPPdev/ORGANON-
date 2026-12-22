@@ -6,7 +6,7 @@
       "$value": "999px",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "ADMIN_POLIS src/styles/tokens.css",
           "css": "--radius-pill",
           "tw": [
@@ -21,7 +21,7 @@
       "$description": "Células de grade e checkbox nos mockups",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "ADMIN_POLIS src/styles/tokens.css",
           "css": "--radius-hair",
           "tw": [
@@ -36,7 +36,7 @@
       "$description": "Ícones de app/rede nos mockups",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "ADMIN_POLIS src/styles/tokens.css",
           "css": "--radius-tile",
           "tw": [

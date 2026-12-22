@@ -99,7 +99,7 @@
         "$description": "18",
         "$extensions": {
           "organon": {
-            "level": "proposto",
+            "level": "aprovado",
             "source": "ADMIN_POLIS src/styles/tokens.css",
             "css": "--font-body-lg",
             "tw": [
@@ -151,7 +151,7 @@
         "$description": "12/16",
         "$extensions": {
           "organon": {
-            "level": "proposto",
+            "level": "aprovado",
             "source": "ADMIN_POLIS src/styles/tokens.css; 0.75rem → 0.8125rem (13 px) em 2026-12-22: legibilidade de rótulos (auditoria Apple HIG H4/H5)",
             "css": "--font-label",
             "tw": [
@@ -199,7 +199,7 @@
         "$value": 1.08,
         "$extensions": {
           "organon": {
-            "level": "proposto",
+            "level": "aprovado",
             "source": "ADMIN_POLIS src/styles/tokens.css",
             "css": "--lh-display",
             "tw": [
@@ -213,7 +213,7 @@
         "$value": 1.15,
         "$extensions": {
           "organon": {
-            "level": "proposto",
+            "level": "aprovado",
             "source": "ADMIN_POLIS src/styles/tokens.css",
             "css": "--lh-h3",
             "tw": [

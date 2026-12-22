@@ -209,7 +209,7 @@
       "$value": "{space.4}",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "ADMIN_POLIS src/styles/tokens.css",
           "css": "--gap-card"
         }
@@ -238,7 +238,7 @@
       "$value": "1200px",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "ADMIN_POLIS src/styles/tokens.css",
           "css": "--container"
         }
@@ -249,7 +249,7 @@
       "$value": "720px",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "ADMIN_POLIS src/styles/tokens.css",
           "css": "--container-narrow"
         }
@@ -260,7 +260,7 @@
       "$value": "1360px",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "ADMIN_POLIS src/styles/tokens.css",
           "css": "--container-wide"
         }
@@ -375,7 +375,7 @@
       "$description": "Alvo mínimo (WCAG 2.5.8 / Apple 44pt)",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "ADMIN_POLIS src/styles/tokens.css",
           "css": "--hit-min"
         }
@@ -386,7 +386,7 @@
       "$value": "36px",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "ADMIN_POLIS src/styles/tokens.css",
           "css": "--control-h-sm"
         }

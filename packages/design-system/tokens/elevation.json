@@ -11,7 +11,7 @@
       },
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "ADMIN_POLIS src/styles/tokens.css",
           "css": "--shadow-sm",
           "tw": [
@@ -30,7 +30,7 @@
       },
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "ADMIN_POLIS src/styles/tokens.css",
           "css": "--shadow-float",
           "tw": [
@@ -49,7 +49,7 @@
       },
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "ADMIN_POLIS src/styles/tokens.css",
           "css": "--shadow-overlay",
           "tw": [
