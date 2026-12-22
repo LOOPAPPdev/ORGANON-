@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+<defs><filter id="rough-comunidade" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="45" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/></filter></defs>
+<g filter="url(#rough-comunidade)">
+<polygon points="6,52 21,34.4 36,52" fill="#111111"/>
+<rect x="10" y="52" width="22" height="32" fill="#E2452F"/>
+<polygon points="34,40 49,15.8 64,40" fill="#111111"/>
+<rect x="38" y="40" width="22" height="44" fill="#2F55C9"/>
+<rect x="46.1" y="59.8" width="5.7" height="24.2" fill="#F2C230"/>
+<polygon points="62,54 76,37.5 90,54" fill="#E2452F"/>
+<rect x="66" y="54" width="20" height="30" fill="#F2C230"/>
+<rect x="8" y="84" width="80" height="4" fill="#111111"/>
+</g></svg>

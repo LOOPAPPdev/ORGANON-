@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+<defs><filter id="rough-voto" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="26" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/></filter></defs>
+<g filter="url(#rough-voto)">
+<circle cx="48" cy="48" r="36" fill="#2F55C9"/>
+<path d="M34 70V44c0-4 6-4 6 0v-14c0-4 6-4 6 0v12c0-4 6-4 6 0v2c0-4 6-4 6 0v10c4-2 8 2 6 6l-6 10z" fill="#F2C230"/>
+</g></svg>

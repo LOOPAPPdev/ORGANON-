@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+<defs><filter id="rough-transporte-ferroviario" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="35" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/></filter></defs>
+<g filter="url(#rough-transporte-ferroviario)">
+<rect x="10" y="30" width="72" height="34" rx="6" fill="#1B1E6B"/>
+<rect x="14" y="34" width="64" height="12" fill="#1B1E6B"/>
+<rect x="21.1" y="38" width="7.1" height="4" fill="#FFFFFF"/>
+<rect x="35.3" y="38" width="7.1" height="4" fill="#FFFFFF"/>
+<rect x="49.6" y="38" width="7.1" height="4" fill="#FFFFFF"/>
+<rect x="63.8" y="38" width="7.1" height="4" fill="#FFFFFF"/>
+<rect x="10" y="52" width="72" height="4" fill="#E2452F"/>
+<circle cx="22" cy="68" r="5" fill="#111111"/>
+<circle cx="40" cy="68" r="5" fill="#111111"/>
+<circle cx="56" cy="68" r="5" fill="#111111"/>
+<circle cx="72" cy="68" r="5" fill="#111111"/>
+<rect x="8" y="76" width="80" height="4" fill="#111111"/>
+</g></svg>

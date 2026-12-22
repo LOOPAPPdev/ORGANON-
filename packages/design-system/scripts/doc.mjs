@@ -85,7 +85,7 @@ export function buildDoc(src, header) {
   L.push('## 6. Pendências de decisão', '');
   L.push('| Id | Pergunta | Estado |', '|---|---|---|');
   L.push('| DS-ICON-1 | Paleta das ilustrações: manter os valores sugeridos do kit (#2F55C9) ou alinhar ao azul da marca (#2965B0)? | pendente (pessoa) |');
-  L.push('| DS-ICON-2 | Aprovar o estilo das 6 âncoras antes dos lotes 1–10 (etapa 2 do kit) | pendente (pessoa) |');
+  L.push('| DS-ICON-2 | Revisar e aprovar as 200 ilustrações, uma a uma (etapa 5 do kit); o agente não marca `aprovado` | pendente (pessoa) |');
   L.push('| BRAND-1a | Nome da fonte do logo (Canva só expõe o fontRef) | pendente |');
   L.push('| BRAND-1b | Rampa `--viz-2..4` ainda derivada do azul antigo | pendente |');
   L.push('');

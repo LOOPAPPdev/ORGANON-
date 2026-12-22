@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+<defs><filter id="rough-ciencia-e-tecnologia" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="29" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/></filter></defs>
+<g filter="url(#rough-ciencia-e-tecnologia)">
+<rect x="12" y="12" width="72" height="72" fill="#2F55C9"/>
+<path d="M48 16c10 8 14 20 14 34v18H34V50c0-14 4-26 14-34z" fill="#E2452F"/>
+<circle cx="48" cy="40" r="6" fill="#FFFFFF"/>
+<polygon points="34,56 24,72 34,68" fill="#F2C230"/>
+<polygon points="62,56 72,72 62,68" fill="#F2C230"/>
+<rect x="42" y="68" width="12" height="10" fill="#F2C230"/>
+</g></svg>
