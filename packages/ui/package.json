@@ -8,10 +8,12 @@
     ".": "./src/index.ts",
     "./primitives": "./src/primitives/index.ts",
     "./charts": "./src/charts/index.ts",
-    "./workspace": "./src/workspace/index.ts"
+    "./workspace": "./src/workspace/index.ts",
+    "./icons": "./src/icons/index.ts"
   },
   "scripts": {
-    "test": "vitest run",
+    "icons": "node scripts/icons.mjs",
+    "test": "node scripts/icons.mjs --check && vitest run",
     "check-types": "tsc --noEmit"
   },
   "peerDependencies": {

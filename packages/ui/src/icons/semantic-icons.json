@@ -1,0 +1,1308 @@
+{
+ "$description": "Roteamento semântico de ícones ORGANON. Chave = <grupo>.<significado> (pt-BR). Cada chave aponta para um ícone Lucide (interface) e, quando houver, para uma ilustração do kit (cards e infográficos). O inventário de significados veio de ICON_COMPONENTS (capturas de referência, Archive.zip); a arte NÃO é copiada: o desenho é Lucide (ISC). Gerar: node scripts/icons.mjs.",
+ "grupos": {
+  "pessoas": {
+   "fonte": "ICON_COMPONENTS/IMG_6578 (People)",
+   "itens": {
+    "pessoa": {
+     "rotulo": "Pessoa",
+     "lucide": "User"
+    },
+    "grupo": {
+     "rotulo": "Grupo de pessoas",
+     "lucide": "Users",
+     "ilustracao": "familia-cuidado"
+    },
+    "perfil": {
+     "rotulo": "Perfil",
+     "lucide": "CircleUser"
+    },
+    "homem": {
+     "rotulo": "Homem",
+     "lucide": "PersonStanding"
+    },
+    "mulher": {
+     "rotulo": "Mulher",
+     "lucide": "PersonStanding"
+    },
+    "gestante": {
+     "rotulo": "Gestante",
+     "lucide": "Baby"
+    },
+    "familia": {
+     "rotulo": "Família",
+     "lucide": "Users",
+     "ilustracao": "familia-cuidado"
+    },
+    "crianca": {
+     "rotulo": "Criança",
+     "lucide": "Baby"
+    },
+    "acessibilidade": {
+     "rotulo": "Acessibilidade",
+     "lucide": "Accessibility"
+    },
+    "rosto": {
+     "rotulo": "Rosto / bem-estar",
+     "lucide": "Smile"
+    },
+    "mente": {
+     "rotulo": "Mente / cognição",
+     "lucide": "Brain"
+    },
+    "saude-mental": {
+     "rotulo": "Saúde mental",
+     "lucide": "BrainCircuit"
+    },
+    "visao": {
+     "rotulo": "Visão",
+     "lucide": "Eye"
+    },
+    "audicao": {
+     "rotulo": "Audição",
+     "lucide": "Ear"
+    },
+    "respiracao": {
+     "rotulo": "Respiração / pulmões",
+     "lucide": "Wind"
+    },
+    "mao": {
+     "rotulo": "Mão / pare",
+     "lucide": "Hand"
+    },
+    "aprovar": {
+     "rotulo": "Aprovar / curtir",
+     "lucide": "ThumbsUp"
+    },
+    "reprovar": {
+     "rotulo": "Reprovar",
+     "lucide": "ThumbsDown"
+    },
+    "tocar": {
+     "rotulo": "Tocar / interação",
+     "lucide": "Pointer"
+    },
+    "acenar": {
+     "rotulo": "Acenar / saudação",
+     "lucide": "Hand"
+    },
+    "apoio": {
+     "rotulo": "Apoio / cuidado",
+     "lucide": "HandHeart",
+     "ilustracao": "apoio"
+    }
+   }
+  },
+  "natureza": {
+   "fonte": "ICON_COMPONENTS/IMG_6579 (Animals & Nature)",
+   "itens": {
+    "coelho": {
+     "rotulo": "Coelho",
+     "lucide": "Rabbit"
+    },
+    "tartaruga": {
+     "rotulo": "Tartaruga",
+     "lucide": "Turtle"
+    },
+    "cachorro": {
+     "rotulo": "Cachorro",
+     "lucide": "Dog"
+    },
+    "gato": {
+     "rotulo": "Gato",
+     "lucide": "Cat",
+     "ilustracao": "animais-domesticos-gatos"
+    },
+    "passaro": {
+     "rotulo": "Pássaro",
+     "lucide": "Bird"
+    },
+    "inseto": {
+     "rotulo": "Inseto",
+     "lucide": "Bug"
+    },
+    "peixe": {
+     "rotulo": "Peixe",
+     "lucide": "Fish"
+    },
+    "pata": {
+     "rotulo": "Animal / pet",
+     "lucide": "PawPrint",
+     "ilustracao": "animais-domesticos-gatos"
+    },
+    "folha": {
+     "rotulo": "Folha",
+     "lucide": "Leaf"
+    },
+    "planeta": {
+     "rotulo": "Planeta / global",
+     "lucide": "Earth"
+    },
+    "arvore": {
+     "rotulo": "Árvore",
+     "lucide": "TreeDeciduous"
+    },
+    "floresta": {
+     "rotulo": "Floresta",
+     "lucide": "Trees"
+    },
+    "flor": {
+     "rotulo": "Flor",
+     "lucide": "Flower"
+    },
+    "broto": {
+     "rotulo": "Broto / plantio",
+     "lucide": "Sprout"
+    },
+    "montanha": {
+     "rotulo": "Montanha",
+     "lucide": "Mountain"
+    },
+    "agua": {
+     "rotulo": "Água",
+     "lucide": "Droplet",
+     "ilustracao": "agua-potavel"
+    },
+    "ondas": {
+     "rotulo": "Ondas / mar",
+     "lucide": "Waves"
+    },
+    "fogo": {
+     "rotulo": "Fogo / queimada",
+     "lucide": "Flame"
+    },
+    "atomo": {
+     "rotulo": "Ciência / átomo",
+     "lucide": "Atom"
+    }
+   }
+  },
+  "clima": {
+   "fonte": "ICON_COMPONENTS/IMG_6579 (Animals & Nature)",
+   "itens": {
+    "sol": {
+     "rotulo": "Sol",
+     "lucide": "Sun"
+    },
+    "nascer-do-sol": {
+     "rotulo": "Nascer do sol",
+     "lucide": "Sunrise"
+    },
+    "por-do-sol": {
+     "rotulo": "Pôr do sol",
+     "lucide": "Sunset"
+    },
+    "lua": {
+     "rotulo": "Lua / noite",
+     "lucide": "Moon"
+    },
+    "estrelas": {
+     "rotulo": "Brilho",
+     "lucide": "Sparkles"
+    },
+    "nuvem": {
+     "rotulo": "Nublado",
+     "lucide": "Cloud"
+    },
+    "chuva": {
+     "rotulo": "Chuva",
+     "lucide": "CloudRain"
+    },
+    "neve": {
+     "rotulo": "Neve",
+     "lucide": "CloudSnow"
+    },
+    "tempestade": {
+     "rotulo": "Tempestade",
+     "lucide": "CloudLightning"
+    },
+    "parcialmente-nublado": {
+     "rotulo": "Parcialmente nublado",
+     "lucide": "CloudSun"
+    },
+    "vento": {
+     "rotulo": "Vento",
+     "lucide": "Wind"
+    },
+    "frio": {
+     "rotulo": "Frio",
+     "lucide": "Snowflake"
+    },
+    "tornado": {
+     "rotulo": "Tornado",
+     "lucide": "Tornado"
+    },
+    "temperatura": {
+     "rotulo": "Temperatura",
+     "lucide": "Thermometer"
+    },
+    "arco-iris": {
+     "rotulo": "Arco-íris",
+     "lucide": "Rainbow"
+    }
+   }
+  },
+  "alimentacao": {
+   "fonte": "ICON_COMPONENTS/IMG_6580 (Food & Drinks)",
+   "itens": {
+    "refeicao": {
+     "rotulo": "Refeição",
+     "lucide": "Utensils"
+    },
+    "colher": {
+     "rotulo": "Colher",
+     "lucide": "Utensils"
+    },
+    "cafe": {
+     "rotulo": "Café",
+     "lucide": "Coffee"
+    },
+    "bebida-quente": {
+     "rotulo": "Bebida quente",
+     "lucide": "CupSoda"
+    },
+    "caneca": {
+     "rotulo": "Caneca",
+     "lucide": "Coffee"
+    },
+    "lanche": {
+     "rotulo": "Lanche / merenda",
+     "lucide": "Sandwich"
+    },
+    "vinho": {
+     "rotulo": "Vinho",
+     "lucide": "Wine"
+    },
+    "leite": {
+     "rotulo": "Leite",
+     "lucide": "Milk"
+    },
+    "fruta": {
+     "rotulo": "Fruta",
+     "lucide": "Apple"
+    },
+    "legume": {
+     "rotulo": "Legume",
+     "lucide": "Carrot"
+    },
+    "cozinhar": {
+     "rotulo": "Cozinhar",
+     "lucide": "CookingPot"
+    },
+    "pipoca": {
+     "rotulo": "Pipoca",
+     "lucide": "Popcorn"
+    },
+    "bolo": {
+     "rotulo": "Bolo / aniversário",
+     "lucide": "Cake"
+    }
+   }
+  },
+  "atividade": {
+   "fonte": "ICON_COMPONENTS/IMG_6581, IMG_6582 (Activity)",
+   "itens": {
+    "futebol": {
+     "rotulo": "Futebol",
+     "lucide": "Volleyball"
+    },
+    "basquete": {
+     "rotulo": "Basquete",
+     "lucide": "CircleDot"
+    },
+    "tenis": {
+     "rotulo": "Tênis",
+     "lucide": "Volleyball"
+    },
+    "academia": {
+     "rotulo": "Academia",
+     "lucide": "Dumbbell"
+    },
+    "corrida": {
+     "rotulo": "Corrida",
+     "lucide": "Footprints"
+    },
+    "caminhada": {
+     "rotulo": "Caminhada",
+     "lucide": "Footprints"
+    },
+    "ciclismo": {
+     "rotulo": "Ciclismo",
+     "lucide": "Bike"
+    },
+    "natacao": {
+     "rotulo": "Natação",
+     "lucide": "Waves"
+    },
+    "jogos": {
+     "rotulo": "Jogos",
+     "lucide": "Gamepad2"
+    },
+    "musica": {
+     "rotulo": "Música",
+     "lucide": "Music"
+    },
+    "esporte-adaptado": {
+     "rotulo": "Esporte adaptado",
+     "lucide": "Accessibility"
+    },
+    "trofeu": {
+     "rotulo": "Competição",
+     "lucide": "Trophy"
+    },
+    "yoga": {
+     "rotulo": "Yoga / meditação",
+     "lucide": "Flower2"
+    },
+    "pesca": {
+     "rotulo": "Pesca",
+     "lucide": "Fish"
+    },
+    "vela": {
+     "rotulo": "Vela / náutica",
+     "lucide": "Sailboat"
+    }
+   }
+  },
+  "transporte": {
+   "fonte": "ICON_COMPONENTS/IMG_6583 (Travel & Places)",
+   "itens": {
+    "aviao": {
+     "rotulo": "Avião",
+     "lucide": "Plane"
+    },
+    "passagem": {
+     "rotulo": "Passagem",
+     "lucide": "Ticket"
+    },
+    "viagem": {
+     "rotulo": "Viagem",
+     "lucide": "Luggage"
+    },
+    "carro": {
+     "rotulo": "Carro",
+     "lucide": "Car"
+    },
+    "carro-eletrico": {
+     "rotulo": "Carro elétrico",
+     "lucide": "Zap"
+    },
+    "volante": {
+     "rotulo": "Direção",
+     "lucide": "CarFront"
+    },
+    "estrada": {
+     "rotulo": "Estrada",
+     "lucide": "Route"
+    },
+    "desvio": {
+     "rotulo": "Desvio",
+     "lucide": "Signpost"
+    },
+    "combustivel": {
+     "rotulo": "Combustível",
+     "lucide": "Fuel"
+    },
+    "recarga": {
+     "rotulo": "Recarga elétrica",
+     "lucide": "PlugZap"
+    },
+    "caminhao": {
+     "rotulo": "Caminhão",
+     "lucide": "Truck"
+    },
+    "onibus": {
+     "rotulo": "Ônibus",
+     "lucide": "BusFront"
+    },
+    "trem": {
+     "rotulo": "Trem / metrô",
+     "lucide": "TrainFront"
+    },
+    "bonde": {
+     "rotulo": "Bonde / VLT",
+     "lucide": "TramFront"
+    },
+    "barco": {
+     "rotulo": "Barco",
+     "lucide": "Ship"
+    },
+    "veleiro": {
+     "rotulo": "Veleiro",
+     "lucide": "Sailboat"
+    },
+    "capacete": {
+     "rotulo": "Capacete",
+     "lucide": "HardHat"
+    },
+    "patinete": {
+     "rotulo": "Patinete",
+     "lucide": "Bike"
+    },
+    "bicicleta": {
+     "rotulo": "Bicicleta",
+     "lucide": "Bike"
+    },
+    "moto": {
+     "rotulo": "Moto",
+     "lucide": "Bike"
+    },
+    "carrinho-bebe": {
+     "rotulo": "Carrinho de bebê",
+     "lucide": "Baby"
+    },
+    "cadeira-rodas": {
+     "rotulo": "Cadeira de rodas",
+     "lucide": "Accessibility"
+    },
+    "foguete": {
+     "rotulo": "Foguete / lançamento",
+     "lucide": "Rocket"
+    },
+    "ambulancia": {
+     "rotulo": "Ambulância",
+     "lucide": "Ambulance"
+    }
+   }
+  },
+  "lugares": {
+   "fonte": "ICON_COMPONENTS/IMG_6583 (Travel & Places)",
+   "itens": {
+    "mapa": {
+     "rotulo": "Mapa",
+     "lucide": "Map"
+    },
+    "local": {
+     "rotulo": "Localização",
+     "lucide": "MapPin"
+    },
+    "casa": {
+     "rotulo": "Casa / moradia",
+     "lucide": "House"
+    },
+    "bairro": {
+     "rotulo": "Bairro / cidade",
+     "lucide": "Building2",
+     "ilustracao": "bairro-cidade"
+    },
+    "loja": {
+     "rotulo": "Loja / comércio",
+     "lucide": "Store"
+    },
+    "predio": {
+     "rotulo": "Prédio",
+     "lucide": "Building"
+    },
+    "escola": {
+     "rotulo": "Escola",
+     "lucide": "School",
+     "ilustracao": "escola-estudante"
+    },
+    "hospital": {
+     "rotulo": "Hospital",
+     "lucide": "Hospital",
+     "ilustracao": "pronto-atendimento"
+    },
+    "orgao-publico": {
+     "rotulo": "Órgão público",
+     "lucide": "Landmark"
+    },
+    "fabrica": {
+     "rotulo": "Fábrica / indústria",
+     "lucide": "Factory"
+    },
+    "fazenda": {
+     "rotulo": "Fazenda",
+     "lucide": "Tractor"
+    },
+    "acampamento": {
+     "rotulo": "Abrigo temporário",
+     "lucide": "Tent"
+    }
+   }
+  },
+  "objetos": {
+   "fonte": "ICON_COMPONENTS/IMG_6584, IMG_6585, IMG_6586 (Objects)",
+   "itens": {
+    "lapis": {
+     "rotulo": "Editar",
+     "lucide": "Pencil"
+    },
+    "tesoura": {
+     "rotulo": "Recortar",
+     "lucide": "Scissors"
+    },
+    "regua": {
+     "rotulo": "Medir",
+     "lucide": "Ruler"
+    },
+    "clipe": {
+     "rotulo": "Anexo",
+     "lucide": "Paperclip"
+    },
+    "link": {
+     "rotulo": "Link",
+     "lucide": "Link"
+    },
+    "lixeira": {
+     "rotulo": "Excluir",
+     "lucide": "Trash2"
+    },
+    "marcador": {
+     "rotulo": "Salvar",
+     "lucide": "Bookmark"
+    },
+    "alfinete": {
+     "rotulo": "Fixar",
+     "lucide": "Pin"
+    },
+    "cadeado": {
+     "rotulo": "Bloqueado",
+     "lucide": "Lock"
+    },
+    "chave": {
+     "rotulo": "Chave / acesso",
+     "lucide": "Key"
+    },
+    "som": {
+     "rotulo": "Som",
+     "lucide": "Volume2"
+    },
+    "busca": {
+     "rotulo": "Buscar",
+     "lucide": "Search"
+    },
+    "microfone": {
+     "rotulo": "Microfone",
+     "lucide": "Mic"
+    },
+    "enviar": {
+     "rotulo": "Enviar",
+     "lucide": "Send"
+    },
+    "caixa-entrada": {
+     "rotulo": "Caixa de entrada",
+     "lucide": "Inbox"
+    },
+    "arquivo-morto": {
+     "rotulo": "Arquivar",
+     "lucide": "Archive"
+    },
+    "documento": {
+     "rotulo": "Documento",
+     "lucide": "File"
+    },
+    "prancheta": {
+     "rotulo": "Formulário",
+     "lucide": "Clipboard"
+    },
+    "recibo": {
+     "rotulo": "Recibo",
+     "lucide": "Receipt"
+    },
+    "calendario": {
+     "rotulo": "Calendário",
+     "lucide": "Calendar"
+    },
+    "livro": {
+     "rotulo": "Livro / leitura",
+     "lucide": "BookOpen"
+    },
+    "biblioteca": {
+     "rotulo": "Biblioteca",
+     "lucide": "Library"
+    },
+    "jornal": {
+     "rotulo": "Notícia",
+     "lucide": "Newspaper"
+    },
+    "formatura": {
+     "rotulo": "Ensino superior",
+     "lucide": "GraduationCap",
+     "ilustracao": "escola-estudante"
+    },
+    "compasso": {
+     "rotulo": "Projeto técnico",
+     "lucide": "DraftingCompass"
+    },
+    "globo": {
+     "rotulo": "Globo / geografia",
+     "lucide": "Globe"
+    },
+    "cracha": {
+     "rotulo": "Identificação",
+     "lucide": "IdCard"
+    },
+    "imagem": {
+     "rotulo": "Imagem",
+     "lucide": "Image"
+    },
+    "premio": {
+     "rotulo": "Prêmio",
+     "lucide": "Award"
+    },
+    "trofeu": {
+     "rotulo": "Troféu",
+     "lucide": "Trophy"
+    },
+    "medalha": {
+     "rotulo": "Medalha",
+     "lucide": "Medal"
+    },
+    "extintor": {
+     "rotulo": "Extintor",
+     "lucide": "FireExtinguisher"
+    },
+    "guarda-chuva": {
+     "rotulo": "Proteção",
+     "lucide": "Umbrella"
+    },
+    "megafone": {
+     "rotulo": "Anúncio",
+     "lucide": "Megaphone"
+    },
+    "escudo": {
+     "rotulo": "Segurança",
+     "lucide": "Shield"
+    },
+    "bandeira": {
+     "rotulo": "Bandeira / meta",
+     "lucide": "Flag"
+    },
+    "chegada": {
+     "rotulo": "Linha de chegada",
+     "lucide": "FlagTriangleRight"
+    },
+    "sino": {
+     "rotulo": "Notificação",
+     "lucide": "Bell"
+    },
+    "etiqueta": {
+     "rotulo": "Etiqueta",
+     "lucide": "Tag"
+    },
+    "calculadora": {
+     "rotulo": "Calculadora",
+     "lucide": "Calculator"
+    },
+    "lanterna": {
+     "rotulo": "Lanterna",
+     "lucide": "Flashlight"
+    },
+    "qrcode": {
+     "rotulo": "QR code",
+     "lucide": "QrCode"
+    },
+    "codigo-barras": {
+     "rotulo": "Código de barras",
+     "lucide": "Barcode"
+    },
+    "camera": {
+     "rotulo": "Câmera",
+     "lucide": "Camera"
+    },
+    "telefone": {
+     "rotulo": "Telefone",
+     "lucide": "Phone"
+    },
+    "video": {
+     "rotulo": "Vídeo",
+     "lucide": "Video"
+    },
+    "email": {
+     "rotulo": "E-mail",
+     "lucide": "Mail"
+    },
+    "configuracoes": {
+     "rotulo": "Configurações",
+     "lucide": "Settings"
+    },
+    "sacola": {
+     "rotulo": "Compra",
+     "lucide": "ShoppingBag"
+    },
+    "carrinho": {
+     "rotulo": "Carrinho",
+     "lucide": "ShoppingCart"
+    },
+    "cartao": {
+     "rotulo": "Cartão / pagamento",
+     "lucide": "CreditCard"
+    },
+    "carteira": {
+     "rotulo": "Carteira",
+     "lucide": "Wallet"
+    },
+    "presente": {
+     "rotulo": "Presente",
+     "lucide": "Gift"
+    },
+    "pacote": {
+     "rotulo": "Pacote / entrega",
+     "lucide": "Package"
+    },
+    "ferramentas": {
+     "rotulo": "Ferramentas",
+     "lucide": "Wrench"
+    },
+    "martelo": {
+     "rotulo": "Obra",
+     "lucide": "Hammer"
+    },
+    "pincel": {
+     "rotulo": "Pintura",
+     "lucide": "Paintbrush"
+    },
+    "paleta": {
+     "rotulo": "Arte",
+     "lucide": "Palette"
+    },
+    "teatro": {
+     "rotulo": "Teatro / cultura",
+     "lucide": "Theater"
+    },
+    "quebra-cabeca": {
+     "rotulo": "Integração",
+     "lucide": "Puzzle"
+    },
+    "dado": {
+     "rotulo": "Sorte / acaso",
+     "lucide": "Dice5"
+    },
+    "brinquedo": {
+     "rotulo": "Brinquedo",
+     "lucide": "ToyBrick"
+    },
+    "impressora": {
+     "rotulo": "Impressora",
+     "lucide": "Printer"
+    },
+    "mochila": {
+     "rotulo": "Mochila",
+     "lucide": "Backpack",
+     "ilustracao": "escola-estudante"
+    },
+    "maleta": {
+     "rotulo": "Trabalho",
+     "lucide": "Briefcase"
+    },
+    "kit-medico": {
+     "rotulo": "Primeiros socorros",
+     "lucide": "BriefcaseMedical",
+     "ilustracao": "pronto-atendimento"
+    },
+    "lampada": {
+     "rotulo": "Ideia / energia",
+     "lucide": "Lightbulb"
+    },
+    "ventilador": {
+     "rotulo": "Ventilação",
+     "lucide": "Fan"
+    },
+    "luminaria": {
+     "rotulo": "Luminária",
+     "lucide": "LampDesk"
+    },
+    "sirene": {
+     "rotulo": "Alerta / emergência",
+     "lucide": "Siren"
+    },
+    "tomada": {
+     "rotulo": "Energia elétrica",
+     "lucide": "Plug"
+    },
+    "porta": {
+     "rotulo": "Entrada",
+     "lucide": "DoorOpen"
+    },
+    "janela": {
+     "rotulo": "Janela",
+     "lucide": "AppWindow"
+    },
+    "torneira": {
+     "rotulo": "Torneira",
+     "lucide": "Droplets",
+     "ilustracao": "agua-potavel"
+    },
+    "chuveiro": {
+     "rotulo": "Chuveiro",
+     "lucide": "ShowerHead"
+    },
+    "cama": {
+     "rotulo": "Cama / leito",
+     "lucide": "Bed"
+    },
+    "sofa": {
+     "rotulo": "Sofá",
+     "lucide": "Sofa"
+    },
+    "cadeira": {
+     "rotulo": "Cadeira",
+     "lucide": "Armchair"
+    },
+    "geladeira": {
+     "rotulo": "Geladeira",
+     "lucide": "Refrigerator"
+    },
+    "vaso-sanitario": {
+     "rotulo": "Saneamento",
+     "lucide": "Toilet"
+    },
+    "festa": {
+     "rotulo": "Festa",
+     "lucide": "PartyPopper"
+    },
+    "fogos": {
+     "rotulo": "Celebração",
+     "lucide": "Sparkles"
+    }
+   }
+  },
+  "tecnologia": {
+   "fonte": "ICON_COMPONENTS/IMG_6585, IMG_6586 (Objects)",
+   "itens": {
+    "chip": {
+     "rotulo": "Processador",
+     "lucide": "Cpu"
+    },
+    "memoria": {
+     "rotulo": "Memória",
+     "lucide": "MemoryStick"
+    },
+    "cartao-sd": {
+     "rotulo": "Armazenamento",
+     "lucide": "HardDrive"
+    },
+    "disco": {
+     "rotulo": "Mídia",
+     "lucide": "Disc3"
+    },
+    "monitor": {
+     "rotulo": "Monitor",
+     "lucide": "Monitor"
+    },
+    "laptop": {
+     "rotulo": "Notebook",
+     "lucide": "Laptop"
+    },
+    "servidor": {
+     "rotulo": "Servidor",
+     "lucide": "Server"
+    },
+    "celular": {
+     "rotulo": "Celular",
+     "lucide": "Smartphone"
+    },
+    "tablet": {
+     "rotulo": "Tablet",
+     "lucide": "Tablet"
+    },
+    "relogio-inteligente": {
+     "rotulo": "Relógio inteligente",
+     "lucide": "Watch"
+    },
+    "teclado": {
+     "rotulo": "Teclado",
+     "lucide": "Keyboard"
+    },
+    "fone": {
+     "rotulo": "Fone de ouvido",
+     "lucide": "Headphones"
+    },
+    "atendimento": {
+     "rotulo": "Atendimento",
+     "lucide": "Headset"
+    },
+    "alto-falante": {
+     "rotulo": "Alto-falante",
+     "lucide": "Speaker"
+    },
+    "tv": {
+     "rotulo": "Televisão",
+     "lucide": "Tv"
+    },
+    "radio": {
+     "rotulo": "Rádio",
+     "lucide": "Radio"
+    },
+    "satelite": {
+     "rotulo": "Satélite",
+     "lucide": "Satellite"
+    },
+    "antena": {
+     "rotulo": "Sinal / antena",
+     "lucide": "RadioTower"
+    },
+    "wifi": {
+     "rotulo": "Conectividade",
+     "lucide": "Wifi"
+    },
+    "bateria": {
+     "rotulo": "Bateria",
+     "lucide": "BatteryFull"
+    },
+    "banco-dados": {
+     "rotulo": "Dados",
+     "lucide": "Database"
+    }
+   }
+  },
+  "saude": {
+   "fonte": "ICON_COMPONENTS/IMG_6586 (Objects)",
+   "itens": {
+    "estetoscopio": {
+     "rotulo": "Consulta médica",
+     "lucide": "Stethoscope",
+     "ilustracao": "pronto-atendimento"
+    },
+    "termometro": {
+     "rotulo": "Febre",
+     "lucide": "Thermometer"
+    },
+    "vacina": {
+     "rotulo": "Vacinação",
+     "lucide": "Syringe"
+    },
+    "curativo": {
+     "rotulo": "Curativo",
+     "lucide": "Bandage"
+    },
+    "mascara": {
+     "rotulo": "Máscara",
+     "lucide": "Shield"
+    },
+    "remedio": {
+     "rotulo": "Medicamento",
+     "lucide": "Pill"
+    },
+    "laboratorio": {
+     "rotulo": "Laboratório",
+     "lucide": "FlaskConical"
+    },
+    "exames": {
+     "rotulo": "Exames",
+     "lucide": "TestTubes"
+    },
+    "frasco": {
+     "rotulo": "Frasco de remédio",
+     "lucide": "Pill"
+    },
+    "coracao": {
+     "rotulo": "Cardiologia",
+     "lucide": "HeartPulse",
+     "ilustracao": "apoio"
+    },
+    "pronto-atendimento": {
+     "rotulo": "Pronto atendimento",
+     "lucide": "Hospital",
+     "ilustracao": "pronto-atendimento"
+    }
+   }
+  },
+  "tempo": {
+   "fonte": "ICON_COMPONENTS/IMG_6586 (Objects)",
+   "itens": {
+    "ampulheta": {
+     "rotulo": "Prazo",
+     "lucide": "Hourglass"
+    },
+    "relogio": {
+     "rotulo": "Horário",
+     "lucide": "Clock"
+    },
+    "despertador": {
+     "rotulo": "Lembrete",
+     "lucide": "AlarmClock"
+    },
+    "cronometro": {
+     "rotulo": "Cronômetro",
+     "lucide": "Timer"
+    },
+    "medidor": {
+     "rotulo": "Indicador / desempenho",
+     "lucide": "Gauge"
+    }
+   }
+  },
+  "simbolos": {
+   "fonte": "ICON_COMPONENTS/IMG_6587 (Symbols)",
+   "itens": {
+    "coracao": {
+     "rotulo": "Favorito",
+     "lucide": "Heart"
+    },
+    "estrela": {
+     "rotulo": "Destaque",
+     "lucide": "Star"
+    },
+    "paz": {
+     "rotulo": "Paz",
+     "lucide": "Leaf"
+    },
+    "proibido": {
+     "rotulo": "Proibido",
+     "lucide": "Ban"
+    },
+    "internet": {
+     "rotulo": "Internet",
+     "lucide": "Globe"
+    },
+    "informacao": {
+     "rotulo": "Informação",
+     "lucide": "Info"
+    },
+    "reciclagem": {
+     "rotulo": "Reciclagem",
+     "lucide": "Recycle"
+    },
+    "atencao": {
+     "rotulo": "Atenção",
+     "lucide": "TriangleAlert"
+    },
+    "raio": {
+     "rotulo": "Energia / rápido",
+     "lucide": "Zap"
+    },
+    "brilho": {
+     "rotulo": "Novo",
+     "lucide": "Sparkles"
+    },
+    "mais": {
+     "rotulo": "Adicionar",
+     "lucide": "Plus"
+    },
+    "menos": {
+     "rotulo": "Remover",
+     "lucide": "Minus"
+    },
+    "asterisco": {
+     "rotulo": "Obrigatório",
+     "lucide": "Asterisk"
+    },
+    "seta-esquerda": {
+     "rotulo": "Voltar",
+     "lucide": "ArrowLeft"
+    },
+    "seta-direita": {
+     "rotulo": "Avançar",
+     "lucide": "ArrowRight"
+    },
+    "seta-cima": {
+     "rotulo": "Subir",
+     "lucide": "ArrowUp"
+    },
+    "seta-baixo": {
+     "rotulo": "Descer",
+     "lucide": "ArrowDown"
+    },
+    "responder": {
+     "rotulo": "Responder",
+     "lucide": "Reply"
+    },
+    "encaminhar": {
+     "rotulo": "Encaminhar",
+     "lucide": "Forward"
+    },
+    "dividir": {
+     "rotulo": "Dividir / ramificar",
+     "lucide": "Split"
+    },
+    "mesclar": {
+     "rotulo": "Mesclar",
+     "lucide": "Merge"
+    },
+    "play": {
+     "rotulo": "Reproduzir",
+     "lucide": "Play"
+    },
+    "gravar": {
+     "rotulo": "Gravar",
+     "lucide": "CircleDot"
+    },
+    "nota-musical": {
+     "rotulo": "Áudio",
+     "lucide": "Music"
+    },
+    "aleatorio": {
+     "rotulo": "Aleatório",
+     "lucide": "Shuffle"
+    },
+    "infinito": {
+     "rotulo": "Contínuo",
+     "lucide": "Infinity"
+    },
+    "direcao": {
+     "rotulo": "Direção",
+     "lucide": "Navigation"
+    },
+    "verificado": {
+     "rotulo": "Verificado",
+     "lucide": "BadgeCheck"
+    },
+    "checklist": {
+     "rotulo": "Checklist",
+     "lucide": "ListChecks"
+    },
+    "check": {
+     "rotulo": "Confirmar",
+     "lucide": "Check"
+    },
+    "x": {
+     "rotulo": "Fechar",
+     "lucide": "X"
+    },
+    "duvida": {
+     "rotulo": "Ajuda",
+     "lucide": "CircleHelp"
+    },
+    "exclamacao": {
+     "rotulo": "Importante",
+     "lucide": "CircleAlert"
+    },
+    "comentario": {
+     "rotulo": "Comentário",
+     "lucide": "MessageSquare"
+    },
+    "conversa": {
+     "rotulo": "Conversa",
+     "lucide": "MessagesSquare"
+    },
+    "citacao": {
+     "rotulo": "Citação",
+     "lucide": "Quote"
+    },
+    "grade": {
+     "rotulo": "Grade",
+     "lucide": "LayoutGrid"
+    },
+    "rede": {
+     "rotulo": "Rede / conexões",
+     "lucide": "Network"
+    },
+    "rota": {
+     "rotulo": "Fluxo / caminho",
+     "lucide": "Route"
+    },
+    "ajustes": {
+     "rotulo": "Filtros",
+     "lucide": "SlidersHorizontal"
+    },
+    "cubo": {
+     "rotulo": "3D / modelo",
+     "lucide": "Box"
+    },
+    "porcentagem": {
+     "rotulo": "Porcentagem",
+     "lucide": "Percent"
+    },
+    "funcao": {
+     "rotulo": "Fórmula",
+     "lucide": "Sigma"
+    },
+    "lista": {
+     "rotulo": "Lista",
+     "lucide": "List"
+    },
+    "raiz": {
+     "rotulo": "Matemática",
+     "lucide": "Radical"
+    },
+    "onda": {
+     "rotulo": "Sinal",
+     "lucide": "AudioWaveform"
+    }
+   }
+  },
+  "dados": {
+   "fonte": "ICON_COMPONENTS/IMG_6587 (Symbols)",
+   "itens": {
+    "grafico-linha": {
+     "rotulo": "Tendência",
+     "lucide": "ChartLine"
+    },
+    "grafico-pizza": {
+     "rotulo": "Proporção",
+     "lucide": "ChartPie"
+    },
+    "grafico-barras": {
+     "rotulo": "Comparação",
+     "lucide": "ChartColumn"
+    },
+    "tabela": {
+     "rotulo": "Tabela",
+     "lucide": "Table"
+    },
+    "indicador": {
+     "rotulo": "Indicador",
+     "lucide": "Activity"
+    },
+    "painel": {
+     "rotulo": "Painel",
+     "lucide": "LayoutDashboard"
+    }
+   }
+  },
+  "status": {
+   "fonte": "interface ORGANON",
+   "itens": {
+    "sucesso": {
+     "rotulo": "Sucesso",
+     "lucide": "CircleCheck"
+    },
+    "erro": {
+     "rotulo": "Erro",
+     "lucide": "CircleX"
+    },
+    "alerta": {
+     "rotulo": "Alerta",
+     "lucide": "TriangleAlert"
+    },
+    "info": {
+     "rotulo": "Informação",
+     "lucide": "Info"
+    },
+    "pendente": {
+     "rotulo": "Pendente",
+     "lucide": "Clock"
+    },
+    "bloqueado": {
+     "rotulo": "Bloqueado",
+     "lucide": "Lock"
+    }
+   }
+  }
+ },
+ "categorias": {
+  "agropecuária": "Tractor",
+  "alimentação": "Utensils",
+  "animais": "PawPrint",
+  "assistência social": "HandHeart",
+  "ciência e tecnologia": "Microscope",
+  "comunicação": "Megaphone",
+  "cultura e religião": "Church",
+  "dados e indicadores": "ChartColumn",
+  "defesa e segurança": "Shield",
+  "desastres e emergências": "Siren",
+  "economia e finanças": "Coins",
+  "educação": "GraduationCap",
+  "energia e clima": "Zap",
+  "forma abstrata": "Shapes",
+  "habitação": "House",
+  "instituições e governo": "Landmark",
+  "interface": "LayoutGrid",
+  "justiça": "Scale",
+  "lazer, esporte e cultura": "Volleyball",
+  "meio ambiente": "Leaf",
+  "mobilidade e sinalização": "Signpost",
+  "participação cívica": "Vote",
+  "pessoas e comunidade": "Users",
+  "relações internacionais": "Globe",
+  "saúde": "HeartPulse",
+  "serviços e atendimento": "Headset",
+  "tecnologia e conectividade": "Wifi",
+  "território": "Map",
+  "trabalho e indústria": "Factory",
+  "transporte": "BusFront",
+  "água e saneamento": "Droplets"
+ }
+}

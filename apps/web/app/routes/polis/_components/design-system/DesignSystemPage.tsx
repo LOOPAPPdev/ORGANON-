@@ -7,6 +7,7 @@ import {
 
 import { FEATURE_SCENES, FEATURE_SCENE_NAMES, G, MockupStage, VideoPlayerMock } from '../landing/mockups';
 import { Iceberg } from '@organon/ui/charts';
+import { IllustrationsCatalog, SemanticIconsCatalog } from './IconsCatalog';
 import type { IcebergSpec } from '@organon/ui/charts';
 import { VIZ } from '../dashboard/viz/data';
 
@@ -76,6 +77,14 @@ export function DesignSystemPage() {
               </li>
             ))}
           </ul>
+        </Block>
+
+        <Block title="Ícones semânticos (interface)">
+          <SemanticIconsCatalog />
+        </Block>
+
+        <Block title="Ilustrações temáticas (cards e infográficos)">
+          <IllustrationsCatalog />
         </Block>
 
         <Block title="Cores">

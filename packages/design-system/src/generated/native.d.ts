@@ -37,6 +37,22 @@ export type OrganonNativeTheme = {
     readonly ink: string;
     readonly gray: string;
   };
+  readonly illustration: {
+    readonly color: {
+      readonly red: string;
+      readonly blue: string;
+      readonly navy: string;
+      readonly ink: string;
+      readonly yellow: string;
+      readonly green: string;
+      readonly bg: string;
+    };
+    readonly size: {
+      readonly sm: number;
+      readonly md: number;
+      readonly lg: number;
+    };
+  };
   readonly font: {
     readonly size: {
       readonly display: number;

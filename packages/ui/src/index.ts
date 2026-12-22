@@ -2,6 +2,7 @@
 // Subpaths: @organon/ui/primitives · @organon/ui/charts · @organon/ui/workspace.
 export * from './primitives';
 export * from './components';
+export * from './icons';
 export * from './layouts';
 export { cn } from './lib/cn';
 export { useMedia, useReducedMotion } from './lib/use-media';

@@ -8,6 +8,8 @@ import {
   ROOT, LEVELS, NATIVE_VIEWPORT, loadSources, org, valueMap, resolveValue, refsOf,
   parseColor, toHex, toPx, toMs, mediaMatches,
 } from './lib.mjs';
+import { buildSprite, buildRegistry, lint } from './illustrations.mjs';
+import { buildDoc } from './doc.mjs';
 
 const OUT = join(ROOT, 'src', 'generated');
 const HEADER = 'GERADO por packages/design-system/scripts/build.mjs a partir de tokens/*.json e themes/*.json. Não edite: altere a fonte DTCG e rode o build.';
@@ -200,8 +202,12 @@ export declare const mobile: OrganonNativeMobile;
 }
 
 // ---------------------------------------------------------------- escrita / --check
+const lintFails = lint(src).filter((r) => r.errors.length);
+if (lintFails.length) throw new Error(`ilustrações com erro: ${lintFails.map((r) => `${r.slug} (${r.errors.join('; ')})`).join(', ')}`);
 const native = buildNative();
 const files = {
+  'illustrations.svg': buildSprite(src),
+  'illustrations.ts': buildRegistry(HEADER),
   'tokens.css': buildTokensCss(),
   'theme.css': buildThemeCss(),
   'tokens.ts': buildTokensTs(),
@@ -209,8 +215,13 @@ const files = {
   'native.d.ts': native.d,
 };
 
+const DOC = join(ROOT, 'TOKENS.md');
+const doc = buildDoc(src, HEADER.replace('Não edite', 'Não edite à mão'));
+
 if (process.argv.includes('--check')) {
+  const docStale = !existsSync(DOC) || readFileSync(DOC, 'utf8') !== doc;
   const stale = Object.entries(files).filter(([f, c]) => !existsSync(join(OUT, f)) || readFileSync(join(OUT, f), 'utf8') !== c).map(([f]) => f);
+  if (docStale) stale.push('TOKENS.md');
   if (stale.length) {
     console.error(`design-system --check: desatualizado(s): ${stale.join(', ')}. Rode: pnpm --filter @organon/design-system build`);
     process.exit(1);
@@ -219,5 +230,6 @@ if (process.argv.includes('--check')) {
 } else {
   mkdirSync(OUT, { recursive: true });
   for (const [f, c] of Object.entries(files)) writeFileSync(join(OUT, f), c);
+  writeFileSync(DOC, doc);
   console.log(`design-system build: ${Object.keys(files).map((f) => `src/generated/${f}`).join(', ')}`);
 }
