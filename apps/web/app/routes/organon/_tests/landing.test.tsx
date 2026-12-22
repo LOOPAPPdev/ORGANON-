@@ -42,8 +42,8 @@ describe('texto', () => {
 
   it('o HTML do servidor (sem JavaScript) contém todo o texto do briefing', () => {
     const { success: _s, sending: _e, errors: _x, ...form } = copy.form;
-    const { brand, nav, hero, processCopy, diagnosis, criteria, meetings, workspace, followUp, deliverables, scope, faq, footer } = copy;
-    const all = strings({ brand, nav, hero, processCopy, diagnosis, criteria, meetings, workspace, followUp, deliverables, scope, faq, footer, form })
+    const { brand, nav, course, hero, processCopy, diagnosis, criteria, meetings, workspace, followUp, deliverables, scope, faq, footer } = copy;
+    const all = strings({ brand, nav, course, hero, processCopy, diagnosis, criteria, meetings, workspace, followUp, deliverables, scope, faq, footer, form })
       .filter((s) => !/^(dia-\d|processo|diagnostico|encontros|acompanhamento|escopo|perguntas)$/.test(s));
     expect(all.filter((s) => !text.includes(s))).toEqual([]);
   });

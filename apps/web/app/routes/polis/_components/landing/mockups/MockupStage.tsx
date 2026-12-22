@@ -10,6 +10,7 @@ export interface MockupStageProps {
   align?: 'center' | 'start' | 'end';
   /** Altura visível (px de design) quando o mockup é cortado. */
   visibleH?: number;
+  /** Resumo para leitor de tela. Vazio: a cena é decorativa (o texto ao lado já diz o mesmo). */
   srLabel: string;
   /** Ampliação máxima (>1 amplia o mockup vetorial quando há espaço). Padrão 1. */
   zoom?: number;
@@ -32,7 +33,7 @@ export function MockupStage({ designW, designH, crop = 'none', align = 'center',
   const origin = align === 'center' ? 'top center' : align === 'start' ? 'top left' : 'top right';
   return (
     <div className={cn('relative w-full', className)}>
-      <p className="sr-only">{srLabel}</p>
+      {srLabel && <p className="sr-only">{srLabel}</p>}
       <div
         ref={ref}
         aria-hidden

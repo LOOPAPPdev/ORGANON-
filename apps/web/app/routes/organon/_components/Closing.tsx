@@ -1,47 +1,26 @@
-import { BookOpen, Check, ClipboardCheck, FileText, Folder, Minus } from 'lucide-react';
-import { Accordion, AvatarStack, Card, Chip, cn, Container, Heading, ListRow, Logo, Reveal, SectionHeader, Text } from '@organon/ui';
-import { brand, company, deliverables, faq, followUp, footer, scope } from '../content/pt-BR';
+import { Check, Minus } from 'lucide-react';
+import { Accordion, Card, cn, Container, Heading, Logo, Reveal, SectionHeader, Text } from '@organon/ui';
+import { CardDocs, CourseArt } from '../../polis/_components/landing/mockups';
+import { a11y, brand, company, deliverables, faq, footer, scope } from '../content/pt-BR';
 import { track } from '../lib/analytics';
+import { MockCover } from './MockCard';
 
-/** S07: três fases, duas visitas em cada. */
-export function FollowUp() {
-  return (
-    <section id="acompanhamento" aria-labelledby="acompanhamento-titulo" className="bg-bg py-[var(--section-y)]">
-      <Container size="site" className="flex flex-col gap-10">
-        <Reveal><SectionHeader clamp={false} id="acompanhamento-titulo" align="split" title={followUp.title} subtitle={followUp.text} /></Reveal>
-        <Reveal delay={0.08}>
-          <ol className="grid gap-[var(--grid-gutter)] md:grid-cols-3">
-            {followUp.phases.map((p) => (
-              <li key={p.tag}>
-                <Card tone="panel" pad="density" className="flex h-full flex-col gap-4">
-                  <span className="flex items-center justify-between gap-2"><Chip tone="action">{p.tag}</Chip><AvatarStack items={p.visits.map(String)} /></span>
-                  <h3 className="text-title">{p.title}</h3>
-                  <Text>{p.text}</Text>
-                </Card>
-              </li>
-            ))}
-          </ol>
-        </Reveal>
-      </Container>
-    </section>
-  );
-}
+const [doc, env, protocols, guide] = deliverables.cards;
 
-const DELIVERABLE_LINKS = [
-  { icon: FileText, href: '#processo' }, { icon: Folder, href: '#ambiente' },
-  { icon: ClipboardCheck, href: '#dia-3' }, { icon: BookOpen, href: '#encontros' },
-] as const;
-
-/** S08 no layout "Learn more" de /polis: título fixo à esquerda, lista à direita. */
+/** S08: capa alta à esquerda, o que fica à direita em grade. */
 export function Deliverables() {
   return (
     <section id="entregaveis" aria-labelledby="entregaveis-titulo" className="bg-bg-subtle py-[var(--section-y)]">
-      <Container className="grid max-w-[82rem] gap-10 lg:grid-cols-[5fr_7fr] lg:gap-8">
-        <Reveal><Heading id="entregaveis-titulo" level={2} size="h1" className="max-w-[12ch] leading-[1.25]">{deliverables.title}</Heading></Reveal>
-        <Reveal delay={0.08}>
-          <ul>
-            {deliverables.cards.map((c, i) => (
-              <li key={c.title}><ListRow variant="plain" icon={DELIVERABLE_LINKS[i]!.icon} title={c.title} desc={c.text} href={DELIVERABLE_LINKS[i]!.href} divider={i < deliverables.cards.length - 1} /></li>
+      <Container size="site" className="grid items-stretch gap-10 lg:grid-cols-[5fr_7fr] lg:gap-[var(--gap-split)]">
+        <Reveal className="h-full">
+          <p className="sr-only">{a11y.mocks.deliverables}</p>
+          <MockCover art={<CourseArt seed={3} />} className="flex h-full min-h-80 items-center rounded-media"><CardDocs titles={[doc.title, protocols.title, guide.title]} /></MockCover>
+        </Reveal>
+        <Reveal delay={0.08} className="flex flex-col justify-center gap-8 lg:py-10">
+          <Heading id="entregaveis-titulo" level={2} size="h1">{deliverables.title}</Heading>
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {[doc, env, protocols, guide].map((c) => (
+              <li key={c.title}><Card className="flex h-full flex-col gap-2 p-5"><h3 className="text-title">{c.title}</h3><Text>{c.text}</Text></Card></li>
             ))}
           </ul>
         </Reveal>

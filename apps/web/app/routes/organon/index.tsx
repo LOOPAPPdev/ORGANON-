@@ -2,11 +2,12 @@ import { data, type ActionFunctionArgs, type ClientActionFunctionArgs, type Meta
 import { a11y, brand, hero } from './content/pt-BR';
 import { parseLead } from './lib/lead';
 import { deliverLead } from './lib/lead.server';
-import { Deliverables, Faq, FollowUp, LandingFooter, Scope } from './_components/Closing';
+import { Deliverables, Faq, LandingFooter, Scope } from './_components/Closing';
+import { Hero, Modules, Overview, Path } from './_components/Course';
 import { DiagnosisForm, type LeadResult } from './_components/DiagnosisForm';
 import { ProcessWorkspace } from './_components/ProcessWorkspace';
-import { Criteria, Diagnosis, Meetings, Workspace } from './_components/Rows';
-import { Hero, MobileCta, Nav } from './_components/Top';
+import { Criteria, Diagnosis, Workspace } from './_components/Rows';
+import { MobileCta, Nav } from './_components/Top';
 
 const MAIN_ID = 'conteudo';
 
@@ -48,12 +49,13 @@ export default function OrganonLanding() {
       <Nav />
       <main id={MAIN_ID} tabIndex={-1} className="outline-none">
         <Hero />
+        <Overview />
+        <Modules />
         <ProcessWorkspace />
         <Diagnosis />
         <Criteria />
-        <Meetings />
         <Workspace />
-        <FollowUp />
+        <Path />
         <Deliverables />
         <Scope />
         <Faq />

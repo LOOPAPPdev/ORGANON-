@@ -15,7 +15,8 @@ tokens SOT        → claro + [data-theme=dark] nas seções de contraste ──
 1. Não existe tema `organon`. Cor, tipo, raio e espaço vêm do design system.
 2. As cenas recebem os textos por prop; o padrão continua a ser o conteúdo de `/polis`.
 3. Contraste = `data-theme="dark"` na seção. O build do design system reemite os tokens derivados nesse escopo.
-4. Sem infográficos próprios. O fluxo usa `NetworkViz`, a rede já existente do workspace.
+4. A página tem estrutura de curso: capa, ficha, módulos com ementa e trilha numerada. Cada card leva uma cena web3 da família `mockups` (`course.tsx`), nunca só ícone e texto. Arte de capa = `CourseArt`, na rampa azul do SOT.
+5. Sem infográficos próprios. O fluxo usa `NetworkViz`, a rede já existente do workspace.
 
 **Consequências.** Uma mudança de token ou de cena aparece nas duas landings. Componente novo só como extensão da família existente.
 

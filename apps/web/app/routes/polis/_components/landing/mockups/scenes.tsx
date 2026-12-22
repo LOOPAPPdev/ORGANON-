@@ -26,8 +26,8 @@ export interface GoalsCopy {
   ideasTitle: string; ideas: readonly { title: string; desc: string }[];
 }
 
-type Pos = { x?: number; y?: number; w?: number; h?: number };
-const at = (p: Pos, extra?: CSSProperties): CSSProperties => ({ position: 'absolute', left: p.x, top: p.y, width: p.w, height: p.h, ...extra });
+export type Pos = { x?: number; y?: number; w?: number; h?: number };
+export const at = (p: Pos, extra?: CSSProperties): CSSProperties => ({ position: 'absolute', left: p.x, top: p.y, width: p.w, height: p.h, ...extra });
 const SCENE: CSSProperties = { position: 'relative', width: G.scene.w, height: G.scene.h };
 
 /* ---------- Peças comuns ---------- */
@@ -52,7 +52,7 @@ export function Companion({ size = 150, id = 'companion' }: { size?: number; id?
 }
 
 /** Avatar do agente: orbe mini em disco claro com sombra sutil. */
-function AgentAvatar() {
+export function AgentAvatar() {
   return (
     <span className="flex size-9 items-end justify-center overflow-hidden rounded-pill bg-gradient-panel shadow-sm ring-1 ring-line">
       <Companion size={34} id="agent-avatar" />
@@ -87,7 +87,7 @@ export function ScreenCard({ pos, h = G.screen.h, name = siteConfig.name, status
 }
 
 /** Compositor: pílula clara com +, placeholder e microfone; variante send com botão azul suave. */
-function Composer({ label, send, className, style }: { label: string; send?: boolean; className?: string; style?: CSSProperties }) {
+export function Composer({ label, send, className, style }: { label: string; send?: boolean; className?: string; style?: CSSProperties }) {
   return (
     <div className={cn('flex h-10 items-center gap-2 rounded-pill bg-surface px-3 text-label shadow-float ring-1 ring-line', className)} style={style}>
       <Plus className="size-3.5 text-muted" />
@@ -102,7 +102,7 @@ function Composer({ label, send, className, style }: { label: string; send?: boo
 }
 
 /** Bolha: agente = branca com hairline e canto inferior esquerdo reto; usuário = action-soft, canto inferior direito reto. */
-function Bubble({ children, from = 'agent', style }: { children: ReactNode; from?: 'agent' | 'user'; style: CSSProperties }) {
+export function Bubble({ children, from = 'agent', style }: { children: ReactNode; from?: 'agent' | 'user'; style: CSSProperties }) {
   return (
     <p
       style={style}
@@ -116,7 +116,7 @@ function Bubble({ children, from = 'agent', style }: { children: ReactNode; from
   );
 }
 
-function TypingDots({ style }: { style: CSSProperties }) {
+export function TypingDots({ style }: { style: CSSProperties }) {
   return (
     <span style={style} className="flex gap-1 rounded-panel bg-surface px-3 py-2.5 shadow-sm ring-1 ring-line">
       {[0, 1, 2].map((i) => <span key={i} className="size-1.5 rounded-pill bg-gray" style={{ animation: `typing 1.2s ${i * 0.15}s infinite` }} />)}
@@ -153,7 +153,7 @@ function CoinStack({ pos }: { pos: Pos }) {
 }
 
 /** Mapa de rotas em grade (no lugar do mapa de assentos): pools em viz-4, rota escolhida em action. */
-function RouteMap() {
+export function RouteMap({ legend = D.cloud.browser.legend }: { legend?: readonly string[] }) {
   const best = new Set([14, 15, 16, 28, 29]);
   return (
     <div className="mt-3 rounded-field bg-bg-subtle p-2">
@@ -163,8 +163,8 @@ function RouteMap() {
         ))}
       </div>
       <div className="mt-2 flex justify-center gap-3 text-label text-muted">
-        <span className="inline-flex items-center gap-1"><span className="size-2 rounded-[var(--radius-hair)] bg-viz-4" />{D.cloud.browser.legend[0]}</span>
-        <span className="inline-flex items-center gap-1"><span className="size-2 rounded-[var(--radius-hair)] bg-action" />{D.cloud.browser.legend[1]}</span>
+        <span className="inline-flex items-center gap-1"><span className="size-2 rounded-[var(--radius-hair)] bg-viz-4" />{legend[0]}</span>
+        <span className="inline-flex items-center gap-1"><span className="size-2 rounded-[var(--radius-hair)] bg-action" />{legend[1]}</span>
       </div>
     </div>
   );
@@ -318,7 +318,7 @@ export function SceneTrust() {
 
 /* ---------- 5 · Metas e ideias ---------- */
 
-function GoalMark({ state }: { state: 'active' | 'open' | 'done' }) {
+export function GoalMark({ state }: { state: 'active' | 'open' | 'done' }) {
   if (state === 'active') return <span className="flex size-4 items-center justify-center rounded-pill ring-2 ring-action"><span className="size-2 rounded-pill bg-action" /></span>;
   if (state === 'done') return <span className="flex size-4 items-center justify-center rounded-[var(--radius-hair)] bg-gray text-on-action"><Check className="size-3" /></span>;
   return <span className="size-4 rounded-[var(--radius-hair)] ring-1 ring-gray" />;

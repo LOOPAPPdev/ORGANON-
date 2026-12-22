@@ -2,7 +2,8 @@ import { useEffect, useId, useState } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { cn } from '../lib/cn';
 
-export interface AccordionItem { q: string; a: string }
+/** `list`: itens numerados antes do texto (ementa de um módulo). */
+export interface AccordionItem { q: string; a: string; list?: readonly string[] }
 
 /**
  * Disclosure group (App Shell §4): um item aberto por vez. Botão com aria-expanded/controls; painel role=region.
@@ -65,6 +66,7 @@ export function Accordion({ items, defaultOpen = 0, persistKey, onOpenChange, cl
               )}
             >
               <div className="min-h-0 overflow-hidden">
+                {it.list && <ol className="list-decimal pb-3 pl-5 text-body text-muted marker:text-muted">{it.list.map((t) => <li key={t} className="py-1 pl-1">{t}</li>)}</ol>}
                 <p className={cn('pb-5 pr-12 text-body text-muted', clamp && 'line-clamp-6')} title={clamp ? it.a : undefined}>{it.a}</p>
               </div>
             </div>

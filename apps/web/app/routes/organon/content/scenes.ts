@@ -12,8 +12,8 @@ export const diagnosisScene: GoalsCopy = {
   ideas: [intake, search, draft].map((s, i) => ({ title: p.nodes.atual[i]!, desc: s.ai })),
 };
 
-/** Dia 1: o processo atual, documentado e validado. */
-export const day1Scene: PersonalCopy = {
+/** Capa: o processo atual, documentado e validado. */
+export const heroScene: PersonalCopy = {
   status: p.modes.atual,
   agent: intake.ai,
   doc: { site: hero.loose[0], title: p.modes.atual, rows: [p.labels.today, p.labels.bottleneck], file: hero.loose[1], fileType: p.nodes.atual[0] },

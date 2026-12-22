@@ -16,9 +16,9 @@ export const brand = { name: 'ORGANON', line: 'Corporate AI Literacy' } as const
 
 export const nav = {
   links: [
+    { id: 'encontros', label: 'Encontros' },
     { id: 'processo', label: 'Processo' },
     { id: 'diagnostico', label: 'Diagnóstico' },
-    { id: 'encontros', label: 'Encontros' },
     { id: 'acompanhamento', label: 'Acompanhamento' },
     { id: 'escopo', label: 'Escopo' },
     { id: 'perguntas', label: 'Perguntas' },
@@ -37,6 +37,20 @@ export const hero = {
   facts: ['9 horas presenciais', 'Até 3 profissionais', 'Até 6 visitas técnicas'],
   loose: ['E-mail', 'Planilha', 'Busca', 'Cópia', 'Revisão', 'Reenvio'],
   flow: ['Entrada', 'Assistência de IA', 'Validação humana', 'Resultado'],
+} as const;
+
+/**
+ * Rótulos de página de curso (pedido de 2026-12-22: "a landing não parece página de curso").
+ * Só rótulos: os valores repetem o briefing. Não estavam no texto original.
+ */
+export const course = {
+  overview: 'Visão geral',
+  facts: [
+    { label: 'Duração', value: hero.facts[0] },
+    { label: 'Participantes', value: hero.facts[1] },
+    { label: 'Acompanhamento', value: hero.facts[2] },
+    { label: 'Diagnóstico', value: hero.support },
+  ],
 } as const;
 
 export const processCopy = {
@@ -89,24 +103,24 @@ export const criteria = {
 export const meetings = {
   title: 'Compreender. Construir. Assumir.',
   text: 'Nove horas presenciais sobre um processo real, com até três profissionais da mesma área administrativa.',
-  labels: { outcome: 'Ao final, a equipe saberá:', topics: 'Temas:', delivery: 'Entrega:' },
+  labels: { outcome: 'Ao final, a equipe saberá:', topics: 'Temas', delivery: 'Entrega:' },
   days: [
     {
-      id: 'dia-1', tab: 'Dia 1 · 3 h · Compreender',
+      id: 'dia-1', tag: 'Dia 1 · 3 h', title: 'Compreender',
       outcome: 'descrever o processo atual, apontar limitações e riscos da IA e definir critérios de uso.',
-      topics: 'fundamentos, segurança, governança, processo atual.',
+      topics: ['Fundamentos', 'Segurança', 'Governança', 'Processo atual'],
       delivery: 'processo atual validado.',
     },
     {
-      id: 'dia-2', tab: 'Dia 2 · 3 h · Construir',
+      id: 'dia-2', tag: 'Dia 2 · 3 h', title: 'Construir',
       outcome: 'escrever instruções, organizar um Project no Claude e configurar Skills e agentes previstos no escopo.',
-      topics: 'contexto, documentos autorizados, conectores viáveis, processo proposto.',
+      topics: ['Contexto', 'Documentos autorizados', 'Conectores viáveis', 'Processo proposto'],
       delivery: 'ambiente de trabalho configurado.',
     },
     {
-      id: 'dia-3', tab: 'Dia 3 · 3 h · Assumir',
+      id: 'dia-3', tag: 'Dia 3 · 3 h', title: 'Assumir',
       outcome: 'testar o fluxo, auditar resultados e manter a documentação.',
-      topics: 'testes, revisão humana, qualidade, transferência.',
+      topics: ['Testes', 'Revisão humana', 'Qualidade', 'Transferência'],
       delivery: 'protocolo de operação e responsável interno preparado.',
     },
   ],
@@ -239,12 +253,9 @@ export const a11y = {
   regions: 'Regiões do processo',
   steps: 'Etapas do processo',
   mocks: {
+    hero: 'Conversa com o assistente sobre o processo atual, com um cartão de documento.',
     diagnosis: 'Lista de etapas ao lado de um cartão com três oportunidades de uso da IA.',
-    days: [
-      'Conversa com o assistente e um cartão do processo atual.',
-      'Grade de blocos de ferramentas que se apagam nas bordas.',
-      'Caixa de entrada com testes e revisão humana.',
-    ],
     workspace: 'Tela de conversa com um pedido de aprovação: Aprovar e Devolver.',
+    deliverables: 'Três documentos em leque.',
   },
 } as const;
