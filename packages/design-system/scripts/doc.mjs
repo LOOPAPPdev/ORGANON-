@@ -64,7 +64,7 @@ export function buildDoc(src, header) {
 
   L.push('## 3. Marca (BRAND-1, ADR-0005)', '');
   L.push('| Arquivo | Uso |', '|---|---|');
-  for (const f of readdirSync(join(ROOT, 'brand')).filter((f) => !f.endsWith('.md')).sort()) L.push(`| \`brand/${f}\` | ${f.endsWith('.svg') ? '**Logo oficial** (vetor)' : f.includes('wordmark') ? 'Fonte raster do vetor (Canva); Odoo' : f === 'scripts' ? 'Gerador do vetor' : 'Ícone de app / favicon'} |`);
+  for (const f of readdirSync(join(ROOT, 'brand')).filter((f) => !f.endsWith('.md')).sort()) L.push(`| \`brand/${f}\` | ${f.endsWith('.svg') ? '**Logo oficial** (vetor)' : f.includes('wordmark') ? 'Raster do Canva; logo da empresa no Odoo' : f === 'scripts' ? 'Gerador do vetor' : 'Ícone de app / favicon'} |`);
   L.push('', 'O logo é **só o escrito** ÓRGANON, com a letra própria da marca, em SVG de uma cor (`--color-brand-wordmark`, clareia no tema escuro). Componente: `<Logo size="sm|md|lg|xl" />` (`@organon/ui`), alturas `--logo-h-*`. O ícone quadrado serve só para app e favicon.', '');
 
   L.push('## 4. Ilustrações temáticas (cards e infográficos)', '');
@@ -101,7 +101,7 @@ export function buildDoc(src, header) {
   L.push('| Id | Pergunta | Estado |', '|---|---|---|');
   L.push('| DS-ICON-1 | Paleta das ilustrações: kit (#2F55C9) ou azul da marca (#2965B0)? | **resolvido**: azul da marca (dono, 2026-12-22, "Corrija os 16") |');
   L.push('| DS-ICON-2 | Aprovar as 200 ilustrações (etapa 5 do kit) | **aprovado** pelo dono em 2026-12-22; 5 redesenhadas por contraste voltaram a `rascunho` |');
-  L.push('| BRAND-1a | Nome da fonte do logo (Canva só expõe o fontRef) | pendente |');
+  L.push('| BRAND-1a | Nome da fonte do logo | **resolvido**: Copperplate Gothic LT Pro 31AB (lido no PDF do Canva) |');
   L.push('| BRAND-1b | Rampa `--viz-2..4` derivada do azul antigo | **resolvido**: derivada do azul da marca (80/50/25 %) |');
   L.push('| SHELL-1 | Aprovar os tokens de `shell.json` (diretriz do dono) | proposto: aguarda aprovação de pessoa |');
   L.push('| GRID-1 | Aprovar grid, densidade, tipografia, raios, camadas e tokens semânticos (adendo do dono) | proposto: aguarda aprovação de pessoa |');

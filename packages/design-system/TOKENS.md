@@ -321,7 +321,7 @@ Níveis (ADR-0001): `observado` = medido no SOT · `derivado` = calculado de out
 |---|---|
 | `brand/favicon.ico` | Ícone de app / favicon |
 | `brand/organon-icon-512.png` | Ícone de app / favicon |
-| `brand/organon-wordmark.png` | Fonte raster do vetor (Canva); Odoo |
+| `brand/organon-wordmark.png` | Raster do Canva; logo da empresa no Odoo |
 | `brand/organon-wordmark.svg` | **Logo oficial** (vetor) |
 | `brand/scripts` | Gerador do vetor |
 
@@ -642,7 +642,7 @@ Diagramas: plano e monocromático. Raiz cinza → módulos brancos em duas colun
 |---|---|---|
 | DS-ICON-1 | Paleta das ilustrações: kit (#2F55C9) ou azul da marca (#2965B0)? | **resolvido**: azul da marca (dono, 2026-12-22, "Corrija os 16") |
 | DS-ICON-2 | Aprovar as 200 ilustrações (etapa 5 do kit) | **aprovado** pelo dono em 2026-12-22; 5 redesenhadas por contraste voltaram a `rascunho` |
-| BRAND-1a | Nome da fonte do logo (Canva só expõe o fontRef) | pendente |
+| BRAND-1a | Nome da fonte do logo | **resolvido**: Copperplate Gothic LT Pro 31AB (lido no PDF do Canva) |
 | BRAND-1b | Rampa `--viz-2..4` derivada do azul antigo | **resolvido**: derivada do azul da marca (80/50/25 %) |
 | SHELL-1 | Aprovar os tokens de `shell.json` (diretriz do dono) | proposto: aguarda aprovação de pessoa |
 | GRID-1 | Aprovar grid, densidade, tipografia, raios, camadas e tokens semânticos (adendo do dono) | proposto: aguarda aprovação de pessoa |

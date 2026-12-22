@@ -27,4 +27,5 @@
 - O logo é o wordmark em vetor, de uma cor. Os arquivos `organon-lockup-*` e `organon-symbol-*` saíram do pacote (estão no histórico do Git).
 - `<Logo>` perdeu `variant` e `tone` e ganhou `size`. O Odoo usa o mesmo wordmark (login, barra, empresa).
 - **Premissa:** o ícone de app e o favicon seguem quadrados, porque a palavra não se lê em 16–32 px.
-- **Limite:** o vetor é um traçado do PNG do Canva, não o contorno original da fonte.
+- **Fato:** o vetor é o contorno original, extraído do PDF do Canva. A fonte é Copperplate Gothic LT Pro 31AB (resolve BRAND-1a).
+- **Limite:** a fonte é licenciada; o repositório guarda só o contorno da palavra.

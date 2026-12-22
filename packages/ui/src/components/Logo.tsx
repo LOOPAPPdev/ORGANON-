@@ -30,7 +30,7 @@ export function Logo({ size = 'md', label = 'ÓRGANON', className }: LogoProps) 
       data-logo
       {...a11y}
     >
-      <path fillRule="evenodd" d={WORDMARK.d} />
+      <path d={WORDMARK.d} />
     </svg>
   );
 }

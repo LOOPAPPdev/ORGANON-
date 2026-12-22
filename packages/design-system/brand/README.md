@@ -8,7 +8,7 @@ Fonte: Canva `DAHeZZXltuU`, lido pelo conector em 2026-12-22. Recortes da folha 
 | Arquivo | Uso |
 |---|---|
 | `organon-wordmark.svg` | **Logo oficial**, vetor de uma cor. Fonte do `<Logo>` e do Odoo |
-| `organon-wordmark.png` | Recorte do Canva: origem do vetor e logo da empresa no Odoo |
+| `organon-wordmark.png` | Recorte do Canva: logo da empresa no Odoo |
 | `organon-icon-512.png` · `favicon.ico` | Ícone de app e favicon (premissa: o ícone quadrado continua só aqui) |
 
 | `<Logo size>` | Altura | Uso |
@@ -18,7 +18,7 @@ Fonte: Canva `DAHeZZXltuU`, lido pelo conector em 2026-12-22. Recortes da folha 
 | `lg` | 28 | login |
 | `xl` | 48 | hero, capa |
 
-**Vetor (fato):** traçado do PNG com `scripts/vectorize.py` (potrace, 12 contornos). **Não** é o contorno original da fonte: quando o SVG ou PDF original chegar, substitua `organon-wordmark.svg` e rode o build.
+**Vetor (fato):** contorno original das letras, extraído do PDF da página 2 do Canva `DAHeZZXltuU` com `scripts/outline.py`. Não é traçado.
 
 | Token | Valor | Origem |
 |---|---|---|
@@ -30,4 +30,4 @@ Fonte: Canva `DAHeZZXltuU`, lido pelo conector em 2026-12-22. Recortes da folha 
 | `--color-brand-wordmark` | preto 57 % sobre o fundo | wordmark solto |
 
 Tipografia do logo: caixa-alta com serifas finas, peso bold, letras espaçadas ("Ó R G A N O N").
-Fato: o Canva expõe só o `fontRef` `YAFcfoWfqbc`, sem o nome. Hipótese: família do tipo Copperplate. Por isso o logo é vetor, não texto.
+**Fonte (fato, lida no PDF):** Copperplate Gothic LT Pro 31AB. É fonte licenciada: o pacote leva só o contorno da palavra, nunca o arquivo da fonte. Para textos da interface use Inter.
