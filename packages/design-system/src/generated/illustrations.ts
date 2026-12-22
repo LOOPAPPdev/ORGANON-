@@ -21,7 +21,7 @@ export const ILLUSTRATIONS: Readonly<Record<IllustrationSlug, IllustrationMeta>>
   "telecomunicacoes": {
     "alt": "Telecomunicações / satélite",
     "categoria": "tecnologia e conectividade",
-    "status": "rascunho",
+    "status": "aprovado",
     "confianca": "média"
   },
   "internet": {
@@ -771,7 +771,7 @@ export const ILLUSTRATIONS: Readonly<Record<IllustrationSlug, IllustrationMeta>>
   "envio": {
     "alt": "Envio / crescimento",
     "categoria": "serviços e atendimento",
-    "status": "rascunho",
+    "status": "aprovado",
     "confianca": "média"
   },
   "cidade": {
@@ -795,7 +795,7 @@ export const ILLUSTRATIONS: Readonly<Record<IllustrationSlug, IllustrationMeta>>
   "animais-domesticos-gatos": {
     "alt": "Animais domésticos / gatos",
     "categoria": "animais",
-    "status": "rascunho",
+    "status": "aprovado",
     "confianca": "alta"
   },
   "pronto-atendimento": {
@@ -849,7 +849,7 @@ export const ILLUSTRATIONS: Readonly<Record<IllustrationSlug, IllustrationMeta>>
   "transporte-escolar": {
     "alt": "Transporte escolar",
     "categoria": "educação",
-    "status": "rascunho",
+    "status": "aprovado",
     "confianca": "alta"
   },
   "transporte-publico-urbano": {
@@ -1125,7 +1125,7 @@ export const ILLUSTRATIONS: Readonly<Record<IllustrationSlug, IllustrationMeta>>
   "codigo-de-barras": {
     "alt": "Código de barras / identificação",
     "categoria": "serviços e atendimento",
-    "status": "rascunho",
+    "status": "aprovado",
     "confianca": "alta"
   },
   "seta-direcional": {

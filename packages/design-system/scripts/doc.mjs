@@ -100,7 +100,7 @@ export function buildDoc(src, header) {
   L.push('## 8. Pendências de decisão', '');
   L.push('| Id | Pergunta | Estado |', '|---|---|---|');
   L.push('| DS-ICON-1 | Paleta das ilustrações: kit (#2F55C9) ou azul da marca (#2965B0)? | **resolvido**: azul da marca (dono, 2026-12-22, "Corrija os 16") |');
-  L.push('| DS-ICON-2 | Aprovar as 200 ilustrações (etapa 5 do kit) | **aprovado** pelo dono em 2026-12-22; 5 redesenhadas por contraste voltaram a `rascunho` |');
+  L.push('| DS-ICON-2 | Aprovar as 200 ilustrações (etapa 5 do kit) | **aprovado** pelo dono em 2026-12-22; as 5 redesenhadas por contraste, aprovadas em seguida ("Aprovar 5 ícones") |');
   L.push('| BRAND-1a | Nome da fonte do logo | **resolvido**: Copperplate Gothic LT Pro 31AB (lido no PDF do Canva) |');
   L.push('| BRAND-1b | Rampa `--viz-2..4` derivada do azul antigo | **resolvido**: derivada do azul da marca (80/50/25 %) |');
   L.push('| SHELL-1 | Aprovar os tokens de `shell.json` (diretriz do dono) | **aprovado** pelo dono em 2026-12-22 ("Aprovar 61 tokens") |');

@@ -1,6 +1,6 @@
 # Registro de aprovação de tokens (auditoria C7, atualizado com GRID-1 em 2026-12-22)
 
-**Fato:** em 2026-12-22 o dono aprovou os 77 tokens GRID-1 ("aprovo") e depois os 61 desta lista ("Aprovar 61 tokens"). A aprovação cobre só tokens, não os 5 ícones redesenhados. `color.surface` (`--color-surface`, `themes/light.json`) faltou na lista e o dono o aprovou em seguida ("Aprovar color-surface"). A coluna "usos" conta ocorrências diretas da var CSS (ou do alias Tailwind) em `apps/web/app` e `packages/ui/src`. O agente não muda `level` para `aprovado`.
+**Fato:** em 2026-12-22 o dono aprovou os 77 tokens GRID-1 ("aprovo") e depois os 61 desta lista ("Aprovar 61 tokens"). Os 5 ícones redesenhados foram aprovados à parte ("Aprovar 5 ícones"). `color.surface` (`--color-surface`, `themes/light.json`) faltou na lista e o dono o aprovou em seguida ("Aprovar color-surface"). A coluna "usos" conta ocorrências diretas da var CSS (ou do alias Tailwind) em `apps/web/app` e `packages/ui/src`. O agente não muda `level` para `aprovado`.
 
 | ✓ | Token | CSS | Valor | Usos | Decisão | Origem |
 |---|---|---|---|---|---|---|

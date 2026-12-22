@@ -92,7 +92,7 @@ VoiceOver no iPad e no iPhone (rotor, ordem de leitura, anúncios), zoom de 200%
 | H1 | Alvos < 44 pt | ✅ `--control-h-sm` = 44 com toque; stepper, links e rádios ≥ 44 | `base.css`, `PipelineStepper`, telas |
 | H2 | Dark Mode do sistema | ✅ `prefers-color-scheme` + escolha Sistema/Claro/Escuro salva | `build.mjs`, `lib/theme.ts` |
 | H3/H5 | Dynamic Type / corpo 17 pt | ✅ no iOS/iPadOS a raiz segue o Tamanho do Texto (17 pt padrão) — **não testado em aparelho** | `base.css` |
-| P2 | Ilustrações só amarelas | ✅ 5 redesenhadas (≥ 50 % da área com 3:1); voltaram a `rascunho` | `illustrations/` |
+| P2 | Ilustrações só amarelas | ✅ 5 redesenhadas (≥ 50 % da área com 3:1); aprovadas de novo pelo dono em 2026-12-22 | `illustrations/` |
 | P3 | viz-3/viz-4 | ✅ rampa derivada do azul da marca; traço/borda só viz-1/viz-2 (≥ 3:1, testado) | `viz.json` |
 | U1 | "Entrar" com sessão | ✅ menu da conta (nome, Sair, tema) | `app-layout.tsx` |
 | P5/C6 | Inglês e lorem no POLIS | ✅ copy pt-BR real, links reais; mockups ilustrativos marcados `lang="en"` (pendente: trocar por telas do POLIS) | `landing/content/site.ts` |

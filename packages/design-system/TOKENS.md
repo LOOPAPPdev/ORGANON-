@@ -369,7 +369,7 @@ Paleta fechada: `--illus-red` #E2452F · `--illus-blue` #2F55C9 · `--illus-navy
 |---|---|---|---|
 | `casa-abrigo` | habitação | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
 | `aviacao` | transporte | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `telecomunicacoes` | tecnologia e conectividade | rascunho | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `telecomunicacoes` | tecnologia e conectividade | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
 | `internet` | tecnologia e conectividade | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
 | `planejamento-tecnico` | trabalho e indústria | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
 | `leitura` | educação | aprovado | lote 1 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
@@ -494,11 +494,11 @@ Paleta fechada: `--illus-red` #E2452F · `--illus-blue` #2F55C9 · `--illus-navy
 | `frio` | energia e clima | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
 | `cuidado-saude-geral` | saúde | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
 | `maternidade` | saúde | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `envio` | serviços e atendimento | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `envio` | serviços e atendimento | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
 | `cidade` | habitação | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
 | `usuario` | pessoas e comunidade | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
 | `logistica` | transporte | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `animais-domesticos-gatos` | animais | rascunho | âncora autoral ORGANON, 2026-12-22 |
+| `animais-domesticos-gatos` | animais | aprovado | âncora autoral ORGANON, 2026-12-22 |
 | `pronto-atendimento` | saúde | aprovado | âncora autoral ORGANON, 2026-12-22 |
 | `aves-fauna-silvestre` | animais | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
 | `gestacao` | saúde | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
@@ -507,7 +507,7 @@ Paleta fechada: `--illus-red` #E2452F · `--illus-blue` #2F55C9 · `--illus-navy
 | `edificio-institucional` | instituições e governo | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
 | `ajuda` | assistência social | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
 | `pesquisa` | ciência e tecnologia | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `transporte-escolar` | educação | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `transporte-escolar` | educação | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
 | `transporte-publico-urbano` | transporte | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
 | `cidade-portuaria` | território | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
 | `incendio-defesa-civil` | desastres e emergências | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
@@ -553,7 +553,7 @@ Paleta fechada: `--illus-red` #E2452F · `--illus-blue` #2F55C9 · `--illus-navy
 | `lavoura-campo-2` | agropecuária | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
 | `cao-de-assistencia` | animais | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
 | `saude-mental-identidade` | saúde | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
-| `codigo-de-barras` | serviços e atendimento | rascunho | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
+| `codigo-de-barras` | serviços e atendimento | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
 | `seta-direcional` | interface | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
 | `apoio` | saúde | aprovado | kit (Archive.zip), C2PA: Claude |
 | `montanhas` | meio ambiente | aprovado | lote 2 (comando_handoff_geracao_em_lote), gerado em 2026-12-22 |
@@ -640,7 +640,7 @@ Diagramas: plano e monocromático. Raiz cinza → módulos brancos em duas colun
 | Id | Pergunta | Estado |
 |---|---|---|
 | DS-ICON-1 | Paleta das ilustrações: kit (#2F55C9) ou azul da marca (#2965B0)? | **resolvido**: azul da marca (dono, 2026-12-22, "Corrija os 16") |
-| DS-ICON-2 | Aprovar as 200 ilustrações (etapa 5 do kit) | **aprovado** pelo dono em 2026-12-22; 5 redesenhadas por contraste voltaram a `rascunho` |
+| DS-ICON-2 | Aprovar as 200 ilustrações (etapa 5 do kit) | **aprovado** pelo dono em 2026-12-22; as 5 redesenhadas por contraste, aprovadas em seguida ("Aprovar 5 ícones") |
 | BRAND-1a | Nome da fonte do logo | **resolvido**: Copperplate Gothic LT Pro 31AB (lido no PDF do Canva) |
 | BRAND-1b | Rampa `--viz-2..4` derivada do azul antigo | **resolvido**: derivada do azul da marca (80/50/25 %) |
 | SHELL-1 | Aprovar os tokens de `shell.json` (diretriz do dono) | **aprovado** pelo dono em 2026-12-22 ("Aprovar 61 tokens") |
