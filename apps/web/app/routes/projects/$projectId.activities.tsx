@@ -44,7 +44,7 @@ export default function Activities() {
   const d = useLoaderData<typeof loader>();
   const { reloading } = usePending();
   const columns: TableColumn<ActivityRow>[] = [
-    { id: 'id', header: 'ID', cell: (a) => <Link className="font-mono text-action underline" to={projectPath(d.projectId, `activities/${a.id}`)}>{a.id}</Link> },
+    { id: 'id', header: 'ID', cell: (a) => <Link className="inline-flex min-h-[var(--hit-min)] min-w-[var(--hit-min)] items-center whitespace-nowrap font-mono text-action underline" to={projectPath(d.projectId, `activities/${a.id}`)}>{a.id}</Link> },
     { id: 'title', header: 'Atividade', cell: (a) => a.title },
     { id: 'area', header: 'Área', cell: (a) => a.area },
     { id: 'dep', header: 'Depende de', cell: (a) => <span className="font-mono">{a.dependencyId ?? '—'}</span> },
@@ -79,7 +79,7 @@ export default function Activities() {
       ) : d.activities.length === 0 ? (
         <EmptyState
           title="Nenhuma atividade corresponde ao filtro"
-          action={<Link className="text-cta text-action underline" to={projectPath(d.projectId, 'activities')}>Limpar filtros</Link>}
+          action={<Link className="inline-flex min-h-[var(--hit-min)] items-center text-cta text-action underline" to={projectPath(d.projectId, 'activities')}>Limpar filtros</Link>}
         />
       ) : (
         <Table caption="Atividades de governança" columns={columns} rows={d.activities} rowKey={(a) => a.id} />

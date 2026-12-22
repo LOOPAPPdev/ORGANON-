@@ -1,8 +1,9 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { NavLink, Outlet, useLocation, useMatches, type LoaderFunctionArgs } from 'react-router';
-import { AppShell, BottomSheet, Button, Logo, SemanticIcon, cn, type SemanticIconName } from '@organon/ui';
+import { NavLink, Outlet, useLocation, useMatches, useNavigate, type LoaderFunctionArgs } from 'react-router';
+import { Search } from 'lucide-react';
+import { AppShell, BottomSheet, Button, CommandPalette, Logo, OfflineBanner, SemanticIcon, cn, type Command, type SemanticIconName } from '@organon/ui';
 import { NAV, type NavItem, type ShellAccount, type ShellHandle } from './nav';
-import { applyTheme, readTheme, type ThemeChoice } from '../lib/theme';
+import { applyDensity, applyTheme, readDensity, readTheme, type DensityChoice, type ThemeChoice } from '../lib/theme';
 
 const MAIN_ID = 'conteudo';
 
@@ -17,14 +18,14 @@ export function loader({ context }: LoaderFunctionArgs): { account: ShellAccount
 function Brand() {
   return (
     <a href="/hub" className="inline-flex min-h-[var(--hit-min)] shrink-0 items-center rounded-field" aria-label="ÓRGANON, início">
-      <Logo variant="lockup" tone="blue" label="" className="h-8" />
+      <Logo label="" />
     </a>
   );
 }
 
 const linkCls = (active: boolean) =>
   cn(
-    'flex min-h-[var(--hit-min)] items-center gap-[var(--space-2)] rounded-pill px-[var(--space-4)] text-cta font-[var(--weight-title)] whitespace-nowrap',
+    'flex min-h-[var(--hit-min)] items-center gap-[var(--space-2)] rounded-item px-[var(--space-3)] text-label font-[var(--weight-title)] whitespace-nowrap',
     'transition-colors duration-[var(--dur-fast)] ease-standard',
     active ? 'bg-action-soft text-action' : 'text-muted hover:bg-field hover:text-text',
   );
@@ -102,9 +103,72 @@ function ThemePicker() {
   );
 }
 
+const DENSITIES: readonly { id: DensityChoice; label: string }[] = [
+  { id: 'comfortable', label: 'Confortável' },
+  { id: 'compact', label: 'Compacta' },
+];
+
+/** Densidade de tabelas e cards (GRID-1). Fica salva neste navegador. */
+function DensityPicker() {
+  const [choice, setChoice] = useState<DensityChoice>('comfortable');
+  const name = useId();
+  useEffect(() => setChoice(readDensity()), []);
+  return (
+    <fieldset>
+      <legend className="mb-[var(--space-2)] text-label text-muted">Densidade</legend>
+      <div className="grid grid-cols-2 gap-[var(--space-1)] rounded-pill bg-field p-[var(--space-1)]">
+        {DENSITIES.map((d) => (
+          <label
+            key={d.id}
+            className={cn(
+              'flex min-h-[var(--hit-min)] cursor-pointer items-center justify-center rounded-pill text-cta font-[var(--weight-title)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-action',
+              choice === d.id ? 'bg-surface text-text' : 'text-muted',
+            )}
+          >
+            <input type="radio" name={name} value={d.id} checked={choice === d.id} onChange={() => { setChoice(d.id); applyDensity(d.id); }} className="sr-only" />
+            {d.label}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+/** ⌘/Ctrl + K: áreas, temas e conta. O botão na toolbar serve a quem não usa teclado. */
+function GlobalSearch({ account }: { account: ShellAccount | null }) {
+  const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
+  const go = (to: string, document?: boolean) => { if (document) window.location.assign(to); else void navigate(to); };
+  const icon = (name: SemanticIconName) => <SemanticIcon name={name} decorative className="size-5" />;
+  const commands: Command[] = [
+    ...NAV.map((i): Command => ({ id: i.to, label: i.label, hint: 'Área', icon: icon(i.icon), onSelect: () => go(i.to, i.document) })),
+    ...THEMES.map((t): Command => ({ id: `theme-${t.id}`, label: `Tema: ${t.label}`, hint: 'Aparência', icon: icon(t.icon), onSelect: () => applyTheme(t.id) })),
+    ...DENSITIES.map((d): Command => ({ id: `density-${d.id}`, label: `Densidade: ${d.label}`, hint: 'Aparência', onSelect: () => applyDensity(d.id) })),
+    account
+      ? { id: 'logout', label: 'Sair', hint: 'Conta', icon: icon('navegacao.sair'), onSelect: () => go('/logout', true) }
+      : { id: 'login', label: 'Entrar', hint: 'Conta', icon: icon('navegacao.entrar'), onSelect: () => go('/login', true) },
+  ];
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        aria-haspopup="dialog"
+        aria-keyshortcuts="Control+K Meta+K"
+        className="inline-flex h-[var(--hit-min)] min-w-[var(--hit-min)] shrink-0 items-center justify-center gap-[var(--space-2)] rounded-pill px-[var(--space-3)] text-label text-muted hover:bg-field hover:text-text"
+      >
+        <Search aria-hidden className="size-5" />
+        <span className="sr-only">Buscar e navegar</span>
+        <kbd aria-hidden className="hidden rounded-tag border border-line px-[var(--space-1)] text-caption lg:inline">⌘K</kbd>
+      </button>
+      <CommandPalette open={open} onOpenChange={setOpen} commands={commands} />
+    </>
+  );
+}
+
 function AccountPanel({ account }: { account: ShellAccount | null }) {
   return (
-    <div className="flex flex-col gap-[var(--space-5)]">
+    <div className="flex flex-col gap-[var(--space-6)]">
       {account ? (
         <div className="flex items-center justify-between gap-[var(--space-3)]">
           <span className="flex min-w-0 items-center gap-[var(--space-2)]">
@@ -123,6 +187,7 @@ function AccountPanel({ account }: { account: ShellAccount | null }) {
         </Button>
       )}
       <ThemePicker />
+      <DensityPicker />
     </div>
   );
 }
@@ -149,7 +214,7 @@ function AccountMenu({ account }: { account: ShellAccount | null }) {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex h-[var(--hit-min)] max-w-[calc(var(--space-8)*4)] items-center gap-[var(--space-2)] rounded-pill bg-field px-[var(--space-4)] text-cta font-[var(--weight-title)] text-text hover:bg-field-hover"
+        className="inline-flex h-[var(--hit-min)] max-w-[calc(var(--space-16)*4)] items-center gap-[var(--space-2)] rounded-pill bg-field px-[var(--space-4)] text-cta font-[var(--weight-title)] text-text hover:bg-field-hover"
       >
         <SemanticIcon name="navegacao.conta" decorative className="size-5" />
         <span className="truncate">{account ? account.label : 'Conta'}</span>
@@ -157,7 +222,7 @@ function AccountMenu({ account }: { account: ShellAccount | null }) {
       <div
         id={panelId}
         hidden={!open}
-        className="absolute right-0 top-[calc(100%+var(--space-2))] z-[var(--z-modal)] w-[calc(var(--space-8)*5)] rounded-panel border border-line bg-surface p-[var(--space-4)] shadow-overlay"
+        className="absolute right-0 top-[calc(100%+var(--space-2))] z-[var(--z-dropdown)] w-[calc(var(--space-16)*5)] rounded-panel border border-line bg-surface p-[var(--space-4)] shadow-overlay"
       >
         <AccountPanel account={account} />
       </div>
@@ -197,7 +262,7 @@ function TabBar({ account }: { account: ShellAccount | null }) {
         </li>
       </ul>
       <BottomSheet open={more} onClose={() => setMore(false)} title="Mais" closeLabel="Fechar">
-        <div className="flex flex-col gap-[var(--space-5)]">
+        <div className="flex flex-col gap-[var(--space-6)]">
           <ul className="flex flex-col gap-[var(--space-1)]">
             {extra.map((i) => (
               <li key={i.to}>
@@ -266,11 +331,12 @@ export default function AppLayout({ loaderData }: { loaderData?: { account: Shel
         <>
           <Brand />
           <AreaContext />
-          <div className="ml-auto hidden md:block">
+          <div className="ml-auto"><GlobalSearch account={account} /></div>
+          <div className="hidden md:block">
             <AccountMenu account={account} />
           </div>
           {!account && (
-            <div className="ml-auto md:hidden">
+            <div className="md:hidden">
               <Button href="/login" variant="secondary" size="sm">Entrar</Button>
             </div>
           )}
@@ -280,6 +346,7 @@ export default function AppLayout({ loaderData }: { loaderData?: { account: Shel
       tabBar={<TabBar account={account} />}
     >
       <RouteAnnouncer />
+      <OfflineBanner />
       <Outlet />
     </AppShell>
   );

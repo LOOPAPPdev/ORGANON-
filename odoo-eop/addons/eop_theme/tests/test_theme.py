@@ -18,5 +18,5 @@ class TestEopTheme(HttpCase):
 
     def test_favicon_and_login_logo(self):
         res = self.url_open("/web/login")
-        self.assertIn("organon-lockup-blue.png", res.text)
+        self.assertIn("organon-wordmark.svg", res.text)
         self.assertIn("/eop_theme/static/src/img/generated/favicon.ico", res.text)

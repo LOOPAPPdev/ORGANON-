@@ -37,7 +37,10 @@ export interface TableProps<T> {
   loading?: boolean;
   /** Exibido quando `rows` está vazio (use `EmptyState`). */
   empty?: ReactNode;
+  /** Padrão: herda `data-density` do app. */
   density?: 'comfortable' | 'compact';
+  /** Seleção múltipla: mostra a coluna de caixas (mestre com estado misto). Use com `BulkActionBar`. */
+  selection?: { keys: ReadonlySet<string>; onChange: (keys: Set<string>) => void; rowLabel: (row: T) => string };
   className?: string;
 }
 
@@ -50,7 +53,7 @@ const SORT_LABEL: Record<SortDir, string> = { asc: 'crescente', desc: 'decrescen
  */
 export function Table<T>({
   columns, rows, rowKey, caption, hideCaption = true, sort, defaultSort = null, onSortChange,
-  onRowClick, selectedKey, loading, empty, density = 'comfortable', className,
+  onRowClick, selectedKey, loading, empty, density, selection, className,
 }: TableProps<T>) {
   const [inner, setInner] = useState<TableSort | null>(defaultSort);
   const current = sort !== undefined ? sort : inner;
@@ -72,14 +75,34 @@ export function Table<T>({
     if (current?.id !== id) return setSort({ id, dir: 'asc' });
     setSort(current.dir === 'asc' ? { id, dir: 'desc' } : null);
   };
-  const cellPad = density === 'compact' ? 'px-3 py-2' : 'px-4 py-3';
+  const cellPad = 'h-[var(--density-row-h)] px-[var(--space-4)] py-[var(--space-1)]';
+  const allKeys = sorted.map(rowKey);
+  const picked = selection ? allKeys.filter((k) => selection.keys.has(k)).length : 0;
+  const toggle = (keys: readonly string[], on: boolean) => {
+    if (!selection) return;
+    const next = new Set(selection.keys);
+    for (const k of keys) { if (on) next.add(k); else next.delete(k); }
+    selection.onChange(next);
+  };
+  const span = columns.length + (selection ? 1 : 0);
+  const check = (label: string, checked: boolean, mixed: boolean, onChange: (on: boolean) => void) => (
+    <label className="flex size-[var(--hit-min)] cursor-pointer items-center justify-center">
+      <span className="sr-only">{label}</span>
+      <input type="checkbox" checked={checked} ref={(el) => { if (el) el.indeterminate = mixed; }} onChange={(e) => onChange(e.target.checked)} onClick={(e) => e.stopPropagation()} className="size-5" />
+    </label>
+  );
 
   return (
-    <div className={cn('relative w-full overflow-x-auto rounded-panel ring-1 ring-line', className)}>
+    <div data-density={density} className={cn('relative w-full overflow-x-auto rounded-panel ring-1 ring-line', className)}>
       <table className="w-full border-collapse text-body" aria-busy={loading || undefined}>
         <caption className={cn('text-left text-label text-muted', hideCaption ? 'sr-only' : 'px-4 py-2')}>{caption}</caption>
-        <thead className="bg-bg-subtle">
+        <thead className="sticky top-0 z-[1] bg-bg-subtle">
           <tr>
+            {selection && (
+              <th scope="col" className="w-[var(--hit-min)] border-b border-line">
+                {check('Selecionar todas as linhas', allKeys.length > 0 && picked === allKeys.length, picked > 0 && picked < allKeys.length, (on) => toggle(allKeys, on))}
+              </th>
+            )}
             {columns.map((c) => {
               const active = current?.id === c.id ? current.dir : undefined;
               const ariaSort = active === 'asc' ? 'ascending' : active === 'desc' ? 'descending' : c.sortValue ? 'none' : undefined;
@@ -88,7 +111,7 @@ export function Table<T>({
                   key={c.id}
                   scope="col"
                   aria-sort={ariaSort}
-                  className={cn('border-b border-line text-label font-[var(--weight-title)] text-muted', ALIGN[c.align ?? 'start'], cellPad, c.className)}
+                  className={cn('border-b border-line text-caption font-[var(--weight-title)] text-muted', ALIGN[c.align ?? 'start'], cellPad, c.className)}
                 >
                   {c.sortValue ? (
                     <button
@@ -116,12 +139,13 @@ export function Table<T>({
           {loading ? (
             [0, 1, 2].map((i) => (
               <tr key={`sk-${i}`}>
+                {selection && <td className="border-b border-line" />}
                 {columns.map((c) => <td key={c.id} className={cn('border-b border-line', cellPad)}><Skeleton className="w-3/4" /></td>)}
               </tr>
             ))
           ) : sorted.length === 0 ? (
             <tr>
-              <td colSpan={columns.length} className="p-6 text-center text-cta text-muted">{empty ?? 'Sem dados'}</td>
+              <td colSpan={span} className="p-6 text-center text-cta text-muted">{empty ?? 'Sem dados'}</td>
             </tr>
           ) : (
             sorted.map((row, ri) => {
@@ -138,6 +162,9 @@ export function Table<T>({
                     selected && 'bg-action-soft',
                   )}
                 >
+                  {selection && (
+                    <td className="border-b border-line">{check(`Selecionar ${selection.rowLabel(row)}`, selection.keys.has(key), false, (on) => toggle([key], on))}</td>
+                  )}
                   {columns.map((c) => {
                     const content = c.cell ? c.cell(row, ri) : c.sortValue ? String(c.sortValue(row)) : null;
                     const cls = cn('border-b border-line text-text', ALIGN[c.align ?? 'start'], cellPad, c.align === 'end' && 'tabular', c.className);

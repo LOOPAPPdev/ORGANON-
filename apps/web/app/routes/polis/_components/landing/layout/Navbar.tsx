@@ -23,8 +23,8 @@ export function Navbar() {
       <Container size="site" className="flex h-[var(--nav-h)] items-center justify-between gap-4">
         <Logo size="sm" />
         <div className="flex items-center gap-[var(--space-2)]">
-          <Button href={LINKS.hub} size="sm" variant="ghost">{nav.back.text}</Button>
-          <Button href={LINKS.app} size="sm">{nav.cta.text}</Button>
+          <Button href={LINKS.hub} size="sm" variant="ghost" className="hidden sm:inline-flex">{nav.back.text}</Button>
+          <Button href={LINKS.app} size="sm" className="shrink-0">{nav.cta.text}</Button>
         </div>
       </Container>
     </header>

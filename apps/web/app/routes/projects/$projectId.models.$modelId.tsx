@@ -74,7 +74,7 @@ export function ModelCanvas({ graph, initialView }: { graph: Graph; initialView:
     <div className="flex flex-col gap-4">
       <SegmentedControl label="Visão do diagrama" items={SPATIAL.map((v) => ({ id: v, label: VIEW_LABELS[v] }))} value={view} onChange={setView} />
       {projection.warnings.length > 0 && <Notice tone="error">{projection.warnings.join(' ')}</Notice>}
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,20rem)]">
+      <div className="grid gap-[var(--grid-gutter)] xl:grid-cols-[minmax(0,1fr)_minmax(0,20rem)]">
         <div className="max-h-[36rem] overflow-auto rounded-media border border-line bg-gradient-panel p-4">
           <DiagramCanvas graph={graph} projection={projection} selectedId={selectedId} onSelect={setSelectedId} />
         </div>
@@ -151,7 +151,7 @@ function DiagnosticView({ model, busy, canWrite }: { model: Diagnostic; busy: bo
   const goStage = (id: string) => setParams({ stage: id }, { replace: true, preventScrollReset: true });
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[14rem_minmax(0,1fr)] xl:grid-cols-[14rem_minmax(0,1fr)_minmax(0,1.2fr)]">
+    <div className="grid gap-[var(--grid-gutter)] lg:grid-cols-[14rem_minmax(0,1fr)] xl:grid-cols-[14rem_minmax(0,1fr)_minmax(0,1.2fr)]">
       <nav aria-label="Etapas do questionário" className="flex flex-col gap-2">
         <p className="text-label text-muted">{progress.answered} de {progress.total} campos</p>
         <progress
@@ -181,7 +181,7 @@ function DiagnosticView({ model, busy, canWrite }: { model: Diagnostic; busy: bo
         </ol>
       </nav>
 
-      <Card className="flex flex-col gap-4 p-6">
+      <Card pad="density" className="flex flex-col gap-4">
         <p className="text-label text-muted">Etapa {stage.id} · {idx + 1} de {stages.length}</p>
         <Heading level={2} size="h3">{stage.title}</Heading>
         <p className="text-body text-muted">{stage.description}</p>
@@ -217,7 +217,7 @@ function DiagnosticView({ model, busy, canWrite }: { model: Diagnostic; busy: bo
         )}
       </Card>
 
-      <Card className="flex flex-col gap-4 p-6 lg:col-span-2 xl:col-span-1">
+      <Card pad="density" className="flex flex-col gap-4 lg:col-span-2 xl:col-span-1">
         <Tabs
           label="Saídas do diagnóstico"
           value={tab}
@@ -295,7 +295,7 @@ function OrgView({ model }: { model: Org }) {
   return (
     <div className="flex flex-col gap-4">
       <ModelCanvas graph={graph} initialView="orgchart" />
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-[var(--grid-gutter)] md:grid-cols-3">
         {m.departments.map((d) => (
           <Card key={d.id} className={d.leader ? 'flex flex-col gap-2 p-5' : 'flex flex-col gap-2 border-dashed p-5'}>
             <p className="text-label text-muted">{d.id}</p>
@@ -338,7 +338,7 @@ function FlowView({ model }: { model: Flow }) {
     <div className="flex flex-col gap-4">
       <ModelCanvas graph={graph} initialView="bpmn" />
       <Table caption={`Etapas do fluxo ${m.id}`} columns={columns} rows={m.steps} rowKey={(s) => s.id} density="compact" />
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-[var(--grid-gutter)] md:grid-cols-3">
         <Card className="flex flex-col gap-2 p-5">
           <Heading level={3} size="h4">Documentos</Heading>
           <ul className="text-body">{m.documents.map((d) => <li key={d.id}><span className="font-mono text-label">{d.id}</span> {d.name} · {d.handling}</li>)}</ul>

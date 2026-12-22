@@ -114,9 +114,9 @@ function Resizer({ label, value, min, max, onChange, side, controls }: {
       onKeyDown={onKey}
       onPointerDown={onPointerDown}
       className={cn(
-        'absolute inset-y-0 z-[var(--z-nav)] w-[var(--space-5)] cursor-col-resize touch-none outline-none',
+        'absolute inset-y-0 z-[var(--z-nav)] w-[var(--space-6)] cursor-col-resize touch-none outline-none',
         'after:absolute after:inset-y-0 after:left-1/2 after:w-px after:-translate-x-1/2 after:bg-transparent hover:after:bg-action focus-visible:after:bg-action',
-        side === 'left' ? '-right-[calc(var(--space-5)/2)]' : '-left-[calc(var(--space-5)/2)]',
+        side === 'left' ? '-right-[calc(var(--space-6)/2)]' : '-left-[calc(var(--space-6)/2)]',
       )}
     />
   );
@@ -175,11 +175,11 @@ export function AppShell({
   const [ins, setIns] = usePanel(`${persistKey}-inspector`, true);
   const [sbOverlay, setSbOverlay] = useState(false);
   const [insOverlay, setInsOverlay] = useState(false);
-  const [limits, setLimits] = useState({ sbMin: 200, sbMax: 320, sbDef: 260, inMin: 240, inMax: 360, inDef: 280 });
+  const [limits, setLimits] = useState({ sbMin: 200, sbMax: 320, sbDef: 260, inMin: 240, inMax: 360, inDef: 300 });
   useEffect(() => {
     setLimits({
       sbMin: cssPx('--shell-sidebar-w-min', 200), sbMax: cssPx('--shell-sidebar-w-max', 320), sbDef: cssPx('--shell-sidebar-w', 260),
-      inMin: cssPx('--shell-inspector-w-min', 240), inMax: cssPx('--shell-inspector-w-max', 360), inDef: cssPx('--shell-inspector-w', 280),
+      inMin: cssPx('--shell-inspector-w-min', 240), inMax: cssPx('--shell-inspector-w-max', 360), inDef: cssPx('--shell-inspector-w', 300),
     });
   }, []);
   const sbW = sb.width ?? limits.sbDef;
@@ -221,7 +221,7 @@ export function AppShell({
   const insExpanded = ins.open || insOverlay;
 
   return (
-    <div className={cn('flex min-h-dvh flex-col bg-bg text-text lg:h-dvh', className)}>
+    <div data-shell className={cn('flex min-h-dvh flex-col bg-bg text-text lg:h-dvh', className)}>
       <a
         href={`#${mainId}`}
         className="sr-only focus:not-sr-only focus:fixed focus:top-[var(--space-2)] focus:left-[var(--space-2)] focus:z-[var(--z-modal)] focus:rounded-pill focus:bg-surface focus:px-[var(--space-4)] focus:py-[var(--space-2)]"
@@ -229,7 +229,7 @@ export function AppShell({
         {skipLabel}
       </a>
       {(header || nav || aside) && (
-        <header className={cn('sticky top-0 z-[var(--z-nav)] flex min-h-[calc(var(--shell-toolbar-h)+env(safe-area-inset-top))] shrink-0 items-center gap-[var(--space-2)] border-b border-line bg-bg pt-[env(safe-area-inset-top)] pl-[max(var(--space-2),env(safe-area-inset-left))] pr-[max(var(--space-2),env(safe-area-inset-right))] md:gap-[var(--space-3)] md:pl-[max(var(--space-3),env(safe-area-inset-left))] md:pr-[max(var(--space-3),env(safe-area-inset-right))]')}>
+        <header data-shell-chrome className={cn('sticky top-0 z-[var(--z-nav)] flex min-h-[calc(var(--shell-toolbar-h)+env(safe-area-inset-top))] shrink-0 items-center gap-[var(--space-2)] border-b border-line bg-bg pt-[env(safe-area-inset-top)] pl-[max(var(--space-2),env(safe-area-inset-left))] pr-[max(var(--space-2),env(safe-area-inset-right))] md:gap-[var(--space-3)] md:pl-[max(var(--space-3),env(safe-area-inset-left))] md:pr-[max(var(--space-3),env(safe-area-inset-right))]')}>
           {nav && (
             <button
               type="button"
@@ -263,12 +263,13 @@ export function AppShell({
       )}
       <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
         {rail && (
-          <nav aria-label={railLabel} className="hidden w-[var(--shell-rail-w)] shrink-0 flex-col items-center gap-[var(--space-1)] overflow-y-auto border-r border-line py-[var(--space-3)] lg:flex">
+          <nav data-shell-chrome aria-label={railLabel} className="hidden w-[var(--shell-rail-w)] shrink-0 flex-col items-center gap-[var(--space-1)] overflow-y-auto border-r border-line py-[var(--space-3)] lg:flex">
             {rail}
           </nav>
         )}
         {nav && (
           <nav
+            data-shell-chrome
             id={sidebarId}
             aria-label={navLabel}
             aria-hidden={!sb.open || undefined}
@@ -282,7 +283,7 @@ export function AppShell({
             <div
               inert={!sb.open || undefined}
               className={cn(
-                'flex h-full w-full flex-col overflow-y-auto overflow-x-hidden px-[var(--space-4)] py-[var(--space-5)] pb-[max(var(--space-5),env(safe-area-inset-bottom))] pl-[max(var(--space-4),env(safe-area-inset-left))]',
+                'flex h-full w-full flex-col overflow-y-auto overflow-x-hidden px-[var(--space-4)] py-[var(--space-6)] pb-[max(var(--space-6),env(safe-area-inset-bottom))] pl-[max(var(--space-4),env(safe-area-inset-left))]',
                 'transition-opacity duration-[var(--dur-panel)] ease-[var(--ease-panel)]',
                 sb.open ? 'opacity-100' : 'opacity-0',
               )}
@@ -300,14 +301,15 @@ export function AppShell({
           data-bleed={bleed || undefined}
           className={cn(
             'min-h-0 min-w-0 flex-1 outline-none lg:min-w-[var(--shell-canvas-w-min)] lg:overflow-y-auto',
-            !bleed && cn(PX, 'py-[var(--space-5)] lg:px-[var(--space-6)]'),
-            tabBar && 'pb-[calc(var(--mobile-bottom-bar-h)+env(safe-area-inset-bottom)+var(--space-5))] md:pb-[var(--space-5)]',
+            !bleed && cn(PX, 'py-[var(--space-6)]'),
+            tabBar && 'pb-[calc(var(--mobile-bottom-bar-h)+env(safe-area-inset-bottom)+var(--space-6))] md:pb-[var(--space-6)]',
           )}
         >
-          {children}
+          {bleed ? children : <div className="mx-auto w-full max-w-[var(--grid-max-w)]">{children}</div>}
         </main>
         {aside && (
           <aside
+            data-shell-chrome
             id={inspectorId}
             aria-label={asideLabel}
             aria-hidden={!ins.open || undefined}
@@ -324,7 +326,7 @@ export function AppShell({
             <div
               inert={!ins.open || undefined}
               className={cn(
-                'h-full w-full overflow-y-auto overflow-x-hidden px-[var(--space-5)] py-[var(--space-5)] pr-[max(var(--space-5),env(safe-area-inset-right))]',
+                'h-full w-full overflow-y-auto overflow-x-hidden px-[var(--space-6)] py-[var(--space-6)] pr-[max(var(--space-6),env(safe-area-inset-right))]',
                 'transition-opacity duration-[var(--dur-panel)] ease-[var(--ease-panel)]',
                 ins.open ? 'opacity-100' : 'opacity-0',
               )}
@@ -336,13 +338,14 @@ export function AppShell({
       </div>
       {tabBar && (
         <nav
+          data-shell-chrome
           aria-label={tabBarLabel}
           className="fixed inset-x-0 bottom-0 z-[var(--z-nav)] border-t border-line bg-bg pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] md:hidden"
         >
           {tabBar}
         </nav>
       )}
-      {footer && <footer className="sticky bottom-0 z-[var(--z-nav)] border-t border-line bg-bg px-[var(--gutter)] py-[var(--space-3)]">{footer}</footer>}
+      {footer && <footer data-shell-chrome className="sticky bottom-0 z-[var(--z-nav)] border-t border-line bg-bg px-[var(--gutter)] py-[var(--space-3)]">{footer}</footer>}
       {nav && (
         <OverlayPanel open={sbOverlay} onClose={closeSb} label={navLabel} side="left" closeLabel={closeLabel} id={`${sidebarId}-overlay`}>
           <nav aria-label={navLabel}>{nav}</nav>

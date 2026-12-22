@@ -26,12 +26,12 @@ export default function ProjectLayout() {
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-3">
         <p className="text-label text-muted">
-          <NavLink to="/projects" className="underline">Projetos</NavLink> · <span className="font-mono">{project.code ?? project.id}</span>
+          <NavLink to="/projects" className="inline-flex min-h-[var(--hit-min)] items-center underline">Projetos</NavLink> · <span className="font-mono">{project.code ?? project.id}</span>
         </p>
         <nav aria-label={`Seções do projeto ${project.name}`} className="-mx-1 overflow-x-auto">
           <ul className="flex gap-1 px-1">
             {SECTIONS.filter((s) => staff || !s.staffOnly).map((s) => (
-              <li key={s.label}>
+              <li key={s.label} className="shrink-0">
                 <NavLink
                   to={projectPath(project.id, s.to)}
                   end={'end' in s ? s.end : false}

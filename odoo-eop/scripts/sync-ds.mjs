@@ -14,7 +14,7 @@ const out = join(here, '..', 'addons', 'eop_theme', 'static', 'src', 'scss', 'ge
 // Brand assets (BRAND-1) copied from the DS: logo, symbol, favicon. Also gitignored.
 const BRAND_DIR = join(here, '..', '..', 'packages', 'design-system', 'brand');
 const BRAND_OUT = join(here, '..', 'addons', 'eop_theme', 'static', 'src', 'img', 'generated');
-const BRAND_FILES = ['organon-lockup-blue.png', 'organon-symbol-blue.png', 'organon-wordmark.png', 'organon-icon-512.png', 'favicon.ico'];
+const BRAND_FILES = ['organon-wordmark.svg', 'organon-wordmark.png', 'organon-icon-512.png', 'favicon.ico'];
 
 const src = loadSources();
 const map = valueMap(src, 'light');

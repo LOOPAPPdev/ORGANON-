@@ -24,6 +24,8 @@ export interface ToastApi {
 
 /** Comportamento do CLEMA (README do handoff): auto-dismiss em 3,2 s. Segundos, como `dur` dos tokens. */
 const AUTO_DISMISS_S = 3.2;
+/** Com ação (ex.: "Desfazer") o aviso fica mais tempo: 5–8 s. */
+const UNDO_S = 7;
 
 /** Estado nunca só por cor: cada tom tem ícone + rótulo para leitores de tela. */
 const TONE: Record<ToastTone, { icon: ReactNode; sr: string; cls: string }> = {
@@ -80,7 +82,7 @@ export function ToastProvider({ children, max = 3, className }: { children: Reac
   const show = useCallback((message: string, o: ToastOptions = {}) => {
     seq.current += 1;
     const id = seq.current;
-    const item: ToastItem = { id, message, tone: o.tone ?? 'info', duration: o.duration ?? AUTO_DISMISS_S, action: o.action };
+    const item: ToastItem = { id, message, tone: o.tone ?? 'info', duration: o.duration ?? (o.action ? UNDO_S : AUTO_DISMISS_S), action: o.action };
     setItems((xs) => [...xs, item].slice(-max));
     if (item.duration > 0) timers.current.set(id, setTimeout(() => dismiss(id), item.duration * 1000));
     return id;
@@ -105,7 +107,7 @@ export function ToastProvider({ children, max = 3, className }: { children: Reac
   return (
     <Ctx.Provider value={api}>
       {children}
-      <div className={cn('pointer-events-none fixed inset-x-0 bottom-20 z-[var(--z-modal)] mx-auto flex w-full max-w-md flex-col gap-2 px-[var(--gutter)]', className)}>
+      <div className={cn('pointer-events-none fixed inset-x-0 bottom-20 z-[var(--z-toast)] mx-auto flex w-full max-w-md flex-col gap-2 px-[var(--gutter)]', className)}>
         {region(true)}
         {region(false)}
       </div>

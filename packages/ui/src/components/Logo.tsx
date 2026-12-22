@@ -1,42 +1,36 @@
-import lockupBlue from '@organon/design-system/brand/organon-lockup-blue.svg';
-import lockupBlack from '@organon/design-system/brand/organon-lockup-black.svg';
-import symbolBlue from '@organon/design-system/brand/organon-symbol-blue.svg';
-import symbolBlack from '@organon/design-system/brand/organon-symbol-black.svg';
-import wordmark from '@organon/design-system/brand/organon-wordmark.png';
+import { WORDMARK } from '@organon/design-system/brand';
 import { cn } from '../lib/cn';
 
-/** Marca ÓRGANON (BRAND-1). Ativos únicos em @organon/design-system/brand (SVG vetorizado; o wordmark segue em PNG). */
-export const LOGO_SOURCES = {
-  lockup: { blue: lockupBlue, black: lockupBlack },
-  symbol: { blue: symbolBlue, black: symbolBlack },
-  wordmark: { blue: wordmark, black: wordmark },
+const SIZE = {
+  sm: 'h-[var(--logo-h-sm)]',
+  md: 'h-[var(--logo-h-md)]',
+  lg: 'h-[var(--logo-h-lg)]',
+  xl: 'h-[var(--logo-h-xl)]',
 } as const;
 
-/** Proporção (largura/altura) dos recortes, para reservar o espaço e evitar salto de layout. */
-const RATIO = { lockup: 1745 / 338, symbol: 296 / 239, wordmark: 870 / 190 } as const;
-
-export type LogoVariant = keyof typeof LOGO_SOURCES;
-export type LogoTone = 'blue' | 'black';
-
-export type LogoProps = {
-  variant?: LogoVariant;
-  tone?: LogoTone;
-  /** Classe de altura (ex.: h-8). A largura segue a proporção do ativo. */
-  className?: string;
-  /** Texto alternativo. Vazio = decorativo (quando o nome já está ao lado). */
+export interface LogoProps {
+  /** sm 16 (rodapé) · md 20 (toolbar) · lg 28 (login) · xl 48 (hero). Altura total, com o acento. */
+  size?: keyof typeof SIZE;
+  /** Vazio = decorativo (quando o nome já está no link ou no texto ao lado). */
   label?: string;
-};
+  className?: string;
+}
 
-export function Logo({ variant = 'lockup', tone = 'blue', className, label = 'ÓRGANON' }: LogoProps) {
+/**
+ * Marca ÓRGANON (BRAND-1): só o escrito, com a letra própria da marca, em SVG inline.
+ * A cor vem de --color-brand-wordmark e acompanha o tema; nunca escreva o nome com outra fonte no lugar do logo.
+ */
+export function Logo({ size = 'md', label = 'ÓRGANON', className }: LogoProps) {
+  const a11y = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true };
   return (
-    <img
-      src={LOGO_SOURCES[variant][tone]}
-      alt={label}
-      aria-hidden={label === '' ? true : undefined}
-      decoding="async"
-      className={cn('inline-block h-8 w-auto select-none', className)}
-      style={{ aspectRatio: RATIO[variant] }}
-      draggable={false}
-    />
+    <svg
+      viewBox={`0 0 ${WORDMARK.width} ${WORDMARK.height}`}
+      className={cn('block w-auto max-w-full shrink-0 select-none fill-brand-wordmark', SIZE[size], className)}
+      preserveAspectRatio="xMinYMid meet"
+      data-logo
+      {...a11y}
+    >
+      <path fillRule="evenodd" d={WORDMARK.d} />
+    </svg>
   );
 }

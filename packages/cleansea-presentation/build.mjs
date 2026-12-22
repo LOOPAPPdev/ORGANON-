@@ -39,10 +39,11 @@ const BANNER = `<aside aria-label="Aviso do protótipo" data-organon-notice styl
  * - Act color "Inteligência e fecho" #2f8f9d with white text is 3.79:1 → same hue, darker #23707b (5.6:1),
  *   wherever the inline style uses it (hub steps, roteiro acts and bar).
  * - Guided primary buttons (play, start): #f5f7fa on --acc is 4.37:1 → #0062c4.
+ * - Prototype notifications: muted header text over the blue backdrop → main text color.
  * - Prototype tracking widget: info chip → #0058b8; links inside text get an underline (1.4.1).
  * - Roteiro: links and `.who` in #0071e3 on light backgrounds are 4.1–4.3:1 → #0058b8 (dark theme keeps its blue).
  */
-const A11Y_CSS = '<style id="organon-a11y">.cards .tag{color:#0058b8}.main .tag{background:#00000033}.main p{color:#fff}[style*="#2f8f9d"]{background-color:#23707b!important}.b.pri{background:#0062c4!important;border-color:#0062c4!important}.cst-chip.info{color:light-dark(#0058b8,#6cb6ff)!important}a[href*="open-meteo.com"],a[href*="openstreetmap.org"]{text-decoration:underline!important}main a:not(.card):not(.b),.top>.who{color:light-dark(#0058b8,#6cb6ff)}</style>';
+const A11Y_CSS = '<style id="organon-a11y">.cards .tag{color:#0058b8}.main .tag{background:#00000033}.main p{color:#fff}[style*="#2f8f9d"]{background-color:#23707b!important}.b.pri{background:#0062c4!important;border-color:#0062c4!important}.cst-banner .t,.cst-banner .t *{color:var(--color-text)!important}.cst-chip.info{color:light-dark(#0058b8,#6cb6ff)!important}a[href*="open-meteo.com"],a[href*="openstreetmap.org"]{text-decoration:underline!important}main a:not(.card):not(.b),.top>.who{color:light-dark(#0058b8,#6cb6ff)}</style>';
 
 /** Prototype markup: main landmark and a focusable, named scroll area (axe scrollable-region-focusable, WCAG 2.1.1). */
 export const APP_MARKUP = [

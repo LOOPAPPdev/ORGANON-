@@ -2,11 +2,12 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Star } from 'lucide-react';
 import {
   Accordion, AvatarStack, Button, Card, Chip, Container, Heading, IconTile, InlineGlyph, Input, ListRow, Logo, ScrollHint,
-  Skeleton, Tabs, StatusPill, Text, type LogoTone, type LogoVariant, type StatusState,
+  Skeleton, Tabs, StatusPill, Text, type StatusState,
 } from '@organon/ui';
 
 import { FEATURE_SCENES, FEATURE_SCENE_NAMES, G, MockupStage, VideoPlayerMock } from '../landing/mockups';
 import { Iceberg } from '@organon/ui/charts';
+import { FoundationsDemo, PatternsDemo } from './FoundationsDemo';
 import { IllustrationsCatalog, SemanticIconsCatalog } from './IconsCatalog';
 import type { IcebergSpec } from '@organon/ui/charts';
 import { VIZ } from '../dashboard/viz/data';
@@ -23,10 +24,7 @@ const BRAND_COLORS = [
   ['--color-brand-canvas', 'fundo'], ['--color-brand-blue', 'azul'], ['--color-brand-black', 'preto'],
   ['--color-brand-on-blue', 'nome sobre azul'], ['--color-brand-on-black', 'nome sobre preto'], ['--color-brand-wordmark', 'nome solto'],
 ] as const;
-const LOGOS: [LogoVariant, LogoTone, string][] = [
-  ['lockup', 'blue', 'Principal · fundo claro'], ['lockup', 'black', 'Fundo escuro'],
-  ['symbol', 'blue', 'Símbolo azul'], ['symbol', 'black', 'Símbolo preto'], ['wordmark', 'blue', 'Wordmark'],
-];
+const LOGOS = [['sm', 'Rodapé, barra compacta'], ['md', 'Toolbar'], ['lg', 'Login'], ['xl', 'Hero, capa']] as const;
 
 const COLORS = [
   ['--color-bg', 'observado'], ['--color-text', 'observado'], ['--color-action', 'observado'], ['--color-text-muted', 'observado'],
@@ -61,9 +59,9 @@ export function DesignSystemPage() {
   return (
     <div className="min-h-dvh bg-bg text-text">
       <Container className="py-12">
-        <header className="flex flex-wrap items-center justify-between gap-4">
+        <header className="flex flex-wrap items-center justify-between gap-4 pb-8">
           <div>
-            <Logo className="h-10" />
+            <Logo size="lg" />
             <Heading level={1} size="h1" className="mt-4">Design System ORGANON</Heading>
             <p className="mt-2 text-muted">Marca, tokens, primitives e estados. Fonte: @organon/design-system · componentes: @organon/ui.</p>
           </div>
@@ -72,10 +70,10 @@ export function DesignSystemPage() {
 
         <Block title="Marca ÓRGANON">
           <div className="grid gap-6 lg:grid-cols-2">
-            {LOGOS.map(([variant, tone, caption]) => (
-              <figure key={`${variant}-${tone}`} id={`logo-${variant}-${tone}`} className="rounded-panel bg-brand-canvas p-6 ring-1 ring-line">
-                <Logo variant={variant} tone={tone} className={variant === 'lockup' ? 'h-16' : 'h-12'} />
-                <figcaption className="mt-4 text-label text-muted"><code>{`<Logo variant="${variant}" tone="${tone}" />`}</code> · {caption}</figcaption>
+            {LOGOS.map(([size, caption]) => (
+              <figure key={size} id={`logo-${size}`} className="flex min-w-0 flex-col justify-between rounded-panel bg-bg p-6 ring-1 ring-line">
+                <Logo size={size} />
+                <figcaption className="mt-4 text-label text-muted"><code>{`<Logo size="${size}" />`}</code> · {caption}</figcaption>
               </figure>
             ))}
           </div>
@@ -88,6 +86,10 @@ export function DesignSystemPage() {
             ))}
           </ul>
         </Block>
+
+        <Block title="Grid, densidade e diagramas"><FoundationsDemo /></Block>
+
+        <Block title="Estados, dados e formulários"><PatternsDemo /></Block>
 
         <Block title="Ícones semânticos (interface)">
           <SemanticIconsCatalog />
@@ -109,12 +111,16 @@ export function DesignSystemPage() {
         </Block>
 
         <Block title="Tipografia">
-          <p className="text-display">Display 62.445</p>
-          <p className="text-h3">H3 40 · peso 500</p>
-          <p className="text-title">Title-md 20/28</p>
-          <p className="text-body">Body 16 — lorem ipsum dolor sit amet.</p>
-          <p className="text-cta font-[var(--weight-title)]">CTA 14 / 500</p>
-          <p className="text-label text-muted">Label 12/16 muted</p>
+          <div className="flex flex-col gap-3">
+            <p className="text-display">Display</p>
+            <p className="text-page font-[var(--weight-heading)]">Título de página · 24/30 · 600</p>
+            <p className="text-title font-[var(--weight-heading)]">Título de seção · 18/24 · 600</p>
+            <p className="text-cta font-[var(--weight-heading)]">Título de card · 14/20 · 600</p>
+            <p className="max-w-[var(--measure)] text-body">Corpo · 14/21 · 400 (16 com toque). Linhas de até 75 caracteres, para a leitura não cansar.</p>
+            <p className="text-label font-[var(--weight-title)]">Rótulo de interface · 13/18 · 500</p>
+            <p className="text-caption text-muted">Legenda · 12/16 · 400</p>
+            <p className="font-mono text-cta">Código · JetBrains Mono · 0O 1lI</p>
+          </div>
         </Block>
 
         <Block title="Button">

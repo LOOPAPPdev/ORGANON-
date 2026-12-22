@@ -38,7 +38,7 @@ export async function loader({ context, params }: LoaderFunctionArgs) {
 export default function Evidence() {
   const d = useLoaderData<typeof loader>();
   const columns: TableColumn<EvidenceRow>[] = [
-    { id: 'activity', header: 'Atividade', rowHeader: true, cell: (e) => <Link className="font-mono text-action underline" to={projectPath(d.projectId, `activities/${e.activityId}`)}>{e.activityId}</Link> },
+    { id: 'activity', header: 'Atividade', rowHeader: true, cell: (e) => <Link className="inline-flex min-h-[var(--hit-min)] min-w-[var(--hit-min)] items-center whitespace-nowrap font-mono text-action underline" to={projectPath(d.projectId, `activities/${e.activityId}`)}>{e.activityId}</Link> },
     { id: 'kind', header: 'Tipo', cell: (e) => e.kind },
     { id: 'ref', header: 'Referência', cell: (e) => (
       <span className="break-all">
@@ -55,7 +55,7 @@ export default function Evidence() {
         <EmptyState
           title="Nenhuma evidência registrada"
           description="DONE e VERIFIED só ficam disponíveis numa atividade depois da primeira evidência."
-          action={<Link className="text-cta text-action underline" to={projectPath(d.projectId, 'activities')}>Ir para Atividades</Link>}
+          action={<Link className="inline-flex min-h-[var(--hit-min)] items-center text-cta text-action underline" to={projectPath(d.projectId, 'activities')}>Ir para Atividades</Link>}
         />
       ) : (
         <Table caption="Evidências do projeto" columns={columns} rows={d.evidence} rowKey={(e) => String(e.id)} />

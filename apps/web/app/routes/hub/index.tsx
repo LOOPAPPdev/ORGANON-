@@ -1,7 +1,7 @@
 // `/hub` — central dashboard with every route of ORGANON (owner decision 2026-12-21).
 // Staff only: a guest goes to their studio (same rule as homeFor). Visual only from @organon/ui.
 import { Link, redirect, type LoaderFunctionArgs } from 'react-router';
-import { Card, Chip, PageHeader } from '@organon/ui';
+import { Card, Chip, Col, Grid, PageHeader } from '@organon/ui';
 import { homeFor } from '@organon/permissions';
 import { HUB_GROUPS, HUB_LINKS, type HubLink } from './catalog';
 
@@ -19,9 +19,9 @@ const ACCESS_LABEL: Record<HubLink['access'], string> = { publica: 'Pública', l
 
 function HubCard({ link }: { link: HubLink }) {
   const body = (
-    <Card interactive className="flex h-full min-h-[var(--hit-min)] flex-col gap-2 p-5">
+    <Card interactive pad="density" className="flex h-full min-h-[var(--hit-min)] flex-col gap-2">
       <span className="flex items-center justify-between gap-3">
-        <span className="truncate text-body font-[var(--weight-title)] text-text">{link.title}</span>
+        <span className="truncate text-body font-[var(--weight-heading)] text-text">{link.title}</span>
         {/* Quem vê o hub já entrou: só "Pública" informa algo (auditoria U2). */}
         {link.access === 'publica' && <Chip tone="field" className="shrink-0">{ACCESS_LABEL[link.access]}</Chip>}
       </span>
@@ -29,7 +29,7 @@ function HubCard({ link }: { link: HubLink }) {
       <code className="truncate text-label text-muted">{link.href}</code>
     </Card>
   );
-  const cls = 'block h-full rounded-media focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action';
+  const cls = 'block h-full rounded-panel focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action';
   return link.document ? (
     <a href={link.href} className={cls}>{body}</a>
   ) : (
@@ -50,14 +50,14 @@ export default function Hub() {
       {HUB_GROUPS.map((g) => (
         <section key={g.id} aria-labelledby={`hub-${g.id}`} className="flex flex-col gap-4" data-testid={`hub-${g.id}`}>
           <div className="flex flex-col gap-1">
-            <h2 id={`hub-${g.id}`} className="text-title font-[var(--weight-title)] text-text">{g.title}</h2>
+            <h2 id={`hub-${g.id}`} className="text-title font-[var(--weight-heading)] text-text">{g.title}</h2>
             <p className="text-cta text-muted">{g.desc}</p>
           </div>
-          <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <Grid role="list">
             {g.links.map((l) => (
-              <li key={l.href}><HubCard link={l} /></li>
+              <Col key={l.href} span={4} role="listitem"><HubCard link={l} /></Col>
             ))}
-          </ul>
+          </Grid>
         </section>
       ))}
     </div>

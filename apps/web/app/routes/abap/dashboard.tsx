@@ -86,10 +86,10 @@ export default function AbapDashboard() {
       <ProjectSwitcher projects={d.projects} current={pid} path="/abap/dashboard" />
       {d.banner && <SyncBanner b={d.banner} projectId={pid} />}
 
-      <div className="grid gap-4 md:grid-cols-3">
-        <Card className="flex flex-col gap-3 p-6">
+      <div className="grid gap-[var(--grid-gutter)] md:grid-cols-3">
+        <Card pad="density" className="flex flex-col gap-3">
           <Heading level={2} size="h3">Progresso</Heading>
-          <p className="text-h3 font-[var(--weight-title)] text-text" data-testid="overall-progress">
+          <p className="text-page font-[var(--weight-heading)] text-text tabular" data-testid="overall-progress">
             {pct(overall.ratio)}
           </p>
           <Progress ratio={overall.ratio} label="Progresso geral" />
@@ -98,7 +98,7 @@ export default function AbapDashboard() {
           </p>
         </Card>
 
-        <Card className="flex flex-col gap-3 p-6">
+        <Card pad="density" className="flex flex-col gap-3">
           <Heading level={2} size="h3">Sinalizações</Heading>
           {flags.length === 0 ? (
             <p className="text-cta text-muted">Nenhuma sinalização.</p>
@@ -116,7 +116,7 @@ export default function AbapDashboard() {
           )}
         </Card>
 
-        <Card className="flex flex-col gap-3 p-6">
+        <Card pad="density" className="flex flex-col gap-3">
           <Heading level={2} size="h3">Próximo gate</Heading>
           {nextGate ? (
             <>
@@ -147,10 +147,10 @@ export default function AbapDashboard() {
             <Card tone="panel" className="p-6" data-testid="area-chart">
               <BarsViz spec={areaBars} fraction={1} label="Conclusão por área (%)" />
             </Card>
-            <ul className="grid gap-4 sm:grid-cols-2 md:grid-cols-3" data-testid="area-list">
+            <ul className="grid gap-[var(--grid-gutter)] sm:grid-cols-2 md:grid-cols-3" data-testid="area-list">
               {byArea.map((a) => (
                 <li key={a.area}>
-                  <Link to={projectPath(pid, `/activities?area=${encodeURIComponent(a.area)}`)} className="block rounded-media focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">
+                  <Link to={projectPath(pid, `/activities?area=${encodeURIComponent(a.area)}`)} className="block rounded-panel focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">
                     <Card interactive className="flex flex-col gap-2 p-5">
                       <div className="flex items-baseline justify-between gap-2">
                         <span className="text-body font-[var(--weight-title)] text-text">{a.area}</span>

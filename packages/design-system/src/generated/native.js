@@ -58,46 +58,57 @@ export const light = {
     "size": {
       "display": 40,
       "h3": 32,
-      "titleMd": 20,
+      "titleMd": 18,
       "bodyLg": 18,
       "body": 16,
       "cta": 14,
-      "label": 13
+      "label": 13,
+      "page": 24,
+      "caption": 12
     },
     "lineHeight": {
       "display": 1.08,
       "h3": 1.15,
-      "titleMd": 1.4,
-      "body": 1.55,
-      "label": 1.33
+      "titleMd": 1.33,
+      "body": 1.5,
+      "label": 1.38,
+      "page": 1.25,
+      "caption": 1.33
     },
     "weight": {
       "title": "500",
-      "body": "400"
+      "body": "400",
+      "heading": "600"
     }
   },
   "radius": {
     "pill": 999,
     "hair": 3,
     "tile": 14,
-    "field": 12,
-    "panel": 16,
-    "media": 24,
-    "xl": 32
+    "field": 8,
+    "panel": 12,
+    "media": 16,
+    "xl": 24,
+    "item": 8,
+    "tag": 6
   },
   "space": {
     "1": 4,
     "2": 8,
     "3": 12,
     "4": 16,
-    "5": 24,
-    "6": 32,
-    "7": 48,
-    "8": 64,
-    "9": 96
+    "5": 20,
+    "6": 24,
+    "7": 28,
+    "8": 32,
+    "9": 36,
+    "10": 40,
+    "12": 48,
+    "16": 64,
+    "24": 96
   },
   "layout": {
-    "gutter": 20,
+    "gutter": 16,
     "sectionY": 64,
     "gapCard": 16,
     "gapSplit": 32,
@@ -116,8 +127,54 @@ export const light = {
   "control": {
     "hitMin": 44,
     "sm": 36,
-    "md": 48,
-    "lg": 56
+    "md": 40,
+    "lg": 48
+  },
+  "grid": {
+    "cols": 4,
+    "gutter": 12,
+    "maxW": 1440,
+    "readW": 960,
+    "masterW": 360,
+    "kpiH": 112
+  },
+  "density": {
+    "rowH": 48,
+    "cardPad": 20,
+    "gap": 24,
+    "compactRowH": 36,
+    "compactCardPad": 16,
+    "compactGap": 16
+  },
+  "logo": {
+    "sm": 16,
+    "md": 20,
+    "lg": 28,
+    "xl": 48
+  },
+  "surface": {
+    "canvas": "#FBFAFA",
+    "card": "#FFFFFF",
+    "raised": "#FFFFFF",
+    "muted": "#F4F4F4"
+  },
+  "role": {
+    "textPrimary": "#000000",
+    "textSecondary": "#00040996",
+    "borderSubtle": "#0000001A",
+    "accent": "#2965B0",
+    "success": "#2965B0",
+    "warning": "#B25000",
+    "danger": "#D70015"
+  },
+  "diagram": {
+    "surface": "#FFFFFF",
+    "root": "#F3F4F6",
+    "border": "#E5E7EB",
+    "core": "#4B5563",
+    "coreW": 1.5,
+    "text": "#111112",
+    "muted": "#4B5563"
   },
   "shadow": {
     "sm": {
@@ -152,9 +209,12 @@ export const light = {
     }
   },
   "z": {
-    "nav": 50,
-    "sheet": 60,
-    "modal": 70
+    "nav": 10,
+    "sheet": 30,
+    "modal": 40,
+    "dropdown": 20,
+    "toast": 50,
+    "tooltip": 60
   },
   "motion": {
     "duration": {
@@ -233,7 +293,7 @@ export const light = {
       "wMax": 320
     },
     "inspector": {
-      "w": 280,
+      "w": 300,
       "wMin": 240,
       "wMax": 360
     },
@@ -290,18 +350,18 @@ export const light = {
       "fontWeight": "500"
     },
     "titleMd": {
-      "fontSize": 20,
-      "lineHeight": 28,
+      "fontSize": 18,
+      "lineHeight": 24,
       "fontWeight": "500"
     },
     "bodyLg": {
       "fontSize": 18,
-      "lineHeight": 28,
+      "lineHeight": 27,
       "fontWeight": "400"
     },
     "body": {
       "fontSize": 16,
-      "lineHeight": 25,
+      "lineHeight": 24,
       "fontWeight": "400"
     },
     "cta": {
@@ -311,7 +371,7 @@ export const light = {
     },
     "label": {
       "fontSize": 13,
-      "lineHeight": 17,
+      "lineHeight": 18,
       "fontWeight": "500"
     }
   }
@@ -345,7 +405,7 @@ export const dark = {
     "brandCanvas": "#FBFAFA",
     "brandOnBlue": "#A3BDDD",
     "brandOnBlack": "#919191",
-    "brandWordmark": "#6C6C6C"
+    "brandWordmark": "#BBBABB"
   },
   "viz": {
     "1": "#2965B0",
@@ -375,46 +435,57 @@ export const dark = {
     "size": {
       "display": 40,
       "h3": 32,
-      "titleMd": 20,
+      "titleMd": 18,
       "bodyLg": 18,
       "body": 16,
       "cta": 14,
-      "label": 13
+      "label": 13,
+      "page": 24,
+      "caption": 12
     },
     "lineHeight": {
       "display": 1.08,
       "h3": 1.15,
-      "titleMd": 1.4,
-      "body": 1.55,
-      "label": 1.33
+      "titleMd": 1.33,
+      "body": 1.5,
+      "label": 1.38,
+      "page": 1.25,
+      "caption": 1.33
     },
     "weight": {
       "title": "500",
-      "body": "400"
+      "body": "400",
+      "heading": "600"
     }
   },
   "radius": {
     "pill": 999,
     "hair": 3,
     "tile": 14,
-    "field": 12,
-    "panel": 16,
-    "media": 24,
-    "xl": 32
+    "field": 8,
+    "panel": 12,
+    "media": 16,
+    "xl": 24,
+    "item": 8,
+    "tag": 6
   },
   "space": {
     "1": 4,
     "2": 8,
     "3": 12,
     "4": 16,
-    "5": 24,
-    "6": 32,
-    "7": 48,
-    "8": 64,
-    "9": 96
+    "5": 20,
+    "6": 24,
+    "7": 28,
+    "8": 32,
+    "9": 36,
+    "10": 40,
+    "12": 48,
+    "16": 64,
+    "24": 96
   },
   "layout": {
-    "gutter": 20,
+    "gutter": 16,
     "sectionY": 64,
     "gapCard": 16,
     "gapSplit": 32,
@@ -433,8 +504,54 @@ export const dark = {
   "control": {
     "hitMin": 44,
     "sm": 36,
-    "md": 48,
-    "lg": 56
+    "md": 40,
+    "lg": 48
+  },
+  "grid": {
+    "cols": 4,
+    "gutter": 12,
+    "maxW": 1440,
+    "readW": 960,
+    "masterW": 360,
+    "kpiH": 112
+  },
+  "density": {
+    "rowH": 48,
+    "cardPad": 20,
+    "gap": 24,
+    "compactRowH": 36,
+    "compactCardPad": 16,
+    "compactGap": 16
+  },
+  "logo": {
+    "sm": 16,
+    "md": 20,
+    "lg": 28,
+    "xl": 48
+  },
+  "surface": {
+    "canvas": "#17171A",
+    "card": "#202023",
+    "raised": "#202023",
+    "muted": "#222225"
+  },
+  "role": {
+    "textPrimary": "#FBFAFA",
+    "textSecondary": "#FCFCFC96",
+    "borderSubtle": "#FBFAFA1A",
+    "accent": "#759BCB",
+    "success": "#759BCB",
+    "warning": "#C68046",
+    "danger": "#E66975"
+  },
+  "diagram": {
+    "surface": "#202023",
+    "root": "#29292C",
+    "border": "#FBFAFA1A",
+    "core": "#FCFCFC96",
+    "coreW": 1.5,
+    "text": "#FBFAFA",
+    "muted": "#FCFCFC96"
   },
   "shadow": {
     "sm": {
@@ -469,9 +586,12 @@ export const dark = {
     }
   },
   "z": {
-    "nav": 50,
-    "sheet": 60,
-    "modal": 70
+    "nav": 10,
+    "sheet": 30,
+    "modal": 40,
+    "dropdown": 20,
+    "toast": 50,
+    "tooltip": 60
   },
   "motion": {
     "duration": {
@@ -550,7 +670,7 @@ export const dark = {
       "wMax": 320
     },
     "inspector": {
-      "w": 280,
+      "w": 300,
       "wMin": 240,
       "wMax": 360
     },
@@ -607,18 +727,18 @@ export const dark = {
       "fontWeight": "500"
     },
     "titleMd": {
-      "fontSize": 20,
-      "lineHeight": 28,
+      "fontSize": 18,
+      "lineHeight": 24,
       "fontWeight": "500"
     },
     "bodyLg": {
       "fontSize": 18,
-      "lineHeight": 28,
+      "lineHeight": 27,
       "fontWeight": "400"
     },
     "body": {
       "fontSize": 16,
-      "lineHeight": 25,
+      "lineHeight": 24,
       "fontWeight": "400"
     },
     "cta": {
@@ -628,7 +748,7 @@ export const dark = {
     },
     "label": {
       "fontSize": 13,
-      "lineHeight": 17,
+      "lineHeight": 18,
       "fontWeight": "500"
     }
   }

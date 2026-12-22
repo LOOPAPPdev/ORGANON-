@@ -138,6 +138,15 @@ ${obj([['danger', q(cssOf('color.danger'))], ['warning', q(cssOf('color.warning'
 `;
 }
 
+// ---------------------------------------------------------------- marca
+/** Wordmark oficial (brand/organon-wordmark.svg) como dados, para o SVG inline do <Logo> herdar cor e tema. */
+function buildBrandTs() {
+  const svg = readFileSync(join(ROOT, 'brand', 'organon-wordmark.svg'), 'utf8');
+  const [, w, h] = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+  const [, d] = svg.match(/ d="([^"]+)"/);
+  return `/** ${HEADER.replace('tokens/*.json e themes/*.json', 'brand/organon-wordmark.svg')} */\nexport const WORDMARK = { width: ${w}, height: ${h}, d: '${d}' } as const;\n`;
+}
+
 // ---------------------------------------------------------------- React Native
 const SKIP_NATIVE = new Set(['gradient', 'mask', 'breakpoint']);
 function nativeValue(e, map) {
@@ -148,7 +157,7 @@ function nativeValue(e, map) {
   const tmp = new Map(map); tmp.set('__', v);
   const val = typeof v === 'string' ? resolveValue(tmp, '__') : v;
   if (t === 'color') return toHex(parseColor(val));
-  if (t === 'dimension') return toPx(val);
+  if (t === 'dimension') return String(val).endsWith('ch') ? undefined : toPx(val);
   if (t === 'duration') return toMs(val);
   if (t === 'number') return val;
   if (t === 'fontWeight') return String(val);
@@ -215,6 +224,7 @@ const files = {
   'tokens.css': buildTokensCss(),
   'theme.css': buildThemeCss(),
   'tokens.ts': buildTokensTs(),
+  'brand.ts': buildBrandTs(),
   'native.js': native.js,
   'native.d.ts': native.d,
 };

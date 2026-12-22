@@ -83,7 +83,7 @@ function ChangeTable({ items, caption, selectable, projectId }: { items: readonl
           ),
         }]
       : []),
-    { id: 'act', header: 'Atividade', rowHeader: true, cell: (c) => <Link className="font-mono text-action underline" to={projectPath(projectId, `activities/${c.activityId}`)}>{c.activityId}</Link> },
+    { id: 'act', header: 'Atividade', rowHeader: true, cell: (c) => <Link className="inline-flex min-h-[var(--hit-min)] min-w-[var(--hit-min)] items-center whitespace-nowrap font-mono text-action underline" to={projectPath(projectId, `activities/${c.activityId}`)}>{c.activityId}</Link> },
     { id: 'field', header: 'Campo', cell: (c) => SYNC_FIELD_LABEL[c.field] ?? c.field },
     { id: 'from', header: 'App', cell: (c) => c.from || '—' },
     { id: 'to', header: 'Planilha', cell: (c) => <span className="font-[var(--weight-title)]">{c.to || '—'}</span> },
@@ -115,7 +115,7 @@ export default function Sheets() {
       {actionData && 'error' in actionData && <Notice tone="error">{actionData.error}</Notice>}
       {actionData && 'ok' in actionData && <Notice tone="ok" testId="apply-result">{actionData.ok}</Notice>}
 
-      <Card className="flex flex-col gap-3 p-6">
+      <Card pad="density" className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-4">
           {d.canSync ? (
             <SegmentedControl
@@ -155,7 +155,7 @@ export default function Sheets() {
           {!result && (
             <Form method="post" className="flex flex-col gap-4">
               <input type="hidden" name="intent" value="apply" />
-              <Card className="flex flex-col gap-4 p-6">
+              <Card pad="density" className="flex flex-col gap-4">
                 <Heading level={2} size="h3">Alterações da planilha a aplicar ({pending.length + evidence.length})</Heading>
                 {pending.length > 0 ? (
                   <ChangeTable items={pending} caption="Alterações a aplicar" projectId={d.projectId} />
@@ -184,14 +184,14 @@ export default function Sheets() {
             </Form>
           )}
           {result && conflicts.length > 0 && (
-            <Card className="flex flex-col gap-3 p-6">
+            <Card pad="density" className="flex flex-col gap-3">
               <Heading level={2} size="h3">Conflitos não aplicados ({conflicts.length})</Heading>
               <p className="text-body text-muted">O modo automático nunca sobrescreve uma alteração feita no app. Troque para “Prévia + Aplicar” para decidir.</p>
               <ChangeTable items={conflicts} caption="Conflitos" projectId={d.projectId} />
             </Card>
           )}
           {(v.plan.issues.length > 0 || v.invalidEvidence.length > 0) && (
-            <Card className="flex flex-col gap-3 p-6">
+            <Card pad="density" className="flex flex-col gap-3">
               <Heading level={2} size="h3">Células inválidas na planilha ({v.plan.issues.length + v.invalidEvidence.length})</Heading>
               <ul className="flex flex-col gap-1 text-body" data-testid="sheet-issues">
                 {v.plan.issues.map((i) => <li key={`${i.id}${i.field}${i.row}`}><span className="font-mono">{i.id}</span> · {i.field} “{i.value}”: {i.message}</li>)}

@@ -5,8 +5,12 @@
 export type ThemeChoice = 'system' | 'light' | 'dark';
 export const THEME_KEY = 'organon-theme';
 
+/** Densidade (GRID-1): vira `data-density` no <html>. */
+export type DensityChoice = 'comfortable' | 'compact';
+export const DENSITY_KEY = 'organon-density';
+
 /** Roda no <head> antes da pintura, para não piscar o tema errado. */
-export const THEME_BOOT = `try{var t=localStorage.getItem('${THEME_KEY}');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}`;
+export const THEME_BOOT = `try{var t=localStorage.getItem('${THEME_KEY}');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;if(localStorage.getItem('${DENSITY_KEY}')==='compact')document.documentElement.dataset.density='compact'}catch(e){}`;
 
 export function readTheme(): ThemeChoice {
   try {
@@ -24,6 +28,25 @@ export function applyTheme(choice: ThemeChoice) {
   try {
     if (choice === 'system') localStorage.removeItem(THEME_KEY);
     else localStorage.setItem(THEME_KEY, choice);
+  } catch {
+    /* modo privado: vale só nesta página */
+  }
+}
+
+export function readDensity(): DensityChoice {
+  try {
+    return localStorage.getItem(DENSITY_KEY) === 'compact' ? 'compact' : 'comfortable';
+  } catch {
+    return 'comfortable';
+  }
+}
+
+export function applyDensity(choice: DensityChoice) {
+  const root = document.documentElement;
+  if (choice === 'compact') root.dataset.density = 'compact';
+  else delete root.dataset.density;
+  try {
+    localStorage.setItem(DENSITY_KEY, choice);
   } catch {
     /* modo privado: vale só nesta página */
   }

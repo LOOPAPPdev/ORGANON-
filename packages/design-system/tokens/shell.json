@@ -80,12 +80,12 @@
     "inspector": {
       "w": {
         "$type": "dimension",
-        "$value": "280px",
-        "$description": "Inspector (trailing), largura padrão.",
+        "$value": "300px",
+        "$description": "Inspector: 22 % em 1440 (20 : 58 : 22).",
         "$extensions": {
           "organon": {
             "level": "proposto",
-            "source": "Diretriz de App Shell do dono (Apple HIG + Microsoft Fluent), recebida em 2026-12-22",
+            "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
             "css": "--shell-inspector-w"
           }
         }

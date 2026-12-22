@@ -57,44 +57,55 @@
   --illus-size-md: 64px; /* [pro] */
   --illus-size-lg: 128px; /* [pro] */
   /* ---------- tokens/typography.json ---------- */
-  --font-sans: "Optimistic", "optimisticAI", system-ui, -apple-system, "Segoe UI", "Roboto", sans-serif; /* [apr] */
-  --font-mono: ui-monospace, "SF Mono", "Menlo", "Consolas", monospace; /* [pro] */
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; /* [pro] */
+  --font-mono: "JetBrains Mono", "Cascadia Code", "Consolas", monospace; /* [pro] */
   --font-display: clamp(2.5rem, 1.6rem + 3vw, 3.9028rem); /* [obs] */
   --font-h3: clamp(2rem, 1.7rem + 1vw, 2.5rem); /* [obs] */
-  --font-title-md: 1.25rem; /* [pro] */
+  --font-title-md: 1.125rem; /* [pro] */
   --font-body-lg: 1.125rem; /* [pro] */
-  --font-body: 1rem; /* [obs] */
+  --font-body: 0.875rem; /* [pro] */
   --font-cta: 0.875rem; /* [obs] */
   --font-label: 0.8125rem; /* [pro] */
+  --font-page: 1.5rem; /* [pro] */
+  --font-caption: 0.75rem; /* [pro] */
   --lh-display: 1.08; /* [pro] */
   --lh-h3: 1.15; /* [pro] */
-  --lh-title-md: 1.4; /* [pro] */
-  --lh-body: 1.55; /* [pro] */
-  --lh-label: 1.33; /* [pro] */
+  --lh-title-md: 1.33; /* [pro] */
+  --lh-body: 1.5; /* [pro] */
+  --lh-label: 1.38; /* [pro] */
+  --lh-page: 1.25; /* [pro] */
+  --lh-caption: 1.33; /* [pro] */
   --weight-title: 500; /* [obs] */
   --weight-body: 400; /* [obs] */
+  --weight-heading: 600; /* [pro] */
   /* ---------- tokens/radius.json ---------- */
   --radius-pill: 999px; /* [pro] */
   --radius-hair: 3px; /* [pro] */
   --radius-tile: 14px; /* [pro] */
-  --radius-field: 12px; /* [pro] */
-  --radius-panel: 16px; /* [pro] */
-  --radius-media: 24px; /* [pro] */
-  --radius-xl: 32px; /* [pro] */
+  --radius-field: 8px; /* [pro] */
+  --radius-panel: 12px; /* [pro] */
+  --radius-media: 16px; /* [pro] */
+  --radius-xl: 24px; /* [pro] */
+  --radius-item: 8px; /* [pro] */
+  --radius-tag: 6px; /* [pro] */
   /* ---------- tokens/spacing.json ---------- */
   --space-1: 4px; /* [pro] */
   --space-2: 8px; /* [pro] */
   --space-3: 12px; /* [pro] */
   --space-4: 16px; /* [pro] */
-  --space-5: 24px; /* [pro] */
-  --space-6: 32px; /* [pro] */
-  --space-7: 48px; /* [pro] */
-  --space-8: 64px; /* [pro] */
-  --space-9: 96px; /* [pro] */
-  --gutter: var(--space-5); /* [pro] */
-  --section-y: var(--space-9); /* [pro] */
+  --space-5: 20px; /* [pro] */
+  --space-6: 24px; /* [pro] */
+  --space-7: 28px; /* [pro] */
+  --space-8: 32px; /* [pro] */
+  --space-9: 36px; /* [pro] */
+  --space-10: 40px; /* [pro] */
+  --space-12: 48px; /* [pro] */
+  --space-16: 64px; /* [pro] */
+  --space-24: 96px; /* [pro] */
+  --gutter: var(--space-8); /* [pro] */
+  --section-y: var(--space-24); /* [pro] */
   --gap-card: var(--space-4); /* [pro] */
-  --gap-split: var(--space-8); /* [pro] */
+  --gap-split: var(--space-16); /* [pro] */
   --container: 1200px; /* [pro] */
   --container-narrow: 720px; /* [pro] */
   --container-wide: 1360px; /* [pro] */
@@ -108,15 +119,55 @@
   --hero-field-w: 28.75rem; /* [obs] */
   --hit-min: 44px; /* [pro] */
   --control-h-sm: 36px; /* [pro] */
-  --control-h-md: 48px; /* [pro] */
-  --control-h-lg: 56px; /* [pro] */
+  --control-h-md: 40px; /* [pro] */
+  --control-h-lg: 48px; /* [pro] */
+  /* ---------- tokens/grid.json ---------- */
+  --grid-cols: 12; /* [pro] */
+  --grid-gutter: var(--space-6); /* [pro] */
+  --grid-max-w: 1440px; /* [pro] */
+  --grid-read-w: 960px; /* [pro] */
+  --measure: 70ch; /* [pro] */
+  --grid-master-w: 360px; /* [pro] */
+  --kpi-h: 112px; /* [pro] */
+  --density-row-h: var(--space-12); /* [pro] */
+  --density-card-pad: var(--space-5); /* [pro] */
+  --density-gap: var(--space-6); /* [pro] */
+  --density-compact-row-h: var(--space-9); /* [pro] */
+  --density-compact-card-pad: var(--space-4); /* [pro] */
+  --density-compact-gap: var(--space-4); /* [pro] */
+  --logo-h-sm: var(--space-4); /* [pro] */
+  --logo-h-md: var(--space-5); /* [pro] */
+  --logo-h-lg: var(--space-7); /* [pro] */
+  --logo-h-xl: var(--space-12); /* [pro] */
+  /* ---------- tokens/semantic.json ---------- */
+  --surface-canvas: var(--color-bg); /* [pro] */
+  --surface-card: var(--color-surface); /* [pro] */
+  --surface-raised: var(--color-surface); /* [pro] */
+  --surface-muted: var(--color-bg-subtle); /* [pro] */
+  --text-primary: var(--color-text); /* [pro] */
+  --text-secondary: var(--color-text-muted); /* [pro] */
+  --border-subtle: var(--color-border); /* [pro] */
+  --accent: var(--color-action); /* [pro] */
+  --status-success: var(--color-success); /* [pro] */
+  --status-warning: var(--color-warning); /* [pro] */
+  --status-danger: var(--color-danger); /* [pro] */
+  --diagram-surface: #FFFFFF; /* [pro] */
+  --diagram-root: #F3F4F6; /* [pro] */
+  --diagram-border: #E5E7EB; /* [pro] */
+  --diagram-core: #4B5563; /* [pro] */
+  --diagram-core-w: 1.5px; /* [pro] */
+  --diagram-text: #111112; /* [pro] */
+  --diagram-muted: #4B5563; /* [pro] */
   /* ---------- tokens/elevation.json ---------- */
   --shadow-sm: 0 1px 2px rgba(17, 17, 18, 0.06); /* [pro] */
   --shadow-float: 0 8px 24px rgba(17, 17, 18, 0.08); /* [pro] */
   --shadow-overlay: 0 24px 64px rgba(17, 17, 18, 0.14); /* [pro] */
-  --z-nav: 50; /* [pro] */
-  --z-sheet: 60; /* [pro] */
-  --z-modal: 70; /* [pro] */
+  --z-nav: 10; /* [pro] */
+  --z-sheet: 30; /* [pro] */
+  --z-modal: 40; /* [pro] */
+  --z-dropdown: 20; /* [pro] */
+  --z-toast: 50; /* [pro] */
+  --z-tooltip: 60; /* [pro] */
   /* ---------- tokens/motion.json ---------- */
   --dur-fast: 150ms; /* [pro] */
   --dur-base: 300ms; /* [pro] */
@@ -131,7 +182,7 @@
   --shell-sidebar-w: 260px; /* [pro] */
   --shell-sidebar-w-min: 200px; /* [pro] */
   --shell-sidebar-w-max: 320px; /* [pro] */
-  --shell-inspector-w: 280px; /* [pro] */
+  --shell-inspector-w: 300px; /* [pro] */
   --shell-inspector-w-min: 240px; /* [pro] */
   --shell-inspector-w-max: 360px; /* [pro] */
   --shell-canvas-w-min: 480px; /* [pro] */
@@ -165,11 +216,10 @@
   --mobile-content-gap: var(--space-3); /* [der] */
 }
 
-@media (max-width: 639px) { :root { --gutter: 20px; } }
-@media (min-width: 1024px) { :root { --gutter: var(--space-8); } }
-@media (max-width: 767px) { :root { --section-y: var(--space-8); --nav-h: 56px; } }
-@media (max-width: 1023px) { :root { --gap-split: var(--space-6); } }
-@media (pointer: coarse) { :root { --shell-toolbar-h: 56px; } }
+@media (pointer: coarse) { :root { --font-body: 1rem; --shell-toolbar-h: 56px; } }
+@media (max-width: 1279px) { :root { --gutter: var(--space-6); --grid-gutter: var(--space-5); } }
+@media (max-width: 1023px) { :root { --gutter: var(--space-5); --gap-split: var(--space-8); --grid-cols: 8; --grid-gutter: var(--space-4); } }
+@media (max-width: 767px) { :root { --gutter: var(--space-4); --section-y: var(--space-16); --nav-h: 56px; --grid-cols: 4; --grid-gutter: var(--space-3); } }
 
 /* Tema dark: themes/dark.json. Os derivados (action-soft, bg-subtle, border…) recalculam a partir destas sobrescritas. */
 [data-theme='dark'] {
@@ -185,7 +235,14 @@
   --color-danger: color-mix(in srgb, #D70015 58%, #FBFAFA); /* [apr] */
   --color-on-danger: #17171A; /* [apr] */
   --color-warning: color-mix(in srgb, #B25000 72%, #FBFAFA); /* [apr] */
+  --color-brand-wordmark: color-mix(in srgb, #FBFAFA 72%, #17171A); /* [der] */
   --viz-ink: #FBFAFA; /* [der] */
+  --diagram-surface: var(--color-surface); /* [der] */
+  --diagram-root: var(--color-field); /* [der] */
+  --diagram-border: var(--color-border); /* [der] */
+  --diagram-core: var(--color-text-muted); /* [der] */
+  --diagram-text: var(--color-text); /* [der] */
+  --diagram-muted: var(--color-text-muted); /* [der] */
 }
 
 /* Tema do sistema: escuro quando o SO pede e a pessoa não escolheu "claro". */
@@ -203,7 +260,14 @@
     --color-danger: color-mix(in srgb, #D70015 58%, #FBFAFA); /* [apr] */
     --color-on-danger: #17171A; /* [apr] */
     --color-warning: color-mix(in srgb, #B25000 72%, #FBFAFA); /* [apr] */
+    --color-brand-wordmark: color-mix(in srgb, #FBFAFA 72%, #17171A); /* [der] */
     --viz-ink: #FBFAFA; /* [der] */
+    --diagram-surface: var(--color-surface); /* [der] */
+    --diagram-root: var(--color-field); /* [der] */
+    --diagram-border: var(--color-border); /* [der] */
+    --diagram-core: var(--color-text-muted); /* [der] */
+    --diagram-text: var(--color-text); /* [der] */
+    --diagram-muted: var(--color-text-muted); /* [der] */
   }
 }
 :root { color-scheme: light; } [data-theme='dark'] { color-scheme: dark; }

@@ -171,13 +171,13 @@ export function Inspector({ graph, projection, selectedId, tab, metanoteId, onTa
                 <ul className="flex flex-col gap-1 text-cta text-text">
                   {rel.incoming.map((e) => (
                     <li key={e.id}>
-                      ← <button type="button" className="text-action underline" onClick={() => onSelect(e.from)}>{label(e.from)}</button>{' '}
+                      ← <button type="button" className="inline-flex min-h-[var(--hit-min)] items-center text-action underline" onClick={() => onSelect(e.from)}>{label(e.from)}</button>{' '}
                       <span className="text-muted">({EDGE_LABEL[e.kind]}{e.inferred ? ', inferida' : ''})</span>
                     </li>
                   ))}
                   {rel.outgoing.map((e) => (
                     <li key={e.id}>
-                      → <button type="button" className="text-action underline" onClick={() => onSelect(e.to)}>{label(e.to)}</button>{' '}
+                      → <button type="button" className="inline-flex min-h-[var(--hit-min)] items-center text-action underline" onClick={() => onSelect(e.to)}>{label(e.to)}</button>{' '}
                       <span className="text-muted">({EDGE_LABEL[e.kind]}{e.inferred ? ', inferida' : ''})</span>
                     </li>
                   ))}
@@ -185,7 +185,7 @@ export function Inspector({ graph, projection, selectedId, tab, metanoteId, onTa
               </div>
             )}
             {node.href && (
-              <Link to={node.href} className="text-cta text-action underline">
+              <Link to={node.href} className="inline-flex min-h-[var(--hit-min)] items-center text-cta text-action underline">
                 Abrir {node.id} para editar status e evidências
               </Link>
             )}

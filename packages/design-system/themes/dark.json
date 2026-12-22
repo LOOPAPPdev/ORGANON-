@@ -137,6 +137,17 @@
           "css": "--color-warning"
         }
       }
+    },
+    "brandWordmark": {
+      "$type": "color",
+      "$value": "color-mix(in srgb, {color.palette.white} 72%, {color.palette.night})",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "Wordmark no tema escuro: mesmo cinza da marca, claro o bastante para 4,5:1",
+          "css": "--color-brand-wordmark"
+        }
+      }
     }
   },
   "viz": {
@@ -148,6 +159,74 @@
           "level": "derivado",
           "source": "ADMIN_POLIS src/styles/tokens.css [data-theme='dark']",
           "css": "--viz-ink"
+        }
+      }
+    }
+  },
+  "diagram": {
+    "surface": {
+      "$type": "color",
+      "$value": "{color.surface}",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 (adaptação para o tema escuro)",
+          "css": "--diagram-surface"
+        }
+      }
+    },
+    "root": {
+      "$type": "color",
+      "$value": "{color.field}",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 (adaptação para o tema escuro)",
+          "css": "--diagram-root"
+        }
+      }
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.border}",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 (adaptação para o tema escuro)",
+          "css": "--diagram-border"
+        }
+      }
+    },
+    "core": {
+      "$type": "color",
+      "$value": "{color.textMuted}",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 (adaptação para o tema escuro)",
+          "css": "--diagram-core"
+        }
+      }
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{color.text}",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 (adaptação para o tema escuro)",
+          "css": "--diagram-text"
+        }
+      }
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{color.textMuted}",
+      "$extensions": {
+        "organon": {
+          "level": "derivado",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22 (adaptação para o tema escuro)",
+          "css": "--diagram-muted"
         }
       }
     }

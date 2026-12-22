@@ -48,6 +48,8 @@
   --text-body: var(--font-body);
   --text-cta: var(--font-cta);
   --text-label: var(--font-label);
+  --text-page: var(--font-page);
+  --text-caption: var(--font-caption);
   --text-display--line-height: var(--lh-display);
   --text-h3--line-height: var(--lh-h3);
   --text-title--line-height: var(--lh-title-md);
@@ -55,6 +57,8 @@
   --text-body--line-height: var(--lh-body);
   --text-cta--line-height: var(--lh-label);
   --text-label--line-height: var(--lh-label);
+  --text-page--line-height: var(--lh-page);
+  --text-caption--line-height: var(--lh-caption);
 
   --radius-pill: var(--radius-pill);
   --radius-hair: var(--radius-hair);
@@ -63,6 +67,8 @@
   --radius-panel: var(--radius-panel);
   --radius-media: var(--radius-media);
   --radius-xl: var(--radius-xl);
+  --radius-item: var(--radius-item);
+  --radius-tag: var(--radius-tag);
 
   --shadow-sm: var(--shadow-sm);
   --shadow-float: var(--shadow-float);
@@ -117,6 +123,34 @@ body {
 }
 /* Controles nativos na cor de ação (marca, contraste ≥ 3:1). */
 input[type='checkbox'], input[type='radio'] { accent-color: var(--color-action); }
+
+/* ---------- Grid, densidade e tipografia (GRID-1) ---------- */
+/* Fontes próprias (OFL), subconjunto latino, pesos 100–900. Caminho relativo a src/generated/theme.css. */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('../../fonts/inter-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 100 800; font-display: swap; src: url('../../fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2'); }
+@layer base {
+  h1, h2, h3 { font-weight: var(--weight-heading); }
+  code, kbd, pre, samp { font-family: var(--font-mono); }
+}
+/* iOS dá zoom em campos com menos de 16 px. */
+@media (pointer: coarse) {
+  :root { --control-h-md: var(--hit-min); --density-compact-row-h: var(--hit-min); }
+  input, select, textarea { font-size: max(1rem, 16px); }
+}
+/* Densidade: Comfortable (padrão) ou Compact em qualquer nível da árvore. */
+[data-density='compact'] { --density-row-h: var(--density-compact-row-h); --density-card-pad: var(--density-compact-card-pad); --density-gap: var(--density-compact-gap); }
+/* Alto contraste do sistema: bordas e texto secundário sobem ao texto principal. */
+@media (prefers-contrast: more) {
+  :root:root:root { --color-border: var(--color-text); --color-text-muted: var(--color-text); }
+}
+/* Impressão / PDF: só o canvas, fundo branco, blocos inteiros. */
+@media print {
+  :root:root:root { --color-bg: white; --color-surface: white; --color-text: black; --color-text-muted: black; }
+  [data-shell-chrome], [data-print='hide'] { display: none !important; }
+  [data-shell], [data-shell] main { display: block !important; height: auto !important; overflow: visible !important; padding: 0 !important; }
+  h1, h2, h3 { break-after: avoid; }
+  table, tr, figure, [data-print='block'] { break-inside: avoid; }
+}
 
 .tabular { font-variant-numeric: tabular-nums; }
 .mockup-root { overflow: hidden; contain: layout paint; isolation: isolate; }

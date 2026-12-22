@@ -9,7 +9,7 @@ export function Learn() {
   return (
     <section id="learn" aria-labelledby="learn-title" className="pt-24 lg:pt-[12rem]">
       <Container className="grid max-w-[82rem] gap-10 lg:grid-cols-[5fr_7fr] lg:gap-8">
-        <div className="lg:sticky lg:top-[calc(var(--nav-h)+var(--space-7))] lg:self-start lg:pt-16">
+        <div className="lg:sticky lg:top-[calc(var(--nav-h)+var(--space-12))] lg:self-start lg:pt-16">
           <Reveal>
             <Heading id="learn-title" level={2} size="h1" className="max-w-[12ch] leading-[1.25]">{learn.title.text}</Heading>
             <Text variant="body-lg" limit="sectionSub" className="mt-4 max-w-[24rem]">{learn.sub.text}</Text>

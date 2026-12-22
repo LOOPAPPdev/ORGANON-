@@ -21,3 +21,10 @@
 - O teste do DS mantém a semente do SOT e aplica só estas trocas (`BRAND_1`). Outra diferença falha.
 - Contraste AA continua aprovado (teste `contraste AA dos pares semânticos`).
 - Pendências: nome da fonte do logo (o Canva só expõe o `fontRef`); exportar ativos em SVG/PNG transparente (o plano Free do Canva bloqueia); rampa `--viz-2..4` ainda derivada do azul antigo.
+
+## Emenda 1 (2026-12-22): logo só com o escrito
+- **Quem decidiu:** o dono ("logo mudou", "priorize só o escrito, faça o logo com minha fonte em SVG").
+- O logo é o wordmark em vetor, de uma cor. Os arquivos `organon-lockup-*` e `organon-symbol-*` saíram do pacote (estão no histórico do Git).
+- `<Logo>` perdeu `variant` e `tone` e ganhou `size`. O Odoo usa o mesmo wordmark (login, barra, empresa).
+- **Premissa:** o ícone de app e o favicon seguem quadrados, porque a palavra não se lê em 16–32 px.
+- **Limite:** o vetor é um traçado do PNG do Canva, não o contorno original da fonte.

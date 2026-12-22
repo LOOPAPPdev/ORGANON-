@@ -23,7 +23,7 @@ export function EmptyState({ title, description, icon, action, fill = false, cla
     <div
       className={cn(
         'flex flex-col items-center gap-3 text-center',
-        fill ? 'min-h-[60dvh] justify-center p-[var(--space-5)]' : 'rounded-panel bg-bg-subtle p-8',
+        fill ? 'min-h-[60dvh] justify-center p-[var(--space-6)]' : 'rounded-panel bg-bg-subtle p-8',
         className,
       )}
       data-state="empty"

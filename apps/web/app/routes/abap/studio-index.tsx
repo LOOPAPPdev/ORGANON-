@@ -25,7 +25,7 @@ export default function AbapStudioIndex() {
       {d.projects.length === 0 ? (
         <Empty title="Nenhum studio disponível" description="Quando você for convidado para um projeto, o studio dele aparece aqui." />
       ) : (
-        <ul className="grid gap-4 sm:grid-cols-2" data-testid="studio-list">
+        <ul className="grid gap-[var(--grid-gutter)] sm:grid-cols-2" data-testid="studio-list">
           {d.projects.map((p) => (
             <li key={p.id}>
               <LinkCard to={projectPath(p.id, '/studio')} title={p.name} desc={p.code ?? p.id} />

@@ -1,0 +1,254 @@
+{
+  "$description": "Grid do Main Canvas (12/8/4 colunas), larguras de leitura, densidade e alturas do logo. Uso: <Grid>/<Col>, data-density.",
+  "grid": {
+    "cols": {
+      "$type": "number",
+      "$value": 12,
+      "$description": "Colunas: 12 (≥ 1024), 8 (768–1023), 4 (< 768).",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--grid-cols",
+          "responsive": [
+            {
+              "media": "(max-width: 1023px)",
+              "value": 8
+            },
+            {
+              "media": "(max-width: 767px)",
+              "value": 4
+            }
+          ],
+          "decision": "GRID-1"
+        }
+      }
+    },
+    "gutter": {
+      "$type": "dimension",
+      "$value": "{space.6}",
+      "$description": "Espaço entre colunas.",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--grid-gutter",
+          "responsive": [
+            {
+              "media": "(max-width: 1279px)",
+              "value": "{space.5}"
+            },
+            {
+              "media": "(max-width: 1023px)",
+              "value": "{space.4}"
+            },
+            {
+              "media": "(max-width: 767px)",
+              "value": "{space.3}"
+            }
+          ],
+          "decision": "GRID-1"
+        }
+      }
+    },
+    "maxW": {
+      "$type": "dimension",
+      "$value": "1440px",
+      "$description": "Largura máxima do conteúdo no canvas.",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--grid-max-w",
+          "decision": "GRID-1"
+        }
+      }
+    },
+    "readW": {
+      "$type": "dimension",
+      "$value": "960px",
+      "$description": "Canvas de leitura/chat com os painéis recolhidos.",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--grid-read-w",
+          "decision": "GRID-1"
+        }
+      }
+    },
+    "measure": {
+      "$type": "dimension",
+      "$value": "70ch",
+      "$description": "Comprimento máximo de linha (65–75ch).",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--measure",
+          "decision": "GRID-1"
+        }
+      }
+    },
+    "masterW": {
+      "$type": "dimension",
+      "$value": "360px",
+      "$description": "Lista (master) no split Master-Detail, 26 % em 1440.",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--grid-master-w",
+          "decision": "GRID-1"
+        }
+      }
+    },
+    "kpiH": {
+      "$type": "dimension",
+      "$value": "112px",
+      "$description": "Altura mínima do card de KPI (108–120).",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--kpi-h",
+          "decision": "GRID-1"
+        }
+      }
+    }
+  },
+  "density": {
+    "rowH": {
+      "$type": "dimension",
+      "$value": "{space.12}",
+      "$description": "Linha de tabela, Comfortable.",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--density-row-h",
+          "decision": "GRID-1"
+        }
+      }
+    },
+    "cardPad": {
+      "$type": "dimension",
+      "$value": "{space.5}",
+      "$description": "Padding de card, Comfortable.",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--density-card-pad",
+          "decision": "GRID-1"
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.6}",
+      "$description": "Gap entre blocos, Comfortable.",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--density-gap",
+          "decision": "GRID-1"
+        }
+      }
+    },
+    "compactRowH": {
+      "$type": "dimension",
+      "$value": "{space.9}",
+      "$description": "Linha de tabela, Compact (com toque volta a 44).",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--density-compact-row-h",
+          "decision": "GRID-1"
+        }
+      }
+    },
+    "compactCardPad": {
+      "$type": "dimension",
+      "$value": "{space.4}",
+      "$description": "Padding de card, Compact.",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--density-compact-card-pad",
+          "decision": "GRID-1"
+        }
+      }
+    },
+    "compactGap": {
+      "$type": "dimension",
+      "$value": "{space.4}",
+      "$description": "Gap entre blocos, Compact.",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--density-compact-gap",
+          "decision": "GRID-1"
+        }
+      }
+    }
+  },
+  "logo": {
+    "sm": {
+      "$type": "dimension",
+      "$value": "{space.4}",
+      "$description": "Navbar compacta, rodapé. Altura total do wordmark (com o acento).",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--logo-h-sm",
+          "decision": "GRID-1"
+        }
+      }
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "{space.5}",
+      "$description": "Toolbar do App Shell. Altura total do wordmark (com o acento).",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--logo-h-md",
+          "decision": "GRID-1"
+        }
+      }
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "{space.7}",
+      "$description": "Login, catálogo. Altura total do wordmark (com o acento).",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--logo-h-lg",
+          "decision": "GRID-1"
+        }
+      }
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": "{space.12}",
+      "$description": "Hero, capa. Altura total do wordmark (com o acento).",
+      "$extensions": {
+        "organon": {
+          "level": "proposto",
+          "source": "Adendo de Grid, Proporções e Tokens Espaciais do dono (Apple HIG + Fluent), recebido em 2026-12-22",
+          "css": "--logo-h-xl",
+          "decision": "GRID-1"
+        }
+      }
+    }
+  }
+}

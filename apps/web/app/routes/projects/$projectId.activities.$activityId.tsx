@@ -115,9 +115,9 @@ export default function ActivityDetail() {
         <Notice tone="ok">{actionData.intent === 'evidence' ? 'Evidência registrada.' : 'Status salvo.'}</Notice>
       )}
 
-      <div className="grid gap-4 lg:grid-cols-3">
-        <Card className="flex flex-col gap-4 p-6 lg:col-span-2">
-          <dl className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-[var(--grid-gutter)] lg:grid-cols-3">
+        <Card pad="density" className="flex flex-col gap-4 lg:col-span-2">
+          <dl className="grid gap-[var(--grid-gutter)] sm:grid-cols-2">
             <Item label="Fase">{a.phase}</Item>
             <Item label="Área">{a.area}</Item>
             <Item label="Objetivo">{a.objective}</Item>
@@ -127,7 +127,7 @@ export default function ActivityDetail() {
             <Item label="Ferramenta">{a.tool}</Item>
             <Item label="Responsável · Prioridade · Prazo">{`${a.owner} · ${a.priority} · ${a.due ?? 'sem prazo'}`}</Item>
             <Item label="Referência">
-              {a.reference.startsWith('http') ? <a className="text-action underline" href={a.reference} target="_blank" rel="noreferrer">{a.reference}</a> : a.reference}
+              {a.reference.startsWith('http') ? <a className="inline-flex min-h-[var(--hit-min)] items-center text-action underline" href={a.reference} target="_blank" rel="noreferrer">{a.reference}</a> : a.reference}
             </Item>
           </dl>
           <Card tone="muted" radius="md" className="p-4">
@@ -135,13 +135,13 @@ export default function ActivityDetail() {
             <p className="text-body">{a.acceptance}</p>
           </Card>
         </Card>
-        <Card className="flex flex-col gap-3 p-6">
+        <Card pad="density" className="flex flex-col gap-3">
           <Heading level={2} size="h3">Dependências</Heading>
           <p className="text-body">
             Depende de:{' '}
             {d.dependency ? (
               <>
-                <Link className="font-mono text-action underline" to={path(d.dependency.id)}>{d.dependency.id}</Link>{' '}
+                <Link className="inline-flex min-h-[var(--hit-min)] min-w-[var(--hit-min)] items-center whitespace-nowrap font-mono text-action underline" to={path(d.dependency.id)}>{d.dependency.id}</Link>{' '}
                 <StatusPill state={statusState(d.dependency.status)} label={d.dependency.status} />
               </>
             ) : 'nenhuma'}
@@ -157,7 +157,7 @@ export default function ActivityDetail() {
 
       {d.canWrite && (
       <div className="grid items-start gap-4 md:grid-cols-2">
-        <Card className="flex flex-col gap-4 p-6">
+        <Card pad="density" className="flex flex-col gap-4">
           <Heading level={2} size="h3">Mudar status</Heading>
           <Form method="post" className="flex flex-col gap-4">
             <input type="hidden" name="intent" value="status" />
@@ -187,7 +187,7 @@ export default function ActivityDetail() {
             </div>
           </Form>
         </Card>
-        <Card className="flex flex-col gap-4 p-6">
+        <Card pad="density" className="flex flex-col gap-4">
           <Heading level={2} size="h3">Adicionar evidência</Heading>
           <Form method="post" className="flex flex-col gap-4" key={d.evidence.length}>
             <input type="hidden" name="intent" value="evidence" />
@@ -206,8 +206,8 @@ export default function ActivityDetail() {
       </div>
       )}
 
-      <div className="grid gap-4 md:grid-cols-2">
-        <Card className="flex flex-col gap-3 p-6">
+      <div className="grid gap-[var(--grid-gutter)] md:grid-cols-2">
+        <Card pad="density" className="flex flex-col gap-3">
           <Heading level={2} size="h3">Evidências ({d.evidence.length})</Heading>
           {d.evidence.length === 0 ? (
             <p className="text-body text-muted">Nenhuma evidência ainda.</p>
@@ -223,7 +223,7 @@ export default function ActivityDetail() {
             </ul>
           )}
         </Card>
-        <Card className="flex flex-col gap-3 p-6">
+        <Card pad="density" className="flex flex-col gap-3">
           <Heading level={2} size="h3">Histórico</Heading>
           <HistoryList events={d.events} empty="Nenhuma mudança registrada." />
         </Card>

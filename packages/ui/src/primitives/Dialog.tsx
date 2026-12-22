@@ -54,8 +54,8 @@ export function Dialog({ open, onClose, title, closeLabel, children, variant = '
           className,
         )}
       >
-        <div className="flex items-center justify-between gap-4 px-6 pt-5">
-          <h2 id={titleId} className="truncate text-title">{title}</h2>
+        <div className="flex items-center justify-between gap-4 px-[var(--space-6)] pt-[var(--space-5)]">
+          <h2 id={titleId} className="truncate text-title font-[var(--weight-heading)]">{title}</h2>
           <button type="button" onClick={onClose} aria-label={closeLabel} className="inline-flex size-11 shrink-0 items-center justify-center rounded-pill hover:bg-field">
             <X aria-hidden className="size-5" />
           </button>

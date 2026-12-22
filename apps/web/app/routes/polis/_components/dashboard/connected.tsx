@@ -77,7 +77,7 @@ export function ConnectedHeader() {
   });
   return (
     <WorkspaceHeader
-      brand={<Logo variant="symbol" tone="blue" label="" className="h-7 w-auto" />}
+      brand={<Logo size="sm" label="" />}
       brandName={m.wf.meta.nome}
       brandHref="/polis"
       brandLabel={`${m.wf.meta.nome}, voltar à página inicial do POLIS`}

@@ -64,8 +64,8 @@ export function buildDoc(src, header) {
 
   L.push('## 3. Marca (BRAND-1, ADR-0005)', '');
   L.push('| Arquivo | Uso |', '|---|---|');
-  for (const f of readdirSync(join(ROOT, 'brand')).filter((f) => !f.endsWith('.md')).sort()) L.push(`| \`brand/${f}\` | ${f.includes('lockup') ? 'Logo completo' : f.includes('symbol') ? 'Símbolo' : f.includes('wordmark') ? 'Palavra' : 'Ícone de app / favicon'} |`);
-  L.push('', 'Componente: `<Logo variant="lockup|symbol|wordmark" tone="blue|black" />` (`@organon/ui`).', '');
+  for (const f of readdirSync(join(ROOT, 'brand')).filter((f) => !f.endsWith('.md')).sort()) L.push(`| \`brand/${f}\` | ${f.endsWith('.svg') ? '**Logo oficial** (vetor)' : f.includes('wordmark') ? 'Fonte raster do vetor (Canva); Odoo' : f === 'scripts' ? 'Gerador do vetor' : 'Ícone de app / favicon'} |`);
+  L.push('', 'O logo é **só o escrito** ÓRGANON, com a letra própria da marca, em SVG de uma cor (`--color-brand-wordmark`, clareia no tema escuro). Componente: `<Logo size="sm|md|lg|xl" />` (`@organon/ui`), alturas `--logo-h-*`. O ícone quadrado serve só para app e favicon.', '');
 
   L.push('## 4. Ilustrações temáticas (cards e infográficos)', '');
   const items = loadManifest();
@@ -84,17 +84,27 @@ export function buildDoc(src, header) {
   L.push('Os ícones de UI vêm de Lucide (ISC), escolhidos por chave semântica em `packages/ui/src/icons/semantic-icons.json`. O inventário completo está em `packages/ui/docs/Icons.md`.', '');
   L.push('## 6. App Shell (diretriz Apple HIG + Microsoft Fluent)', '');
   L.push('Especificação completa: `docs/design-system/app-shell.md`. Tokens: `tokens/shell.json`. Implementação: `AppShell` em `@organon/ui`.', '');
-  L.push('```text', '+---------------------------------------------------------------+', '| Toolbar (--shell-toolbar-h 52 · 56 no toque)  [≡] título  [◫]  |', '+----+-------------+----------------------------+----------------+', '|Rail| Sidebar     | Main Canvas (1fr)          | Inspector      |', '| 56 | 260 (200–320)| mín. 480                  | 280 (240–360)  |', '+----+-------------+----------------------------+----------------+', '```', '');
+  L.push('```text', '+---------------------------------------------------------------+', '| Toolbar (--shell-toolbar-h 52 · 56 no toque)  [≡] título  [◫]  |', '+----+-------------+----------------------------+----------------+', '|Rail| Sidebar     | Main Canvas (1fr)          | Inspector      |', '| 56 | 260 (200–320)| mín. 480                  | 300 (240–360)  |', '+----+-------------+----------------------------+----------------+', '```', '');
   L.push('| Breakpoint | Sidebar | Inspector | Navegação |', '|---|---|---|---|');
   L.push('| `xl` ≥ 1280 | fixa | fixo | sidebar (rail opcional) |', '| `lg` 1024–1279 | fixa | overlay (sheet) | sidebar |', '| `md` 768–1023 | overlay (drawer) | overlay (sheet) | toolbar + drawer |', '| `sm` < 768 | sheet "Mais" | bottom sheet | **tab bar** (4 + "Mais") |', '');
   L.push('Movimento: painel 220 ms `--ease-panel`; overlay 260 ms `--ease-overlay`, scrim com blur 8 px e opacidade 0,35; segmented 180 ms; disclosure 200 ms (chevron 90° em 180 ms). Com Reduce Motion, tudo vira cross-fade de 120 ms.', '');
-  L.push('## 7. Pendências de decisão', '');
+  L.push('## 7. Grid, proporções, densidade e tipografia (GRID-1)', '');
+  L.push('Especificação completa, com as 30 seções: `docs/design-system/ui-spec.md`. Primitivas: `Grid`, `Col`, `MasterDetail`, `Measure`, `Diagram`.', '');
+  L.push('| Breakpoint | Colunas | Gutter | Margem | Largura máx. |', '|---|---|---|---|---|');
+  L.push('| `xl` ≥ 1280 | 12 | 24 | 32 | 1440, centralizado |', '| `lg` 1024–1279 | 12 | 20 | 24 | fluida |', '| `md` 768–1023 | 8 | 16 | 20 | fluida |', '| `sm` < 768 | 4 | 12 | 16 | fluida |', '');
+  L.push('```text', '1440 = sidebar 260 | canvas 880 | inspector 300        (≈ 20 : 58 : 22)', 'KPI      [ 3 ][ 3 ][ 3 ][ 3 ]     gráfico + resumo  [    8    ][  4 ]', 'painéis  [    6   ][   6    ]     tabela, timeline  [      12       ]', 'raio interno = raio externo − padding', '```', '');
+  L.push('| Elemento | Raio | Padding |', '|---|---|---|', '| Modal, sheet | 16 | 24 |', '| Card | 12 | 20 · compacta 16 |', '| Botão, input, segmented | 8 ou pílula | 8 × 12 |', '| Item da sidebar | 8 | 6 × 12 |', '| Tooltip, tag | 6 | 4 × 8 |', '');
+  L.push('| Papel | Utilitária | Medida |', '|---|---|---|', '| H1 | `text-page` | 24 / 600 / 1,25 |', '| H2 | `text-title` | 18 / 600 / 1,33 |', '| H3 | `text-cta` | 14 / 600 / 1,4 |', '| Corpo | `text-body` | 14 / 400 / 1,5 (16 no toque) |', '| Rótulo | `text-label` | 13 / 500 / 1,38 |', '| Legenda | `text-caption` | 12 / 400 / 1,33 |', '');
+  L.push('Densidade: Confortável = linha 48, padding 20, gap 24. Compacta (`data-density="compact"`) = linha 36, padding 16, gap 16. Camadas: nav 10 · dropdown 20 · sheet 30 · modal 40 · toast 50 · tooltip 60.', '');
+  L.push('Diagramas: plano e monocromático. Raiz cinza → módulos brancos em duas colunas → base com borda 1,5. Setas ↓ com respiro de 12; itens separados por `·`. Sem sombra e sem gradiente.', '');
+  L.push('## 8. Pendências de decisão', '');
   L.push('| Id | Pergunta | Estado |', '|---|---|---|');
   L.push('| DS-ICON-1 | Paleta das ilustrações: kit (#2F55C9) ou azul da marca (#2965B0)? | **resolvido**: azul da marca (dono, 2026-12-22, "Corrija os 16") |');
   L.push('| DS-ICON-2 | Aprovar as 200 ilustrações (etapa 5 do kit) | **aprovado** pelo dono em 2026-12-22; 5 redesenhadas por contraste voltaram a `rascunho` |');
   L.push('| BRAND-1a | Nome da fonte do logo (Canva só expõe o fontRef) | pendente |');
   L.push('| BRAND-1b | Rampa `--viz-2..4` derivada do azul antigo | **resolvido**: derivada do azul da marca (80/50/25 %) |');
   L.push('| SHELL-1 | Aprovar os tokens de `shell.json` (diretriz do dono) | proposto: aguarda aprovação de pessoa |');
+  L.push('| GRID-1 | Aprovar grid, densidade, tipografia, raios, camadas e tokens semânticos (adendo do dono) | proposto: aguarda aprovação de pessoa |');
   L.push('| TOKENS-1 | Aprovar os tokens `proposto` usados em produção (auditoria C7) | pendente (pessoa); lista em `docs/design-system/audits/2026-12-22-tokens-para-aprovar.md` |');
   L.push('');
   return L.join('\n');

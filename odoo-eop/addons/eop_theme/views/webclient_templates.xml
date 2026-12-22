@@ -15,7 +15,7 @@
 
     <template id="login_layout_logo" inherit_id="web.login_layout" name="ORGANON: login logo">
         <xpath expr="//img[contains(@t-attf-src, 'company_logo')]" position="replace">
-            <img src="/eop_theme/static/src/img/generated/organon-lockup-blue.png" alt="ÓRGANON" class="o_eop_login_logo"/>
+            <img src="/eop_theme/static/src/img/generated/organon-wordmark.svg" alt="ÓRGANON" class="o_eop_login_logo"/>
         </xpath>
     </template>
 

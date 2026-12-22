@@ -58,7 +58,7 @@ export default function AbapAgent() {
         </Card>
       )}
 
-      <Card className="flex flex-col gap-3 p-6">
+      <Card pad="density" className="flex flex-col gap-3">
         <Heading level={2} size="h3">{a ? `${a.name} · v${a.version}` : 'Ainda não gerado'}</Heading>
         <p className="text-cta text-muted" data-testid="agent-sources">
           Fontes: {d.models.length === 0 ? 'nenhum modelo (importe em Modelos para um contexto útil)' : d.models.map((m) => m.id).join(', ')} + 14 atividades.
@@ -86,7 +86,7 @@ export default function AbapAgent() {
       {!a && <Empty title="Nenhum agente gerado" description="Use “Gerar agente” para criar a primeira revisão do plugin deste projeto." />}
 
       {a && d.diff && (
-        <Card className="flex flex-col gap-3 p-6">
+        <Card pad="density" className="flex flex-col gap-3">
           <Heading level={2} size="h3">Arquivos ({a.files.length})</Heading>
           {a.revision > 1 && (
             <p className="text-cta text-text" data-testid="agent-diff">
@@ -111,7 +111,7 @@ export default function AbapAgent() {
       )}
 
       {d.history.length > 0 && (
-        <Card className="flex flex-col gap-3 p-6">
+        <Card pad="density" className="flex flex-col gap-3">
           <Heading level={2} size="h3">Revisões</Heading>
           <ul className="flex flex-col gap-1 text-cta text-text" data-testid="agent-history">
             {d.history.map((h) => (

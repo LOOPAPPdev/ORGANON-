@@ -108,8 +108,8 @@ export default function Docs() {
       align: 'end',
       cell: (f) => (
         <span className="flex justify-end gap-3 whitespace-nowrap">
-          {f.isDoc && <Link className="text-action underline" to={`${docsPath}?file=${encodeURIComponent(f.id)}`}>Ver</Link>}
-          {f.webViewLink && <a className="text-action underline" href={f.webViewLink} target="_blank" rel="noreferrer">Abrir no Drive</a>}
+          {f.isDoc && <Link className="inline-flex min-h-[var(--hit-min)] items-center text-action underline" to={`${docsPath}?file=${encodeURIComponent(f.id)}`}>Ver</Link>}
+          {f.webViewLink && <a className="inline-flex min-h-[var(--hit-min)] items-center text-action underline" href={f.webViewLink} target="_blank" rel="noreferrer">Abrir no Drive</a>}
         </span>
       ),
     },
@@ -125,14 +125,14 @@ export default function Docs() {
       {actionData && 'error' in actionData && <Notice tone="error">{actionData.error}</Notice>}
       {actionData && 'ok' in actionData && (
         <Notice tone="ok">
-          {actionData.ok} {actionData.link && <a className="text-action underline" href={actionData.link} target="_blank" rel="noreferrer">Abrir</a>}
+          {actionData.ok} {actionData.link && <a className="inline-flex min-h-[var(--hit-min)] items-center text-action underline" href={actionData.link} target="_blank" rel="noreferrer">Abrir</a>}
         </Notice>
       )}
 
       {d.error ? (
         <div className="flex flex-col items-center gap-4" data-testid="drive-error">
           <ErrorState title="Drive indisponível para este projeto" description={d.error} />
-          {d.reason === 'not_linked' && <Link className="text-cta text-action underline" to="/projects">Vincular a pasta em Projetos</Link>}
+          {d.reason === 'not_linked' && <Link className="inline-flex min-h-[var(--hit-min)] items-center text-cta text-action underline" to="/projects">Vincular a pasta em Projetos</Link>}
           {(d.reason === 'not_connected' || d.reason === 'scope_missing') && <Button href={d.connectUrl}>Conectar Google (Sheets + Drive)</Button>}
         </div>
       ) : reloading ? (
@@ -146,7 +146,7 @@ export default function Docs() {
           )}
 
           {d.opened && (
-            <Card className="flex flex-col gap-3 p-6">
+            <Card pad="density" className="flex flex-col gap-3">
               <Heading level={2} size="h3">{d.opened.file.name}</Heading>
               <pre className="max-h-[60vh] overflow-auto whitespace-pre-wrap rounded-field bg-field p-4 font-mono text-label" data-testid="doc-markdown">
                 {d.opened.markdown ?? 'Só Google Docs podem ser exibidos aqui.'}
@@ -154,15 +154,15 @@ export default function Docs() {
             </Card>
           )}
 
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-[var(--grid-gutter)] md:grid-cols-2">
             {d.canWrite && (
-              <Card className="flex flex-col gap-4 p-6">
+              <Card pad="density" className="flex flex-col gap-4">
                 <Heading level={2} size="h3">Publicar documento na pasta do cliente</Heading>
                 <PublishForm busy={busy} />
               </Card>
             )}
             {d.canLink && (
-              <Card className="flex flex-col gap-4 p-6">
+              <Card pad="density" className="flex flex-col gap-4">
                 <Heading level={2} size="h3">Planilha do projeto</Heading>
                 <p className="text-body text-muted">Procura a planilha de governança dentro da pasta e vincula ao projeto quando houver exatamente uma.</p>
                 <Form method="post">
@@ -175,7 +175,7 @@ export default function Docs() {
         </>
       )}
 
-      <Card className="flex flex-col gap-3 p-6">
+      <Card pad="density" className="flex flex-col gap-3">
         <Heading level={2} size="h3">Histórico do Drive neste projeto</Heading>
         <HistoryList events={d.events} />
       </Card>

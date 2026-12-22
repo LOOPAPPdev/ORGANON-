@@ -9,22 +9,25 @@ const TONE = {
   elevated: 'bg-surface shadow-float',
 } as const;
 
-const RADIUS = { md: 'rounded-panel', lg: 'rounded-media', xl: 'rounded-xl' } as const;
+const RADIUS = { md: 'rounded-panel', lg: 'rounded-panel', xl: 'rounded-xl' } as const;
 
 export interface CardProps extends ComponentProps<'div'> {
   tone?: keyof typeof TONE;
   radius?: keyof typeof RADIUS;
   interactive?: boolean;
+  /** `density`: padding do token, que segue Comfortable (20) / Compact (16). */
+  pad?: 'none' | 'density';
 }
 
-/** Contêiner de raio grande, plano (hairline). overflow:hidden sempre. */
-export function Card({ tone = 'outline', radius = 'lg', interactive, className, ...rest }: CardProps) {
+/** Contêiner de raio 12, plano (hairline). overflow:hidden sempre. */
+export function Card({ tone = 'outline', radius = 'lg', interactive, pad = 'none', className, ...rest }: CardProps) {
   return (
     <div
       className={cn(
         'relative overflow-hidden',
         TONE[tone],
         RADIUS[radius],
+        pad === 'density' && 'p-[var(--density-card-pad)]',
         interactive && 'transition-[transform,box-shadow] duration-[var(--dur-base)] ease-standard hover:-translate-y-0.5 hover:shadow-float',
         className,
       )}

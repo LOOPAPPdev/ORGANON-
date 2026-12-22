@@ -6,6 +6,7 @@ export * from './icons';
 export * from './layouts';
 export { cn } from './lib/cn';
 export { useMedia, useReducedMotion } from './lib/use-media';
+export { useStoredState, useOnline, useUnsavedGuard } from './lib/state';
 export { useSize } from './lib/use-size';
 export { useFocusTrap } from './lib/focus-trap';
 export { LIMITS, type Limit, type LimitKey } from './lib/limits';

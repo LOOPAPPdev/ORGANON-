@@ -118,7 +118,7 @@ type ProjectRow = LoaderData['projects'][number];
 
 function LinkCell({ url, fallback }: { url: string | null; fallback: string }) {
   return url ? (
-    <a className="text-action underline" href={url} target="_blank" rel="noreferrer">vinculada</a>
+    <a className="inline-flex min-h-[var(--hit-min)] items-center text-action underline" href={url} target="_blank" rel="noreferrer">vinculada</a>
   ) : (
     <span className="text-muted">{fallback}</span>
   );
@@ -238,11 +238,11 @@ export default function ProjectsIndex() {
       )}
 
       {d.staff && (
-        <Card className="flex flex-col gap-4 p-6">
+        <Card pad="density" className="flex flex-col gap-4">
           <Heading level={2} size="h3">Novo projeto (cliente)</Heading>
           <Form method="post" className="flex flex-col gap-4">
             <input type="hidden" name="intent" value="create" />
-            <div className="grid gap-4 md:grid-cols-3">
+            <div className="grid gap-[var(--grid-gutter)] md:grid-cols-3">
               <Input label="Código" name="code" placeholder="PRJ-02" required pattern="PRJ-\d{2,3}" />
               <Input label="Nome do cliente" name="name" placeholder="Nome" required className="md:col-span-2" />
             </div>

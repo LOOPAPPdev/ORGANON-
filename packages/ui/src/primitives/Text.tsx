@@ -7,6 +7,7 @@ const VARIANT = {
   body: 'text-body',
   'body-sm': 'text-cta',
   caption: 'text-label font-[var(--weight-title)]',
+  micro: 'text-caption',
 } as const;
 
 const TONE = { default: 'text-text', muted: 'text-muted', action: 'text-action', inherit: '' } as const;

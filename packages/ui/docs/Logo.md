@@ -1,23 +1,23 @@
 # Logo
 
-**Fonte:** `src/components/Logo.tsx` · ativos em `@organon/design-system/brand` (BRAND-1, Canva `DAHeZZXltuU`).
+**Fonte:** `src/components/Logo.tsx` · vetor `WORDMARK` em `@organon/design-system/brand` (BRAND-1).
 
-Marca central ÓRGANON. POLIS, ABAP e EOP são subprodutos e usam esta marca no shell.
+O logo é **só o escrito** ÓRGANON, na letra própria da marca, em SVG inline. POLIS, ABAP e EOP são subprodutos: o nome deles entra ao lado, na fonte da interface.
 
-## Variantes
-`lockup` (símbolo + nome) · `symbol` ("Ó") · `wordmark` (nome sem fundo) — tons `blue` e `black`.
+## Tamanhos
+`sm` 16 (rodapé) · `md` 20 (toolbar) · `lg` 28 (login) · `xl` 48 (hero). A largura segue a proporção 7,2 : 1.
 
 ## Props
-`variant?` · `tone?` · `className?` (altura, ex.: `h-8`) · `label?` (`''` = decorativo)
+`size?` · `label?` (`''` = decorativo) · `className?`
 
 ## Estados
-estático (sem hover próprio; o link pai cuida do foco).
+Estático. A cor vem de `--color-brand-wordmark` e clareia no tema escuro.
 
 ## Acessibilidade
-`alt="ÓRGANON"` por padrão. Use `label=""` quando o nome já aparece em texto ao lado.
+`role="img"` com nome "ÓRGANON". Use `label=""` quando o link ou o texto ao lado já diz o nome.
 
 ## Do
-Use `lockup` azul em fundo claro e `lockup` preto em fundo escuro.
+Deixe em volta um respiro mínimo de metade da altura.
 
 ## Don't
-Não recolora, não estique e não redesenhe o logo em texto: a fonte do logo não está licenciada no DS.
+Não ponha caixa, fundo ou símbolo. Não estique. Não escreva o nome com outra fonte no lugar do logo.

@@ -1,4 +1,4 @@
-import { cleanup, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { createRoutesStub } from 'react-router';
 import AppLayout from '../app/layouts/app-layout';
@@ -54,5 +54,24 @@ describe('AppLayout', () => {
   it('U1: without a session the toolbar offers "Entrar"; with one it shows the account', () => {
     renderAt('/polis');
     expect(screen.getAllByRole('link', { name: 'Entrar' }).length).toBeGreaterThan(0);
+  });
+
+  it('GRID-1: ⌘K opens the search with every area; density is applied to <html> and stored', () => {
+    renderAt('/polis');
+    fireEvent.keyDown(document, { key: 'k', metaKey: true });
+    const names = screen.getAllByRole('option').map((o) => o.textContent ?? '');
+    for (const i of NAV) expect(names.some((n) => n.startsWith(i.label))).toBe(true);
+    fireEvent.click(screen.getByRole('option', { name: /Densidade: Compacta/ }));
+    expect(document.documentElement.dataset.density).toBe('compact');
+    expect(localStorage.getItem('organon-density')).toBe('compact');
+    delete document.documentElement.dataset.density;
+    localStorage.clear();
+  });
+
+  it('BRAND-1: the brand is the vector wordmark, not an image', () => {
+    renderAt('/polis');
+    const link = screen.getByRole('link', { name: 'ÓRGANON, início' });
+    expect(link.querySelector('svg[data-logo] path')).toBeTruthy();
+    expect(link.querySelector('img')).toBeNull();
   });
 });

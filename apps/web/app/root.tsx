@@ -18,7 +18,7 @@ export const meta: Route.MetaFunction = () => [
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -57,7 +57,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
     <main id="conteudo">
       <title>{`${title} · ORGANON`}</title>
       <Container className="flex flex-col gap-[var(--space-3)] py-[var(--section-y)]">
-        <Heading level={1} size="h1">{title}</Heading>
+        <Heading level={1} size="page">{title}</Heading>
         <Text>{details}</Text>
         <div className="flex flex-wrap gap-[var(--space-3)]">
           <Button href="/hub">Ir para o Hub</Button>

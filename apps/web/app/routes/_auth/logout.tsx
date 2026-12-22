@@ -25,10 +25,10 @@ export function loader({ context }: { context: { user: AppUser | null } }) {
 export default function Logout({ loaderData }: { loaderData: { email: string | null } }) {
   const [submitting, setSubmitting] = useState(false);
   return (
-    <Container size="narrow" className="py-[var(--space-8)]">
-      <Card tone="outline" className="mx-auto flex max-w-md flex-col gap-[var(--space-5)] p-[var(--space-6)]">
-        <section aria-labelledby="logout-h" className="flex flex-col gap-[var(--space-5)]">
-          <Heading id="logout-h" level={1} size="h3">Sair</Heading>
+    <Container size="narrow" className="py-[var(--space-16)]">
+      <Card tone="outline" className="mx-auto flex max-w-md flex-col gap-[var(--space-6)] p-[var(--space-8)]">
+        <section aria-labelledby="logout-h" className="flex flex-col gap-[var(--space-6)]">
+          <Heading id="logout-h" level={1} size="page">Sair</Heading>
           <Text variant="body-sm">
             {loaderData.email ? `Encerrar a sessão de ${loaderData.email}?` : 'Encerrar a sessão atual?'}
           </Text>

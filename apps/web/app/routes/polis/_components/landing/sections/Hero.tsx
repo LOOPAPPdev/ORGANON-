@@ -8,7 +8,7 @@ export function Hero() {
   return (
     <section id="top" aria-labelledby="hero-title" className="flex flex-col pb-8 pt-16 md:pt-24 lg:min-h-[var(--hero-min-h)] lg:pb-[3.3125rem] lg:pt-[10.375rem]">
       <Container className="flex flex-col items-center text-center">
-        <Logo variant="symbol" tone="blue" label="ÓRGANON" className="h-20" />
+        <Logo size="xl" />
         <h1 id="hero-title" className="mt-10 text-display font-[var(--weight-title)] leading-[1.3] tracking-[-0.02em]">
           <span className="sm:whitespace-nowrap">
             {p1}

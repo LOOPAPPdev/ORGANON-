@@ -1,5 +1,5 @@
 import { Container } from '@organon/ui';
-import { footer } from '../content/site';
+import { LINKS, footer } from '../content/site';
 import { Logo as OrganonLogo } from '@organon/ui';
 
 /** Footer Muse: uma linha — © à esquerda, links legais ao centro, "um produto ÓRGANON" à direita. */
@@ -18,7 +18,7 @@ export function Footer() {
           </ul>
         </nav>
         <span className="inline-flex items-center gap-2 md:justify-self-end">
-          {footer.from.text} <OrganonLogo variant="lockup" tone="blue" label="ÓRGANON" className="h-5 w-auto" />
+          {footer.from.text} <a href={LINKS.hub} aria-label="ÓRGANON, ir para o Hub" className="inline-flex min-h-[var(--hit-min)] items-center rounded-field"><OrganonLogo size="sm" label="" /></a>
         </span>
       </Container>
     </footer>

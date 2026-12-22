@@ -118,10 +118,10 @@
       "files": [
         "packages/design-system/src/generated/tokens.css"
       ],
-      "tokens": 151,
+      "tokens": 200,
       "fonts": [
-        "Optimistic",
-        "ui-monospace"
+        "Inter",
+        "JetBrains Mono"
       ],
       "topPrefixes": [
         [
@@ -130,6 +130,10 @@
         ],
         [
           "--color-action",
+          4
+        ],
+        [
+          "--logo-h",
           4
         ],
         [
@@ -142,10 +146,6 @@
         ],
         [
           "--mask-fade",
-          3
-        ],
-        [
-          "--illus-size",
           3
         ]
       ]

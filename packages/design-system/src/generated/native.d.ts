@@ -62,6 +62,8 @@ export type OrganonNativeTheme = {
       readonly body: number;
       readonly cta: number;
       readonly label: number;
+      readonly page: number;
+      readonly caption: number;
     };
     readonly lineHeight: {
       readonly display: number;
@@ -69,10 +71,13 @@ export type OrganonNativeTheme = {
       readonly titleMd: number;
       readonly body: number;
       readonly label: number;
+      readonly page: number;
+      readonly caption: number;
     };
     readonly weight: {
       readonly title: string;
       readonly body: string;
+      readonly heading: string;
     };
   };
   readonly radius: {
@@ -83,6 +88,8 @@ export type OrganonNativeTheme = {
     readonly panel: number;
     readonly media: number;
     readonly xl: number;
+    readonly item: number;
+    readonly tag: number;
   };
   readonly space: {
     readonly '1': number;
@@ -94,6 +101,10 @@ export type OrganonNativeTheme = {
     readonly '7': number;
     readonly '8': number;
     readonly '9': number;
+    readonly '10': number;
+    readonly '12': number;
+    readonly '16': number;
+    readonly '24': number;
   };
   readonly layout: {
     readonly gutter: number;
@@ -117,6 +128,52 @@ export type OrganonNativeTheme = {
     readonly sm: number;
     readonly md: number;
     readonly lg: number;
+  };
+  readonly grid: {
+    readonly cols: number;
+    readonly gutter: number;
+    readonly maxW: number;
+    readonly readW: number;
+    readonly masterW: number;
+    readonly kpiH: number;
+  };
+  readonly density: {
+    readonly rowH: number;
+    readonly cardPad: number;
+    readonly gap: number;
+    readonly compactRowH: number;
+    readonly compactCardPad: number;
+    readonly compactGap: number;
+  };
+  readonly logo: {
+    readonly sm: number;
+    readonly md: number;
+    readonly lg: number;
+    readonly xl: number;
+  };
+  readonly surface: {
+    readonly canvas: string;
+    readonly card: string;
+    readonly raised: string;
+    readonly muted: string;
+  };
+  readonly role: {
+    readonly textPrimary: string;
+    readonly textSecondary: string;
+    readonly borderSubtle: string;
+    readonly accent: string;
+    readonly success: string;
+    readonly warning: string;
+    readonly danger: string;
+  };
+  readonly diagram: {
+    readonly surface: string;
+    readonly root: string;
+    readonly border: string;
+    readonly core: string;
+    readonly coreW: number;
+    readonly text: string;
+    readonly muted: string;
   };
   readonly shadow: {
     readonly sm: {
@@ -154,6 +211,9 @@ export type OrganonNativeTheme = {
     readonly nav: number;
     readonly sheet: number;
     readonly modal: number;
+    readonly dropdown: number;
+    readonly toast: number;
+    readonly tooltip: number;
   };
   readonly motion: {
     readonly duration: {

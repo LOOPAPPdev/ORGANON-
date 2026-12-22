@@ -50,7 +50,7 @@ export function Tooltip({ content, children, side = 'top', className }: TooltipP
           id={id}
           role="tooltip"
           className={cn(
-            'pointer-events-none absolute left-1/2 z-[var(--z-nav)] w-max max-w-64 -translate-x-1/2 rounded-field bg-text px-3 py-1.5 text-label text-bg shadow-float',
+            'pointer-events-none absolute left-1/2 z-[var(--z-tooltip)] w-max max-w-64 -translate-x-1/2 rounded-tag bg-text px-2 py-1 text-label text-bg shadow-float',
             SIDE[side],
             className,
           )}

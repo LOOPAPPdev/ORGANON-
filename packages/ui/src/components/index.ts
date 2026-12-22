@@ -7,3 +7,7 @@ export * from './Tabs';
 export * from './PageHeader';
 export * from './EmptyState';
 export * from './Logo';
+export * from './Diagram';
+export * from './CommandPalette';
+export * from './Feedback';
+export * from './DataTools';
