@@ -18,6 +18,7 @@ Os `CLAUDE.md` de `legacy/**` são históricos. Em conflito, vale o ADR-0001.
 | `packages/cleansea-presentation` | Clone byte a byte do protótipo `clema`, com DS próprio, servido em `/apresentacao/*` ([ADR-0003](docs/decisions/ADR-0003-cleansea-presentation-own-design-system.md)). Não converter para o DS |
 | `packages/ui` | Componentes e padrões. **Única fonte de componentes** |
 | `packages/{auth,permissions,database,workflows,types}` | Serviços extraídos do ABAP e engine do POLIS Dashboard |
+| `odoo-eop` | Plataforma EOP sobre Odoo Community 19.0: módulos `eop_*` por herança; core fora do Git ([ADR-0004](docs/decisions/ADR-0004-odoo-community-eop-platform.md)) |
 | `legacy/admin-polis` | **SOT** (Landing + Dashboard), importado com histórico. Só leitura |
 | `legacy/abap` | ABAP completo, com histórico. Serviços e regras = migrar; ui/DS = **fora** |
 

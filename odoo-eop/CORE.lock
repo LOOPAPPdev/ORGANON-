@@ -1,0 +1,4 @@
+# Odoo Community core pinned for ORGANON EOP. Update only with scripts/core.sh upgrade.
+ODOO_REPO=https://github.com/odoo/odoo.git
+ODOO_BRANCH=19.0
+ODOO_COMMIT=049f548ea21da04775e6df290e05086461d2b6c0

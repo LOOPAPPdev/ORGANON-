@@ -1,0 +1,4 @@
+.core/
+addons/*/static/src/scss/generated/
+*.pyc
+__pycache__/
