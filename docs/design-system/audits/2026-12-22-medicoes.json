@@ -1,0 +1,1811 @@
+{
+ "desktop": {
+  "/login": {
+   "url": "https://organon.adm-loop-app.workers.dev/hub",
+   "interactive": 37,
+   "lt24": 1,
+   "lt44": 2,
+   "lt44Examples": [
+    {
+     "w": 1,
+     "h": 1,
+     "t": "Pular para o conteúdo",
+     "tag": "a"
+    },
+    {
+     "w": 165,
+     "h": 32,
+     "t": "ÓRGANON, início",
+     "tag": "a"
+    }
+   ],
+   "texts": 135,
+   "under11": 0,
+   "under12": 0,
+   "under13": 57,
+   "minFont": 12,
+   "bodyFont": 16,
+   "overflowX": false,
+   "lang": "pt-BR",
+   "viewport": "width=device-width, initial-scale=1",
+   "bg": "rgb(251, 250, 250)",
+   "animations": 0,
+   "h1": 1,
+   "main": 1,
+   "axe": [],
+   "focus": [
+    {
+     "t": "Pular para o conteúdo",
+     "vis": true
+    },
+    {
+     "t": "ÓRGANON, início",
+     "vis": true
+    },
+    {
+     "t": "Entrar",
+     "vis": true
+    },
+    {
+     "t": "Hub",
+     "vis": true
+    },
+    {
+     "t": "POLIS",
+     "vis": true
+    },
+    {
+     "t": "Projetos",
+     "vis": true
+    },
+    {
+     "t": "ABAP",
+     "vis": true
+    },
+    {
+     "t": "Apresentação",
+     "vis": true
+    },
+    {
+     "t": "Administração",
+     "vis": true
+    },
+    {
+     "t": "Design System ORGANONLoginMarc",
+     "vis": true
+    },
+    {
+     "t": "Endereço antigo do DSLoginRedi",
+     "vis": true
+    },
+    {
+     "t": "Landing POLISPúblicaPágina ins",
+     "vis": true
+    }
+   ],
+   "dynamicType": {
+    "before": 16,
+    "after": 32
+   }
+  },
+  "/": {
+   "url": "https://organon.adm-loop-app.workers.dev/hub",
+   "interactive": 37,
+   "lt24": 1,
+   "lt44": 2,
+   "lt44Examples": [
+    {
+     "w": 1,
+     "h": 1,
+     "t": "Pular para o conteúdo",
+     "tag": "a"
+    },
+    {
+     "w": 165,
+     "h": 32,
+     "t": "ÓRGANON, início",
+     "tag": "a"
+    }
+   ],
+   "texts": 135,
+   "under11": 0,
+   "under12": 0,
+   "under13": 57,
+   "minFont": 12,
+   "bodyFont": 16,
+   "overflowX": false,
+   "lang": "pt-BR",
+   "viewport": "width=device-width, initial-scale=1",
+   "bg": "rgb(251, 250, 250)",
+   "animations": 0,
+   "h1": 1,
+   "main": 1,
+   "axe": [],
+   "focus": [
+    {
+     "t": "Pular para o conteúdo",
+     "vis": true
+    },
+    {
+     "t": "ÓRGANON, início",
+     "vis": true
+    },
+    {
+     "t": "Entrar",
+     "vis": true
+    },
+    {
+     "t": "Hub",
+     "vis": true
+    },
+    {
+     "t": "POLIS",
+     "vis": true
+    },
+    {
+     "t": "Projetos",
+     "vis": true
+    },
+    {
+     "t": "ABAP",
+     "vis": true
+    },
+    {
+     "t": "Apresentação",
+     "vis": true
+    },
+    {
+     "t": "Administração",
+     "vis": true
+    },
+    {
+     "t": "Design System ORGANONLoginMarc",
+     "vis": true
+    },
+    {
+     "t": "Endereço antigo do DSLoginRedi",
+     "vis": true
+    },
+    {
+     "t": "Landing POLISPúblicaPágina ins",
+     "vis": true
+    }
+   ],
+   "dynamicType": {
+    "before": 16,
+    "after": 32
+   }
+  },
+  "/hub": {
+   "url": "https://organon.adm-loop-app.workers.dev/hub",
+   "interactive": 37,
+   "lt24": 1,
+   "lt44": 2,
+   "lt44Examples": [
+    {
+     "w": 1,
+     "h": 1,
+     "t": "Pular para o conteúdo",
+     "tag": "a"
+    },
+    {
+     "w": 165,
+     "h": 32,
+     "t": "ÓRGANON, início",
+     "tag": "a"
+    }
+   ],
+   "texts": 135,
+   "under11": 0,
+   "under12": 0,
+   "under13": 57,
+   "minFont": 12,
+   "bodyFont": 16,
+   "overflowX": false,
+   "lang": "pt-BR",
+   "viewport": "width=device-width, initial-scale=1",
+   "bg": "rgb(251, 250, 250)",
+   "animations": 0,
+   "h1": 1,
+   "main": 1,
+   "axe": [],
+   "focus": [
+    {
+     "t": "Pular para o conteúdo",
+     "vis": true
+    },
+    {
+     "t": "ÓRGANON, início",
+     "vis": true
+    },
+    {
+     "t": "Entrar",
+     "vis": true
+    },
+    {
+     "t": "Hub",
+     "vis": true
+    },
+    {
+     "t": "POLIS",
+     "vis": true
+    },
+    {
+     "t": "Projetos",
+     "vis": true
+    },
+    {
+     "t": "ABAP",
+     "vis": true
+    },
+    {
+     "t": "Apresentação",
+     "vis": true
+    },
+    {
+     "t": "Administração",
+     "vis": true
+    },
+    {
+     "t": "Design System ORGANONLoginMarc",
+     "vis": true
+    },
+    {
+     "t": "Endereço antigo do DSLoginRedi",
+     "vis": true
+    },
+    {
+     "t": "Landing POLISPúblicaPágina ins",
+     "vis": true
+    }
+   ],
+   "dynamicType": {
+    "before": 16,
+    "after": 32
+   }
+  },
+  "/polis": {
+   "url": "https://organon.adm-loop-app.workers.dev/polis",
+   "interactive": 19,
+   "lt24": 4,
+   "lt44": 7,
+   "lt44Examples": [
+    {
+     "w": 1,
+     "h": 1,
+     "t": "Pular para o conteúdo",
+     "tag": "a"
+    },
+    {
+     "w": 68,
+     "h": 22,
+     "t": "POLIS home",
+     "tag": "a"
+    },
+    {
+     "w": 73,
+     "h": 36,
+     "t": "Log in",
+     "tag": "a"
+    },
+    {
+     "w": 65,
+     "h": 15,
+     "t": "Learn more",
+     "tag": "a"
+    },
+    {
+     "w": 132,
+     "h": 36,
+     "t": "Learn more",
+     "tag": "a"
+    },
+    {
+     "w": 35,
+     "h": 44,
+     "t": "Terms",
+     "tag": "a"
+    }
+   ],
+   "texts": 110,
+   "under11": 0,
+   "under12": 0,
+   "under13": 63,
+   "minFont": 12,
+   "bodyFont": 16,
+   "overflowX": false,
+   "lang": "pt-BR",
+   "viewport": "width=device-width, initial-scale=1",
+   "bg": "rgb(251, 250, 250)",
+   "animations": 3,
+   "h1": 1,
+   "main": 1,
+   "axe": [],
+   "focus": [
+    {
+     "t": "Pular para o conteúdo",
+     "vis": true
+    },
+    {
+     "t": "POLIS home",
+     "vis": true
+    },
+    {
+     "t": "Log in",
+     "vis": true
+    },
+    {
+     "t": "INPUT",
+     "vis": false
+    },
+    {
+     "t": "Learn more",
+     "vis": true
+    },
+    {
+     "t": "Continue",
+     "vis": true
+    },
+    {
+     "t": "Learn more",
+     "vis": true
+    },
+    {
+     "t": "See how POLIS protects you",
+     "vis": true
+    },
+    {
+     "t": "Play video",
+     "vis": true
+    },
+    {
+     "t": "Read more on the POLIS blog",
+     "vis": true
+    },
+    {
+     "t": "Id tincidunt culpa ex labore a",
+     "vis": true
+    },
+    {
+     "t": "A orci pariatur consequat fugi",
+     "vis": true
+    }
+   ],
+   "dynamicType": {
+    "before": 16,
+    "after": 32
+   }
+  },
+  "/polis/dashboard": {
+   "url": "https://organon.adm-loop-app.workers.dev/polis/dashboard",
+   "interactive": 19,
+   "lt24": 2,
+   "lt44": 17,
+   "lt44Examples": [
+    {
+     "w": 1,
+     "h": 1,
+     "t": "Pular para o conteúdo",
+     "tag": "a"
+    },
+    {
+     "w": 1,
+     "h": 1,
+     "t": "Pular para o canvas",
+     "tag": "a"
+    },
+    {
+     "w": 152,
+     "h": 36,
+     "t": "Systems ThinkingFase 01: Systems Thinkin",
+     "tag": "button"
+    },
+    {
+     "w": 36,
+     "h": 36,
+     "t": "System ModelingFase 02: System Modeling,",
+     "tag": "button"
+    },
+    {
+     "w": 36,
+     "h": 36,
+     "t": "System DynamicsFase 03: System Dynamics,",
+     "tag": "button"
+    },
+    {
+     "w": 36,
+     "h": 36,
+     "t": "POLIS Agent EngineFase 04: POLIS Agent E",
+     "tag": "button"
+    }
+   ],
+   "texts": 76,
+   "under11": 0,
+   "under12": 0,
+   "under13": 43,
+   "minFont": 12,
+   "bodyFont": 16,
+   "overflowX": false,
+   "lang": "pt-BR",
+   "viewport": "width=device-width, initial-scale=1",
+   "bg": "rgb(251, 250, 250)",
+   "animations": 18,
+   "h1": 1,
+   "main": 1,
+   "axe": [],
+   "focus": [
+    {
+     "t": "Pular para o conteúdo",
+     "vis": true
+    },
+    {
+     "t": "Pular para o canvas",
+     "vis": true
+    },
+    {
+     "t": "POLIS Engine, voltar à página ",
+     "vis": true
+    },
+    {
+     "t": "Systems ThinkingFase 01: Syste",
+     "vis": true
+    },
+    {
+     "t": "System ModelingFase 02: System",
+     "vis": true
+    },
+    {
+     "t": "System DynamicsFase 03: System",
+     "vis": true
+    },
+    {
+     "t": "POLIS Agent EngineFase 04: POL",
+     "vis": true
+    },
+    {
+     "t": "POLIS ApplicationFase 05: POLI",
+     "vis": true
+    },
+    {
+     "t": "Plenary ExperienceFase 06: Ple",
+     "vis": true
+    },
+    {
+     "t": "ADiagnósticoO que está em jogo",
+     "vis": true
+    },
+    {
+     "t": "Carregar pauta",
+     "vis": true
+    }
+   ],
+   "dynamicType": {
+    "before": 16,
+    "after": 32
+   }
+  },
+  "/design-system": {
+   "url": "https://organon.adm-loop-app.workers.dev/design-system",
+   "interactive": 39,
+   "lt24": 7,
+   "lt44": 14,
+   "lt44Examples": [
+    {
+     "w": 1,
+     "h": 1,
+     "t": "Pular para o conteúdo",
+     "tag": "a"
+    },
+    {
+     "w": 165,
+     "h": 32,
+     "t": "ÓRGANON, início",
+     "tag": "a"
+    },
+    {
+     "w": 68,
+     "h": 36,
+     "t": "Small",
+     "tag": "button"
+    },
+    {
+     "w": 132,
+     "h": 36,
+     "t": "Learn more",
+     "tag": "a"
+    },
+    {
+     "w": 96,
+     "h": 36,
+     "t": "Um",
+     "tag": "button"
+    },
+    {
+     "w": 96,
+     "h": 36,
+     "t": "Dois",
+     "tag": "button"
+    }
+   ],
+   "texts": 2001,
+   "under11": 0,
+   "under12": 0,
+   "under13": 1852,
+   "minFont": 12,
+   "bodyFont": 16,
+   "overflowX": false,
+   "lang": "pt-BR",
+   "viewport": "width=device-width, initial-scale=1",
+   "bg": "rgb(251, 250, 250)",
+   "animations": 8,
+   "h1": 1,
+   "main": 1,
+   "axe": [],
+   "focus": [
+    {
+     "t": "Pular para o conteúdo",
+     "vis": true
+    },
+    {
+     "t": "ÓRGANON, início",
+     "vis": true
+    },
+    {
+     "t": "Entrar",
+     "vis": true
+    },
+    {
+     "t": "Hub",
+     "vis": true
+    },
+    {
+     "t": "POLIS",
+     "vis": true
+    },
+    {
+     "t": "Projetos",
+     "vis": true
+    },
+    {
+     "t": "ABAP",
+     "vis": true
+    },
+    {
+     "t": "Apresentação",
+     "vis": true
+    },
+    {
+     "t": "Administração",
+     "vis": true
+    },
+    {
+     "t": "Tema dark",
+     "vis": true
+    },
+    {
+     "t": "INPUT",
+     "vis": false
+    },
+    {
+     "t": "INPUT",
+     "vis": false
+    }
+   ],
+   "dynamicType": {
+    "before": 16,
+    "after": 32
+   }
+  },
+  "/projects": {
+   "url": "https://organon.adm-loop-app.workers.dev/projects",
+   "interactive": 17,
+   "lt24": 4,
+   "lt44": 6,
+   "lt44Examples": [
+    {
+     "w": 1,
+     "h": 1,
+     "t": "Pular para o conteúdo",
+     "tag": "a"
+    },
+    {
+     "w": 165,
+     "h": 32,
+     "t": "ÓRGANON, início",
+     "tag": "a"
+    },
+    {
+     "w": 230,
+     "h": 20,
+     "t": "Full Stack Governance System",
+     "tag": "a"
+    },
+    {
+     "w": 90,
+     "h": 36,
+     "t": "Vínculos de Full Stack Governance System",
+     "tag": "button"
+    },
+    {
+     "w": 13,
+     "h": 13,
+     "t": "template",
+     "tag": "input"
+    },
+    {
+     "w": 13,
+     "h": 13,
+     "t": "template",
+     "tag": "input"
+    }
+   ],
+   "texts": 41,
+   "under11": 0,
+   "under12": 0,
+   "under13": 18,
+   "minFont": 12,
+   "bodyFont": 16,
+   "overflowX": false,
+   "lang": "pt-BR",
+   "viewport": "width=device-width, initial-scale=1",
+   "bg": "rgb(251, 250, 250)",
+   "animations": 0,
+   "h1": 1,
+   "main": 1,
+   "axe": [],
+   "focus": [
+    {
+     "t": "Pular para o conteúdo",
+     "vis": true
+    },
+    {
+     "t": "ÓRGANON, início",
+     "vis": true
+    },
+    {
+     "t": "Entrar",
+     "vis": true
+    },
+    {
+     "t": "Hub",
+     "vis": true
+    },
+    {
+     "t": "POLIS",
+     "vis": true
+    },
+    {
+     "t": "Projetos",
+     "vis": true
+    },
+    {
+     "t": "ABAP",
+     "vis": true
+    },
+    {
+     "t": "Apresentação",
+     "vis": true
+    },
+    {
+     "t": "Administração",
+     "vis": true
+    },
+    {
+     "t": "Full Stack Governance System",
+     "vis": true
+    },
+    {
+     "t": "Vínculos de Full Stack Governa",
+     "vis": true
+    },
+    {
+     "t": "INPUT",
+     "vis": false
+    }
+   ],
+   "dynamicType": {
+    "before": 16,
+    "after": 32
+   }
+  },
+  "/abap": {
+   "url": "https://organon.adm-loop-app.workers.dev/abap",
+   "interactive": 15,
+   "lt24": 1,
+   "lt44": 2,
+   "lt44Examples": [
+    {
+     "w": 1,
+     "h": 1,
+     "t": "Pular para o conteúdo",
+     "tag": "a"
+    },
+    {
+     "w": 165,
+     "h": 32,
+     "t": "ÓRGANON, início",
+     "tag": "a"
+    }
+   ],
+   "texts": 29,
+   "under11": 0,
+   "under12": 0,
+   "under13": 1,
+   "minFont": 12,
+   "bodyFont": 16,
+   "overflowX": false,
+   "lang": "pt-BR",
+   "viewport": "width=device-width, initial-scale=1",
+   "bg": "rgb(251, 250, 250)",
+   "animations": 0,
+   "h1": 1,
+   "main": 1,
+   "axe": [],
+   "focus": [
+    {
+     "t": "Pular para o conteúdo",
+     "vis": true
+    },
+    {
+     "t": "ÓRGANON, início",
+     "vis": true
+    },
+    {
+     "t": "Entrar",
+     "vis": true
+    },
+    {
+     "t": "Hub",
+     "vis": true
+    },
+    {
+     "t": "POLIS",
+     "vis": true
+    },
+    {
+     "t": "Projetos",
+     "vis": true
+    },
+    {
+     "t": "ABAP",
+     "vis": true
+    },
+    {
+     "t": "Apresentação",
+     "vis": true
+    },
+    {
+     "t": "Administração",
+     "vis": true
+    },
+    {
+     "t": "DashboardProgresso, sinalizaçõ",
+     "vis": true
+    },
+    {
+     "t": "ProjetosAtividades, evidências",
+     "vis": true
+    },
+    {
+     "t": "Agente do clienteGerar e baixa",
+     "vis": true
+    }
+   ],
+   "dynamicType": {
+    "before": 16,
+    "after": 32
+   }
+  },
+  "/abap/dashboard": {
+   "url": "https://organon.adm-loop-app.workers.dev/abap/dashboard",
+   "interactive": 18,
+   "lt24": 3,
+   "lt44": 5,
+   "lt44Examples": [
+    {
+     "w": 1,
+     "h": 1,
+     "t": "Pular para o conteúdo",
+     "tag": "a"
+    },
+    {
+     "w": 165,
+     "h": 32,
+     "t": "ÓRGANON, início",
+     "tag": "a"
+    },
+    {
+     "w": 151,
+     "h": 36,
+     "t": "Recarregar dados",
+     "tag": "a"
+    },
+    {
+     "w": 77,
+     "h": 19,
+     "t": "Ver planilha",
+     "tag": "a"
+    },
+    {
+     "w": 48,
+     "h": 19,
+     "t": "ACT-01",
+     "tag": "a"
+    }
+   ],
+   "texts": 106,
+   "under11": 0,
+   "under12": 0,
+   "under13": 68,
+   "minFont": 12,
+   "bodyFont": 16,
+   "overflowX": false,
+   "lang": "pt-BR",
+   "viewport": "width=device-width, initial-scale=1",
+   "bg": "rgb(251, 250, 250)",
+   "animations": 0,
+   "h1": 1,
+   "main": 1,
+   "axe": [],
+   "focus": [
+    {
+     "t": "Pular para o conteúdo",
+     "vis": true
+    },
+    {
+     "t": "ÓRGANON, início",
+     "vis": true
+    },
+    {
+     "t": "Entrar",
+     "vis": true
+    },
+    {
+     "t": "Hub",
+     "vis": true
+    },
+    {
+     "t": "POLIS",
+     "vis": true
+    },
+    {
+     "t": "Projetos",
+     "vis": true
+    },
+    {
+     "t": "ABAP",
+     "vis": true
+    },
+    {
+     "t": "Apresentação",
+     "vis": true
+    },
+    {
+     "t": "Administração",
+     "vis": true
+    },
+    {
+     "t": "Recarregar dados",
+     "vis": true
+    },
+    {
+     "t": "Ver planilha",
+     "vis": true
+    },
+    {
+     "t": "ACT-01",
+     "vis": true
+    }
+   ],
+   "dynamicType": {
+    "before": 16,
+    "after": 32
+   }
+  },
+  "/admin/settings": {
+   "url": "https://organon.adm-loop-app.workers.dev/admin/settings",
+   "interactive": 14,
+   "lt24": 2,
+   "lt44": 3,
+   "lt44Examples": [
+    {
+     "w": 1,
+     "h": 1,
+     "t": "Pular para o conteúdo",
+     "tag": "a"
+    },
+    {
+     "w": 165,
+     "h": 32,
+     "t": "ÓRGANON, início",
+     "tag": "a"
+    },
+    {
+     "w": 166,
+     "h": 17,
+     "t": "alterar na página Planilha",
+     "tag": "a"
+    }
+   ],
+   "texts": 51,
+   "under11": 0,
+   "under12": 0,
+   "under13": 9,
+   "minFont": 12,
+   "bodyFont": 16,
+   "overflowX": false,
+   "lang": "pt-BR",
+   "viewport": "width=device-width, initial-scale=1",
+   "bg": "rgb(251, 250, 250)",
+   "animations": 0,
+   "h1": 1,
+   "main": 1,
+   "axe": [],
+   "focus": [
+    {
+     "t": "Pular para o conteúdo",
+     "vis": true
+    },
+    {
+     "t": "ÓRGANON, início",
+     "vis": true
+    },
+    {
+     "t": "Entrar",
+     "vis": true
+    },
+    {
+     "t": "Hub",
+     "vis": true
+    },
+    {
+     "t": "POLIS",
+     "vis": true
+    },
+    {
+     "t": "Projetos",
+     "vis": true
+    },
+    {
+     "t": "ABAP",
+     "vis": true
+    },
+    {
+     "t": "Apresentação",
+     "vis": true
+    },
+    {
+     "t": "Administração",
+     "vis": true
+    },
+    {
+     "t": "alterar na página Planilha",
+     "vis": true
+    },
+    {
+     "t": "INPUT",
+     "vis": false
+    },
+    {
+     "t": "Leitura e escritaSó leitura",
+     "vis": true
+    }
+   ],
+   "dynamicType": {
+    "before": 16,
+    "after": 32
+   }
+  },
+  "/apresentacao/": {
+   "url": "https://organon.adm-loop-app.workers.dev/apresentacao/",
+   "interactive": 17,
+   "lt24": 2,
+   "lt44": 2,
+   "lt44Examples": [
+    {
+     "w": 38,
+     "h": 16,
+     "t": "Painel",
+     "tag": "a"
+    },
+    {
+     "w": 134,
+     "h": 16,
+     "t": "Apresentação guiada",
+     "tag": "a"
+    }
+   ],
+   "texts": 93,
+   "under11": 0,
+   "under12": 0,
+   "under13": 1,
+   "minFont": 12,
+   "bodyFont": 16,
+   "overflowX": false,
+   "lang": "pt-BR",
+   "viewport": "width=device-width,initial-scale=1",
+   "bg": "rgb(244, 246, 248)",
+   "animations": 0,
+   "h1": 1,
+   "main": 1,
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 6,
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "tags": [
+      "wcag2aa",
+      "wcag143"
+     ],
+     "ex": [
+      ".main > .tag",
+      ".main > p"
+     ]
+    },
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "n": 12,
+     "help": "Elements must have their visible text as part of their accessible name",
+     "tags": [
+      "wcag21a",
+      "wcag253"
+     ],
+     "ex": [
+      "a[href$=\"guiada#1\"]",
+      "a[href$=\"guiada#2\"]"
+     ]
+    },
+    {
+     "id": "region",
+     "impact": "moderate",
+     "n": 1,
+     "help": "All page content should be contained by landmarks",
+     "tags": [],
+     "ex": [
+      "div[role=\"note\"]"
+     ]
+    }
+   ],
+   "focus": [
+    {
+     "t": "Painel",
+     "vis": true
+    },
+    {
+     "t": "Apresentação guiada",
+     "vis": true
+    },
+    {
+     "t": "12 etapas · automáticaApresent",
+     "vis": true
+    },
+    {
+     "t": "Para quem apresentaRoteiro do ",
+     "vis": true
+    },
+    {
+     "t": "ExplorarProtótipo livreO app n",
+     "vis": true
+    },
+    {
+     "t": "Etapa 1: Painel",
+     "vis": true
+    },
+    {
+     "t": "Etapa 2: Operação 14 NOV",
+     "vis": true
+    },
+    {
+     "t": "Etapa 3: Medições",
+     "vis": true
+    },
+    {
+     "t": "Etapa 4: Navio",
+     "vis": true
+    },
+    {
+     "t": "Etapa 5: Fluxo",
+     "vis": true
+    },
+    {
+     "t": "Etapa 6: Documentos",
+     "vis": true
+    },
+    {
+     "t": "Etapa 7: Mobilização",
+     "vis": true
+    }
+   ],
+   "dynamicType": {
+    "before": 13,
+    "after": 13
+   }
+  },
+  "prefs": {
+   "animationsWithReduce": 0,
+   "bgDark": "rgb(251, 250, 250)",
+   "theme": null
+  },
+  "reflow320": {
+   "/polis": 320,
+   "/design-system": 320,
+   "/projects": 320,
+   "/abap/dashboard": 320
+  }
+ },
+ "iphone": {
+  "/login": {
+   "url": "https://organon.adm-loop-app.workers.dev/hub",
+   "interactive": 37,
+   "lt24": 1,
+   "lt44": 4,
+   "lt44Examples": [
+    {
+     "w": 1,
+     "h": 1,
+     "t": "Pular para o conteúdo",
+     "tag": "a"
+    },
+    {
+     "w": 165,
+     "h": 32,
+     "t": "ÓRGANON, início",
+     "tag": "a"
+    },
+    {
+     "w": 36,
+     "h": 44,
+     "t": "Hub",
+     "tag": "a"
+    },
+    {
+     "w": 43,
+     "h": 44,
+     "t": "ABAP",
+     "tag": "a"
+    }
+   ],
+   "texts": 135,
+   "under11": 0,
+   "under12": 0,
+   "under13": 57,
+   "minFont": 12,
+   "bodyFont": 16,
+   "overflowX": false,
+   "lang": "pt-BR",
+   "viewport": "width=device-width, initial-scale=1",
+   "bg": "rgb(251, 250, 250)",
+   "animations": 0,
+   "h1": 1,
+   "main": 1,
+   "axe": [],
+   "focus": null,
+   "dynamicType": {
+    "before": 16,
+    "after": 32
+   }
+  },
+  "/": {
+   "url": "https://organon.adm-loop-app.workers.dev/hub",
+   "interactive": 37,
+   "lt24": 1,
+   "lt44": 4,
+   "lt44Examples": [
+    {
+     "w": 1,
+     "h": 1,
+     "t": "Pular para o conteúdo",
+     "tag": "a"
+    },
+    {
+     "w": 165,
+     "h": 32,
+     "t": "ÓRGANON, início",
+     "tag": "a"
+    },
+    {
+     "w": 36,
+     "h": 44,
+     "t": "Hub",
+     "tag": "a"
+    },
+    {
+     "w": 43,
+     "h": 44,
+     "t": "ABAP",
+     "tag": "a"
+    }
+   ],
+   "texts": 135,
+   "under11": 0,
+   "under12": 0,
+   "under13": 57,
+   "minFont": 12,
+   "bodyFont": 16,
+   "overflowX": false,
+   "lang": "pt-BR",
+   "viewport": "width=device-width, initial-scale=1",
+   "bg": "rgb(251, 250, 250)",
+   "animations": 0,
+   "h1": 1,
+   "main": 1,
+   "axe": [],
+   "focus": null,
+   "dynamicType": {
+    "before": 16,
+    "after": 32
+   }
+  },
+  "/hub": {
+   "url": "https://organon.adm-loop-app.workers.dev/hub",
+   "interactive": 37,
+   "lt24": 1,
+   "lt44": 4,
+   "lt44Examples": [
+    {
+     "w": 1,
+     "h": 1,
+     "t": "Pular para o conteúdo",
+     "tag": "a"
+    },
+    {
+     "w": 165,
+     "h": 32,
+     "t": "ÓRGANON, início",
+     "tag": "a"
+    },
+    {
+     "w": 36,
+     "h": 44,
+     "t": "Hub",
+     "tag": "a"
+    },
+    {
+     "w": 43,
+     "h": 44,
+     "t": "ABAP",
+     "tag": "a"
+    }
+   ],
+   "texts": 135,
+   "under11": 0,
+   "under12": 0,
+   "under13": 57,
+   "minFont": 12,
+   "bodyFont": 16,
+   "overflowX": false,
+   "lang": "pt-BR",
+   "viewport": "width=device-width, initial-scale=1",
+   "bg": "rgb(251, 250, 250)",
+   "animations": 0,
+   "h1": 1,
+   "main": 1,
+   "axe": [],
+   "focus": null,
+   "dynamicType": {
+    "before": 16,
+    "after": 32
+   }
+  },
+  "/polis": {
+   "url": "https://organon.adm-loop-app.workers.dev/polis",
+   "interactive": 19,
+   "lt24": 4,
+   "lt44": 7,
+   "lt44Examples": [
+    {
+     "w": 1,
+     "h": 1,
+     "t": "Pular para o conteúdo",
+     "tag": "a"
+    },
+    {
+     "w": 68,
+     "h": 22,
+     "t": "POLIS home",
+     "tag": "a"
+    },
+    {
+     "w": 73,
+     "h": 36,
+     "t": "Log in",
+     "tag": "a"
+    },
+    {
+     "w": 65,
+     "h": 15,
+     "t": "Learn more",
+     "tag": "a"
+    },
+    {
+     "w": 132,
+     "h": 36,
+     "t": "Learn more",
+     "tag": "a"
+    },
+    {
+     "w": 35,
+     "h": 44,
+     "t": "Terms",
+     "tag": "a"
+    }
+   ],
+   "texts": 110,
+   "under11": 0,
+   "under12": 0,
+   "under13": 63,
+   "minFont": 12,
+   "bodyFont": 16,
+   "overflowX": false,
+   "lang": "pt-BR",
+   "viewport": "width=device-width, initial-scale=1",
+   "bg": "rgb(251, 250, 250)",
+   "animations": 3,
+   "h1": 1,
+   "main": 1,
+   "axe": [],
+   "focus": null,
+   "dynamicType": {
+    "before": 16,
+    "after": 32
+   }
+  },
+  "/polis/dashboard": {
+   "url": "https://organon.adm-loop-app.workers.dev/polis/dashboard",
+   "interactive": 20,
+   "lt24": 2,
+   "lt44": 13,
+   "lt44Examples": [
+    {
+     "w": 1,
+     "h": 1,
+     "t": "Pular para o conteúdo",
+     "tag": "a"
+    },
+    {
+     "w": 1,
+     "h": 1,
+     "t": "Pular para o canvas",
+     "tag": "a"
+    },
+    {
+     "w": 28,
+     "h": 44,
+     "t": "POLIS Engine, voltar à página inicial",
+     "tag": "a"
+    },
+    {
+     "w": 36,
+     "h": 36,
+     "t": "Systems ThinkingFase 01: Systems Thinkin",
+     "tag": "button"
+    },
+    {
+     "w": 36,
+     "h": 36,
+     "t": "System ModelingFase 02: System Modeling,",
+     "tag": "button"
+    },
+    {
+     "w": 36,
+     "h": 36,
+     "t": "System DynamicsFase 03: System Dynamics,",
+     "tag": "button"
+    }
+   ],
+   "texts": 54,
+   "under11": 0,
+   "under12": 0,
+   "under13": 14,
+   "minFont": 12,
+   "bodyFont": 16,
+   "overflowX": false,
+   "lang": "pt-BR",
+   "viewport": "width=device-width, initial-scale=1",
+   "bg": "rgb(251, 250, 250)",
+   "animations": 3,
+   "h1": 1,
+   "main": 1,
+   "axe": [],
+   "focus": null,
+   "dynamicType": {
+    "before": 16,
+    "after": 32
+   }
+  },
+  "/design-system": {
+   "url": "https://organon.adm-loop-app.workers.dev/design-system",
+   "interactive": 39,
+   "lt24": 2,
+   "lt44": 16,
+   "lt44Examples": [
+    {
+     "w": 1,
+     "h": 1,
+     "t": "Pular para o conteúdo",
+     "tag": "a"
+    },
+    {
+     "w": 165,
+     "h": 32,
+     "t": "ÓRGANON, início",
+     "tag": "a"
+    },
+    {
+     "w": 36,
+     "h": 44,
+     "t": "Hub",
+     "tag": "a"
+    },
+    {
+     "w": 43,
+     "h": 44,
+     "t": "ABAP",
+     "tag": "a"
+    },
+    {
+     "w": 68,
+     "h": 36,
+     "t": "Small",
+     "tag": "button"
+    },
+    {
+     "w": 132,
+     "h": 36,
+     "t": "Learn more",
+     "tag": "a"
+    }
+   ],
+   "texts": 2001,
+   "under11": 0,
+   "under12": 0,
+   "under13": 1852,
+   "minFont": 12,
+   "bodyFont": 16,
+   "overflowX": false,
+   "lang": "pt-BR",
+   "viewport": "width=device-width, initial-scale=1",
+   "bg": "rgb(251, 250, 250)",
+   "animations": 8,
+   "h1": 1,
+   "main": 1,
+   "axe": [],
+   "focus": null,
+   "dynamicType": {
+    "before": 16,
+    "after": 32
+   }
+  },
+  "/projects": {
+   "url": "https://organon.adm-loop-app.workers.dev/projects",
+   "interactive": 17,
+   "lt24": 3,
+   "lt44": 7,
+   "lt44Examples": [
+    {
+     "w": 1,
+     "h": 1,
+     "t": "Pular para o conteúdo",
+     "tag": "a"
+    },
+    {
+     "w": 165,
+     "h": 32,
+     "t": "ÓRGANON, início",
+     "tag": "a"
+    },
+    {
+     "w": 36,
+     "h": 44,
+     "t": "Hub",
+     "tag": "a"
+    },
+    {
+     "w": 43,
+     "h": 44,
+     "t": "ABAP",
+     "tag": "a"
+    },
+    {
+     "w": 90,
+     "h": 36,
+     "t": "Vínculos de Full Stack Governance System",
+     "tag": "button"
+    },
+    {
+     "w": 13,
+     "h": 13,
+     "t": "template",
+     "tag": "input"
+    }
+   ],
+   "texts": 41,
+   "under11": 0,
+   "under12": 0,
+   "under13": 18,
+   "minFont": 12,
+   "bodyFont": 16,
+   "overflowX": false,
+   "lang": "pt-BR",
+   "viewport": "width=device-width, initial-scale=1",
+   "bg": "rgb(251, 250, 250)",
+   "animations": 0,
+   "h1": 1,
+   "main": 1,
+   "axe": [],
+   "focus": null,
+   "dynamicType": {
+    "before": 16,
+    "after": 32
+   }
+  },
+  "/abap": {
+   "url": "https://organon.adm-loop-app.workers.dev/abap",
+   "interactive": 15,
+   "lt24": 1,
+   "lt44": 4,
+   "lt44Examples": [
+    {
+     "w": 1,
+     "h": 1,
+     "t": "Pular para o conteúdo",
+     "tag": "a"
+    },
+    {
+     "w": 165,
+     "h": 32,
+     "t": "ÓRGANON, início",
+     "tag": "a"
+    },
+    {
+     "w": 36,
+     "h": 44,
+     "t": "Hub",
+     "tag": "a"
+    },
+    {
+     "w": 43,
+     "h": 44,
+     "t": "ABAP",
+     "tag": "a"
+    }
+   ],
+   "texts": 29,
+   "under11": 0,
+   "under12": 0,
+   "under13": 1,
+   "minFont": 12,
+   "bodyFont": 16,
+   "overflowX": false,
+   "lang": "pt-BR",
+   "viewport": "width=device-width, initial-scale=1",
+   "bg": "rgb(251, 250, 250)",
+   "animations": 0,
+   "h1": 1,
+   "main": 1,
+   "axe": [],
+   "focus": null,
+   "dynamicType": {
+    "before": 16,
+    "after": 32
+   }
+  },
+  "/abap/dashboard": {
+   "url": "https://organon.adm-loop-app.workers.dev/abap/dashboard",
+   "interactive": 18,
+   "lt24": 3,
+   "lt44": 7,
+   "lt44Examples": [
+    {
+     "w": 1,
+     "h": 1,
+     "t": "Pular para o conteúdo",
+     "tag": "a"
+    },
+    {
+     "w": 165,
+     "h": 32,
+     "t": "ÓRGANON, início",
+     "tag": "a"
+    },
+    {
+     "w": 36,
+     "h": 44,
+     "t": "Hub",
+     "tag": "a"
+    },
+    {
+     "w": 43,
+     "h": 44,
+     "t": "ABAP",
+     "tag": "a"
+    },
+    {
+     "w": 151,
+     "h": 36,
+     "t": "Recarregar dados",
+     "tag": "a"
+    },
+    {
+     "w": 77,
+     "h": 19,
+     "t": "Ver planilha",
+     "tag": "a"
+    }
+   ],
+   "texts": 106,
+   "under11": 0,
+   "under12": 0,
+   "under13": 68,
+   "minFont": 12,
+   "bodyFont": 16,
+   "overflowX": false,
+   "lang": "pt-BR",
+   "viewport": "width=device-width, initial-scale=1",
+   "bg": "rgb(251, 250, 250)",
+   "animations": 0,
+   "h1": 1,
+   "main": 1,
+   "axe": [],
+   "focus": null,
+   "dynamicType": {
+    "before": 16,
+    "after": 32
+   }
+  },
+  "/admin/settings": {
+   "url": "https://organon.adm-loop-app.workers.dev/admin/settings",
+   "interactive": 14,
+   "lt24": 1,
+   "lt44": 6,
+   "lt44Examples": [
+    {
+     "w": 1,
+     "h": 1,
+     "t": "Pular para o conteúdo",
+     "tag": "a"
+    },
+    {
+     "w": 165,
+     "h": 32,
+     "t": "ÓRGANON, início",
+     "tag": "a"
+    },
+    {
+     "w": 36,
+     "h": 44,
+     "t": "Hub",
+     "tag": "a"
+    },
+    {
+     "w": 43,
+     "h": 44,
+     "t": "ABAP",
+     "tag": "a"
+    },
+    {
+     "w": 253,
+     "h": 36,
+     "t": "alterar na página Planilha",
+     "tag": "a"
+    },
+    {
+     "w": 38,
+     "h": 44,
+     "t": "Nome",
+     "tag": "button"
+    }
+   ],
+   "texts": 51,
+   "under11": 0,
+   "under12": 0,
+   "under13": 9,
+   "minFont": 12,
+   "bodyFont": 16,
+   "overflowX": false,
+   "lang": "pt-BR",
+   "viewport": "width=device-width, initial-scale=1",
+   "bg": "rgb(251, 250, 250)",
+   "animations": 0,
+   "h1": 1,
+   "main": 1,
+   "axe": [],
+   "focus": null,
+   "dynamicType": {
+    "before": 16,
+    "after": 32
+   }
+  },
+  "/apresentacao/": {
+   "url": "https://organon.adm-loop-app.workers.dev/apresentacao/",
+   "interactive": 17,
+   "lt24": 2,
+   "lt44": 2,
+   "lt44Examples": [
+    {
+     "w": 38,
+     "h": 16,
+     "t": "Painel",
+     "tag": "a"
+    },
+    {
+     "w": 134,
+     "h": 16,
+     "t": "Apresentação guiada",
+     "tag": "a"
+    }
+   ],
+   "texts": 93,
+   "under11": 0,
+   "under12": 0,
+   "under13": 1,
+   "minFont": 12,
+   "bodyFont": 16,
+   "overflowX": false,
+   "lang": "pt-BR",
+   "viewport": "width=device-width,initial-scale=1",
+   "bg": "rgb(244, 246, 248)",
+   "animations": 0,
+   "h1": 1,
+   "main": 1,
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 6,
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "tags": [
+      "wcag2aa",
+      "wcag143"
+     ],
+     "ex": [
+      ".main > .tag",
+      ".main > p"
+     ]
+    },
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "n": 12,
+     "help": "Elements must have their visible text as part of their accessible name",
+     "tags": [
+      "wcag21a",
+      "wcag253"
+     ],
+     "ex": [
+      "a[href$=\"guiada#1\"]",
+      "a[href$=\"guiada#2\"]"
+     ]
+    },
+    {
+     "id": "region",
+     "impact": "moderate",
+     "n": 1,
+     "help": "All page content should be contained by landmarks",
+     "tags": [],
+     "ex": [
+      "div[role=\"note\"]"
+     ]
+    }
+   ],
+   "focus": null,
+   "dynamicType": {
+    "before": 13,
+    "after": 13
+   }
+  },
+  "prefs": {
+   "animationsWithReduce": 0,
+   "bgDark": "rgb(251, 250, 250)",
+   "theme": null
+  },
+  "reflow320": {
+   "/polis": 320,
+   "/design-system": 320,
+   "/projects": 320,
+   "/abap/dashboard": 320
+  }
+ }
+}
