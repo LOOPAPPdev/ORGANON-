@@ -105,7 +105,7 @@
       "$value": "{color.palette.paper}",
       "$extensions": {
         "organon": {
-          "level": "proposto",
+          "level": "aprovado",
           "source": "ADMIN_POLIS src/styles/tokens.css",
           "css": "--color-surface",
           "tw": [

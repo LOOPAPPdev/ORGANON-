@@ -23,10 +23,9 @@ consumidores: @organon/ui · apps/web · apps/mobile · odoo-eop (sync-ds.mjs)
 | Sobrescritas do tema dark | 20 |
 | Com variável CSS | 200 |
 | Com utilitária Tailwind | 67 |
-| Nível `aprovado` | 153 |
+| Nível `aprovado` | 154 |
 | Nível `derivado` | 27 |
 | Nível `observado` | 32 |
-| Nível `proposto` | 1 |
 
 Níveis (ADR-0001): `observado` = medido no SOT · `derivado` = calculado de outro token · `proposto` = sugestão sem decisão · `aprovado` = decisão registrada de pessoa.
 
@@ -43,7 +42,7 @@ Níveis (ADR-0001): `observado` = medido no SOT · `derivado` = calculado de out
 | `color.field` | `--color-field` | `--color-field` | `{color.palette.gray}` | `#F0F0F0` | `#29292C` | observado | ADMIN_POLIS src/styles/tokens.css |
 | `color.bgDark` | `--color-bg-dark` | — | `{color.palette.night}` | `#17171A` | = | observado | ADMIN_POLIS src/styles/tokens.css |
 | `color.onAction` | `--color-on-action` | `--color-on-action` | `{color.palette.white}` | `#FBFAFA` | `#17171A` | derivado | ADMIN_POLIS src/styles/tokens.css |
-| `color.surface` | `--color-surface` | `--color-surface` | `{color.palette.paper}` | `#FFFFFF` | `#202023` | proposto | ADMIN_POLIS src/styles/tokens.css |
+| `color.surface` | `--color-surface` | `--color-surface` | `{color.palette.paper}` | `#FFFFFF` | `#202023` | aprovado | ADMIN_POLIS src/styles/tokens.css |
 | `color.actionSoft` | `--color-action-soft` | `--color-action-soft` | `color-mix(in srgb, {color.action} 10%, {color.bg})` | `#E6EBF3` | `#20242C` | derivado | ADMIN_POLIS src/styles/tokens.css |
 | `color.actionHover` | `--color-action-hover` | `--color-action-hover` | `color-mix(in srgb, {color.action} 88%, {color.palette.black})` | `#24599B` | `#85A6D0` | derivado | ADMIN_POLIS src/styles/tokens.css |
 | `color.actionPressed` | `--color-action-pressed` | `--color-action-pressed` | `color-mix(in srgb, {color.action} 76%, {color.palette.black})` | `#1F4D86` | `#95B2D6` | derivado | ADMIN_POLIS src/styles/tokens.css |

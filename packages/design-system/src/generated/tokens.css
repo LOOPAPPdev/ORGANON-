@@ -9,7 +9,7 @@
   --color-field: #F0F0F0; /* [obs] */
   --color-bg-dark: #17171A; /* [obs] */
   --color-on-action: #FBFAFA; /* [der] */
-  --color-surface: #FFFFFF; /* [pro] */
+  --color-surface: #FFFFFF; /* [apr] */
   --color-action-soft: color-mix(in srgb, var(--color-action) 10%, var(--color-bg)); /* [der] */
   --color-action-hover: color-mix(in srgb, var(--color-action) 88%, #000000); /* [der] */
   --color-action-pressed: color-mix(in srgb, var(--color-action) 76%, #000000); /* [der] */
