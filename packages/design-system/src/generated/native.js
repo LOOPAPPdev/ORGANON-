@@ -38,6 +38,22 @@ export const light = {
     "ink": "#111112",
     "gray": "#7A7A80"
   },
+  "illustration": {
+    "color": {
+      "red": "#E2452F",
+      "blue": "#2F55C9",
+      "navy": "#1B1E6B",
+      "ink": "#111111",
+      "yellow": "#F2C230",
+      "green": "#3E7A4A",
+      "bg": "#FFFFFF"
+    },
+    "size": {
+      "sm": 32,
+      "md": 64,
+      "lg": 128
+    }
+  },
   "font": {
     "size": {
       "display": 40,
@@ -271,6 +287,22 @@ export const dark = {
     "4": "#C0D8F4",
     "ink": "#FBFAFA",
     "gray": "#7A7A80"
+  },
+  "illustration": {
+    "color": {
+      "red": "#E2452F",
+      "blue": "#2F55C9",
+      "navy": "#1B1E6B",
+      "ink": "#111111",
+      "yellow": "#F2C230",
+      "green": "#3E7A4A",
+      "bg": "#FFFFFF"
+    },
+    "size": {
+      "sm": 32,
+      "md": 64,
+      "lg": 128
+    }
   },
   "font": {
     "size": {

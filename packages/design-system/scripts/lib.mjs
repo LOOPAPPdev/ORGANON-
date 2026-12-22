@@ -6,7 +6,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-export const TOKEN_FILES = ['colors', 'viz', 'typography', 'radius', 'spacing', 'elevation', 'motion', 'breakpoints'];
+export const TOKEN_FILES = ['colors', 'viz', 'illustration', 'typography', 'radius', 'spacing', 'elevation', 'motion', 'breakpoints'];
 export const LEVELS = new Set(['observado', 'derivado', 'proposto', 'aprovado']);
 /** Contexto de avaliação nativa: frame móvel de referência (CLEMA 390×844), 1rem = 16px. */
 export const NATIVE_VIEWPORT = { width: 390, height: 844, rem: 16 };
