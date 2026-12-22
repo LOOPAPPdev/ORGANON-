@@ -25,6 +25,12 @@
   --color-warning: var(--color-warning);
   --color-success: var(--color-success);
   --color-on-danger: var(--color-on-danger);
+  --color-brand-blue: var(--color-brand-blue);
+  --color-brand-black: var(--color-brand-black);
+  --color-brand-canvas: var(--color-brand-canvas);
+  --color-brand-on-blue: var(--color-brand-on-blue);
+  --color-brand-on-black: var(--color-brand-on-black);
+  --color-brand-wordmark: var(--color-brand-wordmark);
   --color-viz-1: var(--viz-1);
   --color-viz-2: var(--viz-2);
   --color-viz-3: var(--viz-3);

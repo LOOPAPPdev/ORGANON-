@@ -1,0 +1,23 @@
+# ADR-0005 — Marca central ÓRGANON e paleta BRAND-1
+
+- **Estado:** aceito
+- **Data:** 2026-12-22
+- **Quem decidiu:** o dono do produto, por mensagem nesta sessão ("atualizar o design system global para que tenha essa nova paleta padrão, fundo igual do Canva, cores de azul e preto"; "a marca central é ORGANON, POLIS é subproduto"; "o design system permanece, só muda o nome para ORGANON"). O agente só registra.
+- **Altera:** ADR-0001 só nos valores de cor abaixo. O DS continua o mesmo pacote, agora chamado Design System ORGANON.
+
+## Decisão
+| Token | Antes (SOT Muse) | Agora (Canva `DAHeZZXltuU`) |
+|---|---|---|
+| `--color-bg` · `--color-on-action` · `--color-on-danger` | #FCFCFC | #FBFAFA |
+| `--color-action` · `--viz-1` | #005AC0 | #2965B0 |
+| `--color-text` | #111112 | #000000 |
+| novos `--color-brand-*` | — | canvas, blue, black, on-blue, on-black, wordmark |
+
+- ÓRGANON é a marca central. POLIS e ABAP são subprodutos.
+- O catálogo é `/design-system`. `/polis/design-system` redireciona (301).
+- O logo vem de `@organon/design-system/brand` e entra pelo componente `Logo` de `@organon/ui`, no shell web.
+
+## Consequências
+- O teste do DS mantém a semente do SOT e aplica só estas trocas (`BRAND_1`). Outra diferença falha.
+- Contraste AA continua aprovado (teste `contraste AA dos pares semânticos`).
+- Pendências: nome da fonte do logo (o Canva só expõe o `fontRef`); exportar ativos em SVG/PNG transparente (o plano Free do Canva bloqueia); rampa `--viz-2..4` ainda derivada do azul antigo.

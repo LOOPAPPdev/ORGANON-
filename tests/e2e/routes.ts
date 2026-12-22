@@ -27,7 +27,7 @@ const DEFAULT_ROUTES: RouteCase[] = [
   { path: '/polis', access: 'public', area: 'polis' },
   { path: '/polis/dashboard', access: 'protected', area: 'polis' },
   { path: '/polis/app', access: 'protected', area: 'polis' },
-  { path: '/polis/design-system', access: 'protected', area: 'polis' },
+  { path: '/design-system', access: 'protected', area: 'design-system' },
   { path: '/apresentacao/', access: 'public', area: 'apresentacao' },
   { path: '/apresentacao/guiada', access: 'public', area: 'apresentacao' },
   { path: '/apresentacao/roteiro', access: 'public', area: 'apresentacao' },

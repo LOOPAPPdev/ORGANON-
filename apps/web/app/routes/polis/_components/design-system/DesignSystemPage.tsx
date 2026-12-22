@@ -1,8 +1,8 @@
 import { useState, type ReactNode } from 'react';
 import { Star } from 'lucide-react';
 import {
-  Accordion, AvatarStack, Button, Card, Chip, Container, Heading, IconTile, InlineGlyph, Input, ListRow, ScrollHint,
-  Skeleton, Tabs, StatusPill, Text, type StatusState,
+  Accordion, AvatarStack, Button, Card, Chip, Container, Heading, IconTile, InlineGlyph, Input, ListRow, Logo, ScrollHint,
+  Skeleton, Tabs, StatusPill, Text, type LogoTone, type LogoVariant, type StatusState,
 } from '@organon/ui';
 
 import { FEATURE_SCENES, FEATURE_SCENE_NAMES, G, MockupStage, VideoPlayerMock } from '../landing/mockups';
@@ -15,6 +15,16 @@ const ICEBERG_SPEC = VIZ['p01.iceberg'] as IcebergSpec;
 
 /** Docs dos componentes: fonte única em @organon/ui (dono: ui-builder). Vazio até o ui publicar os docs. */
 const docs = import.meta.glob('../../../../../../../packages/ui/docs/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+
+/** Marca ÓRGANON (BRAND-1, Canva DAHeZZXltuU): fonte em @organon/design-system/brand. */
+const BRAND_COLORS = [
+  ['--color-brand-canvas', 'fundo'], ['--color-brand-blue', 'azul'], ['--color-brand-black', 'preto'],
+  ['--color-brand-on-blue', 'nome sobre azul'], ['--color-brand-on-black', 'nome sobre preto'], ['--color-brand-wordmark', 'nome solto'],
+] as const;
+const LOGOS: [LogoVariant, LogoTone, string][] = [
+  ['lockup', 'blue', 'Principal · fundo claro'], ['lockup', 'black', 'Fundo escuro'],
+  ['symbol', 'blue', 'Símbolo azul'], ['symbol', 'black', 'Símbolo preto'], ['wordmark', 'blue', 'Wordmark'],
+];
 
 const COLORS = [
   ['--color-bg', 'observado'], ['--color-text', 'observado'], ['--color-action', 'observado'], ['--color-text-muted', 'observado'],
@@ -33,7 +43,7 @@ function Block({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-/** Página interna /design-system: tokens, primitives com estados e docs (CLAUDE.md §11 passo 1). */
+/** Design System ORGANON (/design-system): marca, tokens, primitives com estados e docs. POLIS é subproduto. */
 export function DesignSystemPage() {
   const [tab, setTab] = useState<'a' | 'b' | 'c'>('a');
   const [dark, setDark] = useState(false);
@@ -42,11 +52,31 @@ export function DesignSystemPage() {
       <Container className="py-12">
         <header className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <Heading level={1} size="h1">Design System · família Muse</Heading>
-            <p className="mt-2 text-muted">Tokens, primitives e estados. Fonte: @organon/design-system.</p>
+            <Logo className="h-10" />
+            <Heading level={1} size="h1" className="mt-4">Design System ORGANON</Heading>
+            <p className="mt-2 text-muted">Marca, tokens, primitives e estados. Fonte: @organon/design-system · componentes: @organon/ui.</p>
           </div>
           <Button variant="secondary" onClick={() => setDark((d) => !d)}>{dark ? 'Tema claro' : 'Tema dark'}</Button>
         </header>
+
+        <Block title="Marca ÓRGANON">
+          <div className="grid gap-6 lg:grid-cols-2">
+            {LOGOS.map(([variant, tone, caption]) => (
+              <figure key={`${variant}-${tone}`} id={`logo-${variant}-${tone}`} className="rounded-panel bg-brand-canvas p-6 ring-1 ring-line">
+                <Logo variant={variant} tone={tone} className={variant === 'lockup' ? 'h-16' : 'h-12'} />
+                <figcaption className="mt-4 text-label text-muted"><code>{`<Logo variant="${variant}" tone="${tone}" />`}</code> · {caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            {BRAND_COLORS.map(([v, use]) => (
+              <li key={v} className="overflow-hidden rounded-panel border border-line">
+                <span className="block h-16" style={{ background: `var(${v})` }} />
+                <span className="block p-2 text-label"><code>{v}</code><br /><span className="text-muted">{use}</span></span>
+              </li>
+            ))}
+          </ul>
+        </Block>
 
         <Block title="Cores">
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">

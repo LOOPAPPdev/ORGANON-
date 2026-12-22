@@ -6,3 +6,4 @@ export * from './Field';
 export * from './Tabs';
 export * from './PageHeader';
 export * from './EmptyState';
+export * from './Logo';

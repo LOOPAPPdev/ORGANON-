@@ -2,13 +2,13 @@
 /* Níveis: [obs] observado · [der] derivado · [pro] proposto · [apr] aprovado (ADR-0001). Nomes = contrato (docs/contracts/tokens.md). */
 :root {
   /* ---------- themes/light.json ---------- */
-  --color-bg: #FCFCFC; /* [obs] */
-  --color-text: #111112; /* [obs] */
-  --color-action: #005AC0; /* [obs] */
+  --color-bg: #FBFAFA; /* [apr] */
+  --color-text: #000000; /* [apr] */
+  --color-action: #2965B0; /* [apr] */
   --color-text-muted: rgba(0, 4, 9, 0.59); /* [obs] */
   --color-field: #F0F0F0; /* [obs] */
   --color-bg-dark: #17171A; /* [obs] */
-  --color-on-action: #FCFCFC; /* [der] */
+  --color-on-action: #FBFAFA; /* [der] */
   --color-surface: #FFFFFF; /* [pro] */
   --color-action-soft: color-mix(in srgb, var(--color-action) 10%, var(--color-bg)); /* [der] */
   --color-action-hover: color-mix(in srgb, var(--color-action) 88%, #000000); /* [der] */
@@ -22,7 +22,13 @@
   --color-danger: #D70015; /* [apr] */
   --color-warning: #B25000; /* [apr] */
   --color-success: var(--color-action); /* [apr] */
-  --color-on-danger: #FCFCFC; /* [apr] */
+  --color-on-danger: #FBFAFA; /* [apr] */
+  --color-brand-blue: #2965B0; /* [apr] */
+  --color-brand-black: #000000; /* [apr] */
+  --color-brand-canvas: #FBFAFA; /* [apr] */
+  --color-brand-on-blue: color-mix(in srgb, #FFFFFF 57%, #2965B0); /* [der] */
+  --color-brand-on-black: color-mix(in srgb, #FFFFFF 57%, #000000); /* [der] */
+  --color-brand-wordmark: color-mix(in srgb, #000000 57%, #FBFAFA); /* [der] */
   /* ---------- tokens/colors.json ---------- */
   --gradient-showcase: radial-gradient(60% 70% at 95% 105%, color-mix(in srgb, var(--viz-3) 75%, var(--color-bg)) 0%, transparent 100%), linear-gradient(180deg, var(--color-bg) 30%, color-mix(in srgb, var(--viz-4) 70%, var(--color-bg)) 100%); /* [der] */
   --gradient-panel: linear-gradient(180deg, var(--color-bg), color-mix(in srgb, var(--color-action) 14%, var(--color-bg))); /* [der] */
@@ -33,7 +39,7 @@
   --mask-fade-top: linear-gradient(0deg, #000 60%, transparent 100%); /* [der] */
   --mask-radial: radial-gradient(closest-side, #000 55%, transparent 100%); /* [der] */
   /* ---------- tokens/viz.json ---------- */
-  --viz-1: #005AC0; /* [obs] */
+  --viz-1: #2965B0; /* [obs] */
   --viz-2: #4A8BDB; /* [obs] */
   --viz-3: #8DB6EC; /* [obs] */
   --viz-4: #C0D8F4; /* [obs] */
@@ -130,18 +136,18 @@
 /* Tema dark: themes/dark.json. Os derivados (action-soft, bg-subtle, border…) recalculam a partir destas sobrescritas. */
 [data-theme='dark'] {
   --color-bg: #17171A; /* [der] */
-  --color-text: #FCFCFC; /* [der] */
+  --color-text: #FBFAFA; /* [der] */
   --color-text-muted: rgba(252, 252, 252, 0.59); /* [der] */
-  --color-field: color-mix(in srgb, #FCFCFC 8%, #17171A); /* [der] */
-  --color-surface: color-mix(in srgb, #FCFCFC 4%, #17171A); /* [der] */
-  --color-action: color-mix(in srgb, #005AC0 64%, #FCFCFC); /* [apr] */
+  --color-field: color-mix(in srgb, #FBFAFA 8%, #17171A); /* [der] */
+  --color-surface: color-mix(in srgb, #FBFAFA 4%, #17171A); /* [der] */
+  --color-action: color-mix(in srgb, #2965B0 64%, #FBFAFA); /* [apr] */
   --color-on-action: #17171A; /* [apr] */
-  --color-action-hover: color-mix(in srgb, var(--color-action) 88%, #FCFCFC); /* [apr] */
-  --color-action-pressed: color-mix(in srgb, var(--color-action) 76%, #FCFCFC); /* [apr] */
-  --color-danger: color-mix(in srgb, #D70015 58%, #FCFCFC); /* [apr] */
+  --color-action-hover: color-mix(in srgb, var(--color-action) 88%, #FBFAFA); /* [apr] */
+  --color-action-pressed: color-mix(in srgb, var(--color-action) 76%, #FBFAFA); /* [apr] */
+  --color-danger: color-mix(in srgb, #D70015 58%, #FBFAFA); /* [apr] */
   --color-on-danger: #17171A; /* [apr] */
-  --color-warning: color-mix(in srgb, #B25000 72%, #FCFCFC); /* [apr] */
-  --viz-ink: #FCFCFC; /* [der] */
+  --color-warning: color-mix(in srgb, #B25000 72%, #FBFAFA); /* [apr] */
+  --viz-ink: #FBFAFA; /* [der] */
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -13,9 +13,17 @@
       "default": "./src/generated/native.js"
     },
     "./tokens/*.json": "./tokens/*.json",
-    "./themes/*.json": "./themes/*.json"
+    "./themes/*.json": "./themes/*.json",
+    "./brand/*": "./brand/*"
   },
-  "files": ["src", "tokens", "themes", "foundations", "EXCEPTIONS.md"],
+  "files": [
+    "src",
+    "tokens",
+    "themes",
+    "foundations",
+    "EXCEPTIONS.md",
+    "brand"
+  ],
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "node scripts/build.mjs --check",

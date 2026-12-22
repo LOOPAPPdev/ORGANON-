@@ -14,6 +14,7 @@ export default [
   layout('layouts/app-layout.tsx', [
     ...auth,
     route('hub', 'routes/hub/index.tsx'),
+    route('design-system', 'routes/design-system.tsx'),
     ...prefix('admin', admin),
     ...prefix('projects', projects),
     ...prefix('abap', abap),
