@@ -243,6 +243,27 @@
   --diagram-core: var(--color-text-muted); /* [der] */
   --diagram-text: var(--color-text); /* [der] */
   --diagram-muted: var(--color-text-muted); /* [der] */
+  --color-action-soft: color-mix(in srgb, var(--color-action) 10%, var(--color-bg)); /* [der] */
+  --color-field-hover: color-mix(in srgb, var(--color-text) 6%, var(--color-field)); /* [der] */
+  --color-border: color-mix(in srgb, var(--color-text) 10%, transparent); /* [der] */
+  --color-border-strong: color-mix(in srgb, var(--color-text) 20%, transparent); /* [der] */
+  --color-bg-subtle: color-mix(in srgb, var(--color-field) 60%, var(--color-bg)); /* [der] */
+  --color-focus: var(--color-action); /* [der] */
+  --color-success: var(--color-action); /* [apr] */
+  --gradient-showcase: radial-gradient(60% 70% at 95% 105%, color-mix(in srgb, var(--viz-3) 75%, var(--color-bg)) 0%, transparent 100%), linear-gradient(180deg, var(--color-bg) 30%, color-mix(in srgb, var(--viz-4) 70%, var(--color-bg)) 100%); /* [der] */
+  --gradient-panel: linear-gradient(180deg, var(--color-bg), color-mix(in srgb, var(--color-action) 14%, var(--color-bg))); /* [der] */
+  --gradient-poster: linear-gradient(160deg, var(--viz-4) 0%, var(--color-action-soft) 55%, var(--viz-3) 100%); /* [der] */
+  --surface-canvas: var(--color-bg); /* [apr] */
+  --surface-card: var(--color-surface); /* [apr] */
+  --surface-raised: var(--color-surface); /* [apr] */
+  --surface-muted: var(--color-bg-subtle); /* [apr] */
+  --text-primary: var(--color-text); /* [apr] */
+  --text-secondary: var(--color-text-muted); /* [apr] */
+  --border-subtle: var(--color-border); /* [apr] */
+  --accent: var(--color-action); /* [apr] */
+  --status-success: var(--color-success); /* [apr] */
+  --status-warning: var(--color-warning); /* [apr] */
+  --status-danger: var(--color-danger); /* [apr] */
 }
 
 /* Tema do sistema: escuro quando o SO pede e a pessoa não escolheu "claro". */

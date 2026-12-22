@@ -123,18 +123,20 @@ export function CreateVaultCard({ variant = 'personal', className }: { variant?:
   );
 }
 
-export function InboxCard({ className }: { className?: string }) {
+export interface InboxCopy { tabs: readonly string[]; count: number; rows: readonly { who: string; title: string; preview: string }[] }
+
+export function InboxCard({ d = M.inbox, className }: { d?: InboxCopy; className?: string }) {
   return (
     <div className={cn('flex flex-col gap-2 rounded-media border border-line bg-surface p-4', className)} style={box(G.inbox)}>
       <div className="flex gap-1 rounded-pill bg-field p-1">
-        {M.inbox.tabs.map((t, i) => (
+        {d.tabs.map((t, i) => (
           <span key={t} className={cn('flex h-7 flex-1 items-center justify-center gap-1 rounded-pill text-label font-[var(--weight-title)]', i === 0 ? 'bg-surface text-action shadow-sm' : 'text-muted')}>
             {t}
-            {i === 0 && <span className="rounded-pill bg-action px-1.5 text-on-action">{M.inbox.count}</span>}
+            {i === 0 && <span className="rounded-pill bg-action px-1.5 text-on-action">{d.count}</span>}
           </span>
         ))}
       </div>
-      {M.inbox.rows.map((r, i) => (
+      {d.rows.map((r, i) => (
         <div key={r.title} className={cn('flex items-center gap-2.5 py-1.5', i > 0 && 'border-t border-line')}>
           <Avatar initials={r.who} size={32} tint={i === 0 ? 'soft' : 'viz4'} />
           <div className="min-w-0">

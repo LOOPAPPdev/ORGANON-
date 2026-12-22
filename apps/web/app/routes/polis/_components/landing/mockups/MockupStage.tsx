@@ -13,6 +13,8 @@ export interface MockupStageProps {
   srLabel: string;
   /** Ampliação máxima (>1 amplia o mockup vetorial quando há espaço). Padrão 1. */
   zoom?: number;
+  /** Idioma dos textos do mockup (os da referência Muse são em inglês). */
+  lang?: string;
   className?: string;
   children: ReactNode;
 }
@@ -21,7 +23,7 @@ export interface MockupStageProps {
  * Renderiza um mockup em coordenadas de design e escala para caber (scale = zoom · min(1, w/(designW·zoom))).
  * Sempre aria-hidden + resumo sr-only; não interativo; overflow:hidden; contain: layout paint.
  */
-export function MockupStage({ designW, designH, crop = 'none', align = 'center', visibleH, srLabel, zoom = 1, className, children }: MockupStageProps) {
+export function MockupStage({ designW, designH, crop = 'none', align = 'center', visibleH, srLabel, zoom = 1, lang = 'en', className, children }: MockupStageProps) {
   const { ref, scale: fit } = useFitScale<HTMLDivElement>(designW * zoom);
   const scale = fit * zoom;
   const h = (visibleH ?? designH) * scale;
@@ -34,7 +36,7 @@ export function MockupStage({ designW, designH, crop = 'none', align = 'center',
       <div
         ref={ref}
         aria-hidden
-        lang="en"
+        lang={lang}
         className={cn('mockup-root pointer-events-none relative w-full select-none', crop === 'bottom' && 'mask-fade-bottom', crop === 'top' && 'mask-fade-top', crop === 'edge' && 'overflow-visible')}
         style={{ height: h }}
       >

@@ -9,11 +9,13 @@ export interface SectionHeaderProps {
   subtitle?: string;
   eyebrow?: ReactNode;
   align?: 'center' | 'split';
+  /** `false`: nunca corta o subtítulo com reticências (texto comercial ou legal). */
+  clamp?: boolean;
   className?: string;
 }
 
 /** center: coluna centralizada estreita. split: título à esquerda, parágrafo à direita (≥1024). */
-export function SectionHeader({ id, title, subtitle, eyebrow, align = 'center', className }: SectionHeaderProps) {
+export function SectionHeader({ id, title, subtitle, eyebrow, align = 'center', clamp = true, className }: SectionHeaderProps) {
   if (align === 'split') {
     return (
       <div className={cn('grid gap-4 lg:grid-cols-2 lg:items-end lg:gap-[var(--gap-split)]', className)}>
@@ -21,7 +23,7 @@ export function SectionHeader({ id, title, subtitle, eyebrow, align = 'center', 
           {eyebrow}
           <Heading id={id} level={2} size="h1">{title}</Heading>
         </div>
-        {subtitle && <Text variant="body-lg" limit="sectionSub">{subtitle}</Text>}
+        {subtitle && <Text variant="body-lg" limit={clamp ? 'sectionSub' : undefined}>{subtitle}</Text>}
       </div>
     );
   }
@@ -29,7 +31,7 @@ export function SectionHeader({ id, title, subtitle, eyebrow, align = 'center', 
     <div className={cn('mx-auto flex max-w-[var(--container-narrow)] flex-col items-center gap-4 text-center', className)}>
       {eyebrow}
       <Heading id={id} level={2} size="h1">{title}</Heading>
-      {subtitle && <Text variant="body-lg" limit="sectionSub">{subtitle}</Text>}
+      {subtitle && <Text variant="body-lg" limit={clamp ? 'sectionSub' : undefined}>{subtitle}</Text>}
     </div>
   );
 }

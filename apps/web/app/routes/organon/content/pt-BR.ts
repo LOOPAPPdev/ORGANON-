@@ -29,13 +29,14 @@ export const nav = {
 export const hero = {
   eyebrow: 'Corporate AI Literacy',
   title: 'IA aplicada ao processo que sua equipe já executa.',
+  /** O mesmo título em 2 linhas (glifo no fim de cada uma). */
+  titleParts: ['IA aplicada ao processo', 'que sua equipe já executa.'],
   text: 'Um diagnóstico, três encontros presenciais de 3 horas e 90 dias de acompanhamento técnico, sobre um processo real da sua empresa.',
   cta: 'Solicitar diagnóstico gratuito',
   support: 'Online. Sem compromisso de contratação.',
   facts: ['9 horas presenciais', 'Até 3 profissionais', 'Até 6 visitas técnicas'],
   loose: ['E-mail', 'Planilha', 'Busca', 'Cópia', 'Revisão', 'Reenvio'],
   flow: ['Entrada', 'Assistência de IA', 'Validação humana', 'Resultado'],
-  replay: 'Repetir animação',
 } as const;
 
 export const processCopy = {
@@ -232,13 +233,18 @@ export const a11y = {
   home: 'ORGANON, início',
   nav: 'Principal',
   openMenu: 'Abrir menu',
-  closeMenu: 'Fechar menu',
   note: (n: number) => `Nota ${n}`,
-  heroGraph: 'Seis tarefas soltas convergem em um fluxo com validação humana',
+  loose: 'Tarefas soltas do dia a dia',
   modeTabs: 'Versão do processo',
-  processGraph: 'Etapas do processo',
-  systemMap: 'Mapa do processo',
-  dayTabs: 'Encontros',
-  workspace: 'Exemplo de ambiente de trabalho',
-  visit: (n: number) => `Visita ${n}`,
+  regions: 'Regiões do processo',
+  steps: 'Etapas do processo',
+  mocks: {
+    diagnosis: 'Lista de etapas ao lado de um cartão com três oportunidades de uso da IA.',
+    days: [
+      'Conversa com o assistente e um cartão do processo atual.',
+      'Grade de blocos de ferramentas que se apagam nas bordas.',
+      'Caixa de entrada com testes e revisão humana.',
+    ],
+    workspace: 'Tela de conversa com um pedido de aprovação: Aprovar e Devolver.',
+  },
 } as const;

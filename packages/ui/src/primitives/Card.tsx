@@ -15,14 +15,12 @@ export interface CardProps extends ComponentProps<'div'> {
   tone?: keyof typeof TONE;
   radius?: keyof typeof RADIUS;
   interactive?: boolean;
-  /** Card ativo: borda em --gradient-accent sobre surface. */
-  active?: boolean;
   /** `density`: padding do token, que segue Comfortable (20) / Compact (16). */
   pad?: 'none' | 'density';
 }
 
 /** Contêiner de raio 12, plano (hairline). overflow:hidden sempre. */
-export function Card({ tone = 'outline', radius = 'lg', interactive, active, pad = 'none', className, ...rest }: CardProps) {
+export function Card({ tone = 'outline', radius = 'lg', interactive, pad = 'none', className, ...rest }: CardProps) {
   return (
     <div
       className={cn(
@@ -31,7 +29,6 @@ export function Card({ tone = 'outline', radius = 'lg', interactive, active, pad
         RADIUS[radius],
         pad === 'density' && 'p-[var(--density-card-pad)]',
         interactive && 'transition-[transform,box-shadow] duration-[var(--dur-base)] ease-standard hover:-translate-y-0.5 hover:shadow-float',
-        active && 'border-transparent [background:linear-gradient(var(--color-surface),var(--color-surface))_padding-box,var(--gradient-accent)_border-box]',
         className,
       )}
       {...rest}

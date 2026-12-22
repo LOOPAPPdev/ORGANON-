@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
+import type { LucideIcon } from 'lucide-react';
 import { ArrowUp, AudioLines, Check, ChevronRight, FileText, Globe, Lock, Mic, Monitor, MoreHorizontal, Phone, Plus, Shield, Wallet } from 'lucide-react';
 import { cn } from '@organon/ui';
 import { siteConfig } from '../content/site';
@@ -11,6 +12,19 @@ import { ART, G } from './geometry';
  * cartão claro de raio grande, avatar do agente sobre a borda, bolhas e cartões que vazam a tela.
  * Coordenadas: G.scenes (geometry.ts). Textos: scenes (mock-data.ts).
  */
+
+/** Textos das cenas. Padrão: `scenes` (mock-data.ts); outra landing passa os seus e reusa o mesmo desenho. */
+export interface PersonalCopy {
+  status: string; agent: string; user: string; composer: string;
+  doc: { site: string; title: string; rows: readonly string[]; file: string; fileType: string };
+  back: { agent: string; user: readonly string[] };
+}
+export interface ApprovalCopy { title: string; pair: string; quote: string; wallet: string; totalLabel: string; total: string; allow: string; deny: string }
+export interface ControlCopy { status: string; agent: string; approval: ApprovalCopy }
+export interface GoalsCopy {
+  title: string; items: readonly { label: string; state: 'active' | 'open' | 'done' }[];
+  ideasTitle: string; ideas: readonly { title: string; desc: string }[];
+}
 
 type Pos = { x?: number; y?: number; w?: number; h?: number };
 const at = (p: Pos, extra?: CSSProperties): CSSProperties => ({ position: 'absolute', left: p.x, top: p.y, width: p.w, height: p.h, ...extra });
@@ -56,13 +70,13 @@ function AgentStatus({ label }: { label: string }) {
 }
 
 /** Tela de conversa: superfície clara, raio xl, avatar e status sobre a borda superior. */
-export function ScreenCard({ pos, h = G.screen.h, status, composer, children }: { pos: Pos; h?: number; status: string; composer?: string; children?: ReactNode }) {
+export function ScreenCard({ pos, h = G.screen.h, name = siteConfig.name, status, composer, children }: { pos: Pos; name?: string; h?: number; status: string; composer?: string; children?: ReactNode }) {
   return (
     <div style={at({ ...pos, w: G.screen.w, h })}>
       <div className="relative h-full w-full rounded-[var(--radius-xl)] bg-surface shadow-float ring-1 ring-line">
         <div className="absolute inset-x-0 -top-4 flex flex-col items-center">
           <AgentAvatar />
-          <span className="mt-1 text-label font-[var(--weight-title)] text-text">{siteConfig.name}</span>
+          <span className="mt-1 text-label font-[var(--weight-title)] text-text">{name}</span>
           <AgentStatus label={status} />
         </div>
         {children}
@@ -184,9 +198,8 @@ export function SceneCloud() {
 
 /* ---------- 2 · Pessoal e capaz ---------- */
 
-export function ScenePersonal() {
+export function ScenePersonal({ d = D.personal, name }: { d?: PersonalCopy; name?: string }) {
   const g = G.scenes.personal;
-  const d = D.personal;
   return (
     <div style={SCENE}>
       <div style={at(g.back)} className="overflow-hidden rounded-[var(--radius-xl)] bg-surface shadow-float ring-1 ring-line">
@@ -199,7 +212,7 @@ export function ScenePersonal() {
           {d.back.user.map((u) => <Bubble key={u} from="user" style={{}}>{u}</Bubble>)}
         </div>
       </div>
-      <ScreenCard pos={g.screen} h={g.screen.h} status={d.status} />
+      <ScreenCard name={name} pos={g.screen} h={g.screen.h} status={d.status} />
       <Bubble style={at(g.agent)}>{d.agent}</Bubble>
       <div style={at(g.doc)} className="rounded-panel bg-surface p-3 shadow-float ring-1 ring-line">
         <p className="flex items-center gap-1 text-label text-muted"><Globe className="size-3" />{d.doc.site}</p>
@@ -227,8 +240,7 @@ export function ScenePersonal() {
 /* ---------- 3 · Controle ---------- */
 
 /** Pedido de aprovação web3: cabeçalho, prévia do swap, carteira, total e Allow/Deny. */
-export function ApprovalCard({ style }: { style: CSSProperties }) {
-  const a = D.control.approval;
+export function ApprovalCard({ a = D.control.approval, icon: Icon = Wallet, style }: { a?: ApprovalCopy; icon?: LucideIcon; style: CSSProperties }) {
   return (
     <div style={style} className="flex flex-col gap-2.5 rounded-panel bg-surface p-3 shadow-float ring-1 ring-line">
       <p className="flex items-start gap-2 text-label font-[var(--weight-title)] leading-snug"><Monitor className="mt-0.5 size-3.5 shrink-0" />{a.title}</p>
@@ -241,7 +253,7 @@ export function ApprovalCard({ style }: { style: CSSProperties }) {
         </div>
       </div>
       <div className="flex items-center gap-2 rounded-field px-2 py-2 ring-1 ring-line">
-        <Wallet className="size-3.5 text-muted" />
+        <Icon className="size-3.5 text-muted" />
         <span className="tabular flex-1 truncate text-label">{a.wallet}</span>
         <ChevronRight className="size-3.5 text-muted" />
       </div>
@@ -255,14 +267,13 @@ export function ApprovalCard({ style }: { style: CSSProperties }) {
   );
 }
 
-export function SceneControl() {
+export function SceneControl({ d = D.control, name, icon }: { d?: ControlCopy; name?: string; icon?: LucideIcon }) {
   const g = G.scenes.control;
-  const d = D.control;
   return (
     <div style={SCENE}>
-      <ScreenCard pos={g.screen} status={d.status} />
+      <ScreenCard name={name} pos={g.screen} status={d.status} />
       <Bubble style={at(g.agent)}>{d.agent}</Bubble>
-      <ApprovalCard style={at(g.approval)} />
+      <ApprovalCard a={d.approval} icon={icon} style={at(g.approval)} />
     </div>
   );
 }
@@ -313,8 +324,7 @@ function GoalMark({ state }: { state: 'active' | 'open' | 'done' }) {
   return <span className="size-4 rounded-[var(--radius-hair)] ring-1 ring-gray" />;
 }
 
-export function GoalsCard({ style }: { style: CSSProperties }) {
-  const d = D.goals;
+export function GoalsCard({ d = D.goals, style }: { d?: GoalsCopy; style: CSSProperties }) {
   return (
     <div style={style} className="rounded-panel bg-surface p-3 shadow-float ring-1 ring-line">
       <p className="mb-2 text-label font-[var(--weight-title)]">{d.title}</p>
@@ -342,8 +352,7 @@ function IdeaGlyph({ i }: { i: number }) {
   );
 }
 
-export function IdeasCard({ style }: { style: CSSProperties }) {
-  const d = D.goals;
+export function IdeasCard({ d = D.goals, style }: { d?: GoalsCopy; style: CSSProperties }) {
   return (
     <div style={style} className="rounded-panel bg-surface p-3 shadow-float ring-1 ring-line">
       <p className="mb-1 text-label font-[var(--weight-title)]">{d.ideasTitle}</p>
@@ -362,12 +371,12 @@ export function IdeasCard({ style }: { style: CSSProperties }) {
   );
 }
 
-export function SceneGoals() {
+export function SceneGoals({ d = D.goals }: { d?: GoalsCopy }) {
   const g = G.scenes.goals;
   return (
     <div style={SCENE}>
-      <GoalsCard style={at(g.list)} />
-      <IdeasCard style={at(g.ideas)} />
+      <GoalsCard d={d} style={at(g.list)} />
+      <IdeasCard d={d} style={at(g.ideas)} />
     </div>
   );
 }

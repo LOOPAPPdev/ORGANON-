@@ -1,23 +1,18 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { CircleAlert, CircleCheck } from 'lucide-react';
 import { useActionData, useFetcher } from 'react-router';
-import { Button, Card, cn, Container, Field, Heading, Input, Section, Textarea } from '@organon/ui';
+import { Button, Container, Field, GradientBorderCard, Heading, Input, Section, Text, Textarea } from '@organon/ui';
 import { company, form as copy } from '../content/pt-BR';
 import { track } from '../lib/analytics';
 import { LEAD_FIELDS, LEAD_MAX, parseLead, type LeadErrors, type LeadField } from '../lib/lead';
-import { FORM_ID, Lead, THEME } from './shared';
+import { FORM_ID } from './NoteRef';
 
 export interface LeadResult { ok: boolean; errors?: LeadErrors }
 
 const AUTOCOMPLETE: Partial<Record<LeadField, string>> = { nome: 'name', empresa: 'organization', cargo: 'organization-title', email: 'email' };
 const ORDER = [...LEAD_FIELDS, 'consentimento'] as const;
-/** Pele do tema: raio de campo, borda de 1px e erro em `danger` (os controles do SOT são pílula com erro em ink). */
-const SKIN = cn(
-  '[&_input:not([type=checkbox])]:text-body [&_div.rounded-pill]:rounded-field [&_div:has(>input)]:border [&_div:has(>input)]:border-line-strong [&_textarea]:border [&_textarea]:border-line-strong',
-  '[&_.ring-ink]:ring-danger [&_textarea[aria-invalid]]:ring-danger [&_p[id$=-err]]:text-danger [&_p[id$=-hint]]:line-clamp-none [&_p[id$=-err]]:flex [&_p[id$=-err]]:overflow-visible',
-);
 
-/** S11: valida no cliente e no servidor. Falha de envio preserva os campos. */
+/** S11 em tokens do tema escuro, no cartão com borda em gradiente: valida no cliente e no servidor. Falha de envio preserva os campos. */
 export function DiagnosisForm() {
   const fetcher = useFetcher<LeadResult>();
   const posted = useActionData() as LeadResult | undefined; // envio sem JavaScript
@@ -47,16 +42,16 @@ export function DiagnosisForm() {
   const clear = (k: string) => setErrors((cur) => { const { [k as LeadField]: _, ...rest } = cur; return rest; });
 
   return (
-    <Section id={FORM_ID} labelledBy="solicitar-titulo" data-theme={THEME.navy} className="dot-stage">
+    <Section id={FORM_ID} labelledBy="solicitar-titulo" data-theme="dark" className="text-text">
       <Container className="grid items-start gap-10 lg:grid-cols-12">
         <div className="flex flex-col gap-4 lg:col-span-5">
           <Heading id="solicitar-titulo" level={2} size="h1">{copy.title}</Heading>
-          <Lead>{copy.text}</Lead>
+          <Text variant="body-lg">{copy.text}</Text>
         </div>
-        <Card data-theme={THEME.light} radius="xl" className="p-5 sm:p-8 lg:col-span-7">
+        <GradientBorderCard className="lg:col-span-7">
           {done ? (
             <p ref={doneRef} role="status" tabIndex={-1} className="flex items-start gap-3 text-body-lg outline-none">
-              <CircleCheck aria-hidden className="mt-0.5 size-6 shrink-0 text-success" />{copy.success}
+              <CircleCheck aria-hidden className="mt-0.5 size-6 shrink-0 text-action" />{copy.success}
             </p>
           ) : (
             <form
@@ -66,7 +61,7 @@ export function DiagnosisForm() {
               onSubmit={onSubmit}
               onFocus={() => { if (!started.current) { started.current = true; track('diagnosis_form_start'); } }}
               onChange={(e) => clear((e.target as unknown as HTMLInputElement).name)}
-              className={cn('flex flex-col gap-5', SKIN)}
+              className="flex flex-col gap-5"
             >
               <div className="grid gap-5 sm:grid-cols-2">
                 {LEAD_FIELDS.filter((f) => f !== 'processo').map((f) => (
@@ -87,7 +82,7 @@ export function DiagnosisForm() {
                 </label>
                 {msg('consentimento') && <p id="consentimento-err" className="flex items-start gap-1.5 text-cta"><CircleAlert aria-hidden className="mt-0.5 size-4 shrink-0" />{msg('consentimento')}</p>}
               </div>
-              <Button type="submit" size="lg" fullWidth loading={sending} disabled={sending} className="disabled:opacity-70">{sending ? copy.sending : copy.submit}</Button>
+              <Button type="submit" size="lg" fullWidth loading={sending} disabled={sending}>{sending ? copy.sending : copy.submit}</Button>
               <div role="alert">
                 {result && !result.ok && !result.errors && (
                   <p id="envio-err" className="flex items-start gap-2 text-cta"><CircleAlert aria-hidden className="mt-0.5 size-4 shrink-0" />{copy.errors.send(company.email)}</p>
@@ -95,7 +90,7 @@ export function DiagnosisForm() {
               </div>
             </form>
           )}
-        </Card>
+        </GradientBorderCard>
       </Container>
     </Section>
   );

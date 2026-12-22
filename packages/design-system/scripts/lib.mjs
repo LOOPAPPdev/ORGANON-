@@ -11,9 +11,6 @@ export const LEVELS = new Set(['observado', 'derivado', 'proposto', 'aprovado'])
 /** Contexto de avaliação nativa: frame móvel de referência (CLEMA 390×844), 1rem = 16px. */
 export const NATIVE_VIEWPORT = { width: 390, height: 844, rem: 16 };
 
-/** Temas aninháveis; cada um herda dos anteriores na lista. */
-export const SCOPED_THEMES = ['organon', 'organon-navy'];
-
 const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'));
 const isToken = (n) => n && typeof n === 'object' && '$value' in n;
 
@@ -40,29 +37,7 @@ export function loadSources(root = ROOT) {
     if (seen.has(e.path)) throw new Error(`token duplicado: ${e.path} (${seen.get(e.path).file} e ${e.file})`);
     seen.set(e.path, e);
   }
-  // Temas de produto por escopo ([data-theme]): sobrescritas + nomes novos, fora de tokens.css (ADR-0006).
-  const scoped = Object.fromEntries(SCOPED_THEMES.map((n) => [n, flatten(readJson(join(root, 'themes', `${n}.json`)), `themes/${n}.json`)]));
-  return { entries: all, byPath: seen, dark, scoped };
-}
-
-/**
- * Entradas a emitir num escopo: as do tema + os tokens base que dependem delas. Uma var derivada em :root já
- * foi calculada lá; um [data-theme] aninhado só muda de valor se a declaração for repetida no próprio escopo.
- */
-export function scopedEntries(src, name) {
-  const own = src.scoped[name];
-  const inherited = new Map(src.byPath);
-  for (const n of SCOPED_THEMES.slice(0, SCOPED_THEMES.indexOf(name))) for (const e of src.scoped[n]) inherited.set(e.path, e);
-  const touched = new Set(own.map((e) => e.path));
-  const extra = [];
-  for (let grew = true; grew;) {
-    grew = false;
-    for (const e of inherited.values()) {
-      if (touched.has(e.path) || !org(e.token).css || !refsOf(e.token.$value).some((r) => touched.has(r))) continue;
-      touched.add(e.path); extra.push(e); grew = true;
-    }
-  }
-  return [...own, ...extra];
+  return { entries: all, byPath: seen, dark };
 }
 
 export const org = (t) => t.$extensions?.organon ?? {};
@@ -74,8 +49,6 @@ export function valueMap(src, theme = 'light') {
     if (!map.has(e.path)) throw new Error(`dark sobrescreve token inexistente: ${e.path}`);
     map.set(e.path, e.token.$value);
   }
-  const at = SCOPED_THEMES.indexOf(theme);
-  for (const n of SCOPED_THEMES.slice(0, at + 1)) for (const e of src.scoped[n]) map.set(e.path, e.token.$value);
   return map;
 }
 

@@ -17,25 +17,23 @@ test('organon: sem rolagem horizontal em 360px', async ({ page, baseURL }) => {
 
 test('organon: antes/depois por clique ou toque e por teclado', async ({ page, baseURL, isMobile }) => {
   await ready(page, baseURL!);
-  await page.getByRole('tab', { name: 'Processo atual' }).focus();
+  await page.getByRole('tab', { name: 'Processo atual', exact: true }).focus();
   await page.keyboard.press('ArrowRight');
-  await expect(page.getByRole('tab', { name: 'Processo proposto' })).toBeFocused();
-  const node = page.getByRole('button', { name: 'Validação humana' }).filter({ visible: true });
-  await node.scrollIntoViewIfNeeded();
-  await page.waitForTimeout(900);
-  if (isMobile) await node.tap(); else { await node.focus(); await page.keyboard.press('Enter'); }
-  const text = page.getByText('Editar o rascunho.', { exact: true }).filter({ visible: true });
-  await expect(text).toBeVisible();
-  if (isMobile) {
-    await expect(page.getByRole('dialog')).toBeVisible();
-    await page.keyboard.press('Escape');
-    await expect(page.getByRole('dialog')).toHaveCount(0);
-    await expect(node).toBeFocused();
-  }
+  await expect(page.getByRole('tab', { name: 'Processo proposto', exact: true })).toBeFocused();
+  // Abaixo de 1024px vale o modelo de /polis/dashboard: uma região por vez, escolhida nos chips.
+  const process = page.getByRole('tabpanel');
+  const single = page.viewportSize()!.width < 1024;
+  const first = process.getByText('Conferir o pedido.', { exact: true });
+  await expect(first).toBeVisible();
+  const pick = process.getByRole(single ? 'tab' : 'button', { name: single ? /Validação humana/ : /^Validação humana/ });
+  await pick.scrollIntoViewIfNeeded();
+  if (isMobile) await pick.tap(); else { await pick.focus(); await page.keyboard.press('Enter'); }
+  await expect(process.getByText('Editar o rascunho.', { exact: true })).toBeVisible();
+  if (single) await expect(first).toHaveCount(0);
   expect(await events(page)).toContain('before_after_interaction');
 });
 
-test('organon: gaveta prende o foco, Esc devolve, link rola até a seção', async ({ page, baseURL }) => {
+test('organon: menu (BottomSheet) prende o foco, Esc devolve, link rola até a seção', async ({ page, baseURL }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await ready(page, baseURL!);
   const menu = page.getByRole('button', { name: 'Abrir menu' });
@@ -82,22 +80,27 @@ test('organon: queda de rede lenta mostra Enviando…, depois erro, e preserva o
   expect(await events(page)).toEqual(expect.arrayContaining(['diagnosis_form_start', 'diagnosis_form_submit']));
 });
 
-test('organon: hero converge uma vez; movimento reduzido mostra o estado final', async ({ page, baseURL }) => {
+test('organon: contraste com os tokens claro e escuro do design system', async ({ page, baseURL }) => {
   await ready(page, baseURL!);
-  const stage = page.locator('[data-state]').first();
-  await stage.scrollIntoViewIfNeeded();
-  await expect(stage).toHaveAttribute('data-state', 'fluxo');
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.reload({ waitUntil: 'load' });
-  await page.waitForTimeout(400);
-  await expect(stage).toHaveAttribute('data-state', 'fluxo');
-  expect(await page.locator('[data-reveal=pending]').count()).toBe(0);
+  const read = (sel: string) => page.locator(sel).evaluate((el) => {
+    const probe = document.createElement('i');
+    probe.style.color = 'var(--color-border)';
+    el.append(probe);
+    const out = { bg: getComputedStyle(el).backgroundColor, border: getComputedStyle(probe).color };
+    probe.remove();
+    return out;
+  });
+  const light = await read('main > #processo');
+  const dark = await read('main > [data-theme=dark]:has(#ambiente)');
+  expect(dark.bg).not.toBe(light.bg);
+  expect(dark.border).not.toBe(light.border); // os derivados recalculam na seção escura
+  expect(await page.locator('[data-theme]:not([data-theme=dark]):not([data-theme=light])').count()).toBe(0);
 });
 
 test('organon: eventos de CTA, diagnóstico, ambiente e perguntas', async ({ page, baseURL }) => {
   await ready(page, baseURL!);
   await page.locator('#topo').getByRole('link', { name: 'Solicitar diagnóstico gratuito' }).click();
-  await page.locator('#diagnostico [role=group]').filter({ visible: true }).scrollIntoViewIfNeeded();
+  await page.locator('#diagnostico').scrollIntoViewIfNeeded();
   await page.getByRole('button', { name: 'Aprovar' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Resultado revisado' })).toBeVisible();
   await page.getByRole('button', { name: 'Quantas pessoas participam?' }).click();

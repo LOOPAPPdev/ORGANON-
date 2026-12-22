@@ -59,7 +59,7 @@ const varOf = (k) => k.slice(k.indexOf('|') + 1);
 const HIG_BLOCK = /\/\* -{10} Apple HIG[\s\S]*?\n(?=\.tabular)/;
 
 test('schema: todo token tem $value, level válido e source', () => {
-  for (const e of [...src.entries, ...src.dark, ...Object.values(src.scoped).flat()]) {
+  for (const e of [...src.entries, ...src.dark]) {
     const o = org(e.token);
     assert.ok(LEVELS.has(o.level), `${e.path}: level ${o.level}`);
     assert.ok(typeof o.source === 'string' && o.source.length > 0, `${e.path}: source`);
@@ -112,7 +112,7 @@ const PAIRS = [
   ['warning', 'bg', 4.5], ['warning', 'surface', 4.5], ['success', 'bg', 4.5],
   ['focus', 'bg', 3], ['focus', 'surface', 3], ['viz.ink', 'bg', 4.5],
 ];
-for (const theme of ['light', 'dark', 'organon', 'organon-navy']) {
+for (const theme of ['light', 'dark']) {
   test(`contraste AA dos pares semânticos — ${theme}`, () => {
     const map = valueMap(src, theme);
     const c = (p) => parseColor(resolveValue(map, p.includes('.') ? p : `color.${p}`));
@@ -121,16 +121,6 @@ for (const theme of ['light', 'dark', 'organon', 'organon-navy']) {
     assert.deepEqual(fails.map(([fg, bg, min, r]) => `${fg}/${bg} ${r.toFixed(2)} < ${min}`), []);
   });
 }
-
-test('temas de escopo: derivados recalculados no próprio escopo e nenhuma var inexistente', () => {
-  const css = gen('theme-organon.css');
-  const vars = cssVars(css.replace(/@import[^;]+;/g, ''));
-  for (const s of ['organon', 'organon-navy']) for (const v of ['--color-action-soft', '--color-focus', '--color-border-strong', '--gradient-accent']) {
-    assert.ok(vars.has(`[data-theme=${s}]|${v}`) || vars.has(`[data-theme='${s}']|${v}`), `${s} ${v}`);
-  }
-  const defs = new Set([...(gen('tokens.css') + css).matchAll(/(--[a-z0-9-]+)\s*:/g)].map((m) => m[1]));
-  assert.deepEqual([...new Set([...css.matchAll(/var\((--[a-z0-9-]+)\)/g)].map((m) => m[1]))].filter((r) => !defs.has(r)), []);
-});
 
 test('native: light/dark/mobile com números e cores #RRGGBB(AA)', async () => {
   const n = await import('../src/generated/native.js');

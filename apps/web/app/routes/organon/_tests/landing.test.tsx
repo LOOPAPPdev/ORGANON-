@@ -8,6 +8,7 @@ import { deliverLead } from '../lib/lead.server';
 import { parseLead } from '../lib/lead';
 
 beforeAll(() => {
+  vi.stubGlobal('IntersectionObserver', class { observe() {} unobserve() {} disconnect() {} });
   window.matchMedia ??= ((q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {} })) as never;
 });
 beforeEach(() => { (window as { dataLayer?: unknown[] }).dataLayer = []; });
@@ -37,7 +38,7 @@ describe('texto', () => {
   const Stub = createRoutesStub([{ path: '/organon', Component: OrganonLanding }]);
   const host = document.createElement('div');
   host.innerHTML = renderToString(<Stub initialEntries={['/organon']} />);
-  const text = host.textContent!;
+  const text = host.textContent!.replaceAll('\u00a0', ' ');
 
   it('o HTML do servidor (sem JavaScript) contém todo o texto do briefing', () => {
     const { success: _s, sending: _e, errors: _x, ...form } = copy.form;
@@ -67,10 +68,28 @@ describe('antes/depois', () => {
   it('troca a versão e mostra a etapa escolhida', () => {
     mount();
     fireEvent.click(screen.getByRole('tab', { name: 'Processo proposto' }));
-    fireEvent.click(screen.getAllByRole('button', { name: 'Validação humana' })[0]!);
-    const panel = within(screen.getByTestId('painel-etapa'));
-    expect(panel.getByText('Editar o rascunho.')).toBeTruthy();
+    const grid = within(screen.getByRole('group', { name: 'Regiões do processo' }));
+    fireEvent.click(grid.getByRole('button', { name: /^Validação humana/ }));
+    expect(grid.getByText('Editar o rascunho.')).toBeTruthy();
+    expect(grid.queryByText('Formato irregular.')).toBeNull();
     expect(events().filter((e) => e === 'before_after_interaction')).toHaveLength(2);
+  });
+});
+
+describe('SOT', () => {
+  it('sem tema próprio: só o escuro do design system nas seções de contraste', () => {
+    mount();
+    const themes = [...document.querySelectorAll('[data-theme]')].map((e) => e.getAttribute('data-theme'));
+    expect(new Set(themes)).toEqual(new Set(['dark']));
+  });
+  it('ambiente: Aprovar e Devolver mudam o estado da cena', () => {
+    mount();
+    const status = () => screen.getAllByRole('status').map((e) => e.textContent);
+    fireEvent.click(screen.getByRole('button', { name: 'Aprovar' }));
+    expect(status()).toContain('Resultado revisado');
+    fireEvent.click(screen.getByRole('button', { name: 'Devolver' }));
+    expect(status()).toContain('Editar o rascunho.');
+    expect(events().filter((e) => e === 'implementation_demo_interaction')).toHaveLength(2);
   });
 });
 

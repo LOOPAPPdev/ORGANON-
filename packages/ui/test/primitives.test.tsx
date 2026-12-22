@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
-import { Accordion, Button, Input, SegmentedControl, StatusPill, Text } from '../src/primitives';
+import { Accordion, Button, Input, SectionHeader, SegmentedControl, StatusPill, Text } from '../src/primitives';
 
 describe('primitives', () => {
   it('Button loading: aria-busy e clique bloqueado por CSS', () => {
@@ -35,5 +35,23 @@ describe('primitives', () => {
   it('Text: adiciona title quando há clamp', () => {
     render(<Text limit="cardBody">Lorem ipsum</Text>);
     expect(screen.getByText('Lorem ipsum')).toHaveAttribute('title', 'Lorem ipsum');
+  });
+});
+
+describe('texto que não pode ser cortado', () => {
+  it('Accordion clamp={false}: painel fechado fica no HTML, inerte, e onOpenChange avisa a abertura', () => {
+    const onOpenChange = vi.fn();
+    render(<Accordion items={[{ q: 'P', a: 'Resposta' }]} defaultOpen={null} clamp={false} onOpenChange={onOpenChange} />);
+    const panel = screen.getByText('Resposta').closest('[data-accordion-panel]')!;
+    expect(panel).toHaveAttribute('inert');
+    expect(screen.getByText('Resposta').className).not.toMatch(/line-clamp/);
+    fireEvent.click(screen.getByRole('button', { name: 'P' }));
+    expect(onOpenChange).toHaveBeenCalledWith(0);
+    expect(panel).not.toHaveAttribute('inert');
+  });
+  it('SectionHeader: corta por padrão; clamp={false} mostra tudo', () => {
+    render(<><SectionHeader id="a" title="A" subtitle="curto" /><SectionHeader id="b" title="B" subtitle="inteiro" clamp={false} /></>);
+    expect(screen.getByText('curto').className).toMatch(/line-clamp/);
+    expect(screen.getByText('inteiro').className).not.toMatch(/line-clamp/);
   });
 });

@@ -11,8 +11,7 @@ Dono: `organon-ds-architect`. **Os nomes abaixo são congelados.** Renomear exig
 - TS: `import { color, viz, dur, ease, breakpoints, status } from '@organon/design-system/tokens'`.
 - React Native: `import { light, dark, mobile } from '@organon/design-system/native'` (tipos em `native.d.ts`). `light.color.action`, `light.space[4]`, `light.typography.body`, `mobile.header.height` etc.; px = número; cor = `#RRGGBB(AA)` (color-mix resolvido); ms = número; responsivo avaliado no frame 390×844.
 - Fonte DTCG: `tokens/*.json` + `themes/{light,dark,mobile}.json` (também exportados como `@organon/design-system/tokens/*.json` e `/themes/*.json`). Saídas versionadas em `src/generated/`: `pnpm --filter @organon/design-system build` regenera, `... check` falha se estiverem desatualizadas.
-- Tema: `[data-theme='dark']` no `<html>`.
-- Temas de produto (aninháveis): `import '@organon/design-system/organon.css'` na rota e `data-theme='organon'` / `'organon-navy'` no elemento. O build reemite no escopo os tokens derivados. Movimento em TS: `@organon/design-system/organon`. Ver ADR-0006.
+- Tema: `[data-theme='dark']` no `<html>` ou em uma seção (os tokens derivados são reemitidos no escopo).
 
 ## Utilitárias Tailwind garantidas (`@theme`)
 

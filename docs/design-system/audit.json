@@ -361,8 +361,6 @@
         "@organon/abap-core/models",
         "@organon/database",
         "@organon/permissions",
-        "@organon/design-system/organon",
-        "@organon/design-system/organon-fonts",
         "@organon/design-system/tokens",
         "@organon/ui/workspace",
         "@organon/workflows",
