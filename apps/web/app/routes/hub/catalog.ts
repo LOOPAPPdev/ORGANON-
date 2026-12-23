@@ -31,7 +31,7 @@ export const HUB_GROUPS: readonly HubGroup[] = [
     title: 'ORGANON',
     desc: 'Marca central e design system único. POLIS, ABAP e EOP são subprodutos.',
     links: [
-      { href: '/organon', title: 'ORGANON Landing Page', desc: 'Conversão: solicitação de diagnóstico gratuito.', access: 'login' },
+      { href: '/organon', title: 'ORGANON Landing Page', desc: 'Conversão: solicitação de diagnóstico gratuito.', access: 'publica' },
       { href: '/design-system', title: 'Design System ORGANON', desc: 'Marca, tokens, primitives, estados e docs.', access: 'login' },
       { href: '/polis/design-system', title: 'Endereço antigo do DS', desc: 'Redireciona para /design-system.', access: 'login' },
     ],
