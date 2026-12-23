@@ -5,10 +5,10 @@
 | `small-business` → `pequenos-negocios` | Total |
 |---|---|
 | Arquivos com identificadores migrados | 214 de 214 |
-| Arquivos traduzidos por completo | 169 |
-| Skills com descrição traduzida e corpo pendente | 6 |
-| Arquivos com todo o texto pendente | 38 |
-| Palavras traduzidas | 166874 de 214238 (77.9%) |
+| Arquivos traduzidos por completo | 175 |
+| Skills com descrição traduzida e corpo pendente | 5 |
+| Arquivos com todo o texto pendente | 33 |
+| Palavras traduzidas | 173477 de 214238 (81.0%) |
 
 ## Regra de nomes
 
@@ -135,12 +135,12 @@
 | `skills/canva-creator/reference/gotchas.md` | `habilidades/criar-pecas-no-canva/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/canva-creator/reference/examples/boutique-brief-campaign.md` | `habilidades/criar-pecas-no-canva/referencias/exemplos/campanha-boutique.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/canva-creator/reference/hubspot-staging.md` | `habilidades/criar-pecas-no-canva/referencias/preparar-no-hubspot.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/proposal-builder/SKILL.md` | `habilidades/criar-proposta/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
-| `skills/proposal-builder/reference/gotchas.md` | `habilidades/criar-proposta/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/proposal-builder/reference/proposal_structure.md` | `habilidades/criar-proposta/referencias/estrutura-da-proposta.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/proposal-builder/reference/discovery_extraction.md` | `habilidades/criar-proposta/referencias/extrair-da-conversa.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/proposal-builder/reference/pricing_method.md` | `habilidades/criar-proposta/referencias/metodo-de-preco.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/proposal-builder/reference/output_template.md` | `habilidades/criar-proposta/referencias/modelo-de-saida.md` | Pendente | só identificadores e caminhos migrados | links |
+| `skills/proposal-builder/SKILL.md` | `habilidades/criar-proposta/SKILL.md` | Traduzido | — | paridade estrutural |
+| `skills/proposal-builder/reference/gotchas.md` | `habilidades/criar-proposta/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
+| `skills/proposal-builder/reference/proposal_structure.md` | `habilidades/criar-proposta/referencias/estrutura-da-proposta.md` | Traduzido | — | paridade estrutural |
+| `skills/proposal-builder/reference/discovery_extraction.md` | `habilidades/criar-proposta/referencias/extrair-da-conversa.md` | Traduzido | — | paridade estrutural |
+| `skills/proposal-builder/reference/pricing_method.md` | `habilidades/criar-proposta/referencias/metodo-de-preco.md` | Traduzido | — | paridade estrutural |
+| `skills/proposal-builder/reference/output_template.md` | `habilidades/criar-proposta/referencias/modelo-de-saida.md` | Traduzido | — | paridade estrutural |
 | `skills/report-builder/SKILL.md` | `habilidades/criar-relatorio/SKILL.md` | Traduzido | — | paridade estrutural |
 | `skills/report-builder/reference/gotchas.md` | `habilidades/criar-relatorio/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
 | `skills/report-builder/reference/report_spec.md` | `habilidades/criar-relatorio/referencias/especificacao-do-relatorio.md` | Traduzido | — | paridade estrutural |

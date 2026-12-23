@@ -1,128 +1,128 @@
-# Output Template
+# Modelo de saída
 
-The owner checks two things before sending: the price and the scope. Structure the review around that, then get out of the way.
-
----
-
-## Structure
-
-```
-## Proposal — <customer>, <job in four words>
-
-**<total>** · <one line on how it was priced>
-
-Based on: <the comparables used, with dates and amounts>
-
-### Open assumptions
-
-- <assumption> — <what happens if it's wrong, in dollars>
-
-### Worth knowing before you send
-
-- <risk, in plain terms>
-
-<DOCX and PDF attached.>
-
-<Send question.>
-```
-
-Everything above the attachment is for the owner alone. The customer never sees the risk section.
+O dono confere duas coisas antes de enviar: o preço e o escopo. Estruture a revisão em torno disso e depois saia do caminho.
 
 ---
 
-## Worked example
+## Estrutura
 
 ```
-## Proposal — Ridgeline Property Group, 5 rooftop units
+## Proposta — <cliente>, <trabalho em quatro palavras>
 
-**USD 18,650** · Priced from your Fairmount job, adjusted for the extra unit
-and the lower-roof access.
+**<total>** · <uma linha sobre como o preço foi definido>
 
-Based on: Fairmount Commercial, Mar 2026 — 4 units, same scope, USD 14,200
-          (USD 3,550/unit). Corwin & Bay, Nov 2025 — 6 units, USD 21,300
-          (USD 3,550/unit). Your per-unit number has been steady.
+Com base em: <os comparáveis usados, com datas e valores>
 
-### Open assumptions
+### Suposições em aberto
 
-- Roof access by existing ladder. If a crane is needed, add USD 1,800.
-  This one is stated in the proposal, so it's a change order rather than
-  an argument.
-- Existing electrical is adequate. Quoted separately if inspection says no.
+- <suposição> — <o que acontece se estiver errada, em dinheiro>
 
-### Worth knowing before you send
+### Vale saber antes de enviar
 
-- The lower-roof unit is the risk on this job. Photo 3 shows ladder access
-  only and I couldn't see the parapet height. If it needs a lift, the USD 900
-  allowance won't cover it.
-- Dana mentioned "we paid around 8 last time" on the call. That was for two
-  units, so USD 18,650 for five is consistent — but it's worth saying that out
-  loud in your cover note, because the headline number is more than double
-  what she remembers.
-- Your usual deposit is 50%. I put 40% here because it's a repeat-adjacent
-  customer. Change it if you'd rather not.
+- <risco, em termos simples>
 
-Proposal-Ridgeline-2026-07-27.docx and .pdf attached.
+<DOCX e PDF anexos.>
 
-Send to Dana for signature via DocuSign, or do you want to change anything first?
+<Pergunta de envio.>
 ```
 
-The second risk bullet is the kind of thing that wins jobs. It came from the transcript, not from the pricing, and no template would have surfaced it.
+Tudo acima dos anexos é só para o dono. O cliente nunca vê a seção de riscos.
 
 ---
 
-## When a price line is open
-
-Show the proposal as complete except for the gap, and make the ask trivial:
+## Exemplo resolvido
 
 ```
-## Proposal — Corwin & Bay, controls upgrade
+## Proposta — Ridgeline Property Group, 5 unidades de cobertura
 
-**USD 12,400 + controls integration** · Everything priced except one line.
+**USD 18,650** · Preço a partir do seu trabalho na Fairmount, ajustado pela unidade a mais
+e pelo acesso ao telhado baixo.
 
-Line 4 — Controls integration: $______
+Com base em: Fairmount Commercial, mar 2026 — 4 unidades, mesmo escopo, USD 14,200
+             (USD 3,550/unidade). Corwin & Bay, nov 2025 — 6 unidades, USD 21,300
+             (USD 3,550/unidade). Seu número por unidade tem sido estável.
 
-No comparable in your history and nothing in the rate card. Give me a number
-and this is ready to go. Everything else is built.
+### Suposições em aberto
+
+- Acesso ao telhado pela escada existente. Se for preciso guindaste, acrescente USD 1,800.
+  Esta está declarada na proposta, então é uma alteração de pedido e não
+  uma discussão.
+- A elétrica existente é adequada. Orçamento separado se a inspeção disser que não.
+
+### Vale saber antes de enviar
+
+- A unidade do telhado baixo é o risco deste trabalho. A foto 3 mostra acesso só por
+  escada e não consegui ver a altura da mureta. Se precisar de plataforma, a verba de
+  USD 900 não cobre.
+- Dana mencionou "da última vez pagamos uns 8" na chamada. Isso foi por duas
+  unidades, então USD 18,650 por cinco é coerente — mas vale dizer isso em voz
+  alta na sua mensagem de envio, porque o número de abertura é mais do que o dobro
+  do que ela lembra.
+- Seu sinal de costume é 50%. Pus 40% aqui porque é um cliente quase
+  recorrente. Mude se preferir que não.
+
+Proposal-Ridgeline-2026-07-27.docx e .pdf anexos.
+
+Envio à Dana para assinatura pelo DocuSign ou quer mudar algo antes?
 ```
+
+O segundo item de risco é o tipo de coisa que ganha trabalhos. Veio da transcrição, não do preço, e nenhum modelo o teria trazido à tona.
 
 ---
 
-## For an RFP response
+## Quando uma linha de preço está em aberto
 
-Compliance leads, because a perfect price on a non-compliant submission loses:
+Mostre a proposta como completa, exceto pela lacuna, e torne o pedido trivial:
 
 ```
-## RFP response — Marion County, HVAC maintenance, RFP 26-114
+## Proposta — Corwin & Bay, atualização de controles
 
-**USD 84,000/yr** · 3-year term, priced from your commercial service contracts.
+**USD 12,400 + integração de controles** · Tudo com preço, exceto uma linha.
 
-### Compliance check
+Linha 4 — Integração de controles: $______
 
-✓ USD 2M umbrella — bound Jul 12
-✓ CCB license current
-✓ 3 references, all commercial, all over 2 years
-⚠ Prevailing wage applies. I priced at the current rate sheet, which is
-  about 22% over your standard labor. Confirm that's right.
-
-Due Aug 8, 2 pm, submitted via county portal. Page limit 15; we're at 12.
-
-### Worth knowing before you send
-
-- Liquidated damages are USD 500/day past the response window on emergency
-  calls. That's aggressive for a maintenance contract and it's the main
-  reason to walk if you're not confident on staffing.
+Nenhum comparável no seu histórico e nada na tabela de tarifas. Me dê um número
+e isto está pronto para sair. Todo o resto está montado.
 ```
 
 ---
 
-## Rules
+## Para uma resposta a RFP
 
-**Lead with the number.** It is what the owner opens the message to see.
+A conformidade vem primeiro, porque um preço perfeito em um envio fora de conformidade perde:
 
-**Always show the comparables.** It is the difference between a price the owner can approve in ten seconds and one they rebuild from scratch.
+```
+## Resposta a RFP — Marion County, manutenção de climatização, RFP 26-114
 
-**Keep the risk section honest and separate.** It never appears in the customer document. Softening it to be encouraging removes the only reason it exists.
+**USD 84,000/ano** · Prazo de 3 anos, preço a partir dos seus contratos de serviço comercial.
 
-**One send question at the end.** Not a checklist of options — a single yes-or-change.
+### Conferência de conformidade
 
-**Never send without an explicit yes.** A priced document commits the owner's money, their calendar, and their reputation.
+✓ Seguro complementar de USD 2M — contratado em 12 de jul
+✓ Licença CCB em dia
+✓ 3 referências, todas comerciais, todas com mais de 2 anos
+⚠ Vale o salário mínimo da categoria para obra pública. Pus o preço pela tabela atual, que fica
+  cerca de 22% acima da sua mão de obra padrão. Confirme se está certo.
+
+Prazo 8 de ago, 2 pm, envio pelo portal do condado. Limite de 15 páginas; estamos em 12.
+
+### Vale saber antes de enviar
+
+- As multas são de USD 500/dia além da janela de resposta em chamadas de
+  emergência. É agressivo para um contrato de manutenção e é o principal
+  motivo para desistir se você não tiver confiança na equipe.
+```
+
+---
+
+## Regras
+
+**Comece pelo número.** É o que o dono abre a mensagem para ver.
+
+**Sempre mostre os comparáveis.** É a diferença entre um preço que o dono aprova em dez segundos e um que ele refaz do zero.
+
+**Mantenha a seção de riscos honesta e separada.** Ela nunca aparece no documento do cliente. Suavizá-la para animar elimina o único motivo de ela existir.
+
+**Uma pergunta de envio no fim.** Não uma lista de opções: um único sim ou mude.
+
+**Nunca envie sem um sim explícito.** Um documento com preço compromete o dinheiro, a agenda e a reputação do dono.

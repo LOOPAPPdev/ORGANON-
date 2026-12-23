@@ -1,184 +1,184 @@
-# Gotchas
+# Armadilhas
 
-Failure modes that lose money or lose the job. Proposals are binding documents — a mistake here has a dollar value attached.
-
----
-
-## Gotcha: a quantity estimated from a photo
-
-**Why it matters:** This is the classic way a job goes underwater. A photo without a reference object cannot establish dimensions, and a square-footage guess that is 30% low turns a profitable job into a loss the owner cannot renegotiate.
-
-### Bad
-
-```
-Approximately 4,200 sq ft based on the photos.
-```
-
-### Good
-
-```
-Square footage not determinable from the photos — nothing in frame for scale.
-Two options: give me the number, or I price it per-unit and add a line that
-adjusts on field verification.
-```
-
-Photos establish make, model, condition, and access. They do not establish size.
+Modos de falha que perdem dinheiro ou perdem o trabalho. Propostas são documentos vinculantes: um erro aqui tem um valor em dinheiro.
 
 ---
 
-## Gotcha: no "not included" section
+## Armadilha: uma quantidade estimada por foto
 
-**Why it matters:** Scope disputes are the single largest source of lost margin in service businesses, and every one of them starts with something nobody wrote down.
+**Por que importa:** é o jeito clássico de um trabalho dar prejuízo. Uma foto sem objeto de referência não permite estabelecer dimensões, e um palpite de metragem 30% baixo transforma um trabalho lucrativo em uma perda que o dono não pode renegociar.
 
-### Bad
+### Errado
 
-Scope section only. Customer assumes ductwork is included. It wasn't.
+```
+Aproximadamente 4,200 pés quadrados com base nas fotos.
+```
 
-### Good
+### Certo
 
-An explicit list of what a reasonable customer might assume is covered and isn't. It costs three lines and prevents the argument entirely.
+```
+Não dá para determinar a metragem pelas fotos — nada no quadro serve de escala.
+Duas opções: você me dá o número ou eu ponho o preço por unidade e acrescento uma linha que
+ajusta na verificação em campo.
+```
+
+Fotos estabelecem marca, modelo, estado e acesso. Não estabelecem tamanho.
 
 ---
 
-## Gotcha: a silent assumption
+## Armadilha: sem a seção "não incluído"
 
-**Why it matters:** An assumption the owner knows about but the customer never saw is not protection. It becomes the owner's problem the moment it turns out wrong.
+**Por que importa:** disputas de escopo são a maior fonte isolada de margem perdida em negócios de serviços, e toda uma delas começa por algo que ninguém escreveu.
 
-### Bad
+### Errado
 
-Price the job assuming ladder access. Mention it to the owner. Leave it out of the document.
+Só a seção de escopo. O cliente supõe que os dutos estão incluídos. Não estavam.
 
-### Good
+### Certo
 
-```
-This price assumes roof access by the existing ladder. If a crane or lift is
-required, add USD 1,800.
-```
-
-In the customer-visible text, with the consequence named. That converts a dispute into a pre-agreed change order.
+Uma lista explícita do que um cliente razoável poderia supor que está coberto e não está. Custa três linhas e evita a discussão por completo.
 
 ---
 
-## Gotcha: an invented rate
+## Armadilha: uma suposição silenciosa
 
-**Why it matters:** Labor rate is the owner's core economics. A plausible-looking number they don't catch either loses them the job or loses them money on it.
+**Por que importa:** uma suposição que o dono conhece, mas o cliente nunca viu, não é proteção. Ela vira problema do dono no momento em que se mostra errada.
 
-### Bad
+### Errado
 
-```
-Line 4 — Controls integration: USD 4,200
-```
+Pôr o preço supondo acesso por escada. Mencionar isso ao dono. Deixar fora do documento.
 
-Derived from nothing.
-
-### Good
+### Certo
 
 ```
-Line 4 — Controls integration: $______
-
-No comparable in your history, nothing in the rate card. Everything else is
-priced. Give me a number and it's ready.
+Este preço supõe acesso ao telhado pela escada existente. Se for preciso guindaste ou plataforma
+elevatória, acrescente USD 1,800.
 ```
 
-A blank is honest and takes the owner five seconds. A fabricated number takes ten minutes to notice and might not get noticed.
+No texto que o cliente vê, com a consequência citada. Isso converte uma disputa em uma alteração de pedido já combinada.
 
 ---
 
-## Gotcha: redesigning their template
+## Armadilha: uma tarifa inventada
 
-**Why it matters:** A proposal that doesn't look like their other proposals gets rebuilt by hand, which is the exact work this skill exists to remove. Familiar beats better.
+**Por que importa:** a tarifa de mão de obra é a economia central do dono. Um número de aparência plausível que ele não percebe ou lhe perde o trabalho ou lhe perde dinheiro nele.
 
-### Bad
+### Errado
 
-Produce a cleaner, more modern layout than the owner's own.
+```
+Linha 4 — Integração de controles: USD 4,200
+```
 
-### Good
+Derivado de nada.
 
-Match their template exactly, including the parts that could be improved. Offer improvements separately, after the proposal is out the door.
+### Certo
+
+```
+Linha 4 — Integração de controles: $______
+
+Nenhum comparável no seu histórico, nada na tabela de tarifas. Todo o resto tem
+preço. Me dê um número e está pronta.
+```
+
+Um espaço em branco é honesto e toma cinco segundos do dono. Um número fabricado leva dez minutos para ser notado e pode não ser.
 
 ---
 
-## Gotcha: writing an RFP response the owner is disqualified from
+## Armadilha: redesenhar o modelo dele
 
-**Why it matters:** A full RFP response is an evening of work. If a mandatory qualification can't be met, that evening is gone for nothing, and this segment has no spare evenings.
+**Por que importa:** uma proposta que não tem a cara das outras propostas dele é refeita à mão, que é exatamente o trabalho que esta habilidade existe para eliminar. Familiar vence melhor.
 
-### Bad
+### Errado
 
-Write the whole response, then mention the insurance requirement at the end.
+Produzir um formato mais limpo e moderno do que o do próprio dono.
 
-### Good
+### Certo
 
-Go/no-go first, before drafting anything:
+Siga o modelo dele com exatidão, inclusive as partes que poderiam melhorar. Ofereça melhorias em separado, depois que a proposta sair.
+
+---
+
+## Armadilha: escrever uma resposta a um RFP para o qual o dono está desclassificado
+
+**Por que importa:** uma resposta completa a um RFP é uma noite de trabalho. Se uma qualificação obrigatória não puder ser atendida, essa noite foi perdida por nada, e este segmento não tem noites sobrando.
+
+### Errado
+
+Escrever a resposta inteira e só mencionar a exigência de seguro no fim.
+
+### Certo
+
+Decisão de participar primeiro, antes de redigir qualquer coisa:
 
 ```
-Go/no-go: requires a USD 2M umbrella, you carry USD 1M. Disqualifying unless you
-can bind more before the 8th. Worth checking before I write the rest?
+Participar ou não: exige um seguro complementar de USD 2M e você tem USD 1M. Desclassifica, a menos que você
+consiga contratar mais antes do dia 8. Vale verificar antes que eu escreva o resto?
 ```
 
 ---
 
-## Gotcha: burying the risk in the customer document
+## Armadilha: enterrar o risco no documento do cliente
 
-**Why it matters:** The owner needs the honest read; the customer needs the proposal. Mixing them either alarms the customer or hides the risk from the owner.
+**Por que importa:** o dono precisa da leitura honesta; o cliente precisa da proposta. Misturá-las ou assusta o cliente ou esconde o risco do dono.
 
-### Bad
+### Errado
 
-Soften the risk into the proposal's assumptions section and say nothing directly.
+Suavizar o risco na seção de suposições da proposta e não dizer nada diretamente.
 
-### Good
+### Certo
 
-Two separate things. The proposal contains assumptions in neutral, customer-appropriate language. The chat message to the owner says what actually worries you, bluntly.
-
----
-
-## Gotcha: sending without explicit approval
-
-**Why it matters:** A priced proposal commits money, calendar, and reputation, and it cannot be recalled once the customer has read it.
-
-### Bad
-
-Route to DocuSign because the owner said the proposal looked good.
-
-### Good
-
-State what will happen — recipient, total, routing, what fires on acceptance — and wait for a yes on that specific action.
+Duas coisas separadas. A proposta contém suposições em linguagem neutra e adequada ao cliente. A mensagem na conversa com o dono diz o que preocupa de fato, sem rodeios.
 
 ---
 
-## Gotcha: not recording the outcome
+## Armadilha: enviar sem aprovação explícita
 
-**Why it matters:** Won proposals are tomorrow's comparables. Lost ones are more valuable still, and nothing else in the plugin captures them.
+**Por que importa:** uma proposta com preço compromete dinheiro, agenda e reputação, e não pode ser recolhida depois que o cliente a leu.
 
-### Bad
+### Errado
 
-Send it and move on.
+Encaminhar ao DocuSign porque o dono disse que a proposta parecia boa.
 
-### Good
+### Certo
 
-Record won, lost, or no response, with the final price and the reason when it's known:
-
-```
-Ridgeline — lost. USD 18,650. Dana said a competitor came in at USD 16,000.
-Our per-unit was USD 3,550; theirs implies about USD 3,050.
-```
-
-That single line makes every future quote in this category sharper, and the owner would never have written it down themselves.
+Declare o que vai acontecer (destinatário, total, trâmite, o que dispara no aceite) e espere um sim para essa ação específica.
 
 ---
 
-## Gotcha: a deposit weaker than their standard
+## Armadilha: não registrar o resultado
 
-**Why it matters:** Deposit terms are cash flow. A quiet drop from 50% to 25% on a material-heavy job can leave the owner financing the customer's equipment.
+**Por que importa:** propostas ganhas são os comparáveis de amanhã. As perdidas são ainda mais valiosas, e nada mais no plugin as registra.
 
-### Bad
+### Errado
 
-Use a reasonable-sounding deposit without checking what they normally do.
+Enviar e seguir em frente.
 
-### Good
+### Certo
 
-Pull terms from past proposals, and flag any softening:
+Registre ganha, perdida ou sem resposta, com o preço final e o motivo quando for conhecido:
 
 ```
-Your usual deposit is 50%. I put 40% here since it's a repeat-adjacent
-customer. Change it if you'd rather not.
+Ridgeline — perdida. USD 18,650. Dana disse que um concorrente veio com USD 16,000.
+O nosso por unidade foi USD 3,550; o deles sugere cerca de USD 3,050.
+```
+
+Essa única linha afina todo orçamento futuro desta categoria, e o dono nunca a teria anotado sozinho.
+
+---
+
+## Armadilha: um sinal mais fraco do que o padrão dele
+
+**Por que importa:** condições de sinal são fluxo de caixa. Uma queda silenciosa de 50% para 25% em um trabalho pesado em material pode deixar o dono financiando o equipamento do cliente.
+
+### Errado
+
+Usar um sinal de aparência razoável sem verificar o que ele costuma fazer.
+
+### Certo
+
+Tire as condições das propostas passadas e aponte qualquer afrouxamento:
+
+```
+Seu sinal de costume é 50%. Pus 40% aqui porque é um cliente quase
+recorrente. Mude se preferir que não.
 ```

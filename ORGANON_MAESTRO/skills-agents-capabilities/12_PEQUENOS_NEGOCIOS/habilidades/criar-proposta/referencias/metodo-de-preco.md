@@ -1,125 +1,125 @@
-# Pricing Method
+# Método de preço
 
-Price from what this owner has actually charged. Not from a general estimate, not from an industry average, and never from a plausible-sounding number.
+Defina o preço pelo que este dono de fato cobrou. Não por uma estimativa geral, não por uma média do setor e nunca por um número de aparência plausível.
 
-The owner can sanity-check a price in ten seconds if they can see what it was based on. They cannot check a number that appeared from nowhere, so they rebuild the whole thing by hand — which is the work this skill was supposed to remove.
-
----
-
-## The method
-
-**1. Find comparable jobs.**
-
-Pull past invoices and proposals for similar work:
-
-- The connected ledger's invoices with line detail (MYOB, NetSuite, QuickBooks, Xero, or Zoho Books) — what was actually billed, which is what makes them comparable
-- A payments connector's charge history by customer (PayPal, Square, or Stripe) when no ledger is connected — totals only, so the line arithmetic has to come from the owner
-- Past proposals in Drive or M365
-- An uploaded price list or rate card
-- Anything the owner pastes in
-
-A good comparable matches on type of work, rough scale, and customer type. Two or three is plenty. One is thin but usable if it is close.
-
-**2. Build from the comparable, adjust for difference.**
-
-State the arithmetic:
-
-```
-Comparable: Fairmount Commercial, Mar 2026 — 4 rooftop units, same scope.
-            USD 14,200 total, USD 3,550 per unit.
-
-This job:   5 units, one on a lower roof with harder access.
-            5 x USD 3,550 = USD 17,750
-            + USD 900 access allowance for the lower roof unit
-            = USD 18,650
-```
-
-The owner reads that and either agrees or adjusts one number. That is the whole point.
-
-**3. Check it against the rate card, if one exists.**
-
-If the derived price is more than about 15% away from the rate card, say so and explain which you used and why. A silent discrepancy is how a shop ends up with two different prices in the market.
+O dono consegue conferir um preço em dez segundos se puder ver em que se baseou. Não consegue conferir um número que surgiu do nada, então refaz tudo à mão, que é o trabalho que esta habilidade deveria eliminar.
 
 ---
 
-## When there is no comparable
+## O método
 
-Do not invent one. Leave a placeholder, be specific about what is needed, and build the rest of the proposal around it:
+**1. Ache trabalhos comparáveis.**
+
+Puxe faturas e propostas passadas de trabalhos semelhantes:
+
+- As faturas do sistema contábil conectado com detalhe das linhas (MYOB, NetSuite, QuickBooks, Xero ou Zoho Books): o que de fato foi cobrado, que é o que as torna comparáveis
+- O histórico de cobranças por cliente de um conector de pagamentos (PayPal, Square ou Stripe) quando não há sistema contábil conectado: só totais, então a conta das linhas precisa vir do dono
+- Propostas passadas no Drive ou no M365
+- Uma lista de preços ou tabela de tarifas enviada
+- Qualquer coisa que o dono colar
+
+Um bom comparável combina no tipo de trabalho, na escala aproximada e no tipo de cliente. Dois ou três bastam. Um é pouco, mas serve se for próximo.
+
+**2. Construa a partir do comparável, ajuste a diferença.**
+
+Declare a conta:
 
 ```
-Line 3 — Controls integration:  $______
+Comparável:     Fairmount Commercial, mar 2026 — 4 unidades de cobertura, mesmo escopo.
+                USD 14,200 no total, USD 3,550 por unidade.
 
-I have no comparable for controls work in your history and no rate card entry.
-Everything else is priced and ready. Give me a number for this line and the
-proposal is done.
+Este trabalho:  5 unidades, uma em um telhado mais baixo com acesso mais difícil.
+                5 x USD 3,550 = USD 17,750
+                + USD 900 de verba de acesso para a unidade do telhado baixo
+                = USD 18,650
 ```
 
-That is a five-second ask. A fabricated USD 4,200 is a number the owner has to notice, distrust, and replace — and might not catch.
+O dono lê isso e concorda ou ajusta um número. É essa a ideia.
+
+**3. Confira com a tabela de tarifas, se existir uma.**
+
+Se o preço derivado ficar a mais de cerca de 15% da tabela, diga isso e explique qual usou e por quê. Uma diferença silenciosa é como uma empresa acaba com dois preços diferentes no mercado.
 
 ---
 
-## What must never be invented
+## Quando não há comparável
 
-| Never invent | Why |
+Não invente um. Deixe um espaço a preencher, seja específico sobre o que é preciso e construa o resto da proposta em volta:
+
+```
+Linha 3 — Integração de controles:  $______
+
+Não tenho comparável de trabalho com controles no seu histórico nem entrada na tabela.
+Todo o resto está com preço e pronto. Me dê um número para esta linha e a
+proposta está feita.
+```
+
+É um pedido de cinco segundos. Um USD 4,200 fabricado é um número que o dono precisa notar, desconfiar e substituir, e pode não perceber.
+
+---
+
+## O que nunca pode ser inventado
+
+| Nunca invente | Por quê |
 |---|---|
-| A labor rate | It is the owner's core economics |
-| A material cost | It moves constantly and varies by supplier |
-| A lead time | It is a promise to the customer |
-| A quantity from a photo | Estimated square footage is the classic way a job goes underwater |
-| A subcontractor's price | Not the owner's number to give |
-| A discount | Discounting is always the owner's call |
+| Uma tarifa de mão de obra | É a economia central do dono |
+| Um custo de material | Muda o tempo todo e varia por fornecedor |
+| Um prazo de entrega | É uma promessa ao cliente |
+| Uma quantidade a partir de foto | Metragem estimada é o jeito clássico de um trabalho dar prejuízo |
+| O preço de um subcontratado | Não é um número que cabe ao dono dar |
+| Um desconto | Dar desconto é sempre decisão do dono |
 
 ---
 
-## Structuring the price
+## Estruturar o preço
 
-**Break it into lines the customer understands.** A single number invites a single objection. Four lines invite a conversation about scope, which is a better conversation.
+**Divida em linhas que o cliente entenda.** Um número único convida a uma objeção única. Quatro linhas convidam a uma conversa sobre escopo, que é uma conversa melhor.
 
-But do not itemize down to fasteners. Lines should map to things the customer recognizes as decisions:
+Mas não detalhe até os parafusos. As linhas devem corresponder a coisas que o cliente reconhece como decisões:
 
 ```
-Good:
-  Equipment — 5 rooftop units, installed          USD 14,800
-  Electrical and controls                          USD 2,100
-  Roof access allowance, lower unit                  USD 900
-  Permit and inspection                              USD 850
-                                                  --------
-  Total                                            USD 18,650
+Certo:
+  Equipamento — 5 unidades de cobertura, instaladas   USD 14,800
+  Elétrica e controles                                 USD 2,100
+  Verba de acesso ao telhado, unidade baixa              USD 900
+  Alvará e inspeção                                      USD 850
+                                                        --------
+  Total                                               USD 18,650
 
-Bad:
-  Materials                                       USD 11,240
-  Labor                                            USD 7,410
+Errado:
+  Materiais                                           USD 11,240
+  Mão de obra                                          USD 7,410
 ```
 
-The good version lets a customer cut the access allowance or supply their own permit. The bad version lets them only say "too expensive."
+A versão certa deixa o cliente cortar a verba de acesso ou providenciar o próprio alvará. A versão errada só o deixa dizer "caro demais".
 
 ---
 
-## Options, when they help
+## Opções, quando ajudam
 
-Two or three tiers work well when the customer's budget is unclear. More than three is paralysis.
+Dois ou três níveis funcionam bem quando a verba do cliente não está clara. Mais de três é paralisia.
 
-Anchor with the recommended option, and say which it is and why in one line. An unlabeled menu makes the customer do the owner's job.
+Ancore na opção recomendada e diga qual é e por quê em uma linha. Um cardápio sem identificação faz o cliente fazer o trabalho do dono.
 
-Never present an option the owner would not actually want to do. A cheap tier that produces a bad outcome damages them when the customer picks it.
-
----
-
-## Terms
-
-Pull the owner's standard terms from past proposals rather than inventing them. If none exist, use conservative defaults and flag them for confirmation:
-
-- Deposit: 30% to 50% for material-heavy work, less for pure labor
-- Payment: net 15 or net 30, matched to what their invoices already say
-- Validity: 30 days, or shorter when material prices are moving
-- Change orders: written approval before work proceeds
-
-**Flag terms weaker than their usual.** If their standard is 50% deposit and this proposal says 25%, that is worth saying out loud before it goes to the customer.
+Nunca apresente uma opção que o dono não gostaria de fazer. Um nível barato que produz um resultado ruim o prejudica quando o cliente o escolhe.
 
 ---
 
-## Recording the outcome
+## Condições
 
-After a proposal is sent, record what happened — won, lost, or no response — with the final price and the reason if known.
+Tire as condições padrão do dono das propostas passadas em vez de inventá-las. Se não houver, use padrões conservadores e sinalize-os para confirmação:
 
-Won proposals become tomorrow's comparables. Lost ones are just as valuable: knowing that USD 18,650 lost the Ridgeline job to a competitor at USD 16,000 is the only way the next quote gets sharper. Nothing else in the plugin captures that, and owners almost never track it themselves.
+- Sinal: de 30% a 50% para trabalho pesado em material, menos para só mão de obra
+- Pagamento: 15 ou 30 dias líquidos, igual ao que as faturas dele já dizem
+- Validade: 30 dias, ou menos quando os preços de material estão mudando
+- Alterações de pedido: aprovação por escrito antes de o trabalho prosseguir
+
+**Aponte condições mais fracas do que as de costume.** Se o padrão dele é sinal de 50% e esta proposta diz 25%, vale dizer isso em voz alta antes de ela ir ao cliente.
+
+---
+
+## Registrar o resultado
+
+Depois que uma proposta é enviada, registre o que aconteceu: ganha, perdida ou sem resposta, com o preço final e o motivo, se conhecido.
+
+Propostas ganhas viram os comparáveis de amanhã. As perdidas são igualmente valiosas: saber que USD 18,650 perdeu o trabalho da Ridgeline para um concorrente a USD 16,000 é o único jeito de o próximo orçamento ficar mais afinado. Nada mais no plugin registra isso, e os donos quase nunca acompanham sozinhos.

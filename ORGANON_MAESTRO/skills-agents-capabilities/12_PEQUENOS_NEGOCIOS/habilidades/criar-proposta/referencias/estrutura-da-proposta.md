@@ -1,120 +1,120 @@
-# Proposal Structure
+# Estrutura da proposta
 
-Use the owner's own template when one exists. This structure is the fallback, and it is also what to offer to save as their template if they have never had one.
-
----
-
-## Sections, in order
-
-**1. Header**
-
-Owner's business name and contact, customer name and contact, date, proposal number, and a validity date. The validity date protects the owner when material prices move.
-
-**2. What you asked for**
-
-Two or three sentences restating the customer's need in their own words, pulled from the discovery. This is not filler — customers scan for whether the vendor actually understood the job, and most proposals fail that test in the first paragraph.
-
-**3. What we'll do**
-
-The scope, in specifics. Quantities, equipment, locations, and sequence where it matters.
-
-Write it so a stranger could tell whether the work was completed. "Upgrade the HVAC system" is not scope. "Replace five rooftop units with Carrier 48TC, reconnect existing ductwork and electrical, haul away old units" is.
-
-**4. What's not included**
-
-The most valuable section in the document. Scope disputes are where service businesses lose money, and they begin with what nobody wrote down.
-
-Include anything a reasonable customer might assume is covered:
-
-```
-Not included:
-  - Ductwork replacement or modification beyond reconnection
-  - Electrical service upgrades, if required by inspection
-  - Roof repair or patching beyond the curb penetrations
-  - Crane or lift, if roof access proves inadequate (see assumptions)
-  - After-hours or weekend labor
-```
-
-Every line is a conversation that happens now instead of an argument later.
-
-**5. Assumptions**
-
-The conditions the price depends on, in customer-visible language, each with what happens if it turns out otherwise:
-
-```
-This price assumes:
-  - Roof access by the existing ladder. If a crane or lift is required, add USD 1,800.
-  - Existing electrical service is adequate. If an upgrade is needed, quoted separately.
-  - Work performed during normal business hours.
-```
-
-Naming the consequence converts a dispute into a pre-agreed change order.
-
-**6. Investment**
-
-The price, broken into lines the customer recognizes as decisions. Options presented as clearly labeled tiers if used, with the recommended one named.
-
-**7. Timeline**
-
-Start window, duration, and what it depends on. Say what would move it — permit approval, equipment lead time, customer access. A timeline with no dependencies listed is a promise the owner cannot keep.
-
-**8. Terms**
-
-Deposit, payment schedule, change-order process, warranty, validity window.
-
-**9. Next step**
-
-One sentence. Not "we look forward to hearing from you" — an actual instruction:
-
-```
-Sign below and I'll order the units. Lead time is 3 weeks from deposit.
-```
-
-**10. Signature block**
-
-Both parties, with dates. When DocuSign routes it, the fields go here.
+Use o modelo do próprio dono quando existir. Esta estrutura é a alternativa e é também o que oferecer para salvar como modelo dele, se nunca teve um.
 
 ---
 
-## Length
+## Seções, em ordem
 
-Most SMB proposals should run two to four pages.
+**1. Cabeçalho**
 
-An RFP response goes as long as the RFP requires — compliance beats brevity there, and page limits are usually mandated anyway.
+Nome e contato do negócio do dono, nome e contato do cliente, data, número da proposta e uma data de validade. A data de validade protege o dono quando os preços de material mudam.
 
-A repeat customer for routine work can take one page. Do not make a customer who has bought this six times read a full proposal.
+**2. O que você pediu**
 
----
+Duas ou três frases que repetem a necessidade do cliente com as palavras dele, tiradas da conversa inicial. Isto não é enchimento: os clientes procuram ver se o fornecedor de fato entendeu o trabalho, e a maioria das propostas falha nesse teste no primeiro parágrafo.
 
-## Tone
+**3. O que vamos fazer**
 
-Match [the shared voice profile](../../../compartilhado/perfil-de-voz.md). A proposal that reads nothing like the owner's emails is jarring, and the customer has usually already exchanged mail with them.
+O escopo, em detalhes. Quantidades, equipamentos, locais e sequência onde importar.
 
-**If that file has no profile yet**, follow its "When there is no sample" instruction — ask for three emails the owner was happy with. If they decline, write plain and neutral and say the proposal is un-voiced. Never invent a personality.
+Escreva de modo que um estranho consiga dizer se o trabalho foi concluído. "Modernizar o sistema de climatização" não é escopo. "Trocar cinco unidades de cobertura por Carrier 48TC, reconectar os dutos e a parte elétrica existentes, retirar as unidades antigas" é.
 
-Plain language throughout. This audience sells to people reading on a phone between jobs.
+**4. O que não está incluído**
 
-Avoid the standard proposal padding: no mission statement, no "why choose us" section, no stock photos of handshakes. Owners in this segment win on being clear and being responsive, and a padded document undercuts both.
+A seção mais valiosa do documento. É em disputas de escopo que negócios de serviços perdem dinheiro, e elas começam pelo que ninguém escreveu.
 
----
-
-## Formatting
-
-- DOCX and PDF, both, every time. The customer wants the PDF; the owner sometimes needs to edit.
-- Owner's logo and colors when available from the template or brand assets
-- Price table right-aligned on numbers, currency formatted as currency
-- Page numbers and the proposal number in the footer, so pages don't get separated
-- Signature block on its own page if the document runs past two pages
-
----
-
-## Offering to save it as a template
-
-If the owner had no template and the proposal comes out well, offer once:
+Inclua tudo que um cliente razoável poderia supor que está coberto:
 
 ```
-Want me to save this layout as your standard proposal template? Next one would
-start from it instead of from scratch.
+Não incluído:
+  - Troca ou modificação de dutos além da reconexão
+  - Ampliação da entrada elétrica, se exigida na inspeção
+  - Conserto ou remendo do telhado além das passagens da base
+  - Guindaste ou plataforma, se o acesso ao telhado for insuficiente (veja as suposições)
+  - Mão de obra fora do horário ou em fim de semana
 ```
 
-If yes, store it so later runs match. That is the difference between a skill that saves an evening once and one that saves an evening every week.
+Cada linha é uma conversa que acontece agora em vez de uma discussão mais tarde.
+
+**5. Suposições**
+
+As condições de que o preço depende, em linguagem que o cliente vê, cada uma com o que acontece se for diferente:
+
+```
+Este preço supõe:
+  - Acesso ao telhado pela escada existente. Se for preciso guindaste ou plataforma, acrescente USD 1,800.
+  - Entrada elétrica existente adequada. Se for preciso ampliar, orçamento separado.
+  - Trabalho executado em horário comercial normal.
+```
+
+Citar a consequência converte uma disputa em uma alteração de pedido já combinada.
+
+**6. Investimento**
+
+O preço, dividido em linhas que o cliente reconhece como decisões. Opções apresentadas como níveis claramente identificados, se usadas, com a recomendada citada.
+
+**7. Prazo**
+
+Janela de início, duração e do que depende. Diga o que o mudaria: aprovação de alvará, prazo de entrega do equipamento, acesso do cliente. Um prazo sem dependências listadas é uma promessa que o dono não consegue cumprir.
+
+**8. Condições**
+
+Sinal, calendário de pagamento, processo de alteração de pedido, garantia, prazo de validade.
+
+**9. Próximo passo**
+
+Uma frase. Não "aguardamos seu contato", e sim uma instrução de verdade:
+
+```
+Assine abaixo e eu encomendo as unidades. O prazo de entrega é de 3 semanas a partir do sinal.
+```
+
+**10. Bloco de assinatura**
+
+As duas partes, com datas. Quando o DocuSign faz o trâmite, os campos entram aqui.
+
+---
+
+## Tamanho
+
+A maioria das propostas de pequenos negócios deve ter de duas a quatro páginas.
+
+Uma resposta a RFP tem o tamanho que o RFP exigir: ali a conformidade vence a brevidade, e os limites de páginas em geral são obrigatórios de qualquer forma.
+
+Um cliente recorrente em um trabalho de rotina pode receber uma página. Não faça um cliente que já comprou isto seis vezes ler uma proposta completa.
+
+---
+
+## Tom
+
+Siga [o perfil de voz compartilhado](../../../compartilhado/perfil-de-voz.md). Uma proposta que não soa em nada como os e-mails do dono causa estranheza, e o cliente em geral já trocou mensagens com ele.
+
+**Se esse arquivo ainda não tiver perfil**, siga a instrução "Quando não há amostra": peça três e-mails de que o dono gostou. Se ele recusar, escreva simples e neutro e diga que a proposta está sem voz própria. Nunca invente uma personalidade.
+
+Linguagem simples do início ao fim. Este público vende para pessoas que leem no telefone entre um trabalho e outro.
+
+Evite o enchimento padrão de propostas: sem declaração de missão, sem seção "por que nos escolher", sem fotos de banco de imagens com apertos de mão. Donos deste segmento ganham por serem claros e por responderem rápido, e um documento inchado enfraquece os dois.
+
+---
+
+## Formatação
+
+- DOCX e PDF, os dois, sempre. O cliente quer o PDF; o dono às vezes precisa editar.
+- Logotipo e cores do dono quando houver no modelo ou nos materiais da marca
+- Tabela de preços alinhada à direita nos números, moeda formatada como moeda
+- Números de página e o número da proposta no rodapé, para que as páginas não se separem
+- Bloco de assinatura em página própria se o documento passar de duas páginas
+
+---
+
+## Oferecer salvar como modelo
+
+Se o dono não tinha modelo e a proposta sair bem, ofereça uma vez:
+
+```
+Quer que eu salve este formato como seu modelo padrão de proposta? A próxima
+começaria dele em vez de começar do zero.
+```
+
+Se sim, guarde-o para que as execuções seguintes sigam o mesmo formato. Essa é a diferença entre uma habilidade que poupa uma noite uma vez e uma que poupa uma noite toda semana.

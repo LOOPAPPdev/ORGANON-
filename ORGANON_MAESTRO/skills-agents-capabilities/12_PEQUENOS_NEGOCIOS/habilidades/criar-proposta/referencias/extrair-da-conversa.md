@@ -1,138 +1,138 @@
-# Discovery Extraction
+# Extração da conversa inicial
 
-Discovery arrives in whatever form the owner could capture between jobs. Every one of these is a normal input, not a degraded one.
+O material chega na forma que o dono conseguiu registrar entre um trabalho e outro. Toda uma destas é uma entrada normal, não uma entrada pior.
 
-The output of this step is always the same structure, regardless of what came in:
+A saída desta etapa tem sempre a mesma estrutura, seja o que for que entrou:
 
 ```
-Customer:      <who, and who signs>
-Wants:         <the job, in their words>
-Scope, clear:  <what is definitely in>
-Scope, fuzzy:  <what is implied but not stated>
-Constraints:   <access, timing, code, site conditions>
-Out of scope:  <anything explicitly excluded>
-Dates:         <deadlines, start windows>
-Budget signal: <anything said about money>
-Gaps:          <what is missing and would change the price>
+Cliente:           <quem, e quem assina>
+Quer:              <o trabalho, com as palavras dele>
+Escopo, claro:     <o que com certeza está dentro>
+Escopo, incerto:   <o que está implícito, mas não dito>
+Restrições:        <acesso, horários, normas, condições do local>
+Fora do escopo:    <tudo que foi excluído explicitamente>
+Datas:             <prazos, janelas de início>
+Sinal de verba:    <qualquer coisa dita sobre dinheiro>
+Lacunas:           <o que falta e mudaria o preço>
 ```
 
-The Gaps line is the one that protects the owner. Everything else describes the job; that line describes what could go wrong.
+A linha Lacunas é a que protege o dono. Todas as outras descrevem o trabalho; essa descreve o que pode dar errado.
 
 ---
 
-## Call and meeting transcripts
+## Transcrições de chamadas e reuniões
 
-The richest input. Read the whole thing — the useful details are usually in the middle, not the summary.
+A entrada mais rica. Leia inteira: os detalhes úteis costumam estar no meio, não no resumo.
 
-**Zoom's limits, so a missing transcript is not mistaken for an empty call.** It is read-only.
-It only reaches meetings the owner hosted or attended. And a recordings list covers a
-one-month range per call, so history older than that needs a second, earlier request. When a
-meeting is not reachable, say which one and ask the owner for the recording or their notes —
-never build a proposal on a call you could not read.
+**Os limites do Zoom, para que uma transcrição ausente não seja confundida com uma chamada vazia.** É só leitura.
+Alcança só reuniões que o dono organizou ou de que participou. E uma lista de gravações cobre
+um intervalo de um mês por chamada, então um histórico mais antigo exige um segundo pedido, anterior. Quando uma
+reunião não puder ser alcançada, diga qual e peça ao dono a gravação ou as notas dele;
+nunca construa uma proposta sobre uma chamada que você não conseguiu ler.
 
-Look for:
+Procure:
 
-- **Direct quotes about what they want.** Use their words in the proposal. Customers recognize their own phrasing and it signals they were heard.
-- **Constraints mentioned in passing.** "We can only get in after 6" is a cost driver that never appears in a scope list.
-- **Who actually decides.** "I'll need to run it by the board" changes the timeline and the follow-up.
-- **Budget signals.** "Last time we paid around 8" is the most valuable sentence in the transcript.
-- **What they complained about with their last vendor.** That is what the proposal should quietly address.
-
----
-
-## Voice memos
-
-Recorded in a truck, often mid-thought, often with detail nobody would write down.
-
-Treat interruptions and self-corrections as real. If the owner says "call it four units — no, five, there's one on the back roof," the answer is five, and the fact they nearly missed it means the back roof deserves a note.
-
-If audio is unclear on a number, do not guess it. Flag it: "couldn't make out the tonnage at 0:47 — confirm before this goes out."
+- **Citações diretas do que ele quer.** Use as palavras dele na proposta. Clientes reconhecem as próprias frases, e isso mostra que foram ouvidos.
+- **Restrições mencionadas de passagem.** "Só dá para entrar depois das 6" é um fator de custo que nunca aparece em uma lista de escopo.
+- **Quem decide de verdade.** "Vou precisar passar pelo conselho" muda o prazo e o acompanhamento.
+- **Sinais de verba.** "Da última vez pagamos uns 8" é a frase mais valiosa da transcrição.
+- **Do que ele reclamou no fornecedor anterior.** É isso que a proposta deve resolver sem alarde.
 
 ---
 
-## Photos
+## Notas de voz
 
-Photos are excellent for some things and worthless for others. Being honest about which is what keeps the owner out of trouble.
+Gravadas em uma caminhonete, muitas vezes no meio de um pensamento, muitas vezes com detalhes que ninguém escreveria.
 
-**Photos can establish:** equipment make and model from a nameplate, visible condition and age, access constraints, obvious obstructions, approximate layout, what is already installed.
+Trate interrupções e autocorreções como reais. Se o dono diz "digamos quatro unidades; não, cinco, tem uma no telhado de trás", a resposta é cinco, e o fato de ele quase ter esquecido significa que o telhado de trás merece uma nota.
 
-**Photos cannot establish:** dimensions without a reference object, what is behind or above anything, condition of concealed components, code compliance, or capacity.
+Se o áudio não estiver claro em um número, não adivinhe. Sinalize: "não consegui entender a capacidade em 0:47 — confirme antes que isto saia."
 
-Never derive a quantity from a photo unless something of known size is in frame. Estimated square footage from a photo is the single most common way a job goes underwater.
+---
 
-State what each photo contributed and what it left open:
+## Fotos
+
+Fotos são excelentes para algumas coisas e inúteis para outras. Ser honesto sobre qual é qual é o que mantém o dono longe de problemas.
+
+**Fotos podem estabelecer:** marca e modelo do equipamento pela placa, estado e idade visíveis, restrições de acesso, obstruções óbvias, disposição aproximada, o que já está instalado.
+
+**Fotos não podem estabelecer:** dimensões sem um objeto de referência, o que está atrás ou acima de qualquer coisa, o estado de componentes ocultos, conformidade com normas ou capacidade.
+
+Nunca derive uma quantidade de uma foto, a menos que haja no quadro algo de tamanho conhecido. Metragem estimada por foto é o jeito isolado mais comum de um trabalho dar prejuízo.
+
+Diga o que cada foto trouxe e o que deixou em aberto:
 
 ```
-Photo 3 shows a Carrier 48TC rooftop unit, nameplate legible, visible rust at
-the base pan. Age not determinable from the plate. Roof access appears to be
-ladder-only — confirm, because a crane changes the number materially.
-```
-
----
-
-## Drawings and plan sheets
-
-Read the title block first: revision, date, scale, and whether it is issued for construction or preliminary. A quote against a superseded revision is a quote against the wrong job.
-
-Take quantities from schedules and legends, not by measuring the drawing. If a schedule is absent and quantities must be counted, say so and state the count as an assumption.
-
-Note anything marked "by others" or "NIC" — that is scope boundary and it belongs in the not-included section verbatim.
-
----
-
-## RFPs, RFQs, and solicitations
-
-These are compliance documents before they are pricing documents. A perfect price on a non-compliant response loses.
-
-Extract in this order:
-
-1. **Submission mechanics** — deadline, format, page limits, delivery method. Miss any of these and nothing else matters.
-2. **Mandatory qualifications** — licenses, bonding, insurance limits, certifications, past-performance minimums
-3. **The actual scope of work**
-4. **Evaluation criteria and their weights** — this tells you what the response should emphasize
-5. **Terms that carry cost** — liquidated damages, retainage, payment timing, warranty length, prevailing wage
-
-**Run a go/no-go before writing anything.** If the owner cannot meet a mandatory qualification, say so immediately. Writing a full response to an RFP they are disqualified from is a wasted evening, and this segment does not have spare evenings.
-
-```
-Go/no-go: This requires a USD 2M umbrella policy and you carry USD 1M. That's
-disqualifying unless you can bind additional coverage before the 8th.
-Worth checking before I write the rest?
+A foto 3 mostra uma unidade de cobertura Carrier 48TC, placa legível, ferrugem visível na
+base. Idade não determinável pela placa. O acesso ao telhado parece ser
+só por escada — confirme, porque um guindaste muda muito o número.
 ```
 
 ---
 
-## Scrappy notes
+## Desenhos e plantas
 
-Sometimes it is four lines typed on a phone. That is enough to start, and it is better than the owner writing the proposal from scratch.
+Leia primeiro o carimbo: revisão, data, escala e se foi emitido para construção ou é preliminar. Um orçamento sobre uma revisão substituída é um orçamento do trabalho errado.
 
-Extract what is there, then list what is missing as direct questions — the smallest set that would let the price be real:
+Tire as quantidades dos quadros e das legendas, não medindo o desenho. Se não houver quadro e as quantidades precisarem ser contadas, diga isso e declare a contagem como suposição.
 
-```
-Enough here to draft the shape of it. Three things I need before the number
-means anything:
-  - Square footage of the space
-  - Is the existing ductwork staying?
-  - Any deadline you know about?
-```
-
-Three questions, not a form. The owner is answering this on a phone.
+Anote tudo que estiver marcado "by others" ("por terceiros") ou "NIC": é limite de escopo e pertence, literalmente, à seção do que não está incluído.
 
 ---
 
-## Handling the gaps
+## RFPs, RFQs e editais
 
-Every gap resolves one of two ways, and never a third:
+São documentos de conformidade antes de serem documentos de preço. Um preço perfeito em uma resposta fora de conformidade perde.
 
-**Ask,** when the answer materially changes the price and the owner can get it quickly.
+Extraia nesta ordem:
 
-**Assume, in writing,** when the job needs to move. The assumption goes in the proposal itself, in the customer-visible text:
+1. **Mecânica de envio** — prazo, formato, limites de páginas, forma de entrega. Erre qualquer uma e nada mais importa.
+2. **Qualificações obrigatórias** — licenças, garantias, limites de seguro, certificações, mínimos de desempenho anterior
+3. **O escopo de trabalho em si**
+4. **Critérios de avaliação e os pesos** — dizem o que a resposta deve enfatizar
+5. **Condições que trazem custo** — multas por atraso, retenções, prazo de pagamento, duração da garantia, salário mínimo da categoria exigido em obra pública
+
+**Rode a decisão de participar antes de escrever qualquer coisa.** Se o dono não puder atender a uma qualificação obrigatória, diga isso de imediato. Escrever uma resposta completa a um RFP para o qual ele está desclassificado é uma noite perdida, e este segmento não tem noites sobrando.
 
 ```
-This quote assumes roof access by existing ladder. If a crane or lift is
-required, add USD 1,800.
+Participar ou não: isto exige uma apólice complementar de USD 2M e você tem USD 1M. Isso
+desclassifica, a menos que você consiga contratar cobertura adicional antes do dia 8.
+Vale verificar antes que eu escreva o resto?
 ```
 
-That sentence has saved more margin than any pricing refinement. It converts a dispute into a pre-agreed line item.
+---
 
-**Never guess silently.** A number with an invisible assumption behind it is the mechanism by which a profitable job becomes a loss.
+## Anotações soltas
+
+Às vezes são quatro linhas digitadas no telefone. É o bastante para começar e melhor do que o dono escrever a proposta do zero.
+
+Extraia o que há e depois liste o que falta como perguntas diretas, no menor conjunto que torne o preço real:
+
+```
+Dá para rascunhar o formato com isto. Três coisas de que preciso antes que o número
+signifique algo:
+  - A metragem do espaço
+  - Os dutos existentes ficam?
+  - Algum prazo que você conheça?
+```
+
+Três perguntas, não um formulário. O dono está respondendo no telefone.
+
+---
+
+## Tratar as lacunas
+
+Toda lacuna se resolve de uma de duas formas, nunca de uma terceira:
+
+**Pergunte,** quando a resposta muda muito o preço e o dono consegue obtê-la depressa.
+
+**Suponha, por escrito,** quando o trabalho precisa andar. A suposição entra na própria proposta, no texto que o cliente vê:
+
+```
+Este orçamento supõe acesso ao telhado pela escada existente. Se for preciso guindaste ou
+plataforma, acrescente USD 1,800.
+```
+
+Essa frase já salvou mais margem do que qualquer refinamento de preço. Converte uma disputa em um item já combinado.
+
+**Nunca adivinhe em silêncio.** Um número com uma suposição invisível por trás é o mecanismo pelo qual um trabalho lucrativo vira prejuízo.
