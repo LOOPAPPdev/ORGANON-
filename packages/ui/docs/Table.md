@@ -14,7 +14,7 @@ Tabela de dados (atividades, histórico, tokens). Contêiner com raio de painel 
 default · hover de linha (com `onRowClick`) · selecionada (`action-soft` + `aria-selected`) · ordenada (ícone ↑/↓ + texto sr-only) · loading (skeleton + `aria-busy`) · vazia (`empty`)
 
 ## Acessibilidade
-`<caption>` sempre presente (sr-only por padrão). Coluna ordenável = botão no `<th>` com `aria-sort`; alvo ≥ `--hit-min`. `rowHeader` gera `<th scope=row>`.
+`<caption>` sempre presente (sr-only por padrão). Coluna ordenável = botão no `<th>` com `aria-sort`; alvo ≥ `--hit-min`. `rowHeader` gera `<th scope=row>`. Quando rola para o lado, o contêiner vira região com nome e foco.
 
 ## Do
 Use `EmptyState` em `empty`. Com `onSortChange` (ordenação no servidor) a tabela não reordena localmente.

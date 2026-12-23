@@ -23,3 +23,16 @@ export const Padrao: Story = {
     await expect(canvas.getByRole('tab', { name: 'Mapa' })).toHaveAttribute('aria-selected', 'true');
   },
 };
+
+export const Escolha: Story = {
+  parameters: { docs: { description: { story: 'Com `kind="choice"`, escolhe um valor e não liga painel.' } } },
+  render: function Modo() {
+    const [v, set] = useState<string>('previa');
+    return <SegmentedControl kind="choice" label="Modo" items={[{ id: 'auto', label: 'Automático' }, { id: 'previa', label: 'Prévia' }]} value={v} onChange={set} />;
+  },
+  play: async ({ canvas }) => {
+    canvas.getByRole('radio', { name: 'Prévia' }).focus();
+    await userEvent.keyboard('{ArrowLeft}');
+    await expect(canvas.getByRole('radio', { name: 'Automático' })).toHaveAttribute('aria-checked', 'true');
+  },
+};

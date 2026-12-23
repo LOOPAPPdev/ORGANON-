@@ -3,7 +3,7 @@
  "totals": {
   "components": 78,
   "storyFiles": 100,
-  "stories": 223,
+  "stories": 225,
   "routes": 32,
   "screens": 33,
   "templates": 12,
@@ -844,7 +844,7 @@
    "tokens": [
     "--color-action",
     "--color-bg",
-    "--color-on-action",
+    "--color-brand-canvas",
     "--color-text",
     "--font-label",
     "--radius-pill",
@@ -1164,8 +1164,9 @@
     "--color-action",
     "--color-action-soft",
     "--color-border-strong",
+    "--color-brand-black",
+    "--color-brand-canvas",
     "--color-field",
-    "--color-on-action",
     "--color-surface",
     "--color-text",
     "--color-text-muted",
@@ -2382,7 +2383,9 @@
    "tokens": [
     "--radius-panel"
    ],
-   "routes": [],
+   "routes": [
+    "/projects/:projectId/models/:modelId"
+   ],
    "shell": false,
    "stories": [
     {
@@ -3398,6 +3401,7 @@
     "SegmentedControl",
     "Skeleton",
     "Table",
+    "TabPanel",
     "Tabs",
     "Textarea"
    ],

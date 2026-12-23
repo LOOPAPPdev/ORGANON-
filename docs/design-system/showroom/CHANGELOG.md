@@ -2,6 +2,20 @@
 
 Formato: versão · data · mudança. A versão acompanha `apps/showroom/package.json`.
 
+## 0.2.0 · 2026-12-23
+
+**Novo**
+
+- `SegmentedControl`: `kind="choice"` para escolher um valor sem painel. O padrão continua `tabs`.
+- Stories `Escolha` (SegmentedControl) e `Estreita` (Table).
+
+**Corrigido**
+
+- A11Y-1: texto sobre a rampa azul legível no tema escuro. O tema claro não mudou.
+- A11Y-2: Planilha e Modelo não anunciam mais painel inexistente.
+- A11Y-3: nome acessível do diagrama contém o texto visível.
+- A11Y-4: `Table` recebe foco quando rola para o lado.
+
 ## 0.1.0 · 2026-12-23
 
 **Novo**

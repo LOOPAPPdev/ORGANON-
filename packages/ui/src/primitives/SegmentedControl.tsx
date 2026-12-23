@@ -8,18 +8,20 @@ export interface SegmentItem<T extends string> { id: T; label: string }
 
 /**
  * Tabs segmentadas (pílula em --color-field). Selecionado = action-soft + texto action.
- * role=tablist; ←/→/Home/End navegam. Os painéis usam `tabPanelId(id)`.
+ * `kind="tabs"` (padrão): role=tablist; exige `TabPanel` com o mesmo `idBase`.
+ * `kind="choice"`: role=radiogroup; escolha de um valor, sem painel. ←/→/Home/End navegam nos dois.
  */
 export function SegmentedControl<T extends string>({
-  items, value, onChange, label, idBase, className,
-}: { items: readonly SegmentItem<T>[]; value: T; onChange: (v: T) => void; label: string; idBase?: string; className?: string }) {
+  items, value, onChange, label, idBase, kind = 'tabs', className,
+}: { items: readonly SegmentItem<T>[]; value: T; onChange: (v: T) => void; label: string; idBase?: string; kind?: 'tabs' | 'choice'; className?: string }) {
   const auto = useId();
   const base = idBase ?? auto;
+  const tabs = kind === 'tabs';
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const idx = items.findIndex((i) => i.id === value);
 
   const onKey = (e: KeyboardEvent) => {
-    const map: Record<string, number> = { ArrowRight: idx + 1, ArrowLeft: idx - 1, Home: 0, End: items.length - 1 };
+    const map: Record<string, number> = { ArrowRight: idx + 1, ArrowLeft: idx - 1, Home: 0, End: items.length - 1, ...(!tabs && { ArrowDown: idx + 1, ArrowUp: idx - 1 }) };
     if (!(e.key in map)) return;
     e.preventDefault();
     const n = ((map[e.key] ?? 0) + items.length) % items.length;
@@ -28,7 +30,7 @@ export function SegmentedControl<T extends string>({
   };
 
   return (
-    <div role="tablist" aria-label={label} onKeyDown={onKey} className={cn('inline-flex rounded-pill bg-field p-1', className)}>
+    <div role={tabs ? 'tablist' : 'radiogroup'} aria-label={label} onKeyDown={onKey} className={cn('inline-flex rounded-pill bg-field p-1', className)}>
       {items.map((it, i) => {
         const selected = it.id === value;
         return (
@@ -36,10 +38,11 @@ export function SegmentedControl<T extends string>({
             key={it.id}
             ref={(el) => { refs.current[i] = el; }}
             id={`${base}-tab-${it.id}`}
-            role="tab"
+            role={tabs ? 'tab' : 'radio'}
             type="button"
-            aria-selected={selected}
-            aria-controls={`${base}-panel-${it.id}`}
+            aria-selected={tabs ? selected : undefined}
+            aria-checked={tabs ? undefined : selected}
+            aria-controls={tabs ? `${base}-panel-${it.id}` : undefined}
             tabIndex={selected ? 0 : -1}
             onClick={() => onChange(it.id)}
             className={cn(

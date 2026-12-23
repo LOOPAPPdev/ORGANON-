@@ -39,7 +39,7 @@ export const COMPONENTS: Record<string, ComponentNote> = {
   Reveal: n('Conteúdo', 'Entrada suave ao aparecer na tela.', 'Blocos de landing.', 'Telas de trabalho, onde atrasa a leitura.', 'Com movimento reduzido vira um fade curto.'),
   InlineGlyph: n('Conteúdo', 'Selo gráfico no meio de um título.', 'Título de abertura.', 'Botões e textos corridos.', 'Decorativo (`aria-hidden`).'),
   // Dados
-  Table: n('Dados', 'Lista de registros comparáveis, com ordenação, seleção e páginas.', '`caption` sempre; `empty` com `EmptyState`; `storageKey` para lembrar a visão.', 'Usar para montar layout.', 'Tabela nativa com `aria-sort`; divisor de coluna por ←/→.', 'Table'),
+  Table: n('Dados', 'Lista de registros comparáveis, com ordenação, seleção e páginas.', '`caption` sempre; `empty` com `EmptyState`; `storageKey` para lembrar a visão.', 'Usar para montar layout.', 'Tabela nativa com `aria-sort`; divisor de coluna por ←/→; recebe foco quando rola para o lado.', 'Table'),
   FilterBar: n('Dados', 'Mostra os filtros ativos e a contagem de resultados.', 'Acima de `Table`, com o filtro também na URL.', 'Filtro ativo sem chip visível.', 'Contagem em `role=status`; cada chip diz "Remover filtro…".'),
   BulkActionBar: n('Dados', 'Ações para os itens selecionados.', 'Junto da `selection` de `Table`.', 'Ação destrutiva sem `ConfirmDialog`.', 'Região nomeada; a contagem é anunciada.'),
   ReorderList: n('Dados', 'Muda a ordem por arraste ou por botões.', 'Ordem de colunas, prioridades.', 'Listas longas (acima de ~20 itens).', 'Os botões "Mover" são a alternativa ao arraste (WCAG 2.5.7); a nova posição é anunciada.'),
@@ -93,9 +93,9 @@ export const COMPONENTS: Record<string, ComponentNote> = {
   Illustration: n('Marca e ícones', 'Ilustração temática para cards e infográficos.', 'Conteúdo de política pública e capas.', 'Botões, tabelas e navegação.', 'Texto alternativo do manifesto, ou `decorative`.', 'Illustration'),
   IconTile: n('Marca e ícones', 'Ícone dentro de um quadro colorido.', 'Listas e cards de recurso.', 'Ação clicável.', 'Decorativo (`aria-hidden`).'),
   // Navegação
-  Tabs: n('Navegação', 'Alterna painéis do mesmo assunto.', 'Duas a quatro abas curtas.', 'Trocar de página: use links.', '`tablist`; ←/→, Home e End.', 'Tabs'),
+  Tabs: n('Navegação', 'Alterna painéis do mesmo assunto.', 'Duas a quatro abas curtas.', 'Trocar de página: use links.', '`tablist` ou `radiogroup`; ←/→, Home e End.', 'Tabs'),
   TabPanel: n('Navegação', 'Painel de aba fora do `Tabs`.', 'Quando o conteúdo é controlado pela tela.', 'Sem o mesmo `idBase` das abas.', '`tabpanel` ligado à aba.', 'Tabs'),
-  SegmentedControl: n('Navegação', 'Escolhe entre poucas visões.', 'Duas a quatro opções curtas, com `TabPanel` de mesmo `idBase`.', 'Cinco ou mais opções: use `Select`.', '`tablist`; ←/→, Home e End.'),
+  SegmentedControl: n('Navegação', 'Escolhe entre poucas visões.', 'Duas a quatro opções curtas. Troca de visão: `TabPanel` de mesmo `idBase`. Escolha de valor: `kind="choice"`.', 'Cinco ou mais opções: use `Select`.', '`tablist`; ←/→, Home e End.'),
   CommandPalette: n('Navegação', 'Busca global e navegação por teclado.', 'Uma vez, no layout global.', 'Busca dentro de uma lista: use filtro.', '`combobox` + `listbox`; ⌘/Ctrl+K abre, Esc fecha.'),
   // Overlay
   Dialog: n('Overlay', 'Pausa a tela para uma tarefa curta.', 'Decisão ou formulário de poucos campos.', 'Fluxo longo: use uma página.', 'Modal com foco preso; Esc fecha e devolve o foco.'),

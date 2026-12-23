@@ -2,6 +2,7 @@ import { useMemo, useRef, useState, type ReactNode } from 'react';
 import { useStoredState } from '../lib/state';
 import { ArrowDown, ArrowUp, ArrowUpDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { cn } from '../lib/cn';
+import { useOverflowX } from '../lib/use-overflow';
 import { Skeleton } from '../primitives/Skeleton';
 
 export type SortDir = 'asc' | 'desc';
@@ -62,6 +63,7 @@ const SORT_LABEL: Record<SortDir, string> = { asc: 'crescente', desc: 'decrescen
 /**
  * Tabela de dados (atividades, histórico, tokens). Contêiner único com raio de painel e divisórias hairline.
  * Ordenação por botão no cabeçalho com `aria-sort` + ícone + texto (nunca só cor).
+ * Quando rola para o lado, o contêiner recebe foco e nome: as setas do teclado rolam a tabela.
  */
 export function Table<T>({
   columns, rows, rowKey, caption, hideCaption = true, sort, defaultSort = null, onSortChange,
@@ -72,6 +74,7 @@ export function Table<T>({
   const current = sort !== undefined ? sort : inner;
   const setSort = (s: TableSort | null) => { if (sort === undefined) setView({ ...view, sort: s }); onSortChange?.(s); setPage(0); };
   const [page, setPage] = useState(0);
+  const [scroller, scrolls] = useOverflowX<HTMLDivElement>();
   const heads = useRef(new Map<string, HTMLTableCellElement>());
   const widthOf = (id: string) => view.widths?.[id] ?? Math.round(heads.current.get(id)?.getBoundingClientRect().width ?? MIN_COL);
   const setWidth = (id: string, w: number) => setView({ ...view, widths: { ...view.widths, [id]: Math.max(MIN_COL, Math.round(w)) } });
@@ -126,7 +129,7 @@ export function Table<T>({
 
   return (
     <div className="flex flex-col gap-[var(--space-3)]">
-    <div data-density={density} className={cn('relative w-full overflow-x-auto rounded-panel ring-1 ring-line', className)}>
+    <div ref={scroller} {...(scrolls && { role: 'region', 'aria-label': caption, tabIndex: 0 })} data-density={density} className={cn('relative w-full overflow-x-auto rounded-panel ring-1 ring-line', className)}>
       <table className="w-full border-collapse text-body" aria-busy={loading || undefined}>
         <caption className={cn('text-left text-label text-muted', hideCaption ? 'sr-only' : 'px-4 py-2')}>{caption}</caption>
         <thead className="sticky top-0 z-[1] bg-bg-subtle">

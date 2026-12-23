@@ -9,12 +9,7 @@ const CHROME = ['.docs-story', '.docblock-argstable', '.docblock-source', '.rejt
  * Known defects of @organon/ui, waiting for the owner (docs/design-system/showroom/AUDIT.md). Each one names the exact cause.
  * A new violation still fails; a fixed defect fails too ("known defects still exist"), so this list cannot go stale.
  */
-const KNOWN: { id: string; rule: string; cause: string; proof: string; theme?: string }[] = [
-  { id: 'A11Y-1', rule: 'color-contrast', cause: '.bg-viz-1.text-on-action', theme: 'dark', proof: '04-components-feedback-evidencetag--padrao' },
-  { id: 'A11Y-2', rule: 'aria-valid-attr-value', cause: '[aria-label="Modo de sincronização"], [aria-label="Visão do diagrama"]', proof: '07-page-storyboard-detalhamento--modelo' },
-  { id: 'A11Y-3', rule: 'label-content-name-mismatch', cause: 'svg g[aria-label]', proof: '07-page-storyboard-detalhamento--modelo' },
-  { id: 'A11Y-4', rule: 'scrollable-region-focusable', cause: ':has(> table)', proof: '07-page-storyboard-detalhamento--modelo' },
-];
+const KNOWN: { id: string; rule: string; cause: string; proof: string; theme?: string }[] = [];
 
 async function axe(page: Page, docs = false) {
   let builder = new AxeBuilder({ page }).withTags(TAGS);

@@ -2,7 +2,7 @@
 
 > GERADO por `apps/showroom/scripts/catalog.mjs` a partir do código. Não edite: rode `pnpm showroom:catalog`.
 
-78 componentes · 223 stories · 6 ainda sem uso em rota: `Marquee` `MasterDetail` `Measure` `MobileNavItem` `MobileShell` `ToastProvider`
+78 componentes · 225 stories · 6 ainda sem uso em rota: `Marquee` `MasterDetail` `Measure` `MobileNavItem` `MobileShell` `ToastProvider`
 
 ## Mapa de dependências (grupos)
 
@@ -104,7 +104,7 @@ flowchart LR
 |---|---|---|---|---|---|
 | `BarsViz` | — | `RegionViz` | 2 | 10 | 04 Components/Gráficos/BarsViz |
 | `BrushProvider` | — | — | 3 | 0 | 04 Components/Gráficos/RegionViz |
-| `Iceberg` | — | `RegionViz` | 1 | 16 | 04 Components/Gráficos/Iceberg |
+| `Iceberg` | — | `RegionViz` | 1 | 17 | 04 Components/Gráficos/Iceberg |
 | `LinesViz` | — | `RegionViz` | — | 5 | 04 Components/Gráficos/LinesViz |
 | `ListViz` | `EvidenceTag` | `RegionViz` | — | 7 | 04 Components/Gráficos/ListViz |
 | `MatrixViz` | — | `RegionViz` | — | 6 | 04 Components/Gráficos/MatrixViz |
@@ -143,7 +143,7 @@ flowchart LR
 |---|---|---|---|---|---|
 | `CommandPalette` | — | — | shell global | 24 | 04 Components/Navegação/CommandPalette |
 | `SegmentedControl` | — | `Tabs` | 4 | 12 | 04 Components/Navegação/SegmentedControl |
-| `TabPanel` | — | `Tabs` | — | 1 | 04 Components/Navegação/Tabs |
+| `TabPanel` | — | `Tabs` | 1 | 1 | 04 Components/Navegação/Tabs |
 | `Tabs` | `SegmentedControl` `TabPanel` | — | 3 | 0 | 04 Components/Navegação/Tabs |
 
 ## Overlay

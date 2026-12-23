@@ -139,7 +139,7 @@ export function DiagramCanvas({ graph, projection: p, selectedId, onSelect }: {
             role="button"
             tabIndex={0}
             aria-pressed={selected}
-            aria-label={`${typeLabel(n.type)} ${n.id}: ${n.label}${n.unvalidated ? ' (não validado)' : ''}`}
+            aria-label={[`${typeLabel(n.type)} · ${n.id}`, n.label, n.subtitle, n.unvalidated && '(não validado)'].filter(Boolean).join(' ')}
             data-node-id={n.id}
             onClick={() => onSelect(n.id)}
             onKeyDown={(ev) => {
@@ -165,9 +165,10 @@ export function DiagramCanvas({ graph, projection: p, selectedId, onSelect }: {
             <text x={b.x + 12} y={b.y + 20} className="fill-[var(--color-text-muted)] text-label">
               {typeLabel(n.type)} · {clip(n.id, 14)}
             </text>
+            {/* Espaços entre os textos: o conteúdo lido coincide com o nome acessível (WCAG 2.5.3). */ ' '}
             <text x={b.x + 12} y={b.y + 42} className="fill-[var(--color-text)] text-label font-[var(--weight-title)]">
               {clip(n.label, 24)}
-            </text>
+            </text>{' '}
             {n.subtitle && (
               <text x={b.x + 12} y={b.y + 60} className="fill-[var(--color-text-muted)] text-label">
                 {clip(n.subtitle, 26)}

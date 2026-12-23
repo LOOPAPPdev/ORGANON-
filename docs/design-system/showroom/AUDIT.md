@@ -12,7 +12,7 @@ Método: leitura do código, da documentação e das configurações, mais medi�
 | Catálogo executável | Não existia | Criado neste trabalho |
 | Ligação rota → componente | Não existia | Criada e conferida por script |
 | Governança do Claude Code | Parcial | Havia `CLAUDE.md` e 8 agentes; faltavam regras, skills e hook |
-| Acessibilidade | Boa, com 4 defeitos | Lista abaixo |
+| Acessibilidade | Boa; 4 defeitos achados e corrigidos | Lista abaixo |
 
 ## O que já existia e foi preservado
 
@@ -20,7 +20,7 @@ Método: leitura do código, da documentação e das configurações, mais medi�
 - `packages/ui`: componentes, gráficos, workspace, ícones e 16 documentos.
 - Contratos, ADRs, `ui-spec.md`, `app-shell.md` e testes com axe.
 
-Nenhum token, tema ou componente mudou.
+Nenhum token ou tema mudou. Quatro correções de acessibilidade mudaram componentes (abaixo).
 
 ## Incompleto
 
@@ -47,20 +47,19 @@ Nenhum token, tema ou componente mudou.
 
 ## Defeitos de acessibilidade encontrados pelo showroom
 
-Todos existiam antes. Ficam na lista `KNOWN` do teste, que falha se o defeito mudar ou sumir.
+Todos existiam antes. **Corrigidos em 2026-12-23**, com aprovação do dono. A lista `KNOWN` do teste está vazia.
 
-| Id | Onde | Causa | Correção proposta |
+| Id | Onde | Causa | Correção aplicada |
 |---|---|---|---|
-| A11Y-1 | `EvidenceTag` "Extraído", `ListViz` e `MatrixViz`, no escuro | `text-on-action` escurece no tema escuro, mas `bg-viz-1` não muda. Contraste de 3,05:1 | Texto que não muda com o tema sobre `viz-1` |
-| A11Y-2 | `/projects/:projectId/sheets` e `/models/:modelId` | `SegmentedControl` anuncia um painel que não existe | Usar painel ligado, ou um modo de escolha simples no componente |
-| A11Y-3 | Diagrama de `/models/:modelId` | O nome acessível não contém o texto visível | Pôr o texto visível no nome |
-| A11Y-4 | `Table` estreita, sem controle dentro | A região rola, mas não recebe foco | `tabIndex=0` e nome no contêiner quando houver rolagem |
+| A11Y-1 | `EvidenceTag` "Extraído", `ListViz` e `MatrixViz`, no escuro | `text-on-action` escurece no tema escuro, mas `bg-viz-1` não muda. Contraste de 3,05:1 | Texto fixo (`brand-canvas` e `brand-black`) sobre toda a rampa `viz`: mínimo de 5,63:1 |
+| A11Y-2 | `/projects/:projectId/sheets` e `/models/:modelId` | `SegmentedControl` anuncia um painel que não existe | Modelo: `TabPanel` ligado. Planilha: `kind="choice"` (grupo de rádio) |
+| A11Y-3 | Diagrama de `/models/:modelId` | O nome acessível não contém o texto visível | O nome contém tipo, código, título e subtítulo. Limite: um título cortado por "…" aparece inteiro no nome |
+| A11Y-4 | `Table` estreita, sem controle dentro | A região rola, mas não recebe foco | Foco e nome no contêiner só quando houver rolagem |
 
 ## Propostas para o dono
 
 | Id | Proposta | Justificativa | Risco |
 |---|---|---|---|
-| P1 | Corrigir A11Y-1 a A11Y-4 | WCAG 2.2 AA | Baixo; A11Y-1 muda uma cor no escuro |
 | P2 | Trocar os avisos locais por `Banner` | Três versões do mesmo elemento | Baixo; muda o visual de três telas |
 | P3 | Criar `LinkCard` e `Progress` em `@organon/ui` | Usados em mais de uma área | Baixo |
 | P4 | Promover os templates estáveis para `@organon/ui` | Rotas novas importam em vez de copiar | Médio; vira API |

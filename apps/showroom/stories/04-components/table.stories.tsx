@@ -40,5 +40,15 @@ export const Selecao: Story = {
 };
 export const Paginada: Story = { args: { pageSize: 3 } };
 export const Compacta: Story = { args: { density: 'compact' } };
+export const Estreita: Story = {
+  parameters: { docs: { description: { story: 'Quando a tabela rola para o lado, a região recebe foco e as setas do teclado rolam o conteúdo.' } } },
+  args: { columns: columns.map((c) => ({ ...c, sortValue: undefined, cell: c.cell ?? ((r: Row) => String(c.sortValue?.(r) ?? '')) })) },
+  render: (args) => <div className="w-1/4 min-w-[var(--shell-sidebar-w)]"><Table<Row> {...args} /></div>,
+  play: async ({ canvas }) => {
+    const region = await canvas.findByRole('region', { name: 'Atividades' });
+    await userEvent.tab();
+    await expect(region).toHaveFocus();
+  },
+};
 export const Carregando: Story = { args: { loading: true } };
 export const Vazia: Story = { args: { rows: [], empty: <EmptyState title="Nenhuma atividade" description="Crie a primeira para começar." /> } };

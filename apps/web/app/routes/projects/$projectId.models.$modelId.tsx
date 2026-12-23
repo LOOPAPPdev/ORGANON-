@@ -1,7 +1,7 @@
 import { FormDraft } from '../../lib/drafts';
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import { data, Form, Link, useActionData, useLoaderData, useSearchParams, type ActionFunctionArgs, type LoaderFunctionArgs } from 'react-router';
-import { Button, Card, Field, Heading, Input, PageHeader, SegmentedControl, Table, Tabs, Textarea, type TableColumn } from '@organon/ui';
+import { Button, Card, Field, Heading, Input, PageHeader, SegmentedControl, Table, TabPanel, Tabs, Textarea, type TableColumn } from '@organon/ui';
 import { actorFrom, ModelError, modelsFrom, type StoredModel } from '@organon/abap-core/server';
 import { project as projectView, VIEW_LABELS, type Graph, type ViewId } from '@organon/abap-core/diagram';
 import {
@@ -69,11 +69,13 @@ const SPATIAL: ViewId[] = ['bpmn', 'orgchart', 'infographic', 'complex'];
 /** Canvas de leitura + Estrutura (alternativa por teclado/leitor de tela) + Inspector. */
 export function ModelCanvas({ graph, initialView }: { graph: Graph; initialView: ViewId }) {
   const [view, setView] = useState<ViewId>(initialView);
+  const views = useId();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const projection = useMemo(() => projectView(graph, view), [graph, view]);
   return (
     <div className="flex flex-col gap-4">
-      <SegmentedControl label="Visão do diagrama" items={SPATIAL.map((v) => ({ id: v, label: VIEW_LABELS[v] }))} value={view} onChange={setView} />
+      <SegmentedControl idBase={views} label="Visão do diagrama" items={SPATIAL.map((v) => ({ id: v, label: VIEW_LABELS[v] }))} value={view} onChange={setView} />
+      <TabPanel idBase={views} id={view} className="flex flex-col gap-4">
       {projection.warnings.length > 0 && <Notice tone="error">{projection.warnings.join(' ')}</Notice>}
       <div className="grid gap-[var(--grid-gutter)] xl:grid-cols-[minmax(0,1fr)_minmax(0,20rem)]">
         <div className="max-h-[36rem] overflow-auto rounded-media border border-line bg-gradient-panel p-4">
@@ -84,6 +86,7 @@ export function ModelCanvas({ graph, initialView }: { graph: Graph; initialView:
           <Inspector graph={graph} projection={projection} selectedId={selectedId} onSelect={setSelectedId} viewLabel={VIEW_LABELS[view]} />
         </Card>
       </div>
+      </TabPanel>
       <details className="rounded-panel border border-line p-4">
         <summary className="min-h-[var(--hit-min)] cursor-pointer text-cta font-[var(--weight-title)]">Estrutura ({graph.nodes.length} elementos)</summary>
         <ul className="mt-2 flex flex-col divide-y divide-line" data-testid="model-structure">

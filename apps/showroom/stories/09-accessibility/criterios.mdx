@@ -15,16 +15,16 @@ O alvo é WCAG 2.2 nível AA.
 | Leitor de tela | Nome, papel e estado em texto | axe e papéis nas interações |
 | Movimento | Respeita a preferência do sistema | Testes com movimento reduzido |
 
-## Defeitos conhecidos
+## Defeitos corrigidos
 
-| Id | Onde | Defeito |
+| Id | Onde | Correção |
 |---|---|---|
-| A11Y-1 | `EvidenceTag` extraído e gráficos, no escuro | Contraste de 3,05:1 |
-| A11Y-2 | Planilha e Modelo | `SegmentedControl` aponta para um painel que não existe |
-| A11Y-3 | Diagrama do Modelo | O nome acessível não contém o texto visível |
-| A11Y-4 | `Table` estreita, sem controle dentro | A região rola, mas não recebe foco |
+| A11Y-1 | `EvidenceTag` extraído e gráficos, no escuro | O texto sobre a rampa azul não muda com o tema. O menor contraste passou de 3,05:1 para 5,63:1 |
+| A11Y-2 | Planilha e Modelo | Planilha usa `kind="choice"`; Modelo liga as abas a um `TabPanel` |
+| A11Y-3 | Diagrama do Modelo | O nome acessível contém o texto visível |
+| A11Y-4 | `Table` estreita | A região recebe foco e nome quando rola para o lado |
 
-A correção muda componentes já aprovados, então espera o dono. Os detalhes estão na auditoria.
+Nenhum defeito conhecido está aberto. Um defeito novo faz o teste falhar.
 
 ## O que não foi testado
 

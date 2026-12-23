@@ -10,7 +10,7 @@ type Spec = Extract<VizSpec, { kind: 'iceberg' }>;
 
 /** Profundidade = rampa azul Muse (ponta branca: fluxo majoritariamente branco). */
 const FILL = ['var(--color-surface)', 'var(--viz-4)', 'var(--viz-3)', 'var(--viz-1)'] as const;
-const INK = ['text-text', 'text-text', 'text-text', 'text-on-action'] as const;
+const INK = ['text-text', 'text-brand-black', 'text-brand-black', 'text-brand-canvas'] as const;
 
 function Finding({ it, last }: { it: Item; last: boolean }) {
   const { active, handlers } = useBrushHandlers(it.span, 'canvas');

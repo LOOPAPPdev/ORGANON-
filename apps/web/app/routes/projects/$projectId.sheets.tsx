@@ -119,6 +119,7 @@ export default function Sheets() {
         <div className="flex flex-wrap items-center justify-between gap-4">
           {d.canSync ? (
             <SegmentedControl
+              kind="choice"
               label="Modo de sincronização"
               items={d.modes.map((m) => ({ id: m, label: SYNC_MODE_LABEL[m] ?? m }))}
               value={d.mode}
