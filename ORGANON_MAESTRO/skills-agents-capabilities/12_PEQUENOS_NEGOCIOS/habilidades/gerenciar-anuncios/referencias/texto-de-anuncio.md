@@ -1,112 +1,112 @@
-# Ad Copy and Creative Briefs
+# Texto de anúncio e briefings de criativo
 
-How to write ads that sound like the owner, and how to hand a visual off to Canva.
+Como escrever anúncios que soem como o dono e como passar um visual ao Canva.
 
-Read [the shared voice profile](../../../compartilhado/perfil-de-voz.md) first. Ads carry the owner's name and their neighbors see them. Generic ad-speak in a local market is worse than no ad.
+Leia primeiro [o perfil de voz compartilhado](../../../compartilhado/perfil-de-voz.md). Anúncios levam o nome do dono, e os vizinhos dele os veem. Linguagem genérica de anúncio em um mercado local é pior do que anúncio nenhum.
 
 ---
 
-## Three variants, three different bets
+## Três variantes, três apostas diferentes
 
-Draft three per ad slot. Each variant tests one thing, and you say what.
+Redija três por espaço de anúncio. Cada variante testa uma coisa, e você diz qual.
 
-| Variant | Tests |
+| Variante | Testa |
 |---|---|
-| A | The offer — what is being promised |
-| B | The angle — the reason to care, usually a different pain |
-| C | The format — question versus statement, short versus specific |
+| A | A oferta: o que está sendo prometido |
+| B | O ângulo: o motivo para se importar, em geral uma dor diferente |
+| C | O formato: pergunta ou afirmação, curto ou específico |
 
-Three headlines that differ by a word teach nothing after USD 600 of spend. If the owner only wants one, give one and say which bet it is making.
-
----
-
-## The structure that works for local service
-
-1. **Say who it is for, in their words.** "Bergen County homeowners" beats "valued customers."
-2. **Name the actual problem.** Specific beats broad. "AC quit in the middle of a heat wave" beats "HVAC issues."
-3. **Say what happens next.** A real, small next step.
-4. **One call to action.** Not three.
-
-Under 40 words for the body on most placements. People are scrolling.
+Três títulos que diferem em uma palavra não ensinam nada depois de USD 600 de gasto. Se o dono quiser só um, dê um e diga que aposta ele faz.
 
 ---
 
-## Worked example
+## A estrutura que funciona para serviço local
 
-Okonkwo Mechanical, spring tune-up campaign. Ray's voice profile: short sentences, contractions, "the work" not "solutions," never "reach out."
+1. **Diga para quem é, com as palavras da pessoa.** "Moradores do condado de Bergen" vence "prezados clientes".
+2. **Cite o problema de verdade.** Específico vence amplo. "O ar parou no meio de uma onda de calor" vence "problemas de climatização".
+3. **Diga o que acontece em seguida.** Um próximo passo real e pequeno.
+4. **Uma chamada para ação.** Não três.
+
+Menos de 40 palavras no corpo na maioria dos posicionamentos. As pessoas estão rolando a tela.
+
+---
+
+## Exemplo resolvido
+
+Okonkwo Mechanical, campanha de revisão de primavera. Perfil de voz de Ray: frases curtas, linguagem de conversa, "o serviço" e não "soluções", nunca "entre em contato conosco".
 
 ```
-Variant A — tests the offer
-  Headline:  USD 89 AC Tune-Up Before the First Hot Week
-  Body:      We check the whole system, clean the coils, and tell you
-             straight if anything's about to go. Takes about an hour.
-             Booking now for May.
-  CTA:       Book a time
+Variante A — testa a oferta
+  Título:    Revisão do ar por USD 89 antes da primeira semana de calor
+  Corpo:     Conferimos o sistema inteiro, limpamos as serpentinas e dizemos
+             na lata se algo está para quebrar. Leva mais ou menos uma hora.
+             Agenda aberta para maio.
+  Chamada:   Marque um horário
 
-Variant B — tests the angle (fear of the July breakdown)
-  Headline:  Nobody Wants To Call Us In July
-  Body:      Most emergency calls we get in summer were fixable in spring
-             for a fraction of the cost. An hour now saves the 95-degree
-             phone call later.
-  CTA:       Book a time
+Variante B — testa o ângulo (medo da pane de julho)
+  Título:    Ninguém quer ligar para a gente em julho
+  Corpo:     A maioria das emergências do verão dava para consertar na primavera
+             por uma fração do custo. Uma hora agora evita a ligação a
+             95 graus Fahrenheit depois.
+  Chamada:   Marque um horário
 
-Variant C — tests the format (question, shorter)
-  Headline:  When Did You Last Have The AC Looked At?
-  Body:      If the answer is "no idea," it's time. USD 89, about an hour,
-             and a straight answer on what shape it's in.
-  CTA:       Book a time
+Variante C — testa o formato (pergunta, mais curto)
+  Título:    Quando foi a última vez que alguém olhou seu ar?
+  Corpo:     Se a resposta é "nem ideia", está na hora. USD 89, mais ou menos uma hora
+             e uma resposta direta sobre o estado dele.
+  Chamada:   Marque um horário
 ```
 
-All three sound like Ray. None uses a word he has never written.
+As três soam como Ray. Nenhuma usa uma palavra que ele nunca escreveu.
 
 ---
 
-## Rules that keep ads out of trouble
+## Regras que mantêm os anúncios longe de problemas
 
-- **Never invent a price, guarantee, discount, or credential.** If the owner has not said it, it does not go in the ad. This is a legal exposure, not a style preference.
-- **Never state a response time the owner cannot meet.** "We answer in 15 minutes" written into an ad becomes a promise they will be held to.
-- **Avoid superlatives the owner cannot back.** "Best in the county" invites a challenge and reads as noise.
-- **Match the ad to the landing page.** An ad promising USD 89 that lands on a page with no price is the fastest way to waste a budget.
-- **Watch platform rules.** Personal attributes, health claims, and before-and-after imagery are restricted on most platforms. A rejected ad wastes days.
-
----
-
-## Creative briefs
-
-When Canva is connected, generate the asset. When it is not, the brief is the deliverable — hand it to the owner or their designer and it is complete work.
-
-```
-Creative brief — Spring Tune-Up, Variant B
-
-Message:      The July emergency call you can avoid in May
-Format:       Square 1080x1080 for feed, 1080x1920 for stories
-Visual:       Technician at an outdoor condenser unit, daylight, real work
-              clothes. Not stock-photo polished.
-Text on art:  "Nobody wants to call us in July"  — large, top third
-Secondary:    "USD 89 spring tune-up" — bottom, smaller
-Brand:        Okonkwo Mechanical logo bottom right. Navy and white.
-Avoid:        Cartoon thermometers, sweating-emoji visuals, stock smiling
-              families in living rooms
-Deliverables: Both sizes, PNG
-```
-
-Confirm brand colors, logo, and fonts against what the owner has actually used before. If none is on file, ask once and note it, rather than picking.
+- **Nunca invente um preço, uma garantia, um desconto ou uma credencial.** Se o dono não disse, não entra no anúncio. É uma exposição jurídica, não uma preferência de estilo.
+- **Nunca declare um tempo de resposta que o dono não consegue cumprir.** "Respondemos em 15 minutos" escrito em um anúncio vira uma promessa que vão cobrar dele.
+- **Evite superlativos que o dono não pode sustentar.** "O melhor da região" convida a um desafio e soa como ruído.
+- **Combine o anúncio com a página de destino.** Um anúncio que promete USD 89 e leva a uma página sem preço é o jeito mais rápido de desperdiçar uma verba.
+- **Atenção às regras da plataforma.** Atributos pessoais, alegações de saúde e imagens de antes e depois são restritos na maioria das plataformas. Um anúncio rejeitado desperdiça dias.
 
 ---
 
-## Sizes worth having on hand
+## Briefings de criativo
 
-| Placement | Size |
+Com o Canva conectado, gere a peça. Sem ele, o briefing é o entregável: entregue-o ao dono ou ao designer dele, e é um trabalho completo.
+
+```
+Briefing de criativo — Spring Tune-Up, Variante B
+
+Mensagem:     A emergência de julho que dá para evitar em maio
+Formato:      Quadrado 1080x1080 para o feed, 1080x1920 para stories
+Visual:       Técnico junto a uma unidade condensadora externa, luz do dia, roupa de
+              trabalho de verdade. Sem polimento de banco de imagens.
+Texto na arte: "Ninguém quer ligar para a gente em julho" — grande, terço superior
+Secundário:   "Revisão de primavera por USD 89" — embaixo, menor
+Marca:        Logotipo da Okonkwo Mechanical embaixo à direita. Azul-marinho e branco.
+Evitar:       Termômetros de desenho, visuais com emoji suando, famílias sorridentes
+              de banco de imagens em salas de estar
+Entregáveis:  Os dois tamanhos, PNG
+```
+
+Confirme cores da marca, logotipo e fontes com o que o dono de fato já usou. Se não houver nada registrado, pergunte uma vez e anote, em vez de escolher.
+
+---
+
+## Tamanhos que vale ter à mão
+
+| Posicionamento | Tamanho |
 |---|---|
-| Feed, square | 1080 x 1080 |
-| Feed, portrait | 1080 x 1350 |
-| Stories and Reels, TikTok | 1080 x 1920 |
-| Right column and misc | 1200 x 628 |
+| Feed, quadrado | 1080 x 1080 |
+| Feed, retrato | 1080 x 1350 |
+| Stories e Reels, TikTok | 1080 x 1920 |
+| Coluna direita e diversos | 1200 x 628 |
 
-Generate the square and the vertical at minimum. Vertical placements are where most of the cheap impressions live, and a square image stretched into a vertical slot looks like a mistake.
+Gere no mínimo o quadrado e o vertical. É nos posicionamentos verticais que está a maior parte das impressões baratas, e uma imagem quadrada esticada em um espaço vertical parece erro.
 
 ---
 
-## After the ads run
+## Depois que os anúncios rodarem
 
-Come back with the variant comparison against the minimum volumes in `diagnosticos.md` — 1,000 impressions and 15 results per variant before naming a winner. Then say what the winner taught, not just which one won: "the fear-of-July angle beat the price angle by 40%, so lead with consequence, not discount, in the next round."
+Volte com a comparação das variantes contra os volumes mínimos de `diagnosticos.md`: 1,000 impressões e 15 resultados por variante antes de nomear um vencedor. Depois diga o que o vencedor ensinou, não só qual venceu: "o ângulo do medo de julho venceu o ângulo do preço por 40%, então comece pela consequência, não pelo desconto, na próxima rodada."

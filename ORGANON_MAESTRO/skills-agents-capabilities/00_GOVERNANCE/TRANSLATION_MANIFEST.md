@@ -5,10 +5,10 @@
 | `small-business` → `pequenos-negocios` | Total |
 |---|---|
 | Arquivos com identificadores migrados | 214 de 214 |
-| Arquivos traduzidos por completo | 134 |
-| Skills com descrição traduzida e corpo pendente | 12 |
-| Arquivos com todo o texto pendente | 67 |
-| Palavras traduzidas | 129166 de 214238 (60.3%) |
+| Arquivos traduzidos por completo | 140 |
+| Skills com descrição traduzida e corpo pendente | 11 |
+| Arquivos com todo o texto pendente | 62 |
+| Palavras traduzidas | 135036 de 214238 (63.0%) |
 
 ## Regra de nomes
 
@@ -176,12 +176,12 @@
 | `skills/grant-rfp-writer/reference/org_profile.md` | `habilidades/escrever-propostas-para-editais/referencias/perfil-da-organizacao.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/grant-rfp-writer/reference/drafting.md` | `habilidades/escrever-propostas-para-editais/referencias/redacao.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/close-month/SKILL.md` | `habilidades/fechar-o-mes/SKILL.md` | Traduzido | — | paridade estrutural |
-| `skills/ad-manager/SKILL.md` | `habilidades/gerenciar-anuncios/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
-| `skills/ad-manager/reference/gotchas.md` | `habilidades/gerenciar-anuncios/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/ad-manager/reference/diagnostics.md` | `habilidades/gerenciar-anuncios/referencias/diagnosticos.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/ad-manager/reference/data_sources.md` | `habilidades/gerenciar-anuncios/referencias/fontes-de-dados.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/ad-manager/reference/change_playbook.md` | `habilidades/gerenciar-anuncios/referencias/roteiro-de-mudancas.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/ad-manager/reference/ad_copy.md` | `habilidades/gerenciar-anuncios/referencias/texto-de-anuncio.md` | Pendente | só identificadores e caminhos migrados | links |
+| `skills/ad-manager/SKILL.md` | `habilidades/gerenciar-anuncios/SKILL.md` | Traduzido | — | paridade estrutural |
+| `skills/ad-manager/reference/gotchas.md` | `habilidades/gerenciar-anuncios/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
+| `skills/ad-manager/reference/diagnostics.md` | `habilidades/gerenciar-anuncios/referencias/diagnosticos.md` | Traduzido | — | paridade estrutural |
+| `skills/ad-manager/reference/data_sources.md` | `habilidades/gerenciar-anuncios/referencias/fontes-de-dados.md` | Traduzido | — | paridade estrutural |
+| `skills/ad-manager/reference/change_playbook.md` | `habilidades/gerenciar-anuncios/referencias/roteiro-de-mudancas.md` | Traduzido | — | paridade estrutural |
+| `skills/ad-manager/reference/ad_copy.md` | `habilidades/gerenciar-anuncios/referencias/texto-de-anuncio.md` | Traduzido | — | paridade estrutural |
 | `skills/crm-autopilot/SKILL.md` | `habilidades/manter-crm/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
 | `skills/crm-autopilot/reference/gotchas.md` | `habilidades/manter-crm/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/crm-autopilot/reference/hubspot-fields.md` | `habilidades/manter-crm/referencias/campos-do-hubspot.md` | Pendente | só identificadores e caminhos migrados | links |

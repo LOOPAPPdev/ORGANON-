@@ -1,89 +1,89 @@
-# Diagnostics
+# Diagnósticos
 
-How to read an ad account without fooling yourself. Cutoffs, minimum volumes, and what each signal actually means.
+Como ler uma conta de anúncios sem se enganar. Limites, volumes mínimos e o que cada sinal significa de fato.
 
 ---
 
-## Minimum data before you draw a conclusion
+## Dados mínimos antes de tirar uma conclusão
 
-Small accounts produce noisy numbers. Most bad ad advice is a two-week swing read as a trend.
+Contas pequenas produzem números ruidosos. A maior parte dos maus conselhos sobre anúncios é uma oscilação de duas semanas lida como tendência.
 
-| Decision | Minimum before you call it |
+| Decisão | Mínimo antes de concluir |
 |---|---|
-| Pause a campaign | 30 days, or 50 results, whichever comes first |
-| Declare a creative a winner | 1,000 impressions and 15 results per variant |
-| Call a cost-per-result trend real | 3 consecutive weeks in the same direction |
-| Judge a brand-new campaign | 7 days minimum — platforms need a learning period |
-| Shift budget between campaigns | 30 days of both running |
+| Pausar uma campanha | 30 dias ou 50 resultados, o que vier primeiro |
+| Declarar um criativo vencedor | 1,000 impressões e 15 resultados por variante |
+| Dizer que uma tendência de custo por resultado é real | 3 semanas seguidas na mesma direção |
+| Julgar uma campanha recém-criada | mínimo de 7 dias; as plataformas precisam de um período de aprendizado |
+| Mover verba entre campanhas | 30 dias com as duas rodando |
 
-Below these, say so: "Two weeks and 9 leads is not enough to call this. Here's what it looks like so far, and what I'd want before changing anything."
+Abaixo disso, diga: "Duas semanas e 9 contatos não bastam para concluir. É assim que está até agora, e é isto que eu gostaria de ver antes de mudar qualquer coisa."
 
-Seasonality matters more than owners expect. An HVAC account in a July heat wave is not the same account in October. Compare to the same weeks last year when the data exists, and say when it does not.
+A sazonalidade importa mais do que os donos esperam. Uma conta de climatização em uma onda de calor de julho não é a mesma conta em outubro. Compare com as mesmas semanas do ano passado quando os dados existirem e diga quando não existirem.
 
 ---
 
-## The metrics, and what they actually tell you
+## As métricas e o que elas dizem de fato
 
-| Metric | What it answers | Where it misleads |
+| Métrica | O que responde | Onde engana |
 |---|---|---|
-| Spend | What it cost | Nothing on its own |
-| Impressions | How many times it showed | Rewards cheap, worthless audiences |
-| Frequency | Times the average person saw it | Above 3-4 in a month means the audience is exhausted |
-| CTR | Whether the creative earns attention | A great CTR to a bad landing page still produces nothing |
-| Cost per click | Cost of attention | Says nothing about quality |
-| Cost per result | The working number | Only meaningful if the result is defined the same way across campaigns |
-| Cost per closed job | The number that matters | Needs CRM data; often unavailable |
-| Return on spend | Revenue divided by spend | Only for commerce with reliable purchase tracking |
+| Gasto | Quanto custou | Nada por si só |
+| Impressões | Quantas vezes apareceu | Premia públicos baratos e sem valor |
+| Frequência | Vezes que a pessoa média viu | Acima de 3-4 em um mês significa público esgotado |
+| CTR | Se o criativo conquista atenção | Um ótimo CTR para uma página de destino ruim ainda não produz nada |
+| Custo por clique | Custo da atenção | Não diz nada sobre qualidade |
+| Custo por resultado | O número de trabalho | Só faz sentido se o resultado for definido do mesmo jeito em todas as campanhas |
+| Custo por trabalho fechado | O número que importa | Precisa de dados do CRM; muitas vezes indisponível |
+| Retorno sobre o gasto | Receita dividida pelo gasto | Só para comércio com rastreamento de compra confiável |
 
-Lead with cost per result when tracking exists. Lead with cost per closed job when the CRM can supply it. Never lead with impressions.
+Comece pelo custo por resultado quando houver rastreamento. Comece pelo custo por trabalho fechado quando o CRM puder fornecê-lo. Nunca comece pelas impressões.
 
 ---
 
-## Status cutoffs
+## Limites de situação
 
-Relative to the account's own trailing 90-day average, not to an industry benchmark. Benchmarks from the internet do not know this owner's market.
+Em relação à média dos últimos 90 dias da própria conta, não a uma referência do setor. Referências da internet não conhecem o mercado deste dono.
 
-| Status | Rule |
+| Situação | Regra |
 |---|---|
-| Working | Cost per result within 15% of the trailing average or better, volume steady or rising |
-| Watch | Cost per result 15-40% worse, or frequency above 3, or volume falling two weeks running |
-| Problem | Cost per result more than 40% worse, or spending with zero results for 14+ days |
-| No verdict | No conversion tracking, or below the minimum volume above |
+| Funcionando | Custo por resultado até 15% da média recente ou melhor, volume estável ou subindo |
+| Atenção | Custo por resultado 15-40% pior, ou frequência acima de 3, ou volume caindo há duas semanas seguidas |
+| Problema | Custo por resultado mais de 40% pior, ou gasto com zero resultados há 14+ dias |
+| Sem veredito | Sem rastreamento de conversão ou abaixo do volume mínimo acima |
 
-**No verdict is a real status.** Use it. It is far better than a confident judgment on nothing.
-
----
-
-## The signals that carry real meaning
-
-**Rising spend with rising cost per result.** The audience is running out. More budget buys worse results, not more of the same. This is the most common misread in the whole discipline.
-
-**Frequency climbing while CTR falls.** Creative fatigue. The same people are seeing the same ad repeatedly and have stopped noticing. The fix is new creative, not more money.
-
-**Strong CTR with weak conversion.** The ad is doing its job; the landing page or the offer is not. Do not touch the ad.
-
-**One campaign carrying the account.** Check what share of results comes from the top campaign. Above 70% means the account is fragile — one policy flag or audience burnout takes the whole thing down.
-
-**Results steady, cost per result rising slowly.** Usually auction pressure — competitors bidding more — not a broken campaign. Says the channel is getting more expensive, which is a pricing conversation, not an optimization one.
-
-**Everything looks fine but the phone is quiet.** Trust the phone. Check whether the lead form is broken, whether leads are going to a mailbox nobody reads, and whether the tracking is double-counting.
+**Sem veredito é uma situação de verdade.** Use-a. É muito melhor do que um julgamento confiante sobre nada.
 
 ---
 
-## Worked read
+## Os sinais que têm significado real
 
-Okonkwo Mechanical, 30 days, paid social:
+**Gasto subindo com custo por resultado subindo.** O público está acabando. Mais verba compra resultados piores, não mais dos mesmos. É o erro de leitura mais comum de toda a área.
+
+**Frequência subindo enquanto o CTR cai.** Cansaço do criativo. As mesmas pessoas veem o mesmo anúncio repetidas vezes e pararam de notar. A correção é criativo novo, não mais dinheiro.
+
+**CTR forte com conversão fraca.** O anúncio está fazendo o trabalho dele; a página de destino ou a oferta, não. Não mexa no anúncio.
+
+**Uma campanha carrega a conta.** Verifique que parcela dos resultados vem da principal campanha. Acima de 70% significa que a conta é frágil: um alerta de política ou o esgotamento do público derruba tudo.
+
+**Resultados estáveis, custo por resultado subindo devagar.** Em geral é pressão do leilão (concorrentes dando lances maiores), não uma campanha quebrada. Diz que o canal está ficando mais caro, e essa é uma conversa de preço, não de otimização.
+
+**Tudo parece bem, mas o telefone está quieto.** Confie no telefone. Verifique se o formulário de contato está quebrado, se os contatos vão para uma caixa que ninguém lê e se o rastreamento conta em dobro.
+
+---
+
+## Leitura resolvida
+
+Okonkwo Mechanical, 30 dias, redes sociais pagas:
 
 ```
-Account            USD 3,100 spent, 41 leads, USD 76 each
-                   Trailing 90-day average: USD 58 each. 31% worse. Watch.
+Conta              USD 3,100 gastos, 41 contatos, USD 76 cada
+                   Média dos últimos 90 dias: USD 58 cada. 31% pior. Atenção.
 
-Spring Tune-Up     USD 1,840, 34 leads, USD 54 each. Frequency 2.1. Working.
-Emergency Repair   $   860,  7 leads, USD 123 each. Frequency 4.6. Problem.
-                   Frequency says this audience is used up, not that the
-                   offer is wrong.
-Brand Awareness    $   400,  0 leads. No conversion event on this campaign.
-                   No verdict — it was never set up to be measured.
+Spring Tune-Up     USD 1,840, 34 contatos, USD 54 cada. Frequência 2.1. Funcionando.
+Emergency Repair   $   860,  7 contatos, USD 123 cada. Frequência 4.6. Problema.
+                   A frequência diz que este público se esgotou, não que a
+                   oferta está errada.
+Brand Awareness    $   400,  0 contatos. Sem evento de conversão nesta campanha.
+                   Sem veredito: ela nunca foi preparada para ser medida.
 ```
 
-The story in one sentence: the account looks 31% worse than usual, and almost all of that is one saturated campaign plus USD 400 a month going somewhere nobody is measuring.
+A história em uma frase: a conta parece 31% pior do que o normal, e quase tudo isso é uma campanha saturada mais USD 400 por mês indo para um lugar que ninguém mede.
