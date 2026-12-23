@@ -1,153 +1,153 @@
-# Gotchas
+# Armadilhas
 
-The mistakes that stock out a bestseller or bury cash in a pallet. Inventory errors are slow and expensive — they show up as a missed sale or a shelf nobody touches for two years.
-
----
-
-## Gotcha: counting a stockout as zero demand
-
-**Why it matters:** This is the most damaging error in the whole skill, and it is self-reinforcing. The item ran out because it sells. The zero-sales days drag the velocity down. The next order is smaller. It runs out sooner. Repeat.
-
-### Bad
-
-```
-Merv 11 filter: 12 units sold in 28 days = 0.43/day. Slow mover, no reorder.
-```
-(the shelf was empty for 20 of those 28 days)
-
-### Good
-
-```
-Merv 11 filter: 12 units in the 8 days it was actually in stock = 1.5/day.
-Out of stock 20 of the last 28 days — that is suppressed demand, not slow sales.
-Planning on 1.5/day.
-```
+Os erros que deixam faltar um campeão de vendas ou enterram dinheiro em um palete. Erros de estoque são lentos e caros: aparecem como uma venda perdida ou como uma prateleira em que ninguém toca por dois anos.
 
 ---
 
-## Gotcha: ordering into a one-week spike
+## Armadilha: contar uma ruptura como demanda zero
 
-**Why it matters:** A single bulk order makes an ordinary item look like a runaway for exactly seven days. Sixty days of cover sized off that number is a pallet the owner paid for and will look at for a year.
+**Por que importa:** é o erro mais danoso da habilidade inteira e ele se reforça sozinho. O item acabou porque vende. Os dias de venda zero puxam a velocidade para baixo. O próximo pedido é menor. Acaba mais cedo. Repete.
 
-### Bad
-
-7-day velocity 5.8/day vs 28-day 0.4/day. Size 60 days at 5.8/day.
-
-### Good
+### Errado
 
 ```
-7-day rate is 14x the 28-day rate. Looking at the orders: one sale of 40 units
-on the 9th. That is a job, not a trend. Sizing on the 28-day rate and noting
-it in case that customer comes back.
+Filtro Merv 11: 12 unidades vendidas em 28 dias = 0.43/dia. Saída lenta, sem reposição.
+```
+(a prateleira ficou vazia em 20 desses 28 dias)
+
+### Certo
+
+```
+Filtro Merv 11: 12 unidades nos 8 dias em que de fato havia estoque = 1.5/dia.
+Sem estoque em 20 dos últimos 28 dias — isso é demanda reprimida, não venda lenta.
+Planejando com 1.5/dia.
 ```
 
 ---
 
-## Gotcha: recommending a reorder for a zero-velocity item
+## Armadilha: pedir com base em um pico de uma semana
 
-**Why it matters:** Zero sales in 28 days means stop buying. A reorder point set years ago in the ERP will happily say otherwise, and following it converts working capital into shelf decoration.
+**Por que importa:** um único pedido em massa faz um item comum parecer um fenômeno por exatamente sete dias. Sessenta dias de cobertura dimensionados por esse número são um palete que o dono pagou e vai olhar por um ano.
 
-### Bad
+### Errado
 
-NetSuite reorder point says 24, on hand is 6, so order 18.
+Velocidade de 7 dias 5.8/dia contra 0.4/dia em 28 dias. Dimensionar 60 dias a 5.8/dia.
 
-### Good
-
-```
-Zero units sold in 28 days. The stored reorder point says 24 — that is stale.
-Not a reorder. Six units, USD 340 tied up. Worth clearing.
-```
-
----
-
-## Gotcha: forgetting what is already on order
-
-**Why it matters:** Two orders for the same item three weeks apart is the classic double-buy, and it usually happens right after a stockout scare when the owner is paying attention.
-
-### Bad
-
-On hand 38, target 258, order 240.
-
-### Good
+### Certo
 
 ```
-On hand 38, 160 already inbound from the 3/2 order, target 258 total.
-That leaves 60 — 2 cases of 40, so 80 units. If that inbound number is
-wrong tell me, it changes this.
+A taxa de 7 dias é 14x a de 28 dias. Olhando os pedidos: uma venda de 40 unidades
+no dia 9. Isso é um trabalho, não uma tendência. Dimensiono pela taxa de 28 dias e anoto
+o caso para se esse cliente voltar.
 ```
 
 ---
 
-## Gotcha: a stock count with no as-of date
+## Armadilha: recomendar reposição de um item de velocidade zero
 
-**Why it matters:** Everything downstream is stock divided by velocity. A two-week-old count on a fast mover produces a stockout date that has already passed.
+**Por que importa:** zero vendas em 28 dias significa parar de comprar. Um ponto de reposição definido anos atrás no ERP dirá o contrário sem hesitar, e segui-lo transforma capital de giro em enfeite de prateleira.
 
-### Bad
+### Errado
 
-Take the uploaded count at face value and project from today.
+O ponto de reposição do NetSuite diz 24, há 6 em mãos, então peça 18.
 
-### Good
-
-Ask when it was counted. If the count is from the 1st and today is the 15th, either net out two weeks of sales or ask for a fresh count on the fast movers, and say which you did.
-
----
-
-## Gotcha: seasonality invented from partial history
-
-**Why it matters:** A multiplier computed from nine months looks exactly like one computed from three years. It gets used to buy real stock, and nobody can tell later which kind it was.
-
-### Bad
+### Certo
 
 ```
-June factor: 1.6x (computed)
-```
-(from 120 days of data that do not include a June)
-
-### Good
-
-```
-120 days of history — no June in there, so I cannot compute a season.
-You know this better than the data does. Roughly how much heavier is June?
+Zero unidades vendidas em 28 dias. O ponto de reposição salvo diz 24 — está desatualizado.
+Não é reposição. Seis unidades, USD 340 parados. Vale liquidar.
 ```
 
 ---
 
-## Gotcha: velocity at the product level instead of the variant
+## Armadilha: esquecer o que já está pedido
 
-**Why it matters:** A product that sells well in one size and never in another looks healthy in aggregate. The good size stocks out while the bad size accumulates, and the product-level number shows neither.
+**Por que importa:** dois pedidos do mesmo item com três semanas de diferença são a clássica compra em dobro, e ela costuma acontecer logo depois de um susto de ruptura, quando o dono está prestando atenção.
 
-### Bad
+### Errado
 
-Filter, 20x25: 4.1/day, 38 on hand, healthy.
+38 em mãos, alvo 258, pedir 240.
 
-### Good
+### Certo
 
-Split by variant. The 1-inch is running out in four days; the 4-inch has nine months of cover. Two different problems, one product line.
-
----
-
-## Gotcha: reporting units without dollars
-
-**Why it matters:** Owners decide about cash. "Order 240 filters" is not a decision they can make; "USD 888" is.
-
-### Bad
-
-A buy list of quantities with no cost column.
-
-### Good
-
-Every line costed, every vendor subtotaled, and the total stated before the approval question.
+```
+38 em mãos, 160 já a caminho do pedido de 2 de mar, alvo de 258 no total.
+Sobram 60 — 2 caixas de 40, então 80 unidades. Se esse número a caminho estiver
+errado, me diga, porque muda isto.
+```
 
 ---
 
-## Gotcha: quietly accepting a vendor substitution
+## Armadilha: uma contagem de estoque sem data
 
-**Why it matters:** A different part number goes onto a customer's equipment. That is the owner's call and sometimes a warranty question, never a shipping detail.
+**Por que importa:** tudo adiante é estoque dividido por velocidade. Uma contagem de duas semanas em um item de saída rápida produz uma data de ruptura que já passou.
 
-### Bad
+### Errado
 
-Vendor swaps a compatible capacitor, order updated, nothing said.
+Aceitar a contagem enviada pelo valor de face e projetar a partir de hoje.
 
-### Good
+### Certo
 
-Report the substitution, the part numbers both ways, and the effect on cover if the owner rejects it. Then let them decide.
+Pergunte quando foi contado. Se a contagem é do dia 1 e hoje é dia 15, ou desconte duas semanas de vendas ou peça uma contagem nova dos itens de saída rápida, e diga qual dos dois fez.
+
+---
+
+## Armadilha: sazonalidade inventada a partir de histórico parcial
+
+**Por que importa:** um multiplicador calculado com nove meses tem a mesma cara de um calculado com três anos. Ele é usado para comprar estoque de verdade, e ninguém consegue dizer depois de que tipo era.
+
+### Errado
+
+```
+Fator de junho: 1.6x (calculado)
+```
+(a partir de 120 dias de dados que não incluem um junho)
+
+### Certo
+
+```
+120 dias de histórico — sem nenhum junho, então não consigo calcular uma temporada.
+Você sabe isto melhor do que os dados. Mais ou menos quanto junho é mais forte?
+```
+
+---
+
+## Armadilha: velocidade no nível do produto em vez da variante
+
+**Por que importa:** um produto que vende bem em um tamanho e nunca em outro parece saudável no agregado. O tamanho bom falta enquanto o ruim se acumula, e o número por produto não mostra nenhum dos dois.
+
+### Errado
+
+Filtro, 20x25: 4.1/dia, 38 em mãos, saudável.
+
+### Certo
+
+Separe por variante. O de 1 polegada acaba em quatro dias; o de 4 polegadas tem nove meses de cobertura. Dois problemas diferentes, uma linha de produto.
+
+---
+
+## Armadilha: relatar unidades sem valores em dinheiro
+
+**Por que importa:** donos decidem sobre dinheiro. "Peça 240 filtros" não é uma decisão que ele consiga tomar; "USD 888" é.
+
+### Errado
+
+Uma lista de compras com quantidades e sem coluna de custo.
+
+### Certo
+
+Toda linha com custo, todo fornecedor com subtotal, e o total declarado antes da pergunta de aprovação.
+
+---
+
+## Armadilha: aceitar em silêncio uma substituição do fornecedor
+
+**Por que importa:** um número de peça diferente vai para o equipamento de um cliente. Essa decisão é do dono e às vezes é uma questão de garantia, nunca um detalhe de entrega.
+
+### Errado
+
+O fornecedor troca por um capacitor compatível, o pedido é atualizado, nada é dito.
+
+### Certo
+
+Relate a substituição, os dois números de peça e o efeito na cobertura se o dono a rejeitar. Depois deixe-o decidir.

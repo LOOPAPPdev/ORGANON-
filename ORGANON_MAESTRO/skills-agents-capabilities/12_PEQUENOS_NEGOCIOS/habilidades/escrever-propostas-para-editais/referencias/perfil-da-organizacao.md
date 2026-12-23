@@ -1,81 +1,81 @@
-# Organization profile
+# Perfil da organização
 
-Built once, read by every later step. Without it, every search is guesswork and every go/no-go is slow.
+Montado uma vez, lido por toda etapa seguinte. Sem ele, toda busca é palpite e toda decisão de participar é lenta.
 
 ---
 
-## What it holds
+## O que ele guarda
 
-**Identity and registration**
+**Identidade e registro**
 
-| Field | Why it matters |
+| Campo | Por que importa |
 |---|---|
-| Legal name and entity type | Eligibility turns on it constantly |
-| EIN | Required on nearly every application |
-| UEI (Unique Entity ID) | Mandatory for federal awards |
-| CAGE code | Federal contracting |
-| SAM.gov status and expiry | Expired registration is an instant disqualification |
-| State charity registration | Required in most states to solicit funds |
-| 501(c)(3) determination letter | Attached to nearly every foundation application |
+| Razão social e tipo de entidade | A elegibilidade depende disso o tempo todo |
+| EIN | Exigido em quase toda candidatura |
+| UEI (Unique Entity ID) | Obrigatório para concessões federais |
+| Código CAGE | Contratação federal |
+| Situação e validade no SAM.gov | Um registro vencido desclassifica na hora |
+| Registro estadual de entidade beneficente | Exigido na maioria dos estados para captar recursos |
+| Carta de determinação 501(c)(3) | Anexada a quase toda candidatura a fundações |
 
-**Classification**
+**Classificação**
 
-NAICS codes for contracting, NTEE code for nonprofits, size standard against the relevant NAICS, and any set-aside certifications: 8(a), HUBZone, WOSB or EDWOSB, SDVOSB, minority-owned, state and local equivalents.
+Códigos NAICS para contratação, código NTEE para organizações sem fins lucrativos, critério de porte em relação ao NAICS relevante e quaisquer certificações de reserva: 8(a), HUBZone, WOSB ou EDWOSB, SDVOSB, empresa de minorias, equivalentes estaduais e locais.
 
-**Certifications are the highest-leverage field in the profile.** They cut the eligible universe down to something a small organization can actually compete in, and set-aside solicitations are where the realistic wins live.
+**As certificações são o campo de maior alavancagem do perfil.** Reduzem o universo elegível a algo em que uma organização pequena consegue de fato competir, e é nos editais reservados que estão as vitórias realistas.
 
-**Capacity**
+**Capacidade**
 
-Annual budget or revenue, staff count, service area, bonding capacity, insurance limits and carriers, audit status and most recent audit date, indirect cost rate and whether it is federally negotiated, and accounting system adequacy where a funder tests it.
+Orçamento ou receita anual, número de pessoas, área de atendimento, capacidade de garantia, limites de seguro e seguradoras, situação de auditoria e data da mais recente, taxa de custos indiretos e se é negociada em nível federal, e adequação do sistema contábil quando um financiador a verifica.
 
-**Programs**
+**Programas**
 
-Program areas with the outcome data behind each: who is served, how many, over what period, with what results. Real numbers with real sources.
+Áreas de programa com os dados de resultado por trás de cada uma: quem é atendido, quantos, em que período, com que resultados. Números reais com fontes reais.
 
-**People**
+**Pessoas**
 
-Key staff with actual credentials, degrees, licenses, and years of experience. Board composition where funders ask for it.
-
----
-
-## Past submissions — the real asset
-
-Past applications and proposals, won and lost, are the single most valuable input to every future draft.
-
-**Gather them** from Drive, M365, or uploads — from a store confirmed as the organization's, searched by its name, per `../../../compartilhado/limite-da-conta.md`. Index each one with: funder or agency, opportunity title and number, date, amount requested, outcome, and the score or debrief if there was one.
-
-**Extract the reusable pieces:**
-
-- Organizational background and history boilerplate
-- Program descriptions, by program
-- Staff bios
-- Past performance write-ups, by contract or grant
-- Logic models, theories of change, evaluation plans
-- Budget narratives and standard cost categories
-- Letters of support and who provided them
-
-**Losses are more instructive than wins.** A debrief that says the past performance section scored 12 of 40 tells you exactly what to rebuild, and most organizations file the loss and never read it again.
+Equipe-chave com credenciais, diplomas, licenças e anos de experiência reais. Composição do conselho quando os financiadores a pedem.
 
 ---
 
-## Keeping it current
+## Propostas passadas — o ativo de verdade
 
-The fields that expire will silently disqualify a submission if nobody watches them:
+Candidaturas e propostas passadas, ganhas e perdidas, são a contribuição mais valiosa para todo rascunho futuro.
 
-- **SAM.gov registration** — annual renewal, and lapses are common
-- **State charity registrations** — annual, per state
-- **Insurance certificates** — annual
-- **Audit** — the most recent one, which funders date-check
-- **Certifications** — 8(a) has a nine-year term; HUBZone requires recertification
+**Reúna-as** do Drive, do M365 ou de arquivos enviados: de um repositório confirmado como da organização, procurado pelo nome dela, conforme `../../../compartilhado/limite-da-conta.md`. Indexe cada uma com: financiador ou órgão, título e número da oportunidade, data, valor pedido, resultado e a pontuação ou o esclarecimento, se houve.
 
-Put each expiry on the calendar with at least 60 days of lead time. An expired SAM registration discovered on submission day has ended otherwise-winning bids.
+**Extraia as partes reaproveitáveis:**
+
+- Textos padrão de histórico e contexto da organização
+- Descrições dos programas, por programa
+- Biografias da equipe
+- Relatos de desempenho anterior, por contrato ou subvenção
+- Modelos lógicos, teorias da mudança, planos de avaliação
+- Justificativas de orçamento e categorias de custo padrão
+- Cartas de apoio e quem as forneceu
+
+**As perdas ensinam mais do que as vitórias.** Um esclarecimento que diz que a seção de desempenho anterior pontuou 12 de 40 mostra exatamente o que refazer, e a maioria das organizações arquiva a perda e nunca mais a lê.
 
 ---
 
-## Two shapes of organization
+## Manter em dia
 
-**The nonprofit.** Riverbend Literacy Council, a four-person nonprofit running adult reading programs. Profile is heavy on program outcomes, 501(c)(3) status, board composition, audit, and foundation relationships. The material that wins is outcome data and a credible theory of change.
+Os campos que vencem desclassificam um envio em silêncio se ninguém os vigiar:
 
-**The contractor.** Okonkwo Mechanical, bidding public-facility HVAC work. Profile is heavy on NAICS codes, bonding capacity, past performance on comparable contracts, licensed staff, and set-aside certifications. The material that wins is past performance on similar-size, similar-scope jobs.
+- **Registro no SAM.gov** — renovação anual, e lapsos são comuns
+- **Registros estaduais de entidade beneficente** — anuais, por estado
+- **Certificados de seguro** — anuais
+- **Auditoria** — a mais recente, cuja data os financiadores conferem
+- **Certificações** — a 8(a) tem prazo de nove anos; a HUBZone exige recertificação
 
-**The go/no-go differs sharply between them.** A nonprofit's hard stops are usually eligibility and geography. A contractor's are usually past performance thresholds and bonding. Build the profile knowing which one the organization is, because it determines which checks kill a bid fastest.
+Ponha cada vencimento na agenda com pelo menos 60 dias de antecedência. Um registro vencido no SAM descoberto no dia do envio já encerrou disputas que de resto seriam vencedoras.
+
+---
+
+## Dois formatos de organização
+
+**A organização sem fins lucrativos.** Riverbend Literacy Council, uma organização sem fins lucrativos de quatro pessoas com programas de leitura para adultos. O perfil pesa em resultados de programas, situação 501(c)(3), composição do conselho, auditoria e relações com fundações. O material que ganha são dados de resultado e uma teoria da mudança crível.
+
+**O fornecedor.** Okonkwo Mechanical, disputando trabalho de climatização em instalações públicas. O perfil pesa em códigos NAICS, capacidade de garantia, desempenho anterior em contratos comparáveis, equipe licenciada e certificações de reserva. O material que ganha é o desempenho anterior em trabalhos de tamanho e escopo semelhantes.
+
+**A decisão de participar difere muito entre os dois.** As paradas definitivas de uma organização sem fins lucrativos costumam ser elegibilidade e região. As de um fornecedor costumam ser limites de desempenho anterior e garantias. Monte o perfil sabendo qual dos dois a organização é, porque isso determina que verificações descartam uma disputa mais rápido.

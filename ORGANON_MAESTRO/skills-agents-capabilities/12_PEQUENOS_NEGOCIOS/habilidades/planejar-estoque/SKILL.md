@@ -14,109 +14,109 @@ description: >
   está saindo" ou "redija um pedido de compra para meu fornecedor".
 ---
 
-# Inventory Planner
+# Planejador de estoque
 
-Buy what sells, before it runs out, and stop buying what doesn't.
+Compre o que vende, antes que acabe, e pare de comprar o que não vende.
 
-Stock is cash the owner already spent. Two things go wrong: running out of the item customers came for, and sitting on a pallet of something nobody wants. Both are visible in the sales history well before they become a problem, which is what this skill reads for.
+Estoque é dinheiro que o dono já gastou. Duas coisas dão errado: ficar sem o item que os clientes vieram buscar e ficar sentado em um palete de algo que ninguém quer. As duas aparecem no histórico de vendas bem antes de virarem problema, e é isso que esta habilidade procura.
 
-## Step 1 — Get sales and stock
+## Etapa 1 — Obter vendas e estoque
 
-**Preferred:** Shopify for sales and inventory levels. Square and NetSuite work the same way.
+**Preferido:** Shopify para vendas e níveis de estoque. Square e NetSuite funcionam do mesmo jeito.
 
-**Fallback, fully supported:** a CSV of sales history plus a stock-on-hand count. Two files, or one with both. This path works with zero connectors and gives the same output. Many businesses count on a clipboard, and that is a legitimate input.
+**Alternativa, com suporte completo:** um CSV do histórico de vendas mais uma contagem do estoque em mãos. Dois arquivos, ou um com os dois. Este caminho funciona sem nenhum conector e dá a mesma saída. Muitos negócios contam em uma prancheta, e isso é uma entrada legítima.
 
-You need, per item: SKU, name, units sold by date, current stock on hand, unit cost, unit price, vendor, and lead time if known. Missing lead time is asked for once and remembered — see `referencias/fontes-de-dados.md`.
+Você precisa, por item: SKU, nome, unidades vendidas por data, estoque atual em mãos, custo unitário, preço unitário, fornecedor e prazo de entrega, se conhecido. Um prazo de entrega ausente é perguntado uma vez e lembrado; veja `referencias/fontes-de-dados.md`.
 
-**Say what the count is as of.** A stock figure two weeks old produces a stockout date two weeks wrong.
+**Diga de quando é a contagem.** Um número de estoque de duas semanas atrás produz uma data de ruptura duas semanas errada.
 
-## Step 2 — Compute velocity, both windows
+## Etapa 2 — Calcular a velocidade, nas duas janelas
 
-For every item, compute:
+Para cada item, calcule:
 
-- **7-day velocity** — units per day over the last week. Catches what is happening now.
-- **28-day velocity** — units per day over four weeks. The stable baseline.
+- **Velocidade de 7 dias** — unidades por dia na última semana. Capta o que está acontecendo agora.
+- **Velocidade de 28 dias** — unidades por dia em quatro semanas. A linha de base estável.
 
-Both matter, and disagreement between them is information. An item selling three times its 28-day rate this week is either trending or had one bulk order, and those need different responses. `referencias/velocidade-e-reposicao.md` covers how to tell them apart.
+As duas importam, e a discordância entre elas é informação. Um item que vende três vezes a taxa de 28 dias nesta semana ou está em alta ou teve um pedido em massa, e cada caso pede uma resposta diferente. `referencias/velocidade-e-reposicao.md` explica como distingui-los.
 
-Exclude one-off distortions from the baseline where you can identify them: a single wholesale order, a returned batch, a stockout period where the item could not sell. **A period of zero sales because there was no stock is not zero demand**, and treating it as such is how an item gets under-ordered forever.
+Exclua da linha de base as distorções pontuais que conseguir identificar: um pedido único de atacado, um lote devolvido, um período de ruptura em que o item não podia vender. **Um período de zero vendas porque não havia estoque não é demanda zero**, e tratá-lo assim é como um item passa a ser pedido de menos para sempre.
 
-## Step 3 — Project stockout dates, conservatively
+## Etapa 3 — Projetar datas de ruptura, com cautela
 
-Stockout date is stock on hand divided by the daily velocity you trust least — the higher of the two windows. Being early is cheap; being late loses the sale.
+A data de ruptura é o estoque em mãos dividido pela velocidade diária em que você menos confia: a maior das duas janelas. Adiantar-se sai barato; atrasar-se perde a venda.
 
-Then compare against lead time. The number that matters is not when it runs out, it is whether there is still time to order:
+Depois compare com o prazo de entrega. O número que importa não é quando acaba, é se ainda dá tempo de pedir:
 
-- **Past the point of no return** — lead time exceeds days of cover. Already going to stock out. Say so plainly.
-- **Order now** — cover is within lead time plus a safety buffer.
-- **Order soon** — comfortable, but on the next cycle.
-- **Fine** — no action.
+- **Passou do ponto sem volta** — o prazo de entrega supera os dias de cobertura. Já vai faltar. Diga isso com clareza.
+- **Pedir agora** — a cobertura está dentro do prazo de entrega mais uma margem de segurança.
+- **Pedir em breve** — confortável, mas no próximo ciclo.
+- **Tudo bem** — nenhuma ação.
 
-**Never state a stockout date for an item with no reliable velocity.** New items with two weeks of history and items whose sales were interrupted get flagged as "not enough history," by name.
+**Nunca declare uma data de ruptura para um item sem velocidade confiável.** Itens novos com duas semanas de histórico e itens cujas vendas foram interrompidas são sinalizados como "histórico insuficiente", pelo nome.
 
-## Step 4 — Size the reorder
+## Etapa 4 — Dimensionar a reposição
 
-Default target is **60 days of cover plus the lead time**, sized on the **28-day rate** — not on the faster of the two. The stock has to last from the day it lands until the next order lands, so leaving the lead time out runs the item short by exactly that many days every cycle. Then adjust for pack size, minimum order quantity, and what is already on order.
+O alvo padrão é **60 dias de cobertura mais o prazo de entrega**, dimensionado pela **taxa de 28 dias**, não pela mais rápida das duas. O estoque precisa durar do dia em que chega até a chegada do próximo pedido, então deixar o prazo de entrega de fora faz faltar o item por exatamente esse número de dias a cada ciclo. Depois ajuste ao tamanho da embalagem, à quantidade mínima de pedido e ao que já está pedido.
 
-The two rates do different jobs and both get named on the line: the higher one says when it runs out, the 28-day one says how much to buy. Sizing a 60-day order off a one-week spike is how cash ends up in a pallet.
+As duas taxas têm papéis diferentes e as duas são citadas na linha: a maior diz quando acaba, a de 28 dias diz quanto comprar. Dimensionar um pedido de 60 dias por um pico de uma semana é como o dinheiro vai parar em um palete.
 
-Never size a reorder without subtracting inbound stock. Double-ordering a slow item is how a business ends up with three years of it.
+Nunca dimensione uma reposição sem subtrair o estoque a caminho. Pedir em dobro um item lento é como um negócio acaba com três anos dele.
 
-Round to the vendor's pack size and say which direction you rounded. Show the dollar cost of every recommendation — the owner is deciding about cash, not units.
+Arredonde para o tamanho de embalagem do fornecedor e diga para que lado arredondou. Mostre o custo em dinheiro de toda recomendação: o dono está decidindo sobre dinheiro, não sobre unidades.
 
-## Step 5 — Handle the items that are not moving
+## Etapa 5 — Tratar os itens que não saem
 
-Zero-velocity and very slow items are a separate list with a separate purpose. **They are never reorder candidates.**
+Itens de velocidade zero e muito lentos são uma lista separada com um propósito separado. **Nunca são candidatos a reposição.**
 
-- **Zero velocity** — no units in 28 days. Report as a slow mover with the cash tied up in it. **Never compute days of cover for these** — nothing is selling, so nothing is running out, and the number is either an error or nonsense. The one exception is an item inside a season the owner has named, which goes on a dated watch list instead of the clear-out list.
-- **Overstock** — more than 120 days of cover. Report the excess units and the dollars.
-- **Dead stock** — no movement in 90 days. Suggest clearing, bundling, or discounting.
+- **Velocidade zero** — nenhuma unidade em 28 dias. Relate como item de saída lenta com o dinheiro preso nele. **Nunca calcule dias de cobertura para estes**: nada está vendendo, então nada está acabando, e o número é um erro ou um absurdo. A única exceção é um item dentro de uma temporada que o dono citou, que vai para uma lista de atenção com data em vez da lista de liquidação.
+- **Excesso de estoque** — mais de 120 dias de cobertura. Relate as unidades em excesso e o valor.
+- **Estoque parado** — sem movimento em 90 dias. Sugira liquidar, montar um conjunto ou dar desconto.
 
-Total the cash sitting in these. That figure is usually the most surprising number in the whole report and often the most useful one.
+Some o dinheiro parado nesses itens. Esse número costuma ser o mais surpreendente do relatório inteiro e muitas vezes o mais útil.
 
-## Step 6 — Apply seasonality only where history supports it
+## Etapa 6 — Aplicar sazonalidade só onde o histórico sustenta
 
-With at least a year of history, compare the coming period against the same period last year and adjust.
+Com pelo menos um ano de histórico, compare o próximo período com o mesmo período do ano passado e ajuste.
 
-**With less than a year, say so and do not adjust.** A seasonal multiplier invented from nine months of data is a guess wearing a suit. Ask the owner instead — they know their season better than a short history does. `referencias/sazonalidade.md` covers both paths.
+**Com menos de um ano, diga isso e não ajuste.** Um multiplicador sazonal inventado com nove meses de dados é um palpite de terno. Pergunte ao dono: ele conhece a própria temporada melhor do que um histórico curto. `referencias/sazonalidade.md` cobre os dois caminhos.
 
-## Step 7 — Present the buy list
+## Etapa 7 — Apresentar a lista de compras
 
-Lead with the total dollar amount and the count of items about to stock out. Then: order now, order soon, slow movers, and anything with too little history to judge.
+Comece pelo valor total em dinheiro e pela contagem de itens prestes a faltar. Depois: pedir agora, pedir em breve, itens de saída lenta e tudo que tem histórico de menos para julgar.
 
-Every line carries the numbers behind it — velocity, days of cover, lead time, quantity, cost. An owner who can see the reasoning approves in a minute; one who cannot rebuilds the whole thing by hand.
+Toda linha traz os números por trás dela: velocidade, dias de cobertura, prazo de entrega, quantidade, custo. Um dono que vê o raciocínio aprova em um minuto; um que não vê refaz tudo à mão.
 
-Render the buy list as an HTML artifact using the house artifact style (`../../compartilhado/estilo-do-artefato.md`): a stockout table sorted by stockout date with mono tabular-nums numerals, urgency status pills (order now / order soon / fine / past the point of no return), a reorder panel with quantities and dollar totals, and a slow-movers section with the cash tied up in it. The chat summary stays — the artifact is the full picture, not the only one.
+Apresente a lista de compras como artefato HTML no estilo da casa (`../../compartilhado/estilo-do-artefato.md`): uma tabela de rupturas ordenada pela data de ruptura, com números em mono tabular-nums, etiquetas de situação de urgência (pedir agora / pedir em breve / tudo bem / passou do ponto sem volta), um painel de reposição com quantidades e totais em dinheiro, e uma seção de itens de saída lenta com o dinheiro preso neles. O resumo na conversa permanece: o artefato é a imagem completa, não a única.
 
-## Step 8 — Draft POs and vendor emails, with approval
+## Etapa 8 — Redigir pedidos de compra e e-mails a fornecedores, com aprovação
 
-Purchase orders commit money and vendor emails go out under the owner's name, so both wait for an explicit yes.
+Pedidos de compra comprometem dinheiro e e-mails a fornecedores saem com o nome do dono, então os dois esperam um sim explícito.
 
-State the vendor, the line items, and the total before asking. Draft the vendor email in the owner's voice per [the shared voice profile](../../compartilhado/perfil-de-voz.md). **If no profile exists yet, follow that file's "When there is no sample" instruction** — ask for three emails they have already sent a supplier. If they would rather not, write the email plain and neutral and say it is not in their voice. Never invent a personality for someone's vendor relationship.
+Declare o fornecedor, os itens e o total antes de perguntar. Redija o e-mail ao fornecedor na voz do dono conforme [o perfil de voz compartilhado](../../compartilhado/perfil-de-voz.md). **Se ainda não houver perfil, siga a instrução "Quando não há amostra" daquele arquivo**: peça três e-mails que ele já enviou a um fornecedor. Se ele preferir não enviar, escreva o e-mail simples e neutro e diga que não está na voz dele. Nunca invente uma personalidade para a relação de alguém com um fornecedor.
 
-With Google Calendar connected, offer a recurring block for the restock decision — this works far better as a rhythm than as a fire drill. Keep the approved PO document here — this skill owns it. With QuickBooks or NetSuite connected, hand `processar-contas-a-pagar` the coded memo for each one (vendor, PO number, total, expected date, and the account, class, and job), so the bill three-way-matches against a real record when it arrives. `processar-contas-a-pagar` reads POs; it does not create them.
+Com o Google Calendar conectado, ofereça um bloco recorrente para a decisão de reposição; isto funciona muito melhor como ritmo do que como apagar incêndio. Guarde aqui o documento do pedido de compra aprovado: ele pertence a esta habilidade. Com o QuickBooks ou o NetSuite conectado, passe a `processar-contas-a-pagar` o memorando codificado de cada um (fornecedor, número do pedido de compra, total, data prevista e a conta, a classe e o trabalho), para que a conta passe pela conferência de três vias contra um registro real quando chegar. `processar-contas-a-pagar` lê pedidos de compra; não os cria.
 
-## Closing offer
+## Oferta de encerramento
 
-Close with one line on what was decided — the total buy and the items about to run out. Then offer the most relevant next step with its exact trigger phrase: "reorder" (`/repor-estoque`) when the owner wants the POs drafted and sent end to end. Up to two more from the router's table, such as "cash forecast" (`prever-fluxo-de-caixa`) or "pay the bills" (`/pagar-contas`). Three offers at most, and never repeat one the owner already declined this session.
+Encerre com uma linha sobre o que foi decidido: a compra total e os itens prestes a acabar. Depois ofereça o próximo passo mais relevante com a frase-gatilho exata: "reposição" (`/repor-estoque`), quando o dono quiser os pedidos de compra redigidos e enviados de ponta a ponta. Até mais dois da tabela do roteador, como "previsão de caixa" (`prever-fluxo-de-caixa`) ou "pague as contas" (`/pagar-contas`). No máximo três ofertas. Nunca repita uma oferta que o dono recusou nesta sessão.
 
-## What not to do
+## O que não fazer
 
-- **Do not invent a velocity, a lead time, or a stockout date.** Too little history is reported by SKU, not smoothed over.
-- **Do not treat an out-of-stock period as zero demand.** It is suppressed demand and it biases everything downstream.
-- **Do not recommend reordering a zero-velocity item.** No sales means stop buying, not buy more.
-- **Do not size a reorder without subtracting what is already inbound.**
-- **Do not apply seasonality without a year of history.** Ask the owner instead.
-- **Do not send a PO or a vendor email without approval.** Both spend money or spend goodwill.
-- **Do not report units without dollars.** The owner thinks in cash.
+- **Não invente uma velocidade, um prazo de entrega ou uma data de ruptura.** Histórico insuficiente é relatado por SKU, não disfarçado.
+- **Não trate um período sem estoque como demanda zero.** É demanda reprimida e distorce tudo adiante.
+- **Não recomende repor um item de velocidade zero.** Sem vendas significa parar de comprar, não comprar mais.
+- **Não dimensione uma reposição sem subtrair o que já está a caminho.**
+- **Não aplique sazonalidade sem um ano de histórico.** Pergunte ao dono.
+- **Não envie um pedido de compra ou um e-mail a fornecedor sem aprovação.** Os dois gastam dinheiro ou gastam boa vontade.
+- **Não relate unidades sem valores em dinheiro.** O dono pensa em dinheiro.
 
-## Reference files
+## Arquivos de referência
 
-- `referencias/fontes-de-dados.md` — Shopify, Square, NetSuite, and the CSV path, with required fields
-- `referencias/velocidade-e-reposicao.md` — the 7/28-day math, distortion handling, and reorder sizing
-- `referencias/sazonalidade.md` — when to adjust, when to ask, and how to say which you did
-- `referencias/redigir-pedido-de-compra.md` — purchase order structure and vendor email drafting
-- `referencias/armadilhas.md` — the mistakes that stock out a bestseller or bury cash in a pallet
+- `referencias/fontes-de-dados.md` — Shopify, Square, NetSuite e o caminho em CSV, com os campos exigidos
+- `referencias/velocidade-e-reposicao.md` — a conta de 7/28 dias, o tratamento de distorções e o dimensionamento da reposição
+- `referencias/sazonalidade.md` — quando ajustar, quando perguntar e como dizer qual dos dois você fez
+- `referencias/redigir-pedido-de-compra.md` — estrutura do pedido de compra e redação do e-mail ao fornecedor
+- `referencias/armadilhas.md` — os erros que deixam faltar um campeão de vendas ou enterram dinheiro em um palete
 
 ## Usar uma ferramenta que não está na lista
 

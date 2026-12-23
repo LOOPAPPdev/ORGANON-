@@ -1,92 +1,92 @@
-# PO Drafting and Vendor Emails
+# Redação de pedidos de compra e e-mails a fornecedores
 
-Turning an approved buy list into documents, and the gate in front of both.
-
----
-
-## The gate
-
-A purchase order commits the owner's money and a vendor email goes out under their name. Neither happens without an explicit yes.
-
-State before asking:
-
-> Ferguson: 8 items, 640 units, USD 4,180. Watsco: 3 items, USD 2,290.
-> Total USD 6,470 across two POs. Draft them?
-
-**The dollar total goes before the question.** The owner is deciding about cash, and units alone do not tell them what they need to know.
-
-Approve per vendor, not per buy list. An owner may want the Ferguson order today and the Watsco one next week, and forcing an all-or-nothing yes gets a no.
+Transformar uma lista de compras aprovada em documentos, e o ponto de aprovação diante dos dois.
 
 ---
 
-## Purchase order structure
+## O ponto de aprovação
 
-One PO per vendor. Standard contents:
+Um pedido de compra compromete o dinheiro do dono e um e-mail a fornecedor sai com o nome dele. Nenhum dos dois acontece sem um sim explícito.
 
-- PO number, following the owner's existing numbering if they have one — ask rather than starting a new series
-- Date, and the requested delivery date based on lead time
-- Ship-to and bill-to
-- Line items: SKU, description, quantity, pack or unit of measure, unit price, extended price
-- Subtotal, expected freight, total
-- The owner's terms, payment method, and contact
+Declare antes de perguntar:
 
-**Use the last known price per item and say when it is from.** A price from four months ago is fine to work with; a price presented as current when it is not sets up a variance argument later. When there is no known price, leave it blank rather than guessing — the vendor will price it.
+> Ferguson: 8 itens, 640 unidades, USD 4,180. Watsco: 3 itens, USD 2,290.
+> Total de USD 6,470 em dois pedidos de compra. Redijo?
 
----
+**O total em dinheiro vem antes da pergunta.** O dono está decidindo sobre dinheiro, e unidades sozinhas não lhe dizem o que precisa saber.
 
-## Vendor email
-
-Read the shared voice profile at `../../../compartilhado/perfil-de-voz.md` before writing. These go out under the owner's name to people they have real relationships with, and a message that sounds like software damages that.
-
-Keep it short. The useful content is:
-
-- What is being ordered, or a reference to the attached PO
-- When they need it by, and why if the timing is tight
-- Any question — availability, a substitution, a price check
-- How the owner wants confirmation
-
-What to avoid: apologizing for ordering, over-explaining, and any pleasantry the owner would not actually write.
-
-**A price question is worth including when the last known price is stale.** Asking "is this still USD 14.80 a case?" costs one line and prevents the variance that `processar-contas-a-pagar` would otherwise flag when the bill arrives.
+Aprove por fornecedor, não por lista de compras. Um dono pode querer o pedido da Ferguson hoje e o da Watsco na semana que vem, e forçar um sim de tudo ou nada recebe um não.
 
 ---
 
-## Substitutions and backorders
+## Estrutura do pedido de compra
 
-When a vendor comes back with a substitution or a partial:
+Um pedido por fornecedor. Conteúdo padrão:
 
-- Recompute days of cover on what is actually coming, not what was ordered
-- Report the gap and whether it changes the stockout date
-- Never accept a substitution on the owner's behalf. A different part number is a decision about what goes on a customer's job
+- Número do pedido, seguindo a numeração que o dono já usa, se houver; pergunte em vez de começar uma série nova
+- Data, e a data de entrega pedida com base no prazo de entrega
+- Endereço de entrega e de cobrança
+- Itens: SKU, descrição, quantidade, embalagem ou unidade de medida, preço unitário, preço total da linha
+- Subtotal, frete esperado, total
+- As condições do dono, a forma de pagamento e o contato
 
----
-
-## Handoff to AP
-
-When QuickBooks or NetSuite is connected, approved POs go into the ledger so `processar-contas-a-pagar` can run the three-way match when the bill arrives. That closes the loop: what was ordered, what showed up, what was billed.
-
-When they are not connected, keep the POs as files and tell the owner they are the matching record. A PO nobody can find later is a PO that cannot catch an overbilling.
+**Use o último preço conhecido por item e diga de quando ele é.** Um preço de quatro meses atrás serve para trabalhar; um preço apresentado como atual quando não é prepara uma discussão de divergência mais tarde. Quando não houver preço conhecido, deixe em branco em vez de adivinhar: o fornecedor põe o preço.
 
 ---
 
-## Calendar rhythm
+## E-mail ao fornecedor
 
-With Google Calendar connected, offer a recurring block for the restock review — weekly or biweekly, depending on lead times.
+Leia o perfil de voz compartilhado em `../../../compartilhado/perfil-de-voz.md` antes de escrever. Estes e-mails saem com o nome do dono para pessoas com quem ele tem relações de verdade, e uma mensagem com cara de programa prejudica isso.
 
-This works far better as a rhythm than as an emergency. An owner who looks at the buy list every Tuesday for twenty minutes rarely stocks out. One who looks when a customer asks for something already has the problem.
+Seja breve. O conteúdo útil é:
 
-Offer once. If they decline, do not ask again.
+- O que está sendo pedido, ou uma referência ao pedido de compra anexo
+- Até quando precisa, e por quê, se o prazo for apertado
+- Qualquer pergunta: disponibilidade, uma substituição, uma conferência de preço
+- Como o dono quer a confirmação
+
+O que evitar: pedir desculpas por comprar, explicar demais e qualquer gentileza que o dono não escreveria de fato.
+
+**Uma pergunta de preço vale a inclusão quando o último preço conhecido está velho.** Perguntar "ainda está USD 14.80 a caixa?" custa uma linha e evita a divergência que `processar-contas-a-pagar` sinalizaria quando a conta chegasse.
 
 ---
 
-## Worked example
+## Substituições e pendências de entrega
 
-Ray's June order, after approval.
+Quando um fornecedor volta com uma substituição ou uma entrega parcial:
 
-**PO 2041 — Ferguson Supply**, requested 6/12
-- 240 ea, Merv 11 filter 20x25x1, USD 3.70 ea, USD 888.00
-- 24 ea, 45/5 capacitor, USD 11.40 ea, USD 273.60
-- 6 ea, contactor 2-pole 30A, USD 18.90 ea, USD 113.40
-- Subtotal USD 1,275.00, freight per usual terms
+- Recalcule os dias de cobertura com o que vem de fato, não com o que foi pedido
+- Relate a diferença e se ela muda a data de ruptura
+- Nunca aceite uma substituição em nome do dono. Um número de peça diferente é uma decisão sobre o que vai no trabalho de um cliente
 
-Email drafted to Ray's rep, three sentences, asking whether the filter price still holds and confirming the Thursday delivery. Held for Ray's approval before sending.
+---
+
+## Passagem para contas a pagar
+
+Quando o QuickBooks ou o NetSuite está conectado, os pedidos de compra aprovados entram no sistema contábil para que `processar-contas-a-pagar` rode a conferência de três vias quando a conta chegar. Isso fecha o ciclo: o que foi pedido, o que chegou, o que foi cobrado.
+
+Quando não estão conectados, guarde os pedidos como arquivos e diga ao dono que eles são o registro de conferência. Um pedido de compra que ninguém acha depois é um pedido que não pega uma cobrança a mais.
+
+---
+
+## Ritmo na agenda
+
+Com o Google Calendar conectado, ofereça um bloco recorrente para a revisão de reposição, semanal ou a cada duas semanas, conforme os prazos de entrega.
+
+Isto funciona muito melhor como ritmo do que como emergência. Um dono que olha a lista de compras toda terça-feira por vinte minutos raramente fica sem estoque. Um que olha quando um cliente pede algo já tem o problema.
+
+Ofereça uma vez. Se ele recusar, não pergunte de novo.
+
+---
+
+## Exemplo resolvido
+
+O pedido de junho de Ray, depois da aprovação.
+
+**PO 2041 — Ferguson Supply**, pedido para 12 de jun
+- 240 un, filtro Merv 11 20x25x1, USD 3.70 un, USD 888.00
+- 24 un, capacitor 45/5, USD 11.40 un, USD 273.60
+- 6 un, contator 2 polos 30A, USD 18.90 un, USD 113.40
+- Subtotal USD 1,275.00, frete nas condições de sempre
+
+E-mail redigido para o representante de Ray, três frases, perguntando se o preço do filtro ainda vale e confirmando a entrega de quinta-feira. Retido para a aprovação de Ray antes do envio.

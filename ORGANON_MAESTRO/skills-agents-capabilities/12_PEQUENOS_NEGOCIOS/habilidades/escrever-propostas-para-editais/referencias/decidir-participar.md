@@ -1,125 +1,125 @@
-# Go / no-go
+# Participar ou não
 
-The checks that come before anyone writes a word, in order of how fast they kill a bid.
-
----
-
-## Why this comes first
-
-Writing a response the organization is disqualified from is the most common and most expensive failure in this work. It costs an evening — often several — from a person who has very few of them, and the rejection arrives without ever being scored.
-
-**A fast, well-reasoned no is the product.** It is what makes 50 bids a week possible. The filter is the skill; the writing is the easy part.
+As verificações que vêm antes de alguém escrever uma palavra, na ordem de quão rápido elas descartam uma disputa.
 
 ---
 
-## Check 1 — Eligibility
+## Por que isto vem primeiro
 
-Hard stops. Any single miss ends it.
+Escrever uma resposta para a qual a organização está desclassificada é a falha mais comum e mais cara deste trabalho. Custa uma noite, muitas vezes várias, de alguém que tem pouquíssimas, e a rejeição chega sem que nada seja pontuado.
 
-- **Entity type** — nonprofit, for-profit, government, educational, tribal. Read exactly which are named
-- **Registration status** — SAM.gov active and unexpired, UEI issued, state charity registration current
-- **Certification requirements** — is this set aside for 8(a), HUBZone, WOSB, SDVOSB, or small business
-- **Size standard** — under the threshold for the stated NAICS, by the stated measure
-- **Geography** — place of performance, service area, or state of incorporation limits
-- **Prior award status** — some programs exclude current or recent grantees
-
-**Read the eligibility section literally.** "Eligible applicants are units of local government" excludes the nonprofit that partners with one. Partnering is sometimes the answer, but it is a different bid with a different lead.
+**Um não rápido e bem fundamentado é o produto.** É o que torna possíveis 50 propostas por semana. O filtro é a habilidade; a escrita é a parte fácil.
 
 ---
 
-## Check 2 — Mandatory qualifications
+## Verificação 1 — Elegibilidade
 
-The requirements written with "shall," "must," or "will be required to." These are disqualifiers, not preferences.
+Paradas definitivas. Qualquer falha encerra.
 
-Common ones that end bids:
+- **Tipo de entidade** — sem fins lucrativos, com fins lucrativos, governo, educacional, tribal. Leia exatamente quais são citados
+- **Situação dos registros** — SAM.gov ativo e dentro da validade, UEI emitido, registro estadual de entidade beneficente em dia
+- **Exigências de certificação** — se isto é reservado para 8(a), HUBZone, WOSB, SDVOSB ou pequena empresa
+- **Critério de porte** — abaixo do limite para o NAICS declarado, pela medida declarada
+- **Região** — limites de local de execução, área de atendimento ou estado de constituição
+- **Situação de concessão anterior** — alguns programas excluem beneficiários atuais ou recentes
 
-- **Past performance thresholds** — "three contracts of similar scope within five years." No amount of good writing substitutes for the third contract
-- **Licensing** — state contractor license, professional licensure, program-specific certification
-- **Bonding** — bid, performance, and payment bond capacity at the stated amount
-- **Insurance** — coverage types and limits, sometimes with named-insured requirements
-- **Facility or personnel clearances** — long lead times, frequently fatal to a first-time bidder
-- **Staffing** — named key personnel with stated credentials, committed at stated percentages
-- **Accounting system** — a DCAA-adequate system for some cost-reimbursement work
-- **Match or cost share** — a hard cash requirement the organization has to actually have
-
-**Distinguish "must" from "should."** Evaluators are usually required to reject on a missed "must" and merely allowed to score down a missed "should." Getting this backwards either kills a winnable bid or wastes an evening on a dead one.
+**Leia a seção de elegibilidade ao pé da letra.** "Candidatos elegíveis são unidades do governo local" exclui a organização sem fins lucrativos que é parceira de uma delas. A parceria às vezes é a resposta, mas é outra disputa com outro líder.
 
 ---
 
-## Check 3 — Compliance mechanics
+## Verificação 2 — Qualificações obrigatórias
 
-Not disqualifying in themselves, but they decide whether the deadline is reachable.
+Os requisitos escritos com "shall", "must" ou "will be required to" ("deverá", "é obrigatório", "será exigido"). São desclassificadores, não preferências.
 
-- **Submission deadline**, with the time zone, and how many working days remain
-- **Portal registration** — SAM.gov and several agency systems take days to weeks. This kills more finished proposals than anything else on the list
-- **Format constraints** — page limits, font and margin requirements, file format, file size
-- **Required forms and attachments**, and which need wet or electronic signatures
-- **Question deadline** — usually well before the submission deadline, and the only chance to resolve an ambiguity
-- **Pre-bid conference or site visit** — sometimes mandatory, and missing it disqualifies
+Os comuns que encerram disputas:
 
-**Count backwards from the deadline.** Include signature routing, a partner's letter of support, and an audit copy someone has to find. A three-week window is not three weeks of writing time.
+- **Limites de desempenho anterior** — "três contratos de escopo semelhante em cinco anos". Nenhuma quantidade de boa escrita substitui o terceiro contrato
+- **Licenciamento** — licença estadual de empreiteiro, registro profissional, certificação específica do programa
+- **Garantias** — capacidade de garantia de proposta, de execução e de pagamento no valor declarado
+- **Seguro** — tipos e limites de cobertura, às vezes com exigência de segurado nomeado
+- **Autorizações de acesso para instalações ou pessoal** — prazos longos, muitas vezes fatais para quem participa pela primeira vez
+- **Equipe** — pessoal-chave nomeado com credenciais declaradas, comprometido em porcentagens declaradas
+- **Sistema contábil** — um sistema adequado à DCAA para alguns trabalhos por reembolso de custos
+- **Contrapartida ou divisão de custos** — uma exigência definitiva de dinheiro que a organização precisa de fato ter
 
----
-
-## Check 4 — Capacity to deliver
-
-The uncomfortable question: if this is won, can it actually be delivered.
-
-Staff availability, cash flow through a reimbursement-based award, the reporting burden against admin capacity, and geographic reach.
-
-**Winning something the organization cannot deliver is worse than losing it.** It damages past performance, which is the asset that wins everything after it, and for a small organization one bad performance record closes a lot of doors.
+**Diferencie "must" (deve) de "should" (convém).** Os avaliadores em geral são obrigados a rejeitar por um "must" não atendido e apenas autorizados a reduzir pontos por um "should" não atendido. Trocar os dois ou descarta uma disputa que dava para ganhar ou desperdiça uma noite em uma morta.
 
 ---
 
-## Check 5 — Fit and odds
+## Verificação 3 — Mecânica de conformidade
 
-Only reached if everything above passed.
+Não desclassifica por si só, mas decide se o prazo é alcançável.
 
-- **Incumbent** — is there one, and is the customer happy. A recompete against a satisfied incumbent is usually a no
-- **Scope alignment** — how much is core work versus a stretch
-- **Competition** — set-aside pools are smaller; open competitions can draw hundreds
-- **Cost to bid** — hours to prepare, honestly counted
-- **Award size against effort** — a USD 40k grant with a 60-page application and quarterly reporting may not be worth it
+- **Prazo de envio**, com o fuso horário, e quantos dias úteis restam
+- **Registro no portal** — SAM.gov e vários sistemas de órgãos levam de dias a semanas. Isto derruba mais propostas prontas do que qualquer outra coisa da lista
+- **Restrições de formato** — limites de páginas, exigências de fonte e margem, formato de arquivo, tamanho de arquivo
+- **Formulários e anexos exigidos**, e quais precisam de assinatura à mão ou eletrônica
+- **Prazo para perguntas** — em geral bem antes do prazo de envio, e a única chance de resolver uma ambiguidade
+- **Reunião prévia ou visita ao local** — às vezes obrigatória, e faltar desclassifica
 
-**Weigh cost to bid against realistic probability.** Small organizations lose more to over-bidding than to under-bidding, because every evening spent on a 5% chance is an evening not spent on a 40% one.
+**Conte de trás para a frente a partir do prazo.** Inclua o trâmite das assinaturas, a carta de apoio de um parceiro e uma cópia da auditoria que alguém precisa achar. Uma janela de três semanas não são três semanas de tempo de escrita.
 
 ---
 
-## Writing the decision
+## Verificação 4 — Capacidade de entregar
 
-Both answers are short and both name the reason.
+A pergunta desconfortável: se isto for ganho, dá para entregar de verdade?
 
-**No-bid:**
+Disponibilidade da equipe, fluxo de caixa durante uma concessão por reembolso, a carga de relatórios contra a capacidade administrativa e o alcance geográfico.
+
+**Ganhar algo que a organização não consegue entregar é pior do que perder.** Prejudica o desempenho anterior, que é o ativo que ganha tudo depois, e para uma organização pequena um registro de desempenho ruim fecha muitas portas.
+
+---
+
+## Verificação 5 — Adequação e chances
+
+Só se chega aqui se tudo acima passou.
+
+- **Fornecedor atual** — se existe um e se o cliente está satisfeito. Uma nova disputa contra um fornecedor atual aprovado costuma ser um não
+- **Alinhamento do escopo** — quanto é trabalho central e quanto é esforço além do normal
+- **Concorrência** — os grupos reservados são menores; concorrências abertas podem atrair centenas
+- **Custo de participar** — horas de preparação, contadas com honestidade
+- **Valor da concessão contra o esforço** — uma subvenção de USD 40k com candidatura de 60 páginas e relatórios trimestrais pode não valer a pena
+
+**Pese o custo de participar contra a probabilidade realista.** Organizações pequenas perdem mais por participar demais do que por participar de menos, porque cada noite gasta em uma chance de 5% é uma noite não gasta em uma de 40%.
+
+---
+
+## Escrever a decisão
+
+As duas respostas são curtas e as duas citam o motivo.
+
+**Sem participação:**
 
 ```
-NO-BID — Solicitation W912-26-R-0043, HVAC maintenance, Fort Whitfield
+SEM PARTICIPAÇÃO — Edital W912-26-R-0043, manutenção de climatização, Fort Whitfield
 
-Reason: mandatory past performance requires 3 federal contracts over USD 500k
-in 5 years. Okonkwo Mechanical has 1 (USD 310k, 2024). Hard disqualifier in
-Section L.
+Motivo: o desempenho anterior obrigatório exige 3 contratos federais acima de USD 500k
+em 5 anos. A Okonkwo Mechanical tem 1 (USD 310k, 2024). Desclassificação definitiva na
+Seção L.
 
-Worth noting: this recompetes in 2029. Two more qualifying contracts by
-then makes it a real target.
+Vale notar: isto reabre em 2029. Mais dois contratos que se qualifiquem até
+lá o tornam um alvo real.
 ```
 
-**Go:**
+**Participar:**
 
 ```
-GO — Riverbend adult literacy expansion, State DOE, due Sep 15
+PARTICIPAR — expansão da alfabetização de adultos da Riverbend, State DOE, prazo 15 de set
 
-Eligible: 501(c)(3), in-state, current registrations.
-Mandatories: all met. Match is 10% in-kind, coverable with volunteer hours.
-Mechanics: 20 pages, portal registration active, questions due Aug 8.
-Capacity: 24 working days. Reimbursement basis — cash flow is the real risk.
-Odds: no incumbent, new program. Award USD 180k over 2 years.
+Elegível: 501(c)(3), no estado, registros em dia.
+Obrigatórios: todos atendidos. A contrapartida é 10% em bens ou serviços, coberta por horas de voluntários.
+Mecânica: 20 páginas, registro no portal ativo, perguntas até 8 de ago.
+Capacidade: 24 dias úteis. Por reembolso — o fluxo de caixa é o risco real.
+Chances: sem fornecedor atual, programa novo. Concessão de USD 180k em 2 anos.
 
-Recommend go. Flag: get the DOE portal password confirmed this week.
+Recomendo participar. Alerta: confirme a senha do portal do DOE nesta semana.
 ```
 
 ---
 
-## Recording it
+## Registrar
 
-Every no-bid goes in the pipeline with its reason. Solicitations recur, and next year the decision takes ninety seconds instead of an evening.
+Toda não participação entra no funil com o motivo. Editais se repetem, e no ano que vem a decisão leva noventa segundos em vez de uma noite.
 
-**Revisit a no-bid when the reason changes.** Past performance grows, certifications get issued, bonding capacity rises. A no-bid list reviewed once a year turns into a target list, which is the most useful thing this skill produces over time.
+**Reveja uma não participação quando o motivo mudar.** O desempenho anterior cresce, certificações são emitidas, a capacidade de garantia sobe. Uma lista de não participação revista uma vez por ano vira uma lista de alvos, que é a coisa mais útil que esta habilidade produz ao longo do tempo.

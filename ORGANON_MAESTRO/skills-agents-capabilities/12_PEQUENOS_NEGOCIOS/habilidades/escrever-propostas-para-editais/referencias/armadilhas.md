@@ -1,180 +1,180 @@
-# Gotchas
+# Armadilhas
 
-Failure modes that waste an evening, lose a winnable bid, or put the organization at legal risk.
-
----
-
-## Gotcha: drafting before the go/no-go
-
-**Why it matters:** This is the most expensive failure in the whole skill. An evening — often several — spent on a response the organization was never eligible for, from a person who has very few evenings. The rejection arrives without the proposal ever being scored.
-
-### Bad
-
-```
-"I'll start on the technical approach section for the Fort Whitfield HVAC
-solicitation."
-```
-
-Section L required three federal contracts over USD 500k. There is one.
-
-### Good
-
-```
-NO-BID — mandatory past performance requires 3 federal contracts over USD 500k
-in 5 years. You have 1 (USD 310k, 2024). Hard disqualifier in Section L.
-Recompetes in 2029; two more qualifying contracts makes it a real target.
-```
-
-Ninety seconds, and the evening stays free for a bid that can be won.
+Modos de falha que desperdiçam uma noite, perdem uma disputa que dava para ganhar ou põem a organização em risco jurídico.
 
 ---
 
-## Gotcha: inventing past performance or outcomes
+## Armadilha: redigir antes da decisão de participar
 
-**Why it matters:** On a federal application the certification page states the submission is true and complete. False statements carry consequences under the False Claims Act. This is a legal exposure, not a writing choice, and it is created by one sentence.
+**Por que importa:** é a falha mais cara da habilidade inteira. Uma noite, muitas vezes várias, gasta em uma resposta para a qual a organização nunca foi elegível, por alguém que tem pouquíssimas noites. A rejeição chega sem que a proposta sequer seja pontuada.
 
-### Bad
-
-```
-Riverbend has served over 500 students annually since 2019, with strong
-outcomes in reading advancement.
-```
-
-The real figure is 380 and "strong outcomes" has no source.
-
-### Good
+### Errado
 
 ```
-[NEEDS DIRECTOR] Section 2 — need the exact annual served count and the
-reading advancement figure with its source. The 2024 proposal said "over
-400" with no citation; this solicitation asks for documented outcomes.
+"Vou começar pela seção de abordagem técnica do edital de climatização
+de Fort Whitfield."
 ```
 
-Then, once answered:
+A Seção L exigia três contratos federais acima de USD 500k. Existe um.
+
+### Certo
 
 ```
-Since 2019 Riverbend has served 380 students annually across four school
-districts. 71% advanced two grade levels in reading within twelve months
-(internal pre/post assessment, 2024 program year).
+SEM PARTICIPAÇÃO — o desempenho anterior obrigatório exige 3 contratos federais acima de USD 500k
+em 5 anos. Você tem 1 (USD 310k, 2024). Desclassificação definitiva na Seção L.
+Reabre em 2029; mais dois contratos que se qualifiquem o tornam um alvo real.
 ```
+
+Noventa segundos, e a noite fica livre para uma disputa que dá para ganhar.
 
 ---
 
-## Gotcha: writing prose before the compliance matrix
+## Armadilha: inventar desempenho anterior ou resultados
 
-**Why it matters:** A missing required form scores zero regardless of how good the narrative is. Evaluators are usually required to reject rather than allowed to overlook.
+**Por que importa:** em uma candidatura federal, a página de certificação declara que o envio é verdadeiro e completo. Declarações falsas trazem consequências sob o False Claims Act. É uma exposição jurídica, não uma escolha de escrita, e uma frase basta para criá-la.
 
-### Bad
-
-Write a strong technical approach, discover on submission day that SF-33 needs a wet signature and the director is out of town.
-
-### Good
-
-Build the matrix first — every requirement, mapped to a section, with a status. Signature routing gets counted backwards from the deadline like any other task.
-
----
-
-## Gotcha: ignoring the evaluation weights
-
-**Why it matters:** The evaluation section is a published scoring rubric. Writing the interesting section instead of the valuable one loses by a margin that reallocating the effort would have covered.
-
-### Bad
-
-Eight polished pages on the management plan (10 points). Two thin pages on past performance (30 points).
-
-### Good
+### Errado
 
 ```
-Scoring: technical 40, past performance 30, key personnel 20, price 10.
-Past performance is worth 3x key personnel — that's where the pages go.
+A Riverbend atende mais de 500 alunos por ano desde 2019, com ótimos
+resultados no avanço da leitura.
+```
+
+O número real é 380, e "ótimos resultados" não tem fonte.
+
+### Certo
+
+```
+[FALTA A DIREÇÃO] Seção 2 — preciso do número exato de atendidos por ano e do
+número de avanço na leitura com a fonte. A proposta de 2024 dizia "mais de
+400" sem citação; este edital pede resultados documentados.
+```
+
+Depois, já respondido:
+
+```
+Desde 2019, a Riverbend atende 380 alunos por ano em quatro distritos
+escolares. 71% avançaram dois níveis de leitura em doze meses
+(avaliação interna antes/depois, ano do programa 2024).
 ```
 
 ---
 
-## Gotcha: leaving portal registration late
+## Armadilha: escrever texto antes da matriz de conformidade
 
-**Why it matters:** SAM.gov and several agency systems take days to weeks. A finished, winning proposal that cannot be uploaded is the most avoidable loss in this work, and it happens every year.
+**Por que importa:** a falta de um formulário exigido vale zero, por melhor que seja o texto. Os avaliadores em geral são obrigados a rejeitar, não autorizados a relevar.
 
-### Bad
+### Errado
 
-Draft for three weeks, start the portal registration two days out.
+Escrever uma abordagem técnica forte e descobrir no dia do envio que o SF-33 precisa de assinatura à mão e que a direção está viajando.
 
-### Good
+### Certo
 
-Portal status is checked in the go/no-go, before the go decision. If registration will not complete in time, that is a no-bid with a note to register now for the next cycle.
+Monte a matriz primeiro: todo requisito, ligado a uma seção, com uma situação. O trâmite das assinaturas é contado de trás para a frente a partir do prazo, como qualquer outra tarefa.
 
 ---
 
-## Gotcha: copied text from the last proposal
+## Armadilha: ignorar os pesos da avaliação
 
-**Why it matters:** Three reliable failures — the wrong agency name survives, an outdated number survives, and the requirement it answered last time is not the one being asked now. Any of the three reads as carelessness to an evaluator.
+**Por que importa:** a seção de avaliação é um critério de pontuação publicado. Escrever a seção interessante em vez da valiosa perde por uma margem que redistribuir o esforço teria coberto.
 
-### Bad
+### Errado
+
+Oito páginas polidas sobre o plano de gestão (10 pontos). Duas páginas magras sobre o desempenho anterior (30 pontos).
+
+### Certo
 
 ```
-Okonkwo Mechanical is pleased to submit this response to the Department of
+Pontuação: técnica 40, desempenho anterior 30, pessoal-chave 20, preço 10.
+O desempenho anterior vale 3x o pessoal-chave; é para lá que vão as páginas.
+```
+
+---
+
+## Armadilha: deixar o registro no portal para a última hora
+
+**Por que importa:** SAM.gov e vários sistemas de órgãos levam de dias a semanas. Uma proposta pronta e vencedora que não pode ser enviada é a perda mais evitável deste trabalho, e acontece todo ano.
+
+### Errado
+
+Redigir por três semanas e começar o registro no portal a dois dias do prazo.
+
+### Certo
+
+A situação do portal é verificada na decisão de participar, antes do sim. Se o registro não ficar pronto a tempo, é uma não participação com uma nota para se registrar agora para o próximo ciclo.
+
+---
+
+## Armadilha: texto copiado da última proposta
+
+**Por que importa:** três falhas garantidas: o nome errado do órgão sobrevive, um número desatualizado sobrevive, e o requisito que o texto respondeu da última vez não é o que se pergunta agora. Qualquer uma das três parece descuido para um avaliador.
+
+### Errado
+
+```
+A Okonkwo Mechanical tem o prazer de enviar esta resposta ao Department of
 Veterans Affairs...
 ```
 
-In a submission to the Army Corps of Engineers.
+Em um envio ao Army Corps of Engineers.
 
-### Good
+### Certo
 
-Reuse aggressively, then read every reused paragraph against the current requirement and the current recipient before it stays.
-
----
-
-## Gotcha: answering an adjacent question
-
-**Why it matters:** The most common scoring failure is a well-written section that answers something near the requirement but not the requirement. It reads fine and scores badly, and the writer never understands why.
-
-### Bad
-
-Requirement: "Describe your approach to maintaining service in occupied facilities."
-Response: three pages on the company's general maintenance methodology.
-
-### Good
-
-Re-read the requirement after drafting and check it literally, phrase by phrase. Occupied facilities means occupied facilities: noise, hours, access, disruption, safety around building users.
+Reaproveite com vontade e depois leia cada parágrafo reaproveitado contra o requisito atual e o destinatário atual antes de deixá-lo ficar.
 
 ---
 
-## Gotcha: winning something the organization cannot deliver
+## Armadilha: responder a uma pergunta vizinha
 
-**Why it matters:** Bad performance damages the past performance record, which is the asset that wins everything afterward. For a small organization, one bad record closes a lot of doors for years.
+**Por que importa:** a falha de pontuação mais comum é uma seção bem escrita que responde a algo próximo do requisito, mas não ao requisito. Lê bem e pontua mal, e quem escreveu nunca entende por quê.
 
-### Bad
+### Errado
 
-Bid it because the dollar figure is attractive and worry about staffing later.
+Requisito: "Descreva sua abordagem para manter o serviço em instalações ocupadas."
+Resposta: três páginas sobre a metodologia geral de manutenção da empresa.
 
-### Good
+### Certo
 
-Capacity is check 4 of the go/no-go, before fit and odds. Reimbursement-basis awards get a specific cash-flow question, because floating six months of costs has broken small nonprofits that won.
-
----
-
-## Gotcha: submitting without explicit approval
-
-**Why it matters:** A submission is a binding commitment with certifications attached. It obligates delivery, pricing, and reporting, and there is no editing it after the portal closes.
-
-### Bad
-
-Complete the package and upload it because the deadline is close.
-
-### Good
-
-State exactly what is going, to whom, by when, and what it commits the organization to — including the reporting burden that follows a win. Wait for a yes. Then submit, early enough that deadline-day portal traffic is not a risk.
+Releia o requisito depois de redigir e verifique-o ao pé da letra, expressão por expressão. Instalações ocupadas significa instalações ocupadas: ruído, horários, acesso, transtorno, segurança ao redor dos usuários do prédio.
 
 ---
 
-## Gotcha: dropping the post-award obligations
+## Armadilha: ganhar algo que a organização não consegue entregar
 
-**Why it matters:** A missed grant report can cost the next award and sometimes claws back the current one. It is a more common failure than losing the bid was, and it happens because the work feels finished at submission.
+**Por que importa:** um desempenho ruim prejudica o histórico de desempenho anterior, que é o ativo que ganha tudo depois. Para uma organização pequena, um registro ruim fecha muitas portas por anos.
 
-### Bad
+### Errado
 
-Award announced, celebrate, close the file.
+Participar porque o valor é atraente e se preocupar com a equipe depois.
 
-### Good
+### Certo
 
-On award, put every reporting date, drawdown deadline, and renewal date on the calendar with lead time. Say plainly what the ongoing burden is — for a small nonprofit, quarterly narrative and financial reporting is real work that has to be staffed.
+A capacidade é a verificação 4 da decisão de participar, antes da adequação e das chances. Concessões por reembolso recebem uma pergunta específica de fluxo de caixa, porque bancar seis meses de custos já quebrou pequenas organizações sem fins lucrativos que ganharam.
+
+---
+
+## Armadilha: enviar sem aprovação explícita
+
+**Por que importa:** um envio é um compromisso vinculante com certificações anexadas. Obriga a entrega, preço e relatórios, e não há edição depois que o portal fecha.
+
+### Errado
+
+Completar o pacote e enviá-lo porque o prazo está perto.
+
+### Certo
+
+Declare exatamente o que vai, a quem, até quando e com o que isso compromete a organização, inclusive a carga de relatórios que vem com a vitória. Espere um sim. Depois envie, cedo o bastante para que o tráfego do portal no dia do prazo não seja um risco.
+
+---
+
+## Armadilha: abandonar as obrigações depois da concessão
+
+**Por que importa:** um relatório de subvenção perdido pode custar a próxima concessão e às vezes toma de volta a atual. É uma falha mais comum do que foi perder a disputa, e acontece porque o trabalho parece terminado no envio.
+
+### Errado
+
+Resultado anunciado, comemorar, fechar o arquivo.
+
+### Certo
+
+Na concessão, ponha na agenda, com antecedência, toda data de relatório, prazo de saque e data de renovação. Diga com clareza qual é a carga contínua: para uma pequena organização sem fins lucrativos, relatórios trimestrais de texto e financeiros são trabalho de verdade que precisa de gente.

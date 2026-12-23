@@ -1,154 +1,154 @@
-# Velocity and Reorder Sizing
+# Velocidade e dimensionamento da reposição
 
-The math, and the judgment around the math.
+A conta e o julgamento em volta da conta.
 
 ---
 
-## The two windows
+## As duas janelas
 
-**7-day velocity** = units sold in the last 7 days ÷ 7
-**28-day velocity** = units sold in the last 28 days ÷ 28
+**Velocidade de 7 dias** = unidades vendidas nos últimos 7 dias ÷ 7
+**Velocidade de 28 dias** = unidades vendidas nos últimos 28 dias ÷ 28
 
-Both, always, for every item. The point is not to pick one — it is that the gap between them tells you something.
+As duas, sempre, para todo item. A ideia não é escolher uma: é que a diferença entre elas diz algo.
 
-| Pattern | Reading | Action |
+| Padrão | Leitura | Ação |
 |---|---|---|
-| 7-day ≈ 28-day | Steady | Plan on the 28-day rate. Easy |
-| 7-day much higher | Trending up, or one bulk order | Check the order detail before believing it |
-| 7-day much lower | Cooling, or a stockout mid-week | Check whether stock was available all week |
-| 7-day zero, 28-day positive | Stopped selling, or stocked out | Check stock history before calling it dead |
+| 7 dias ≈ 28 dias | Estável | Planeje com a taxa de 28 dias. Fácil |
+| 7 dias muito maior | Em alta, ou um pedido em massa | Confira o detalhe dos pedidos antes de acreditar |
+| 7 dias muito menor | Esfriando, ou ruptura no meio da semana | Confira se houve estoque disponível a semana toda |
+| 7 dias zero, 28 dias positivo | Parou de vender ou faltou | Confira o histórico de estoque antes de declará-lo morto |
 
-**When the two disagree by more than 50%, look at the underlying orders before recommending anything.** One wholesale order of 40 units makes a slow item look like a bestseller for exactly one week, and ordering into that spike is how a pallet gets bought.
-
----
-
-## Which velocity to plan on
-
-Two different numbers, and they must not be mixed up:
-
-- **`stockout_velocity`** = the **higher** of the 7-day and 28-day rates. Used for days of cover and the stockout date.
-- **`sizing_velocity`** = the **28-day** rate. Used for the reorder quantity.
-
-That asymmetry is deliberate:
-
-- Stockout dates should be pessimistic. Being early costs a little carrying cost. Being late costs the sale and sometimes the customer.
-- Reorder quantities should be sober. Sizing 60 days of stock off a one-week spike is how cash gets buried.
-
-Say which rate went into each number. An owner who can see "running out on the 5.8 rate, ordered on the 4.1 rate" can override either one in seconds. Never use one word — "planning velocity" — for both, because the two numbers are different on exactly the items that matter most.
+**Quando as duas discordam em mais de 50%, olhe os pedidos de origem antes de recomendar qualquer coisa.** Um pedido de atacado de 40 unidades faz um item lento parecer campeão de vendas por exatamente uma semana, e pedir com base nesse pico é como se compra um palete.
 
 ---
 
-## Distortions to strip out
+## Com que velocidade planejar
 
-**Stockout periods.** Days with zero stock are not days of zero demand. Exclude them from the denominator: velocity is units sold ÷ days the item was actually available. Failing to do this permanently under-orders exactly the items that keep running out.
+Dois números diferentes, que não podem ser confundidos:
 
-**Bulk or wholesale orders.** A single order well outside the normal order size distorts the window it lands in. Identify it, report it, and offer both numbers — with and without.
+- **`stockout_velocity`** = a **maior** entre as taxas de 7 e de 28 dias. Usada para dias de cobertura e para a data de ruptura.
+- **`sizing_velocity`** = a taxa de **28 dias**. Usada para a quantidade de reposição.
 
-**Returns.** Net them out of the period they were sold in, not the period they came back in.
+Essa assimetria é proposital:
 
-**Promotions.** A period with a discount running is not a baseline. If promotion data is available, mark those periods. If it is not, and the owner mentions a sale, ask.
+- Datas de ruptura devem ser pessimistas. Adiantar-se custa um pouco de custo de estoque. Atrasar-se custa a venda e às vezes o cliente.
+- Quantidades de reposição devem ser sóbrias. Dimensionar 60 dias de estoque por um pico de uma semana é como o dinheiro é enterrado.
 
-**New items.** An item with under 28 days of history has no reliable 28-day velocity. Say "not enough history" by SKU rather than annualizing a week.
+Diga que taxa entrou em cada número. Um dono que vê "acaba na taxa de 5.8, pedido na taxa de 4.1" pode passar por cima de qualquer uma em segundos. Nunca use um só termo, "velocidade de planejamento", para as duas, porque os dois números são diferentes exatamente nos itens que mais importam.
 
 ---
 
-## Days of cover and the order decision
+## Distorções a retirar
+
+**Períodos de ruptura.** Dias com estoque zero não são dias de demanda zero. Exclua-os do denominador: velocidade é unidades vendidas ÷ dias em que o item de fato estava disponível. Não fazer isso leva a pedir sempre de menos exatamente os itens que vivem acabando.
+
+**Pedidos em massa ou de atacado.** Um único pedido bem fora do tamanho normal distorce a janela em que cai. Identifique-o, relate-o e ofereça os dois números, com e sem.
+
+**Devoluções.** Desconte-as do período em que foram vendidas, não do período em que voltaram.
+
+**Promoções.** Um período com desconto não é linha de base. Se houver dados de promoção, marque esses períodos. Se não houver e o dono mencionar uma liquidação, pergunte.
+
+**Itens novos.** Um item com menos de 28 dias de histórico não tem velocidade de 28 dias confiável. Diga "histórico insuficiente" por SKU em vez de projetar uma semana para o ano.
+
+---
+
+## Dias de cobertura e a decisão de pedir
 
 ```
 days_of_cover = (stock_on_hand + units_on_order) ÷ stockout_velocity
 ```
 
-Inbound stock counts. An item with 4 days on the shelf and a pallet landing Thursday is not about to stock out, and flagging it as urgent teaches the owner to ignore the urgent list.
+O estoque a caminho conta. Um item com 4 dias na prateleira e um palete chegando na quinta-feira não está prestes a faltar, e sinalizá-lo como urgente ensina o dono a ignorar a lista de urgentes.
 
-**Zero velocity has no days of cover.** Dividing by zero produces either an error or an absurd number, and either way the item does not belong on this ladder — nothing is selling, so nothing is running out. Skip the cover calculation entirely and send it straight to the slow-mover list with the cash tied up in it. The one exception is a season the owner has named; see below.
+**Velocidade zero não tem dias de cobertura.** Dividir por zero produz um erro ou um número absurdo, e nos dois casos o item não pertence a esta escada: nada está vendendo, então nada está acabando. Pule o cálculo de cobertura por completo e mande-o direto para a lista de saída lenta com o dinheiro preso nele. A única exceção é uma temporada que o dono citou; veja abaixo.
 
-Compare against lead time plus a safety buffer. Default buffer is 7 days, or half the lead time, whichever is larger — long lead times need proportionally more room. **Cap the buffer at 30 days.**
+Compare com o prazo de entrega mais uma margem de segurança. A margem padrão é de 7 dias ou metade do prazo de entrega, a que for maior: prazos longos precisam de proporcionalmente mais folga. **Limite a margem a 30 dias.**
 
 ```
 buffer = min(30, max(7, lead_time_days ÷ 2))
 ```
 
-The cap matters on slow imports. A 120-day lead time would otherwise produce a 60-day buffer, which quietly turns a 60-day order into a 150-day one and buries a quarter of the year's cash in a container. Past 30 days the right answer is ordering more often, not ordering more.
+O teto importa em importações lentas. Um prazo de entrega de 120 dias produziria sem ele uma margem de 60 dias, o que em silêncio transforma um pedido de 60 dias em um de 150 e enterra um quarto do dinheiro do ano em um contêiner. Além de 30 dias, a resposta certa é pedir com mais frequência, não pedir mais.
 
-| Condition | Status | Wording |
+| Condição | Situação | Redação |
 |---|---|---|
-| cover < lead time | Too late | "Will stock out before an order can land. Ordering now shortens the gap, it does not close it" |
-| cover < lead time + buffer | Order now | "X days of cover, Y-day lead time. This is the week" |
-| cover < 45 days | Order soon | "Fine for now, put it on the next cycle" |
-| cover 45–120 days | Fine | No action |
-| cover > 120 days | Overstock | Not a reorder. See the slow-mover list |
+| cobertura < prazo de entrega | Tarde demais | "Vai faltar antes que um pedido consiga chegar. Pedir agora encurta a falta, não a elimina" |
+| cobertura < prazo de entrega + margem | Pedir agora | "X dias de cobertura, prazo de entrega de Y dias. É nesta semana" |
+| cobertura < 45 dias | Pedir em breve | "Tudo bem por enquanto, ponha no próximo ciclo" |
+| cobertura de 45–120 dias | Tudo bem | Nenhuma ação |
+| cobertura > 120 dias | Excesso de estoque | Não é reposição. Veja a lista de saída lenta |
 
-### The one carve-out for zero velocity
+### A única exceção para velocidade zero
 
-A pool heater sells nothing in February and that is not dead stock — it is February. When the owner has named a season for an item or a category, a zero-velocity item inside that season does not go on the slow-mover list as something to clear.
+Um aquecedor de piscina não vende nada em fevereiro e isso não é estoque parado, é fevereiro. Quando o dono citou uma temporada para um item ou uma categoria, um item de velocidade zero dentro dessa temporada não vai para a lista de saída lenta como algo a liquidar.
 
-It goes on a **dated watch list** instead: the item, the date the owner says its season starts, and the date the decision has to be made, which is the season start minus the lead time.
+Vai para uma **lista de atenção com data**: o item, a data em que o dono diz que a temporada começa e a data em que a decisão precisa ser tomada, que é o início da temporada menos o prazo de entrega.
 
 ```
-Pool heater, 400k BTU        SKU PHT-400
-  Velocity      0/day (28d) — Ray says the season starts around May 15
-  On hand       4 units
-  Decide by     April 10 — 35-day lead time from the season start
-  Status        WATCH, not a slow mover
+Aquecedor de piscina, 400k BTU   SKU PHT-400
+  Velocidade     0/dia (28d) — Ray diz que a temporada começa por volta de 15 de maio
+  Em mãos        4 unidades
+  Decidir até    10 de abril — prazo de entrega de 35 dias antes do início da temporada
+  Situação       ATENÇÃO, não é item de saída lenta
 ```
 
-Two rules keep this honest. **The owner names the season; it is never inferred** from a quiet month or from what the item sounds like. And **the watch entry carries a date**, because an undated "seasonal, check later" is how a business misses the first hot week entirely. When the decide-by date arrives with still no sales history, ask — do not size an order from a season that has not started.
+Duas regras mantêm isto honesto. **O dono cita a temporada; ela nunca é deduzida** de um mês parado nem do que o nome do item sugere. E **o registro de atenção traz uma data**, porque um "sazonal, ver depois" sem data é como um negócio perde inteira a primeira semana de calor. Quando a data limite de decisão chegar ainda sem histórico de vendas, pergunte; não dimensione um pedido por uma temporada que não começou.
 
 ---
 
-## Reorder quantity
+## Quantidade de reposição
 
-Sized on the 28-day rate, never on the hot one.
+Dimensionada pela taxa de 28 dias, nunca pela aquecida.
 
 ```
 target    = (60 + lead_time_days) × sizing_velocity
 order_qty = target − stock_on_hand − units_on_order
 ```
 
-The target covers 60 days of selling **plus** the lead time, because the stock has to last from the day it lands until the next order lands. Sizing 60 days flat means running short by the length of the lead time on every single cycle.
+O alvo cobre 60 dias de venda **mais** o prazo de entrega, porque o estoque precisa durar do dia em que chega até a chegada do próximo pedido. Dimensionar 60 dias fixos significa ficar em falta pela duração do prazo de entrega em todo ciclo.
 
-Then adjust:
+Depois ajuste:
 
-- Round **up** to pack size, unless that overshoots 90 days of cover at the sizing velocity, in which case round down and say so
-- Respect minimum order quantity — see below
-- Never return a negative quantity. Below zero means there is already enough; that item goes on the no-action list
-- **Always subtract units on order.** When inbound quantity is unknown, say the number assumes nothing is inbound
+- Arredonde **para cima** até o tamanho da embalagem, a menos que isso passe de 90 dias de cobertura na velocidade de dimensionamento; nesse caso, arredonde para baixo e diga isso
+- Respeite a quantidade mínima de pedido; veja abaixo
+- Nunca devolva uma quantidade negativa. Abaixo de zero significa que já há o bastante; esse item vai para a lista sem ação
+- **Sempre subtraia as unidades pedidas.** Quando a quantidade a caminho for desconhecida, diga que o número supõe que nada está a caminho
 
-### Minimum order quantity
+### Quantidade mínima de pedido
 
-**An MOQ is almost always a floor on the whole vendor order, not on each line.** Vendors set a minimum dollar or unit amount per shipment. Check the total against it first — three items that each fall short may clear it together, and splitting one line to hit a shipment minimum orders stock nobody needs.
+**Um mínimo é quase sempre um piso para o pedido inteiro ao fornecedor, não para cada linha.** Fornecedores definem um valor ou uma quantidade mínima por remessa. Confira o total contra ele primeiro: três itens que ficam abaixo sozinhos podem alcançá-lo juntos, e inflar uma linha para atingir o mínimo da remessa pede estoque de que ninguém precisa.
 
-When the order still falls short and the vendor will not ship, the owner has a real decision, so give them the real numbers rather than quietly padding the order:
+Quando o pedido ainda fica abaixo e o fornecedor não envia, o dono tem uma decisão real, então dê a ele os números reais em vez de encher o pedido em silêncio:
 
 ```
-Ferguson's minimum is USD 1,000. The order as sized comes to USD 888.
-Clearing the minimum means one more case — 40 filters, USD 148, about 10 extra
-days of stock at the 4.1/day rate.
-Order the extra case, hold the order until the next item comes due, or
-split it across two vendors?
+O mínimo da Ferguson é USD 1,000. O pedido como dimensionado dá USD 888.
+Alcançar o mínimo significa mais uma caixa — 40 filtros, USD 148, cerca de 10
+dias a mais de estoque na taxa de 4.1/dia.
+Pedir a caixa extra, segurar o pedido até o próximo item vencer ou
+dividir entre dois fornecedores?
 ```
 
-Excess units, excess dollars, and excess days — all three, every time. Then the owner decides. **Never silently round an order up to a vendor minimum.**
+Unidades em excesso, dinheiro em excesso e dias em excesso: os três, sempre. Depois o dono decide. **Nunca arredonde um pedido em silêncio até o mínimo de um fornecedor.**
 
 ---
 
-## Every line shows its work
+## Toda linha mostra a conta
 
 ```
-Merv 11 filter, 20x25x1        SKU FLT-2025
-  Velocity      4.1/day (28d), 5.8/day (7d) — running hot
-  On hand       38 units, none inbound
-  Runs out      6.6 days of cover on the 5.8 rate (38 ÷ 5.8)
-  Lead time     3 days (Ferguson) + 7-day buffer
-  Status        ORDER NOW
-  Sized on      4.1/day, the 28-day rate — the 7-day spike is one week old
-  Target        258 units — 63 days (60 + 3 lead) × 4.1
-  Order         240 units (258 − 38 on hand = 220, rounded up to 6 cases of 40)
-  Cost          USD 888 at USD 3.70/unit
+Filtro Merv 11, 20x25x1        SKU FLT-2025
+  Velocidade       4.1/dia (28d), 5.8/dia (7d) — aquecida
+  Em mãos          38 unidades, nenhuma a caminho
+  Acaba em         6.6 dias de cobertura na taxa de 5.8 (38 ÷ 5.8)
+  Prazo de entrega 3 dias (Ferguson) + margem de 7 dias
+  Situação         PEDIR AGORA
+  Dimensionado a   4.1/dia, a taxa de 28 dias — o pico de 7 dias tem uma semana
+  Alvo             258 unidades — 63 dias (60 + 3 de prazo) × 4.1
+  Pedido           240 unidades (258 − 38 em mãos = 220, arredondado para 6 caixas de 40)
+  Custo            USD 888 a USD 3.70/unidade
 ```
 
-Two different rates in one block, each labeled. The item runs out on the fast rate because being late loses the sale; it is ordered on the slow rate because a one-week spike is not a reason to buy a pallet. An owner who thinks the spike is real says so and the order gets resized in one step.
+Duas taxas diferentes em um bloco, cada uma identificada. O item acaba na taxa rápida porque atrasar-se perde a venda; é pedido na taxa lenta porque um pico de uma semana não é motivo para comprar um palete. Um dono que acha que o pico é real diz isso, e o pedido é redimensionado em um passo.
 
-The rounding check: 38 on hand plus 240 ordered is 278 units, about 68 days at 4.1/day. Under the 90-day ceiling, so rounding up to a full case is fine. Had it landed over 90 days, the order drops to 5 cases and the line says why.
+A conferência do arredondamento: 38 em mãos mais 240 pedidas são 278 unidades, cerca de 68 dias a 4.1/dia. Abaixo do teto de 90 dias, então arredondar para a caixa cheia está bem. Se passasse de 90 dias, o pedido cairia para 5 caixas e a linha diria por quê.
 
-The owner approves this in ten seconds because the reasoning is visible. A bare "order 240" gets rebuilt by hand every time.
+O dono aprova isto em dez segundos porque o raciocínio está visível. Um "peça 240" seco é refeito à mão toda vez.

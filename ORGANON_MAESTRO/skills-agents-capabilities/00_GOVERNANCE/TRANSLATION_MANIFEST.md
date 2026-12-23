@@ -5,10 +5,10 @@
 | `small-business` → `pequenos-negocios` | Total |
 |---|---|
 | Arquivos com identificadores migrados | 214 de 214 |
-| Arquivos traduzidos por completo | 145 |
-| Skills com descrição traduzida e corpo pendente | 10 |
-| Arquivos com todo o texto pendente | 58 |
-| Palavras traduzidas | 141176 de 214238 (65.9%) |
+| Arquivos traduzidos por completo | 157 |
+| Skills com descrição traduzida e corpo pendente | 8 |
+| Arquivos com todo o texto pendente | 48 |
+| Palavras traduzidas | 153783 de 214238 (71.8%) |
 
 ## Regra de nomes
 
@@ -169,12 +169,12 @@
 | `skills/outreach-composer/reference/output_template.md` | `habilidades/escrever-abordagem/referencias/modelo-de-saida.md` | Traduzido | — | paridade estrutural |
 | `skills/outreach-composer/reference/sequence_patterns.md` | `habilidades/escrever-abordagem/referencias/padroes-de-sequencia.md` | Traduzido | — | paridade estrutural |
 | `skills/outreach-composer/reference/slop_test.md` | `habilidades/escrever-abordagem/referencias/teste-de-texto-artificial.md` | Traduzido | — | paridade estrutural |
-| `skills/grant-rfp-writer/SKILL.md` | `habilidades/escrever-propostas-para-editais/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
-| `skills/grant-rfp-writer/reference/gotchas.md` | `habilidades/escrever-propostas-para-editais/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/grant-rfp-writer/reference/go_no_go.md` | `habilidades/escrever-propostas-para-editais/referencias/decidir-participar.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/grant-rfp-writer/reference/opportunity_sources.md` | `habilidades/escrever-propostas-para-editais/referencias/fontes-de-oportunidades.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/grant-rfp-writer/reference/org_profile.md` | `habilidades/escrever-propostas-para-editais/referencias/perfil-da-organizacao.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/grant-rfp-writer/reference/drafting.md` | `habilidades/escrever-propostas-para-editais/referencias/redacao.md` | Pendente | só identificadores e caminhos migrados | links |
+| `skills/grant-rfp-writer/SKILL.md` | `habilidades/escrever-propostas-para-editais/SKILL.md` | Traduzido | — | paridade estrutural |
+| `skills/grant-rfp-writer/reference/gotchas.md` | `habilidades/escrever-propostas-para-editais/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
+| `skills/grant-rfp-writer/reference/go_no_go.md` | `habilidades/escrever-propostas-para-editais/referencias/decidir-participar.md` | Traduzido | — | paridade estrutural |
+| `skills/grant-rfp-writer/reference/opportunity_sources.md` | `habilidades/escrever-propostas-para-editais/referencias/fontes-de-oportunidades.md` | Traduzido | — | paridade estrutural |
+| `skills/grant-rfp-writer/reference/org_profile.md` | `habilidades/escrever-propostas-para-editais/referencias/perfil-da-organizacao.md` | Traduzido | — | paridade estrutural |
+| `skills/grant-rfp-writer/reference/drafting.md` | `habilidades/escrever-propostas-para-editais/referencias/redacao.md` | Traduzido | — | paridade estrutural |
 | `skills/close-month/SKILL.md` | `habilidades/fechar-o-mes/SKILL.md` | Traduzido | — | paridade estrutural |
 | `skills/ad-manager/SKILL.md` | `habilidades/gerenciar-anuncios/SKILL.md` | Traduzido | — | paridade estrutural |
 | `skills/ad-manager/reference/gotchas.md` | `habilidades/gerenciar-anuncios/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
@@ -217,12 +217,12 @@
 | `skills/content-strategy/reference/gotchas.md` | `habilidades/planejar-conteudo/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
 | `skills/content-strategy/reference/examples/retail-boutique-example.md` | `habilidades/planejar-conteudo/referencias/exemplos/exemplo-boutique.md` | Traduzido | — | paridade estrutural |
 | `skills/content-strategy/reference/v2_sources.md` | `habilidades/planejar-conteudo/referencias/fontes-v2.md` | Traduzido | — | paridade estrutural |
-| `skills/inventory-planner/SKILL.md` | `habilidades/planejar-estoque/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
-| `skills/inventory-planner/reference/gotchas.md` | `habilidades/planejar-estoque/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/inventory-planner/reference/data_sources.md` | `habilidades/planejar-estoque/referencias/fontes-de-dados.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/inventory-planner/reference/po_drafting.md` | `habilidades/planejar-estoque/referencias/redigir-pedido-de-compra.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/inventory-planner/reference/seasonality.md` | `habilidades/planejar-estoque/referencias/sazonalidade.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/inventory-planner/reference/velocity_and_reorder.md` | `habilidades/planejar-estoque/referencias/velocidade-e-reposicao.md` | Pendente | só identificadores e caminhos migrados | links |
+| `skills/inventory-planner/SKILL.md` | `habilidades/planejar-estoque/SKILL.md` | Traduzido | — | paridade estrutural |
+| `skills/inventory-planner/reference/gotchas.md` | `habilidades/planejar-estoque/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
+| `skills/inventory-planner/reference/data_sources.md` | `habilidades/planejar-estoque/referencias/fontes-de-dados.md` | Traduzido | — | paridade estrutural |
+| `skills/inventory-planner/reference/po_drafting.md` | `habilidades/planejar-estoque/referencias/redigir-pedido-de-compra.md` | Traduzido | — | paridade estrutural |
+| `skills/inventory-planner/reference/seasonality.md` | `habilidades/planejar-estoque/referencias/sazonalidade.md` | Traduzido | — | paridade estrutural |
+| `skills/inventory-planner/reference/velocity_and_reorder.md` | `habilidades/planejar-estoque/referencias/velocidade-e-reposicao.md` | Traduzido | — | paridade estrutural |
 | `skills/plan-payroll/SKILL.md` | `habilidades/planejar-folha/SKILL.md` | Traduzido | — | paridade estrutural |
 | `skills/payroll-prep/SKILL.md` | `habilidades/preparar-folha/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
 | `skills/payroll-prep/reference/gotchas.md` | `habilidades/preparar-folha/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |

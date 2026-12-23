@@ -1,90 +1,90 @@
-# Opportunity sources
+# Fontes de oportunidades
 
-Where opportunities live, and how to filter a daily feed down to the few worth reading.
-
----
-
-## Federal contracting
-
-**SAM.gov** — the central federal contract opportunity system. Search by NAICS, set-aside type, agency, place of performance, and posting date. Set-aside filters are the highest-value ones for a small business.
-
-**DLA DIBBS** — Defense Logistics Agency bid board. High volume, short turnarounds, largely commodity items. This is the feed behind a workflow of 50 bids a week in under two hours a day, and it only works because the filter is brutal and the qualification is fast.
-
-**Agency-specific portals** — several agencies post outside or ahead of SAM. Worth checking directly for the two or three agencies that matter to the organization.
-
-**Prime contractor subcontracting pages** — large primes carry small-business subcontracting obligations and publish opportunities. Consistently under-worked by small businesses, and often a better win rate than bidding prime.
+Onde estão as oportunidades e como filtrar uma lista diária até as poucas que vale ler.
 
 ---
 
-## Grants
+## Contratação federal
 
-**Grants.gov** — federal discretionary grants. Filter by eligibility category, CFDA or Assistance Listing number, and agency.
+**SAM.gov** — o sistema central de oportunidades de contrato federal. Procure por NAICS, tipo de reserva, órgão, local de execução e data de publicação. Os filtros de reserva são os de maior valor para uma pequena empresa.
 
-**Agency grant pages and forecasts** — many agencies publish a forecast months before the notice. That lead time is worth more than anything else on this list, because it is the only way to prepare rather than react.
+**DLA DIBBS** — quadro de disputas da Defense Logistics Agency. Alto volume, prazos curtos, em grande parte itens padronizados. É a lista por trás de um fluxo de 50 propostas por semana em menos de duas horas por dia, e só funciona porque o filtro é brutal e a qualificação é rápida.
 
-**Foundation directories** — Candid and equivalents. Foundation 990s are public and show exactly who they funded, for how much, and for what. That is the highest-signal free research available in the nonprofit space.
+**Portais específicos de órgãos** — vários órgãos publicam fora do SAM ou antes dele. Vale verificar diretamente os dois ou três órgãos que importam para a organização.
 
-**State and municipal portals** — smaller, less competitive, and frequently a better fit for a small organization than federal money.
-
-**Corporate and community foundations** — local giving programs, often relationship-driven rather than competitive.
+**Páginas de subcontratação de contratantes principais** — grandes contratantes principais têm obrigações de subcontratar pequenas empresas e publicam oportunidades. Sempre pouco exploradas por pequenas empresas, e muitas vezes com taxa de vitória melhor do que disputar como contratante principal.
 
 ---
 
-## Filtering a daily feed
+## Subvenções
 
-The whole point of a daily feed is that almost none of it is for you. Screen before anything reaches the owner.
+**Grants.gov** — subvenções federais discricionárias. Filtre por categoria de elegibilidade, número CFDA ou Assistance Listing e órgão.
 
-**The filter, in order — cheapest checks first:**
+**Páginas de subvenções e previsões dos órgãos** — muitos órgãos publicam uma previsão meses antes do aviso. Essa antecedência vale mais do que qualquer outra coisa desta lista, porque é o único jeito de se preparar em vez de reagir.
 
-1. **Eligibility category** — entity type, set-aside status. Kills most of the list instantly
-2. **NAICS or program area** — is this the work the organization does
-3. **Geography** — place of performance or service area
-4. **Dollar size** — against realistic capacity, both floor and ceiling
-5. **Deadline feasibility** — a good fit due in four days with a portal registration requirement is a no
-6. **Incumbent presence** — a recompete with a happy incumbent is usually a no
+**Diretórios de fundações** — Candid e equivalentes. Os formulários 990 das fundações são públicos e mostram exatamente quem elas financiaram, com quanto e para quê. É a pesquisa gratuita de maior sinal disponível no universo das organizações sem fins lucrativos.
 
-**Report the counts.** The filter is only trusted if the owner can see what it threw away:
+**Portais estaduais e municipais** — menores, menos concorridos e com frequência mais adequados a uma organização pequena do que o dinheiro federal.
+
+**Fundações corporativas e comunitárias** — programas locais de doação, muitas vezes movidos por relacionamento e não por concorrência.
+
+---
+
+## Filtrar uma lista diária
+
+O sentido inteiro de uma lista diária é que quase nada dela é para você. Filtre antes que qualquer coisa chegue ao dono.
+
+**O filtro, em ordem, com as verificações mais baratas primeiro:**
+
+1. **Categoria de elegibilidade** — tipo de entidade, situação de reserva. Elimina a maior parte da lista na hora
+2. **NAICS ou área de programa** — se é o trabalho que a organização faz
+3. **Região** — local de execução ou área de atendimento
+4. **Valor** — contra a capacidade realista, piso e teto
+5. **Viabilidade do prazo** — algo adequado com prazo em quatro dias e exigência de registro no portal é um não
+6. **Presença de fornecedor atual** — uma nova disputa com um fornecedor atual aprovado costuma ser um não
+
+**Relate as contagens.** O filtro só ganha confiança se o dono puder ver o que ele jogou fora:
 
 ```
-DIBBS, Jul 24: 312 solicitations
-  → 47 in your NAICS
-  → 19 small-business set-aside
-  → 11 within your size range
-  → 4 with feasible deadlines
-  → 2 recommended for full go/no-go review
+DIBBS, 24 de jul: 312 editais
+  → 47 no seu NAICS
+  → 19 reservados para pequenas empresas
+  → 11 dentro da sua faixa de porte
+  → 4 com prazos viáveis
+  → 2 recomendados para a revisão completa de participação
 
-Cut for deadline: 5 (all due within 3 days)
-Cut for size: 8 (over USD 2M, above your bonding)
+Cortados por prazo: 5 (todos vencem em 3 dias)
+Cortados por valor: 8 (acima de USD 2M, além da sua garantia)
 ```
 
-**Show the near-misses once a week, not daily.** Repeated patterns in what gets cut are strategic information — if bonding capacity is killing eight bids a week, that is a business decision worth raising, not just a filter statistic.
+**Mostre os quase aprovados uma vez por semana, não todo dia.** Padrões repetidos no que é cortado são informação estratégica: se a capacidade de garantia está derrubando oito disputas por semana, isso é uma decisão de negócio que vale levantar, não só uma estatística do filtro.
 
 ---
 
-## The pipeline record
+## O registro do funil
 
-Keep every opportunity ever touched, in one place, with a state:
+Guarde toda oportunidade já tocada, em um só lugar, com um estado:
 
-| State | Means |
+| Estado | Significa |
 |---|---|
-| Watching | Forecast or anticipated, not yet posted |
-| Reviewing | Posted, go/no-go in progress |
-| Pursuing | Go decision made, drafting |
-| Submitted | In, with the submission date and confirmation |
-| Won | Awarded — post-award obligations now apply |
-| Lost | Not awarded, with the debrief if one was taken |
-| No-bid | Declined, with the reason |
+| Observando | Prevista ou esperada, ainda não publicada |
+| Em revisão | Publicada, decisão de participar em andamento |
+| Em busca | Decisão de participar tomada, em redação |
+| Enviada | Entregue, com a data de envio e a confirmação |
+| Ganha | Concedida — as obrigações pós-concessão agora valem |
+| Perdida | Não concedida, com o esclarecimento, se foi pedido |
+| Sem participação | Recusada, com o motivo |
 
-**The no-bid reasons are the most valuable column in the table.** Nearly every solicitation recurs annually, and next year's decision takes ninety seconds instead of an evening because the reasoning is already written down.
+**Os motivos de não participação são a coluna mais valiosa da tabela.** Quase todo edital se repete todo ano, e a decisão do ano que vem leva noventa segundos em vez de uma noite porque o raciocínio já está escrito.
 
-**Take the debrief on federal losses.** It is usually available on request, most small businesses skip it, and it is the only place the actual scoring becomes visible.
+**Peça o esclarecimento nas perdas federais.** Em geral está disponível mediante pedido, a maioria das pequenas empresas o pula, e é o único lugar em que a pontuação real fica visível.
 
 ---
 
-## Frequency
+## Frequência
 
-**Daily** for high-volume commodity feeds like DIBBS, where speed is the entire advantage.
+**Diária** para listas padronizadas de alto volume como a DIBBS, em que a rapidez é a vantagem inteira.
 
-**Weekly** for grants and most contracting. Grant cycles are slow and a daily check finds nothing most days.
+**Semanal** para subvenções e a maior parte das contratações. Os ciclos de subvenção são lentos, e uma verificação diária não acha nada na maioria dos dias.
 
-**Forecast review quarterly.** Agency forecasts are how a small organization gets ahead of a solicitation instead of scrambling after it, and quarterly is enough to catch them.
+**Revisão das previsões a cada trimestre.** As previsões dos órgãos são como uma organização pequena chega antes de um edital em vez de correr atrás dele, e a cada trimestre basta para pegá-las.

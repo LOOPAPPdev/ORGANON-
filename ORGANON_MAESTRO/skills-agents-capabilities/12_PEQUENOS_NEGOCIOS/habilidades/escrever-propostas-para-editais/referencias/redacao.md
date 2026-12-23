@@ -1,129 +1,129 @@
-# Compliance matrix, then drafting
+# Matriz de conformidade, depois redação
 
-Mechanics first, prose second. A technically excellent response that misses a required form scores zero.
+Mecânica primeiro, texto depois. Uma resposta tecnicamente excelente sem um formulário exigido vale zero.
 
 ---
 
-## Part 1 — The compliance matrix
+## Parte 1 — A matriz de conformidade
 
-Built before any writing. It is the checklist the submission is validated against.
+Montada antes de qualquer escrita. É a lista de verificação contra a qual o envio é validado.
 
-**Extract from the solicitation:**
+**Extraia do edital:**
 
-- Every required section, in the order the solicitation names them
-- Page limits, per section and overall
-- Format constraints — font, size, margins, line spacing, file type, file size
-- Every required form, certification, and attachment
-- Evaluation criteria with their point values
-- Question deadline, submission deadline with time zone, submission method
+- Toda seção exigida, na ordem em que o edital as cita
+- Limites de páginas, por seção e no total
+- Restrições de formato: fonte, tamanho, margens, espaçamento, tipo de arquivo, tamanho de arquivo
+- Todo formulário, certificação e anexo exigido
+- Critérios de avaliação com os pontos de cada um
+- Prazo para perguntas, prazo de envio com fuso horário, método de envio
 
-**Map every requirement to the section that answers it:**
+**Ligue cada requisito à seção que o responde:**
 
 ```
-Req    Source        Requirement                     Answered in    Status
-L-3.1  Sec L p.14    Technical approach, ≤10 pages   Vol I §2       Draft
-L-3.2  Sec L p.14    Past performance, 3 refs        Vol I §3       Draft
-L-4    Sec L p.16    SF-33 signed                    Vol III        Not started
-M-2    Sec M p.19    Key personnel resumes           Vol I §4       Missing 1
+Req    Fonte         Requisito                       Respondido em  Situação
+L-3.1  Sec L p.14    Abordagem técnica, ≤10 páginas  Vol I §2       Rascunho
+L-3.2  Sec L p.14    Desempenho anterior, 3 refs     Vol I §3       Rascunho
+L-4    Sec L p.16    SF-33 assinado                  Vol III        Não iniciado
+M-2    Sec M p.19    Currículos do pessoal-chave     Vol I §4       Falta 1
 ```
 
-**Every row gets a status.** A requirement with no row is the one that gets missed, and evaluators are usually required to reject rather than allowed to overlook.
+**Toda linha recebe uma situação.** Um requisito sem linha é o que é esquecido, e os avaliadores em geral são obrigados a rejeitar, não autorizados a relevar.
 
 ---
 
-## Weighting the writing to the evaluation criteria
+## Pesar a escrita conforme os critérios de avaliação
 
-The evaluation section is the scoring rubric, published. Treat it as instruction.
+A seção de avaliação são os critérios de pontuação, publicados. Trate-a como instrução.
 
 ```
-Technical approach       40 pts
-Past performance         30 pts
-Key personnel            20 pts
-Price                    10 pts
+Abordagem técnica        40 pts
+Desempenho anterior      30 pts
+Pessoal-chave            20 pts
+Preço                    10 pts
 ```
 
-That means past performance gets three times the care of key personnel. Small organizations routinely write the section they find most interesting rather than the one worth the most points, and then lose by a margin the reallocation would have covered.
+Isso significa que o desempenho anterior recebe três vezes o cuidado do pessoal-chave. Organizações pequenas costumam escrever a seção que acham mais interessante em vez da que vale mais pontos e depois perdem por uma margem que a redistribuição teria coberto.
 
-**Mirror the evaluators' language.** If the criterion says "demonstrated experience with occupied-facility work," use that phrase. Evaluators score against a sheet, often quickly, and making the match findable is not a trick — it is basic courtesy to the reader.
-
----
-
-## Part 2 — Drafting from real material
-
-**Start from past submissions.** Pull the closest prior response and adapt it. This is not laziness; it is how experienced bidders hit volume, and the reused language has usually already survived an evaluation.
-
-**Adapt, do not paste.** The three reliable failures of copied text: the wrong agency name survives, an outdated number survives, and the requirement it answered last time is not the one being asked now. Read every reused paragraph against the current requirement.
+**Espelhe a linguagem dos avaliadores.** Se o critério diz "experiência demonstrada com trabalho em instalações ocupadas", use essa expressão. Os avaliadores pontuam com uma ficha, muitas vezes depressa, e deixar a correspondência fácil de achar não é um truque: é cortesia básica com quem lê.
 
 ---
 
-## The honesty line
+## Parte 2 — Redigir a partir de material real
 
-**Never fabricate past performance, staff credentials, program outcomes, financials, or partnerships.**
+**Comece pelas propostas passadas.** Puxe a resposta anterior mais próxima e adapte-a. Isto não é preguiça; é como concorrentes experientes alcançam volume, e a linguagem reaproveitada em geral já sobreviveu a uma avaliação.
 
-On a federal application this is not a style problem. The certification page states that the submission is true and complete, and false statements carry consequences under the False Claims Act. It is a legal exposure the organization cannot afford, and it is created by one invented sentence.
-
-The realistic failure is not a bold lie. It is small and it looks like this:
-
-- "Served over 500 students annually" when the real figure is 380
-- A staff bio saying "certified" when the certification lapsed
-- A partnership listed before the partner agreed
-- A past contract described at a scope slightly larger than it was
-- An outcome percentage nobody can source
-
-**Every one of those is checkable, and several of them get checked.**
+**Adapte, não cole.** As três falhas garantidas do texto copiado: o nome errado do órgão sobrevive, um número desatualizado sobrevive, e o requisito que o texto respondeu da última vez não é o que se pergunta agora. Leia cada parágrafo reaproveitado contra o requisito atual.
 
 ---
 
-## Handling gaps
+## A linha da honestidade
 
-When a number, reference, or credential is missing, mark it and ask. Precisely:
+**Nunca fabrique desempenho anterior, credenciais da equipe, resultados de programas, dados financeiros ou parcerias.**
+
+Em uma candidatura federal isto não é um problema de estilo. A página de certificação declara que o envio é verdadeiro e completo, e declarações falsas trazem consequências sob o False Claims Act. É uma exposição jurídica que a organização não pode bancar, e uma frase inventada basta para criá-la.
+
+A falha realista não é uma mentira descarada. É pequena e tem esta cara:
+
+- "Atendemos mais de 500 alunos por ano" quando o número real é 380
+- Uma biografia que diz "com certificação" quando a certificação venceu
+- Uma parceria listada antes de o parceiro concordar
+- Um contrato passado descrito com escopo um pouco maior do que teve
+- Uma porcentagem de resultado cuja fonte ninguém consegue apontar
+
+**Cada uma dessas pode ser verificada, e várias são.**
+
+---
+
+## Tratar lacunas
+
+Quando faltar um número, uma referência ou uma credencial, marque e pergunte. Com precisão:
 
 ```
-[NEEDS RAY] Section 3, past performance ref #3 — need the contract value
-and period for the Millbrook school district job. Says "approximately
-USD 200k" in the 2024 proposal; the solicitation wants exact figures.
+[FALTA O RAY] Seção 3, ref. nº 3 de desempenho anterior — preciso do valor
+e do período do contrato do distrito escolar de Millbrook. Consta "cerca de
+USD 200k" na proposta de 2024; o edital quer números exatos.
 ```
 
-Three properties of a good gap marker: it names who can answer, it says exactly what is needed, and it says why the placeholder is not good enough.
+Três propriedades de um bom marcador de lacuna: diz quem pode responder, diz exatamente o que falta e diz por que o texto provisório não basta.
 
-**A gap the owner fills in five minutes beats an invented figure that survives into three future proposals** because it was already written down and looked authoritative.
+**Uma lacuna que o dono preenche em cinco minutos vence um número inventado que sobrevive em três propostas futuras** porque já estava escrito e parecia oficial.
 
-**Never let a placeholder ship.** The pre-submission check greps for every marker and blocks on any that remain.
-
----
-
-## Writing that scores
-
-**Answer the question that was asked.** The single most common scoring failure is a well-written section that answers an adjacent question. Re-read the requirement after drafting and check it literally.
-
-**Be specific.** "We have extensive experience serving at-risk youth" scores below "Since 2019 we have served 380 students annually across four school districts, with 71% advancing two grade levels in reading within twelve months." Numbers with sources beat adjectives, always.
-
-**Respect the page limit exactly.** Over-length responses get truncated or rejected. The limit is a constraint on what to include, and deciding what to cut is part of the work.
-
-**Do not pad.** Evaluators read many of these in a sitting. A tight response that answers the criteria is more pleasant to score, and pleasantness at hour six of scoring is worth real points.
+**Nunca deixe sair um texto provisório.** A verificação antes do envio procura todos os marcadores e bloqueia se restar algum.
 
 ---
 
-## Cover letters and funder correspondence
+## Escrita que pontua
 
-Cover letters, question submissions, and any correspondence with a program officer read [the shared voice profile](../../../compartilhado/perfil-de-voz.md) so they sound like the organization rather than a proposal shop.
+**Responda à pergunta que foi feita.** A falha de pontuação mais comum é uma seção bem escrita que responde a uma pergunta vizinha. Releia o requisito depois de redigir e verifique-o ao pé da letra.
 
-A program officer relationship is a real asset for a nonprofit, and correspondence that reads as boilerplate wastes it.
+**Seja específico.** "Temos ampla experiência no atendimento a jovens em situação de risco" pontua menos do que "Desde 2019 atendemos 380 alunos por ano em quatro distritos escolares, e 71% avançaram dois níveis de leitura em doze meses." Números com fonte vencem adjetivos, sempre.
+
+**Respeite o limite de páginas com exatidão.** Respostas longas demais são cortadas ou rejeitadas. O limite é uma restrição sobre o que incluir, e decidir o que cortar faz parte do trabalho.
+
+**Não encha.** Avaliadores leem muitas dessas de uma vez. Uma resposta enxuta que atende aos critérios é mais agradável de pontuar, e ser agradável na sexta hora de pontuação vale pontos de verdade.
 
 ---
 
-## Pre-submission check
+## Cartas de apresentação e correspondência com o financiador
 
-Run before anything is sent:
+Cartas de apresentação, envio de perguntas e qualquer correspondência com o responsável pelo programa leem [o perfil de voz compartilhado](../../../compartilhado/perfil-de-voz.md) para soar como a organização e não como uma fábrica de propostas.
 
-1. Every compliance matrix row is complete
-2. Every page and format limit respected, measured not estimated
-3. Every form present and signed
-4. No placeholder or gap marker remaining anywhere
-5. Portal registration active and credentials tested
-6. Deadline confirmed, in the solicitation's time zone
-7. File names and formats match what was specified
+A relação com o responsável pelo programa é um ativo real para uma organização sem fins lucrativos, e correspondência com cara de texto padrão a desperdiça.
 
-**Then the owner approves the submission explicitly.** They see what is going, to whom, by when, and what it commits the organization to — the certifications, the delivery obligation, and the reporting that follows a win.
+---
 
-**Submit early.** Portal traffic on deadline day is a real and recurring cause of missed submissions, and there is no appeal.
+## Verificação antes do envio
+
+Rode antes de enviar qualquer coisa:
+
+1. Toda linha da matriz de conformidade está completa
+2. Todo limite de páginas e de formato respeitado, medido e não estimado
+3. Todo formulário presente e assinado
+4. Nenhum texto provisório ou marcador de lacuna em lugar nenhum
+5. Registro no portal ativo e credenciais testadas
+6. Prazo confirmado, no fuso horário do edital
+7. Nomes e formatos de arquivo iguais ao especificado
+
+**Depois o dono aprova o envio de forma explícita.** Ele vê o que vai, a quem, até quando e com o que isso compromete a organização: as certificações, a obrigação de entrega e os relatórios que vêm com a vitória.
+
+**Envie cedo.** O tráfego do portal no dia do prazo é uma causa real e recorrente de envios perdidos, e não há recurso.

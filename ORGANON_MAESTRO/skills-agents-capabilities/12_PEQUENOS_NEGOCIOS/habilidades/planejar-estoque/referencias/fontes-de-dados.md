@@ -1,94 +1,94 @@
-# Data Sources
+# Fontes de dados
 
-Where sales and stock come from, and what has to be in the data before any of the math is trustworthy.
+De onde vêm vendas e estoque e o que precisa estar nos dados antes que qualquer conta mereça confiança.
 
 ---
 
-## Required fields
+## Campos exigidos
 
-Everything downstream depends on these. Anything missing gets asked for once and remembered.
+Tudo adiante depende destes. O que faltar é perguntado uma vez e lembrado.
 
-| Field | Needed for | If missing |
+| Campo | Necessário para | Se faltar |
 |---|---|---|
-| SKU or item ID | Everything | Cannot proceed for that item |
-| Item name | The report being readable | Use the SKU and say the name is missing |
-| Units sold, by date | Velocity | No velocity, no stockout date. Flag the item |
-| Stock on hand | Days of cover | Flag; velocity alone cannot tell you when it runs out |
-| As-of date for the count | Accuracy of everything | Ask. A stale count is the most common silent error here |
-| Unit cost | Dollar figures on the buy list | Report units only for that item and say why |
-| Unit price | Overstock cash and margin context | Optional, useful |
-| Vendor | PO drafting | Group as "vendor unknown" and ask |
-| Lead time | Whether there is still time to order | Ask once per vendor and remember |
-| Units on order | Not double-ordering | Ask. This one is worth chasing — it causes real over-buying |
-| Pack size / MOQ | Realistic quantities | Round to whole units and note it was not applied |
+| SKU ou ID do item | Tudo | Não dá para seguir com esse item |
+| Nome do item | O relatório ser legível | Use o SKU e diga que falta o nome |
+| Unidades vendidas, por data | Velocidade | Sem velocidade, sem data de ruptura. Sinalize o item |
+| Estoque em mãos | Dias de cobertura | Sinalize; a velocidade sozinha não diz quando acaba |
+| Data da contagem | Exatidão de tudo | Pergunte. Uma contagem velha é o erro silencioso mais comum aqui |
+| Custo unitário | Valores em dinheiro na lista de compras | Relate só unidades nesse item e diga por quê |
+| Preço unitário | Contexto de dinheiro em excesso e margem | Opcional, útil |
+| Fornecedor | Redação do pedido de compra | Agrupe como "fornecedor desconhecido" e pergunte |
+| Prazo de entrega | Se ainda dá tempo de pedir | Pergunte uma vez por fornecedor e lembre |
+| Unidades pedidas | Não pedir em dobro | Pergunte. Este vale a insistência: causa excesso de compra de verdade |
+| Tamanho da embalagem / quantidade mínima | Quantidades realistas | Arredonde para unidades inteiras e anote que não foi aplicado |
 
 ---
 
 ## Shopify
 
-The preferred source. Pull:
+A fonte preferida. Puxe:
 
-- Orders with line items over the lookback window, at least 90 days, 400 days if seasonality is in scope
-- Inventory levels per variant per location (`get-inventory-levels` takes one `productId` per call; loop the products the run needs — `../../../compartilhado/formatos-de-chamada.md`)
-- Product and variant records for cost, price, and vendor
+- Pedidos com itens no período analisado, pelo menos 90 dias, 400 dias se a sazonalidade estiver no escopo
+- Níveis de estoque por variante por local (`get-inventory-levels` recebe um `productId` por chamada; percorra os produtos de que a execução precisa — `../../../compartilhado/formatos-de-chamada.md`)
+- Registros de produto e variante para custo, preço e fornecedor
 
-Watch for:
+Fique de olho em:
 
-- **Multi-location inventory.** Total across locations only if the owner sells from one pool. Otherwise stockouts are per location and a total hides them.
-- **Variants.** Velocity belongs at the variant level. A shirt that sells fine in medium and never in XL looks healthy at the product level.
-- **Cancelled and refunded orders.** Exclude them from units sold.
-- **Bundles and kits.** A bundle sale consumes component stock. If the store uses bundles, ask how components are tracked before trusting the numbers.
+- **Estoque em vários locais.** Some os locais só se o dono vende de um estoque único. Caso contrário, as rupturas são por local e um total as esconde.
+- **Variantes.** A velocidade pertence ao nível da variante. Uma camisa que vende bem no M e nunca no XG parece saudável no nível do produto.
+- **Pedidos cancelados e reembolsados.** Exclua-os das unidades vendidas.
+- **Conjuntos e kits.** A venda de um conjunto consome o estoque dos componentes. Se a loja usa conjuntos, pergunte como os componentes são controlados antes de confiar nos números.
 
 ## Square
 
-Same shape, different names. Sales come from transactions, stock from the item catalog inventory counts. Square inventory tracking is often partially enabled — check which items actually have counts before treating a zero as a zero.
+A mesma forma, nomes diferentes. As vendas vêm das transações; o estoque, das contagens de estoque do catálogo de itens. O controle de estoque do Square muitas vezes está ligado só em parte: verifique que itens de fato têm contagem antes de tratar um zero como zero.
 
 ## NetSuite
 
-The ERP path for the top end. Item records carry cost, preferred vendor, lead time, and reorder points already set by someone. **Use the existing reorder points as context, not as truth** — they are frequently years stale, and pointing out where the computed number diverges from the stored one is genuinely useful.
+O caminho do ERP para os maiores. Os registros de item trazem custo, fornecedor preferido, prazo de entrega e pontos de reposição já definidos por alguém. **Use os pontos de reposição existentes como contexto, não como verdade**: com frequência estão anos desatualizados, e apontar onde o número calculado diverge do salvo é útil de verdade.
 
 ---
 
-## The CSV path
+## O caminho em CSV
 
-A fully supported first-class mode. Two files or one.
+Um modo de primeira classe com suporte completo. Dois arquivos ou um.
 
-**Sales history file**, one row per sale or per item-day:
+**Arquivo de histórico de vendas**, uma linha por venda ou por item-dia:
 
 ```
 sku, date, units_sold
 ```
 
-**Stock file:**
+**Arquivo de estoque:**
 
 ```
 sku, name, on_hand, unit_cost, vendor, lead_time_days, on_order
 ```
 
-Accept whatever column names came out of their system and map them. Report the mapping back so the owner can catch a wrong guess before it becomes a purchase order.
+Aceite quaisquer nomes de coluna que saíram do sistema dele e faça a correspondência. Devolva a correspondência no relato para que o dono pegue um palpite errado antes que ele vire um pedido de compra.
 
-**Ask for the as-of date of the stock count.** It is almost never in the file, and it is the difference between a stockout date that is right and one that is two weeks late.
-
----
-
-## Data quality checks before any math
-
-Run these and report what they find:
-
-1. **Negative stock.** Real in most systems, and it means the count is wrong. Flag it.
-2. **Items with sales and no stock record**, or stock and no sales record.
-3. **Duplicate SKUs** with different names.
-4. **A history window shorter than 28 days** — say so; the 28-day velocity will not be reliable.
-5. **Zero-sales stretches** that coincide with zero stock. These are stockouts, not demand. See `velocidade-e-reposicao.md`.
+**Pergunte a data da contagem de estoque.** Quase nunca está no arquivo, e é a diferença entre uma data de ruptura certa e uma com duas semanas de atraso.
 
 ---
 
-## Worked example
+## Verificações de qualidade dos dados antes de qualquer conta
 
-Okonkwo Mechanical stocks common parts on the trucks and in the shop. No Shopify — Ray exported two CSVs from his supply-house portal and counted the shop shelf on a Saturday.
+Rode estas e relate o que acharem:
 
-- 84 SKUs, 120 days of usage history
-- Stock count as of 3/15, confirmed with Ray
-- Lead times missing for all of them; Ray gave two by vendor: Ferguson 3 days, Watsco 10 days
-- 6 SKUs had usage but no stock line — parts pulled straight to jobs, never shelved. Excluded and reported
-- 2 negative counts flagged, both compressors, both recounted
+1. **Estoque negativo.** Real na maioria dos sistemas, e significa que a contagem está errada. Sinalize.
+2. **Itens com vendas e sem registro de estoque**, ou com estoque e sem registro de vendas.
+3. **SKUs duplicados** com nomes diferentes.
+4. **Uma janela de histórico menor do que 28 dias**: diga isso; a velocidade de 28 dias não será confiável.
+5. **Trechos de venda zero** que coincidem com estoque zero. São rupturas, não demanda. Veja `velocidade-e-reposicao.md`.
+
+---
+
+## Exemplo resolvido
+
+A Okonkwo Mechanical guarda peças comuns nas caminhonetes e na oficina. Sem Shopify: Ray exportou dois CSVs do portal do distribuidor e contou a prateleira da oficina em um sábado.
+
+- 84 SKUs, 120 dias de histórico de uso
+- Contagem de estoque de 15 de mar, confirmada com Ray
+- Prazos de entrega ausentes em todos; Ray deu dois por fornecedor: Ferguson 3 dias, Watsco 10 dias
+- 6 SKUs tinham uso, mas nenhuma linha de estoque: peças levadas direto para os trabalhos, nunca postas em prateleira. Excluídos e relatados
+- 2 contagens negativas sinalizadas, ambas de compressores, ambas recontadas
