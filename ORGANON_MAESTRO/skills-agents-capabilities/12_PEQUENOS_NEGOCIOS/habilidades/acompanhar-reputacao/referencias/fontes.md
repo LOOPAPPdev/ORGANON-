@@ -1,116 +1,120 @@
-# Sources
+# Fontes
 
-One required backbone, everything else deepens it. The skill works on day one
-with nothing connected at all.
+Uma espinha obrigatória; todo o resto aprofunda. A habilidade funciona no primeiro dia
+sem absolutamente nada conectado.
 
-| Source | Status | What it gives |
+| Fonte | Situação | O que ela dá |
 |---|---|---|
-| A CRM (HubSpot, Monday.com, Salesforce, Zoho CRM), a payments connector (PayPal, Square, Stripe), **or** a storefront (Shopify, Square) | Required — one of any of the three categories | Tickets and feedback; disputes and refunds; or order history (who bought what and when) plus fulfillment and refund patterns |
-| Support desk (Zoho Desk) | Optional | Tickets by customer, priority, and status — complaints in the customer's own words |
-| Gmail | Optional | Complaint and praise language in threads |
-| Web research | Always available | Publicly visible reviews on Google, Yelp, Facebook |
-| Pasted or exported reviews | Always available | The best source there is, with dates and ratings |
+| Um CRM (HubSpot, Monday.com, Salesforce, Zoho CRM), um conector de pagamentos (PayPal, Square, Stripe) **ou** uma loja (Shopify, Square) | Obrigatória: uma de qualquer das três categorias | Chamados e comentários; contestações e reembolsos; ou histórico de pedidos (quem comprou o quê e quando) mais padrões de atendimento e reembolso |
+| Central de atendimento (Zoho Desk) | Opcional | Chamados por cliente, prioridade e status: reclamações nas palavras do próprio cliente |
+| Gmail | Opcional | Linguagem de reclamação e elogio nas conversas |
+| Pesquisa na web | Sempre disponível | Avaliações visíveis ao público no Google, Yelp, Facebook |
+| Avaliações coladas ou exportadas | Sempre disponível | A melhor fonte que existe, com datas e notas |
 
 ---
 
-## Public reviews
+## Avaliações públicas
 
-**Preferred: an export.** Google Business Profile and Yelp both let the owner
-download their reviews. An export carries the rating, date, reviewer name, and
-full text, and it includes reviews the public page paginates away. Ask for one
-the first time this skill runs; it takes the owner two minutes and improves
-every run afterward.
+**Preferida: uma exportação.** O Google Business Profile e o Yelp deixam o dono
+baixar as avaliações. Uma exportação traz a nota, a data, o nome do avaliador e o
+texto completo, e inclui avaliações que a página pública esconde em outras páginas. Peça uma
+na primeira vez que esta habilidade rodar; leva dois minutos do dono e melhora
+toda execução seguinte.
 
-**Fallback: what is visible on the web.** Fetch the business's public review
-pages and read what renders. This is genuinely useful and genuinely partial —
-pages truncate, paginate, and reorder. Say so in the Sources section rather
-than presenting a partial pull as a complete one.
+**Alternativa: o que está visível na web.** Busque as páginas públicas de avaliações do
+negócio e leia o que aparecer. É realmente útil e realmente parcial:
+as páginas cortam, dividem e reordenam. Diga isso na seção Fontes em vez
+de apresentar uma leitura parcial como completa.
 
-**Also fine: pasted text.** The owner drops reviews into the chat. Tag them
-`[Review]` like any other source and use them.
+**Também serve: texto colado.** O dono solta avaliações na conversa. Marque-as
+com `[Review]` como qualquer outra fonte e use-as.
 
-When counting, never total a rating average across sources. Google's average
-and Yelp's average are different numbers about different populations, and an
-owner who repeats a blended figure to a customer will be wrong.
+Ao contar, nunca junte uma média de notas entre fontes. A média do Google
+e a do Yelp são números diferentes sobre populações diferentes, e um
+dono que repetir um valor misturado a um cliente estará errado.
 
 ---
 
-## Disputes and tickets
+## Contestações e chamados
 
-**PayPal disputes.** Fetch disputes opened in the window. PayPal throttles
-aggressively on wide date windows. On the first rate-limit error, stop, record
-`PayPal: rate-limited — not included` in Sources, and continue. Do not retry
-silently; suggest a narrower window instead.
+**Contestações do PayPal.** Busque contestações abertas na janela. O PayPal limita
+com rigor janelas de datas amplas. No primeiro erro de limite, pare, registre
+`PayPal: rate-limited — not included` em Fontes e continue. Não tente de novo
+em silêncio; sugira uma janela menor.
 
-**Stripe disputes and refunds.** `GET /v1/disputes` created in the window
-(via `stripe_api_read`), with `reason` and `status`; `GET /v1/refunds` for
-the same window, since a run of refunds against one product is a theme
-before it is a review. A dispute's `evidence_details.due_by` is a deadline —
-surface any open one in the "do these three things" list.
+**Contestações e reembolsos do Stripe.** `GET /v1/disputes` criadas na janela
+(via `stripe_api_read`), com `reason` e `status`; `GET /v1/refunds` para
+a mesma janela, já que uma sequência de reembolsos de um produto é um tema
+antes de ser uma avaliação. O `evidence_details.due_by` de uma contestação é um prazo:
+mostre toda contestação aberta na lista "faça estas três coisas".
 
-**Square disputes.** The disputes endpoint through `make_api_request` for the
-window. Same treatment as Stripe.
+**Contestações do Square.** O endpoint de contestações via `make_api_request` para a
+janela. O mesmo tratamento do Stripe.
 
-**HubSpot tickets and feedback.** Fetch open and recently closed tickets, plus
-any feedback submissions. Zero tickets is a legitimate state for a new or
-small portal — record `HubSpot tickets: 0` and move on. Only flag a connector
-problem when authentication itself fails.
+**Chamados e comentários do HubSpot.** Busque chamados abertos e fechados há pouco, mais
+os envios de comentários. Zero chamados é um estado legítimo para um portal novo ou
+pequeno: registre `HubSpot tickets: 0` e siga. Só aponte um problema de conector
+quando a própria autenticação falhar.
 
-**Zoho Desk tickets.** `getTickets` for the window (`receivedInDays` 30 or
-90 to match it; sort by `recentThread`), then `getThreads` on the ones whose
-subject reads as a complaint, for the verbatim. `getTicketsMetrics` gives the
-open, overdue, and on-hold counts for the header. Open tickets with priority
-High belong in the Disputes and tickets count, not only in the theme list.
-`getTickets` rejects an `include` parameter — ask for extra fields with
+**Chamados do Zoho Desk.** `getTickets` para a janela (`receivedInDays` 30 ou
+90 para corresponder; ordene por `recentThread`), depois `getThreads` naqueles cujo
+assunto soa como reclamação, para o texto literal. `getTicketsMetrics` dá as
+contagens de abertos, atrasados e em espera para o cabeçalho. Chamados abertos com prioridade
+High entram na contagem de contestações e chamados, não só na lista de temas.
+`getTickets` rejeita um parâmetro `include`; peça campos extras com
 `fields`.
 
 ---
 
-## Email
+## E-mail
 
-Search the window for threads containing complaint and praise language. Seed
-list, deliberately wide:
+Procure na janela conversas com linguagem de reclamação e elogio. Lista
+inicial, ampla de propósito, em inglês e em português:
 
 ```
 refund  cancel  unhappy  issue  problem  disappointed  frustrated  broken
 late  slow  wrong  missing  never again  took forever  thank you  lifesaver
 recommend  great job
+
+reembolso  cancelar  insatisfeito  problema  decepcionado  frustrado  quebrado
+atrasado  lento  errado  faltando  nunca mais  demorou uma eternidade  obrigado
+salvou  recomendo  ótimo trabalho
 ```
 
-Customers rarely use the word "disappointed." They write "took forever" and
-"never again." Over-inclusion is cheap here because theme extraction filters
-the noise; a narrow keyword list silently loses whole themes.
+Clientes raramente usam a palavra "decepcionado". Escrevem "demorou uma eternidade" e
+"nunca mais". Incluir demais é barato aqui, porque a extração de temas filtra
+o ruído; uma lista estreita de palavras perde temas inteiros em silêncio.
 
-Pull the subject line and one or two sentences of the customer's own words —
-enough to quote verbatim later.
+Puxe o assunto e uma ou duas frases nas palavras do próprio cliente,
+o bastante para citar literalmente depois.
 
 ---
 
 ## Shopify
 
-Covered in `sinais-de-perda-de-clientes.md`. In short: orders, fulfillment times, and
-refunds, read as behavior rather than opinion.
+Tratado em `sinais-de-perda-de-clientes.md`. Em resumo: pedidos, tempos de atendimento e
+reembolsos, lidos como comportamento, não opinião.
 
 ---
 
-## Reporting what you got
+## Relatar o que você obteve
 
-Every run ends with an honest Sources block. Counts, and named failures:
+Toda execução termina com um bloco Fontes honesto. Contagens e falhas citadas:
 
 ```
-Sources pulled — Apr 28 to Jul 27
+Fontes puxadas — 28 de abr a 27 de jul
 
-  Google reviews (export)      14
-  Yelp (web, partial)           6   — page shows most recent only
-  Stripe disputes               3
-  Stripe refunds                7
-  HubSpot tickets               0
-  Zoho Desk tickets            12   — 2 open, priority High
-  Gmail threads                11
-  Shopify orders              182
+  Avaliações do Google (exportação)  14
+  Yelp (web, parcial)                 6   — a página mostra só as mais recentes
+  Contestações do Stripe              3
+  Reembolsos do Stripe                7
+  Chamados do HubSpot                 0
+  Chamados do Zoho Desk              12   — 2 abertos, prioridade High
+  Conversas do Gmail                 11
+  Pedidos do Shopify                182
 ```
 
-Name the connector that was actually read on each line (the example above is
-a Stripe and Zoho Desk shop; a PayPal and HubSpot shop lists those). The dash
-matters as much as the numbers. A source that is missing looks exactly like a
-source with nothing bad in it unless it is named.
+Cite em cada linha o conector que foi de fato lido (o exemplo acima é de um
+negócio com Stripe e Zoho Desk; um com PayPal e HubSpot lista esses). O travessão
+importa tanto quanto os números. Uma fonte ausente é idêntica a uma
+fonte sem nada de ruim, a menos que seja citada.

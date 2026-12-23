@@ -5,10 +5,10 @@
 | `small-business` → `pequenos-negocios` | Total |
 |---|---|
 | Arquivos com identificadores migrados | 214 de 214 |
-| Arquivos traduzidos por completo | 85 |
-| Skills com descrição traduzida e corpo pendente | 20 |
-| Arquivos com todo o texto pendente | 108 |
-| Palavras traduzidas | 83577 de 214238 (39.0%) |
+| Arquivos traduzidos por completo | 97 |
+| Skills com descrição traduzida e corpo pendente | 18 |
+| Arquivos com todo o texto pendente | 98 |
+| Palavras traduzidas | 94493 de 214238 (44.1%) |
 
 ## Regra de nomes
 
@@ -94,12 +94,12 @@
 | `shared/chain-seams.md` | `compartilhado/passagens-entre-habilidades.md` | Traduzido | — | paridade estrutural |
 | `shared/voice-profile.md` | `compartilhado/perfil-de-voz.md` | Traduzido | — | paridade estrutural |
 | `shared/reference/artifact-example.html` | `compartilhado/referencias/exemplo-de-artefato.html` | Traduzido | — | links |
-| `skills/review-reputation/SKILL.md` | `habilidades/acompanhar-reputacao/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
-| `skills/review-reputation/reference/gotchas.md` | `habilidades/acompanhar-reputacao/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/review-reputation/reference/examples/example-report.md` | `habilidades/acompanhar-reputacao/referencias/exemplos/exemplo-de-relatorio.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/review-reputation/reference/sources.md` | `habilidades/acompanhar-reputacao/referencias/fontes.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/review-reputation/reference/response-patterns.md` | `habilidades/acompanhar-reputacao/referencias/padroes-de-resposta.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/review-reputation/reference/churn-signals.md` | `habilidades/acompanhar-reputacao/referencias/sinais-de-perda-de-clientes.md` | Pendente | só identificadores e caminhos migrados | links |
+| `skills/review-reputation/SKILL.md` | `habilidades/acompanhar-reputacao/SKILL.md` | Traduzido | — | paridade estrutural |
+| `skills/review-reputation/reference/gotchas.md` | `habilidades/acompanhar-reputacao/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
+| `skills/review-reputation/reference/examples/example-report.md` | `habilidades/acompanhar-reputacao/referencias/exemplos/exemplo-de-relatorio.md` | Traduzido | — | paridade estrutural |
+| `skills/review-reputation/reference/sources.md` | `habilidades/acompanhar-reputacao/referencias/fontes.md` | Traduzido | — | paridade estrutural |
+| `skills/review-reputation/reference/response-patterns.md` | `habilidades/acompanhar-reputacao/referencias/padroes-de-resposta.md` | Traduzido | — | paridade estrutural |
+| `skills/review-reputation/reference/churn-signals.md` | `habilidades/acompanhar-reputacao/referencias/sinais-de-perda-de-clientes.md` | Traduzido | — | paridade estrutural |
 | `skills/grow-pipeline/SKILL.md` | `habilidades/ampliar-funil-de-vendas/SKILL.md` | Traduzido | — | paridade estrutural |
 | `skills/invoice-chase/SKILL.md` | `habilidades/cobrar-faturas/SKILL.md` | Traduzido | — | paridade estrutural |
 | `skills/invoice-chase/reference/tone-matching.md` | `habilidades/cobrar-faturas/referencias/ajuste-de-tom.md` | Traduzido | — | paridade estrutural |
@@ -141,12 +141,12 @@
 | `skills/proposal-builder/reference/discovery_extraction.md` | `habilidades/criar-proposta/referencias/extrair-da-conversa.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/proposal-builder/reference/pricing_method.md` | `habilidades/criar-proposta/referencias/metodo-de-preco.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/proposal-builder/reference/output_template.md` | `habilidades/criar-proposta/referencias/modelo-de-saida.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/report-builder/SKILL.md` | `habilidades/criar-relatorio/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
-| `skills/report-builder/reference/gotchas.md` | `habilidades/criar-relatorio/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/report-builder/reference/report_spec.md` | `habilidades/criar-relatorio/referencias/especificacao-do-relatorio.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/report-builder/reference/data_sources.md` | `habilidades/criar-relatorio/referencias/fontes-de-dados.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/report-builder/reference/output_template.md` | `habilidades/criar-relatorio/referencias/modelo-de-saida.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/report-builder/reference/saved_reports.md` | `habilidades/criar-relatorio/referencias/relatorios-salvos.md` | Pendente | só identificadores e caminhos migrados | links |
+| `skills/report-builder/SKILL.md` | `habilidades/criar-relatorio/SKILL.md` | Traduzido | — | paridade estrutural |
+| `skills/report-builder/reference/gotchas.md` | `habilidades/criar-relatorio/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
+| `skills/report-builder/reference/report_spec.md` | `habilidades/criar-relatorio/referencias/especificacao-do-relatorio.md` | Traduzido | — | paridade estrutural |
+| `skills/report-builder/reference/data_sources.md` | `habilidades/criar-relatorio/referencias/fontes-de-dados.md` | Traduzido | — | paridade estrutural |
+| `skills/report-builder/reference/output_template.md` | `habilidades/criar-relatorio/referencias/modelo-de-saida.md` | Traduzido | — | paridade estrutural |
+| `skills/report-builder/reference/saved_reports.md` | `habilidades/criar-relatorio/referencias/relatorios-salvos.md` | Traduzido | — | paridade estrutural |
 | `skills/job-post-builder/SKILL.md` | `habilidades/criar-vaga/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
 | `skills/job-post-builder/reference/gotchas.md` | `habilidades/criar-vaga/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/job-post-builder/reference/existing-document-merge.md` | `habilidades/criar-vaga/referencias/combinar-documento-existente.md` | Pendente | só identificadores e caminhos migrados | links |

@@ -1,168 +1,168 @@
-# Data Sources
+# Fontes de dados
 
-Metric-to-connector mapping. Pull everything in one parallel batch; never serially.
+Correspondência entre métrica e conector. Puxe tudo em um lote paralelo; nunca em série.
 
 ---
 
-## The ledger — the spine of most reports
+## O sistema contábil — a espinha da maioria dos relatórios
 
-Most SMB reports resolve to the accounting ledger. Whichever is connected — MYOB, NetSuite, QuickBooks, Xero, or Zoho Books — is the source; they are peers (`../../../compartilhado/neutralidade-de-conectores.md`). The metric families below are written against QuickBooks report names; the NetSuite, Xero, MYOB, and Zoho Books sections say where each family comes from there. Amounts carry the business's currency code (`../../../compartilhado/moeda-e-pais.md`).
+A maioria dos relatórios de pequenos negócios se resolve no sistema contábil. O que estiver conectado (MYOB, NetSuite, QuickBooks, Xero ou Zoho Books) é a fonte; são equivalentes (`../../../compartilhado/neutralidade-de-conectores.md`). As famílias de métricas abaixo estão escritas com os nomes dos relatórios do QuickBooks; as seções de NetSuite, Xero, MYOB e Zoho Books dizem de onde cada família vem lá. Os valores levam o código de moeda do negócio (`../../../compartilhado/moeda-e-pais.md`).
 
 ### QuickBooks
 
-| Metric family | Where it comes from |
+| Família de métricas | De onde vem |
 |---|---|
-| Revenue, expenses, net income | Profit and Loss report — from the rows or `monthlyBreakdown`, never the summary's `totalExpenses` / `grossProfit` / `grossProfitMargin`, which report 0 / 100% against real rows (Armadilha 2) |
-| Revenue by location or class | P&L with class or location split |
-| AR aging | AR aging summary, always constrained — see below |
-| AP aging | AP aging **detail** (`qbo_accounting_get_ap_aging_detail`), constrained by `vendor_name` or `due_before`; bucket the rows yourself. Never the AP aging summary: it nets vendor credits into the buckets and reports negative overdue totals (a defect in that tool, `../../../compartilhado/armadilhas-de-relatorios-quickbooks.md` Armadilha 6) |
-| Cash position | Balance sheet |
-| Sales by customer | Sales by customer summary, rollup rows filtered — see below |
-| Sales by product | Sales by product summary |
-| Payroll expense | P&L payroll lines |
+| Receita, despesas, lucro líquido | Relatório de resultado: das linhas ou de `monthlyBreakdown`, nunca de `totalExpenses` / `grossProfit` / `grossProfitMargin` do resumo, que informam 0 / 100% contra linhas reais (Armadilha 2) |
+| Receita por local ou classe | Resultado com divisão por classe ou local |
+| Contas a receber por idade | Resumo de contas a receber por idade, sempre restrito; veja abaixo |
+| Contas a pagar por idade | **Detalhe** de contas a pagar por idade (`qbo_accounting_get_ap_aging_detail`), restrito por `vendor_name` ou `due_before`; monte as faixas você mesmo a partir das linhas. Nunca o resumo de contas a pagar por idade: ele abate créditos de fornecedores nas faixas e informa totais vencidos negativos (um defeito dessa ferramenta, `../../../compartilhado/armadilhas-de-relatorios-quickbooks.md` Armadilha 6) |
+| Posição de caixa | Balanço patrimonial |
+| Vendas por cliente | Resumo de vendas por cliente, com as linhas de total filtradas; veja abaixo |
+| Vendas por produto | Resumo de vendas por produto |
+| Despesa de folha | Linhas de folha do resultado |
 
-**Fallback:** if QuickBooks returns empty, a sync-in-progress state, or an auth error, mark the affected metrics "n/a — QuickBooks unavailable" and continue with other sources. Do not retry in a loop and do not ask the owner to reconnect mid-report.
+**Alternativa:** se o QuickBooks retornar vazio, um estado de sincronização em andamento ou um erro de autenticação, marque as métricas afetadas como "n/d — QuickBooks indisponível" e continue com as outras fontes. Não tente de novo em repetição e não peça ao dono para reconectar no meio do relatório.
 
-### Aging reports must be constrained, every time
+### Relatórios por idade precisam ser restritos, sempre
 
-An unconstrained aging call fails on any real book. On a mid-size ledger the AR aging summary returns well over a hundred thousand characters, overflows the tool output limit, and comes back as nothing usable. This is not an edge case; it is the normal result for a business with a few hundred customers.
+Uma chamada por idade sem restrição falha em qualquer contabilidade real. Em um sistema contábil de porte médio, o resumo de contas a receber por idade retorna bem mais de cem mil caracteres, estoura o limite de saída da ferramenta e volta sem nada aproveitável. Não é um caso-limite; é o resultado normal de um negócio com algumas centenas de clientes.
 
-Always pass narrowing arguments. The three that matter:
+Passe sempre argumentos que estreitem a busca. Os três que importam:
 
-- a top-N cap, so only the biggest balances come back
-- a minimum days-overdue threshold, which drops the current bucket entirely
-- a minimum dollar threshold, which drops the long tail of small balances
+- um teto dos N maiores, para que só voltem os maiores saldos
+- um mínimo de dias de atraso, que elimina por completo a faixa em dia
+- um valor mínimo, que elimina a longa cauda de saldos pequenos
 
-For a report, "the twenty largest balances at least one day overdue" is the useful shape and it always fits. If the owner genuinely needs every line, pull the detail report per customer rather than asking for the whole book at once.
+Para um relatório, "os vinte maiores saldos com pelo menos um dia de atraso" é o formato útil e sempre cabe. Se o dono realmente precisar de todas as linhas, puxe o relatório detalhado por cliente em vez de pedir a carteira inteira de uma vez.
 
-The same rule applies to AP aging, which comes from the detail report: narrow it by vendor or due date. It is the smaller report of the two, but it grows the same way.
+A mesma regra vale para contas a pagar por idade, que vem do relatório detalhado: estreite por fornecedor ou data de vencimento. É o menor dos dois relatórios, mas cresce do mesmo jeito.
 
-### Sales by customer double-counts parent customers
+### Vendas por cliente conta duas vezes os clientes principais
 
-The sales-by-customer summary returns two rows for any customer with sub-customers or jobs underneath it: a summary row for the parent, and a separate total row for the same parent. They carry the same figure. The report's own top-customer list contains both.
+O resumo de vendas por cliente retorna duas linhas para todo cliente com subclientes ou trabalhos embaixo: uma linha-resumo do principal e uma linha de total separada para o mesmo principal. As duas trazem o mesmo valor. A própria lista de principais clientes do relatório contém ambas.
 
-Read naively, this puts a customer in your rankings twice — once under its own name and once as "Total for" that name — and overstates every concentration figure you compute from it.
+Lido sem cuidado, isso põe um cliente duas vezes na ordem (uma com o próprio nome e outra como "Total for" desse nome) e exagera toda concentração calculada a partir daí.
 
-Drop rows whose metadata type marks them as a total before you rank, sum, or compute concentration. Keep the parent summary row; it is the real one. Concentration built on unfiltered rows is wrong every time, not occasionally.
+Descarte as linhas cujo tipo nos metadados as marca como total antes de ordenar, somar ou calcular concentração. Mantenha a linha-resumo do principal; ela é a verdadeira. A concentração feita com linhas não filtradas está errada sempre, não de vez em quando.
 
 ---
 
-## HubSpot — pipeline and customers
+## HubSpot — funil e clientes
 
-| Metric family | Where it comes from |
+| Família de métricas | De onde vem |
 |---|---|
-| Deal counts by stage | CRM deals search |
-| Win rate, cycle time | Deals with close dates and outcomes |
-| Weighted pipeline | Deal value times stage probability |
-| New contacts, lead sources | Contacts with create date and source property |
-| Deal owner performance | Deals grouped by owner |
+| Número de negociações por fase | Busca de negociações no CRM |
+| Taxa de ganho, tempo de ciclo | Negociações com datas de fechamento e resultados |
+| Funil ponderado | Valor da negociação vezes a probabilidade da fase |
+| Contatos novos, origens | Contatos com data de criação e propriedade de origem |
+| Desempenho por responsável | Negociações agrupadas por responsável |
 
-**Watch out:** CRM deal values are forecasts. When a report mixes CRM and accounting data, revenue always comes from the books. Say which source each number came from.
+**Atenção:** valores de negociações no CRM são previsões. Quando um relatório mistura dados do CRM e da contabilidade, a receita sempre vem da contabilidade. Diga de qual fonte veio cada número.
 
 ---
 
-## Payment processors
+## Processadores de pagamento
 
-| Source | What it's good for |
+| Fonte | Para que serve |
 |---|---|
-| PayPal | Settlements, fees, disputes, transaction detail |
-| Stripe | Settlements, fees, refunds, subscription revenue |
-| Square | In-person sales, per-location splits, tips |
+| PayPal | Liquidações, tarifas, contestações, detalhe das transações |
+| Stripe | Liquidações, tarifas, reembolsos, receita de assinaturas |
+| Square | Vendas presenciais, divisões por local, gorjetas |
 
-**Double-count risk.** A Shopify order settled through Stripe appears in both. Pick one system as the revenue source per report, state the choice in the summary, and use the other only for fees and timing.
+**Risco de contagem dupla.** Um pedido do Shopify liquidado pelo Stripe aparece nos dois. Escolha um sistema como fonte de receita por relatório, declare a escolha no resumo e use o outro só para tarifas e datas.
 
 ---
 
 ## Shopify
 
-Orders, SKU-level revenue, variant performance, fulfillment status, refunds. Best source for anything grouped by product.
+Pedidos, receita por SKU, desempenho por variante, situação do atendimento, reembolsos. A melhor fonte para tudo que é agrupado por produto.
 
-COGS usually is not in Shopify. Margin metrics need QuickBooks or an uploaded cost file.
+O CMV em geral não está no Shopify. Métricas de margem precisam do QuickBooks ou de um arquivo de custos enviado.
 
 ---
 
 ## NetSuite
 
-Common at the larger end of the segment. Same metric families as the QuickBooks section via `ns_runReport` and `ns_runCustomSuiteQL`, plus item-level COGS and inventory valuation.
+Comum na ponta maior do segmento. As mesmas famílias de métricas da seção do QuickBooks via `ns_runReport` e `ns_runCustomSuiteQL`, mais CMV por item e avaliação do estoque.
 
 ---
 
 ## Xero
 
-Same metric families as the QuickBooks section, from `get_profit_and_loss` (revenue, expenses, net income, by period), `get_aged_receivables` (AR aging, same aging-constraint rules), and `get_bills` (AP). The organisation record supplies the base currency and financial year, so period references resolve against the business's year end.
+As mesmas famílias de métricas da seção do QuickBooks, de `get_profit_and_loss` (receita, despesas, lucro líquido, por período), `get_aged_receivables` (contas a receber por idade, com as mesmas regras de restrição) e `get_bills` (contas a pagar). O registro da organização fornece a moeda base e o exercício, então as referências de período se resolvem pelo fim de exercício do negócio.
 
 ---
 
-## Ramp and Expensify
+## Ramp e Expensify
 
-Card spend, expense categories, receipts, reimbursements. Useful for expense-side reports and for catching spend that has not yet hit the books.
+Gastos no cartão, categorias de despesa, comprovantes, reembolsos. Úteis para relatórios do lado das despesas e para pegar gastos que ainda não chegaram à contabilidade.
 
-**Ramp** also carries real business and treasury account balances with history, plus vendor bill detail and natural-language spend analytics. Its write actions — approve or reject a bill, mark a bill ready to sync — belong to `processar-contas-a-pagar`, never to a report. Read only, here.
+**Ramp** também traz saldos reais de contas bancárias e de tesouraria do negócio, com histórico, mais o detalhe de contas de fornecedores e análise de gastos em linguagem natural. As ações de gravação dele (aprovar ou rejeitar uma conta, marcar uma conta como pronta para sincronizar) pertencem a `processar-contas-a-pagar`, nunca a um relatório. Aqui, só leitura.
 
-**Expensify is read-only search.** Expense reports, individual expenses, invoices, trips, category-grouped totals, and approval-state statuses. Receipt substantiation is a first-class filter: "expenses over USD 75 with no receipt attached" is a real query and a genuinely useful report.
+**O Expensify só faz buscas de leitura.** Relatórios de despesas, despesas individuais, faturas, viagens, totais agrupados por categoria e status de aprovação. A comprovação por recibo é um filtro de primeira classe: "despesas acima de USD 75 sem comprovante anexado" é uma busca real e um relatório de fato útil.
 
-**Reimbursements appear in both.** Ramp and Expensify overlap here. Pick one as the reimbursement source per report, say which, and use the other for detail it uniquely holds — the same rule the processors follow.
+**Reembolsos aparecem nos dois.** Ramp e Expensify se sobrepõem aqui. Escolha um como fonte de reembolsos por relatório, diga qual e use o outro para o detalhe que só ele tem: a mesma regra dos processadores.
 
 ---
 
 ## MYOB
 
-The ledger for MYOB shops. **Read-only.** Same P&L and receivables shape as QuickBooks, with three hard limits worth stating in the report rather than discovering mid-run.
+O sistema contábil dos negócios com MYOB. **Só leitura.** O mesmo formato de resultado e contas a receber do QuickBooks, com três limites rígidos que vale declarar no relatório em vez de descobrir no meio da execução.
 
-| Metric family | Where it comes from |
+| Família de métricas | De onde vem |
 |---|---|
-| Revenue, expenses, net profit | P&L, with monthly or quarterly breakdown and prior-year comparison |
-| AR aging by customer | Outstanding customer balances, with at-risk flags |
-| AP | Outstanding payables |
-| Sales totals | Sales invoice totals |
-| Payment terms | Standard payment terms |
+| Receita, despesas, lucro líquido | Resultado, com divisão mensal ou trimestral e comparação com o ano anterior |
+| Contas a receber por idade e cliente | Saldos em aberto de clientes, com sinalização de risco |
+| Contas a pagar | Valores a pagar em aberto |
+| Totais de vendas | Totais das faturas de venda |
+| Condições de pagamento | Condições de pagamento padrão |
 
-- **No bank or cash balances.** MYOB gives the AR and AP legs, never cash on hand. A cash-position metric sourced from MYOB is not available — say so rather than substituting AR.
-- **No customer contact detail.** Names and balances only.
-- **Three financial years.** Reporting covers the current and prior two financial years. A four-year comparison is not available; say so instead of returning a short series that looks complete.
-- Any period reference — "last quarter", "FYTD" — means the *business financial year* unless the owner says calendar. Resolve the financial-year dates once and reuse them across the run.
+- **Sem saldos bancários ou de caixa.** O MYOB dá as pernas de contas a receber e a pagar, nunca o dinheiro disponível. Uma métrica de posição de caixa vinda do MYOB não está disponível; diga isso em vez de substituir por contas a receber.
+- **Sem detalhe de contato dos clientes.** Só nomes e saldos.
+- **Três exercícios.** Os relatórios cobrem o exercício atual e os dois anteriores. Uma comparação de quatro anos não está disponível; diga isso em vez de retornar uma série curta que parece completa.
+- Toda referência de período ("último trimestre", "exercício até a data") significa o *exercício financeiro do negócio*, a menos que o dono diga calendário. Resolva as datas do exercício uma vez e reutilize-as em toda a execução.
 
 ---
 
 ## Zoho Books
 
-The ledger for Zoho shops. Document-level reads, no report endpoints — the
-metric families are assembled from lists, and the report says so.
+O sistema contábil dos negócios com Zoho. Leituras por documento, sem endpoints de relatório: as
+famílias de métricas são montadas a partir de listas, e o relatório diz isso.
 
-| Metric family | Where it comes from |
+| Família de métricas | De onde vem |
 |---|---|
-| Revenue (invoiced) | `list_invoices` by date range with `response_option=3` for the summed total; by customer via `customer_id`, by item via `item_id` |
-| Expenses | `list_expenses` by date range, grouped on `account_name` or `vendor_name` |
-| AR aging | `list_invoices` with `status=overdue`, bucketed on `due_date`; `list_contacts` with `filter_by=Invoice.OverDue` for per-customer `outstanding_receivable_amount` |
-| AP (open commitments) | `list_purchase_orders` open, plus `list_expenses` with `status=unbilled` |
-| Cash position | `list_bank_accounts` — `current_balance` per active account |
-| Sales by customer / product | `list_invoices` grouped by `customer_name` or by line `item_name`; `list_sales_orders` for orders not yet invoiced |
-| Payroll expense | Not available — no P&L. Take it from the payroll connector (`conciliar-o-mes` Step 5a) or an export |
+| Receita (faturada) | `list_invoices` por intervalo de datas com `response_option=3` para o total somado; por cliente via `customer_id`, por item via `item_id` |
+| Despesas | `list_expenses` por intervalo de datas, agrupadas por `account_name` ou `vendor_name` |
+| Contas a receber por idade | `list_invoices` com `status=overdue`, em faixas por `due_date`; `list_contacts` com `filter_by=Invoice.OverDue` para `outstanding_receivable_amount` por cliente |
+| Contas a pagar (compromissos abertos) | `list_purchase_orders` abertos, mais `list_expenses` com `status=unbilled` |
+| Posição de caixa | `list_bank_accounts`: `current_balance` por conta ativa |
+| Vendas por cliente / produto | `list_invoices` agrupado por `customer_name` ou por `item_name` da linha; `list_sales_orders` para pedidos ainda não faturados |
+| Despesa de folha | Indisponível: não há resultado. Tire do conector de folha (`conciliar-o-mes` Etapa 5a) ou de uma exportação |
 
-- **No P&L, cash-flow, or aging report endpoints.** "Net income" is invoiced revenue minus recorded expenses, labelled as such; a true P&L comes from the Reports export.
-- **No bill object and no vendor payments.** AP is purchase orders and expenses only.
-- **No bank-transaction feed.** Balances only, with an `uncategorized_transactions` count per account.
-- The organisation record (`get_organization`) supplies `country_code`, `currency_code`, and `fiscal_year_start_month`, so period references resolve against the business's year end.
-
----
-
-## The uploaded-file path
-
-**This is a first-class mode, not a degraded one.** A large share of owners have tool sprawl and no clean connector.
-
-When no connector covers a metric:
-
-1. Say plainly what you need: "Export your sales report for the period and drop it here."
-2. Accept CSV or XLSX. Read the header row and map columns to the spec's metrics.
-3. If a needed column is absent, name it specifically — "there's no cost column, so I can't compute margin" — rather than silently dropping the metric.
-4. Record the file's column mapping in the saved spec so the next run can reuse it.
-
-A report built from a file is a real report. Deliver the same chat summary and the same workbook.
+- **Sem endpoints de resultado, fluxo de caixa ou contas por idade.** O "lucro líquido" é a receita faturada menos as despesas registradas, rotulado assim; um resultado verdadeiro vem da exportação de Reports.
+- **Sem objeto de conta a pagar e sem pagamentos a fornecedores.** Contas a pagar são só pedidos de compra e despesas.
+- **Sem lista de transações bancárias.** Só saldos, com uma contagem `uncategorized_transactions` por conta.
+- O registro da organização (`get_organization`) fornece `country_code`, `currency_code` e `fiscal_year_start_month`, então as referências de período se resolvem pelo fim de exercício do negócio.
 
 ---
 
-## Parallel-pull rule
+## O caminho por arquivo enviado
 
-Every source call goes out in one batch. Reports commonly touch four or five systems, and serial pulls turn a thirty-second skill into a two-minute wait that owners will not sit through twice.
+**É um modo de primeira classe, não um reduzido.** Uma grande parte dos donos tem ferramentas espalhadas e nenhum conector limpo.
 
-Record failures internally. Surface them in the report appendix, never mid-stream.
+Quando nenhum conector cobre uma métrica:
+
+1. Diga com clareza o que precisa: "Exporte seu relatório de vendas do período e solte aqui."
+2. Aceite CSV ou XLSX. Leia a linha de cabeçalho e mapeie as colunas para as métricas da especificação.
+3. Se faltar uma coluna necessária, cite-a especificamente ("não há coluna de custo, então não consigo calcular a margem") em vez de descartar a métrica em silêncio.
+4. Registre o mapeamento de colunas do arquivo na especificação salva, para que a próxima execução possa reutilizá-lo.
+
+Um relatório feito a partir de um arquivo é um relatório de verdade. Entregue o mesmo resumo na conversa e a mesma planilha.
+
+---
+
+## Regra da busca em paralelo
+
+Toda chamada a uma fonte sai em um lote. Relatórios costumam tocar quatro ou cinco sistemas, e buscas em série transformam uma habilidade de trinta segundos em uma espera de dois minutos que os donos não aguentam duas vezes.
+
+Registre as falhas internamente. Mostre-as no apêndice do relatório, nunca no meio.

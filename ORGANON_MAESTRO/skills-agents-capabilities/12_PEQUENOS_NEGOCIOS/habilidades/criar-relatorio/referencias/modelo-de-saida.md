@@ -1,109 +1,109 @@
-# Output Template
+# Modelo de saída
 
-Two artifacts every run: a chat summary, then an XLSX workbook. The summary is the product. The workbook is the appendix.
-
----
-
-## The chat summary
-
-```
-## <Report name> — <period>
-
-<One sentence: the single most important thing this report says.>
-
-**<Metric 1>** — <value>, <delta versus comparison>
-**<Metric 2>** — <value>, <delta versus comparison>
-**<Metric 3>** — <value>, <delta versus comparison>
-
-### What stands out
-
-- <Finding, naming the specific record or group and the number>
-- <Finding>
-- <Finding>
-
-### Worth a look
-
-- <Anything that needs a decision, with the suggested next step>
-
-<Workbook attached. Tabs: summary, one per metric group, raw data.>
-```
-
-Three findings maximum. A summary with nine bullets is a table with extra steps.
+Dois artefatos em toda execução: um resumo na conversa e depois uma planilha XLSX. O resumo é o produto. A planilha é o apêndice.
 
 ---
 
-## Worked example
+## O resumo na conversa
 
 ```
-## Monday operating pack — week of Jul 20
+## <Nome do relatório> — <período>
 
-Portland is the only location below last year, and it's the reason total sales are flat.
+<Uma frase: a coisa mais importante que este relatório diz.>
 
-**Sales** — USD 43,200, up 2% vs. same week last year
-**AR past 30 days** — USD 18,400 across 6 invoices
-**Labor** — 31% of revenue, up from 28%
+**<Métrica 1>** — <valor>, <variação contra a comparação>
+**<Métrica 2>** — <valor>, <variação contra a comparação>
+**<Métrica 3>** — <valor>, <variação contra a comparação>
 
-### What stands out
+### O que se destaca
 
-- Portland did USD 6,100, down 22% year over year. Every other location is up.
-- Labor crossed 30% for the first time in nine weeks, driven by overtime at Salem.
-- Acme Corp is USD 4,200 and 47 days past due, with no payment since May 12.
+- <Achado, citando o registro ou grupo específico e o número>
+- <Achado>
+- <Achado>
 
-### Worth a look
+### Vale olhar
 
-- Portland's drop is four weeks running now, not a one-week blip. Worth a look at
-  staffing or local competition before it becomes the quarter's story.
+- <O que precisa de uma decisão, com o próximo passo sugerido>
 
-Workbook attached. Tabs: summary, sales by location, AR aging, labor detail, raw data.
+<Planilha anexada. Abas: resumo, uma por grupo de métricas, dados brutos.>
 ```
 
-Notice what the summary does: it names the location, gives the number, states the trend length, and proposes a next step. "Sales were mixed" would have said nothing.
+No máximo três achados. Um resumo com nove itens é uma tabela com passos a mais.
 
 ---
 
-## The XLSX workbook
+## Exemplo resolvido
 
-Tab order matters — owners open the first tab and often stop there.
+```
+## Pacote operacional de segunda — semana de 20 de jul
 
-1. **Summary** — the same metrics as the chat summary, as a clean table with comparisons
-2. **One tab per metric group** — sales by location, AR aging, labor detail
-3. **Raw data** — everything pulled, unmodified, so the owner or their accountant can check the math
+Portland é o único local abaixo do ano passado, e é o motivo de as vendas totais estarem estáveis.
 
-Formatting rules that make a workbook usable:
+**Vendas** — USD 43,200, alta de 2% contra a mesma semana do ano passado
+**Contas a receber acima de 30 dias** — USD 18,400 em 6 faturas
+**Mão de obra** — 31% da receita, contra 28%
 
-- Header row bold and frozen
-- Currency formatted as currency, percentages as percentages — not raw floats
-- Deltas in their own column, not jammed into the value cell
-- Negative numbers in parentheses or red, consistently
-- A footer row on each tab naming the source and the pull timestamp
+### O que se destaca
 
-Build the workbook with a script rather than assembling cells by hand. It is faster, and it reruns identically next month.
+- Portland fez USD 6,100, queda de 22% em um ano. Todos os outros locais subiram.
+- A mão de obra passou de 30% pela primeira vez em nove semanas, puxada por horas extras em Salem.
+- A Acme Corp deve USD 4,200 e está 47 dias atrasada, sem pagamento desde 12 de mai.
+
+### Vale olhar
+
+- A queda de Portland já dura quatro semanas, não é um soluço de uma semana. Vale olhar
+  a equipe ou a concorrência local antes que isso vire a história do trimestre.
+
+Planilha anexada. Abas: resumo, vendas por local, contas a receber por idade, detalhe da mão de obra, dados brutos.
+```
+
+Repare no que o resumo faz: cita o local, dá o número, diz a duração da tendência e propõe um próximo passo. "As vendas foram mistas" não teria dito nada.
 
 ---
 
-## When data is missing
+## A planilha XLSX
 
-Never omit a metric silently. A missing row reads as a data problem the owner will go hunting for.
+A ordem das abas importa: donos abrem a primeira aba e muitas vezes param ali.
+
+1. **Resumo** — as mesmas métricas do resumo na conversa, em uma tabela limpa com comparações
+2. **Uma aba por grupo de métricas** — vendas por local, contas a receber por idade, detalhe da mão de obra
+3. **Dados brutos** — tudo que foi puxado, sem modificação, para que o dono ou o contador confira as contas
+
+Regras de formatação que tornam uma planilha usável:
+
+- Linha de cabeçalho em negrito e congelada
+- Moeda formatada como moeda, percentuais como percentuais, não números decimais crus
+- Variações em coluna própria, não espremidas na célula do valor
+- Números negativos entre parênteses ou em vermelho, com consistência
+- Uma linha de rodapé em cada aba citando a fonte e o horário da busca
+
+Monte a planilha com um script em vez de preencher células à mão. É mais rápido e roda idêntico no mês seguinte.
+
+---
+
+## Quando faltam dados
+
+Nunca omita uma métrica em silêncio. Uma linha ausente parece um problema de dados que o dono vai caçar.
 
 ```
-**Labor** — n/a (QuickBooks payroll accounts unavailable this run)
+**Mão de obra** — n/d (contas de folha do QuickBooks indisponíveis nesta execução)
 ```
 
-Then repeat every unavailable source once, at the bottom:
+Depois repita toda fonte indisponível uma vez, no fim:
 
 ```
-Not available this run: QuickBooks payroll accounts, Square (auth expired).
-Everything else pulled clean.
+Indisponível nesta execução: contas de folha do QuickBooks, Square (autorização expirada).
+Todo o resto foi puxado sem problemas.
 ```
 
 ---
 
-## Partial periods
+## Períodos parciais
 
-A month-to-date figure compared against a full prior month always looks like a collapse. Either compare like-for-like, or label it:
+Um valor do mês até a data comparado com um mês anterior completo sempre parece um desabamento. Compare iguais com iguais, ou rotule:
 
 ```
-**Sales** — USD 21,400 month-to-date through Jul 27 (prior month same-day: USD 19,800, up 8%)
+**Vendas** — USD 21,400 no mês até 27 de jul (mês anterior, mesmo dia: USD 19,800, alta de 8%)
 ```
 
-Never show a partial period against a full one without saying so. That single mistake has sent owners into a panic over a number that was fine.
+Nunca mostre um período parcial contra um completo sem dizer isso. Esse único erro já deixou donos em pânico por um número que estava bem.

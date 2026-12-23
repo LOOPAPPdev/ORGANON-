@@ -1,155 +1,155 @@
-# Gotchas
+# Armadilhas
 
-Failure modes that produce a report that looks right and is quietly wrong. Those are the dangerous ones — owners forward these reports to banks, boards, and accountants.
-
----
-
-## Gotcha: partial period compared against a full one
-
-**Why it matters:** On July 27, month-to-date sales versus last full month looks like a 20% collapse. It isn't. Owners have made staffing decisions off this mistake.
-
-### Bad
-
-```
-Sales — USD 21,400, down 19% vs. June
-```
-
-June was a full month. July is three days short. The comparison is meaningless and the owner reads it as a crisis.
-
-### Good
-
-```
-Sales — USD 21,400 month-to-date through Jul 27
-        (June through the 27th: USD 19,800, up 8%)
-```
-
-Same data, honest comparison, opposite conclusion.
+Modos de falha que produzem um relatório que parece certo e está errado em silêncio. Esses são os perigosos: donos encaminham estes relatórios a bancos, conselhos e contadores.
 
 ---
 
-## Gotcha: the same sale counted twice
+## Armadilha: período parcial comparado com um completo
 
-**Why it matters:** A Shopify order settled through Stripe and recorded in QuickBooks exists in three systems. Summing across connected sources inflates revenue, sometimes by double.
+**Por que importa:** em 27 de julho, as vendas do mês até a data contra o mês anterior completo parecem um desabamento de 20%. Não são. Donos já tomaram decisões de equipe por causa deste erro.
 
-### Bad
-
-```
-Pull revenue from QuickBooks + Shopify + Stripe, sum all three.
-Report shows USD 129,000. Actual revenue was USD 43,000.
-```
-
-### Good
+### Errado
 
 ```
-Pick one system as the revenue source. Say which:
-
-Revenue — USD 43,000 (source: QuickBooks; Shopify and Stripe used for
-          fulfillment and fee detail only)
+Vendas — USD 21,400, queda de 19% contra junho
 ```
 
-Rule of thumb: the books are the revenue source when connected. Processors supply fees and timing. Storefronts supply product-level splits.
+Junho foi um mês completo. Julho está três dias mais curto. A comparação não tem sentido, e o dono a lê como uma crise.
+
+### Certo
+
+```
+Vendas — USD 21,400 no mês até 27 de jul
+         (junho até o dia 27: USD 19,800, alta de 8%)
+```
+
+Os mesmos dados, comparação honesta, conclusão oposta.
 
 ---
 
-## Gotcha: a group disappears instead of showing zero
+## Armadilha: a mesma venda contada duas vezes
 
-**Why it matters:** If Portland sold nothing this week and the row vanishes, the owner assumes the data is broken and goes looking. A zero is information; a missing row is noise.
+**Por que importa:** um pedido do Shopify liquidado pelo Stripe e registrado no QuickBooks existe em três sistemas. Somar entre fontes conectadas infla a receita, às vezes pelo dobro.
 
-### Bad
+### Errado
 
 ```
-Sales by location:
+Puxar receita de QuickBooks + Shopify + Stripe e somar os três.
+O relatório mostra USD 129,000. A receita real foi USD 43,000.
+```
+
+### Certo
+
+```
+Escolha um sistema como fonte da receita. Diga qual:
+
+Receita — USD 43,000 (fonte: QuickBooks; Shopify e Stripe usados
+          só para detalhe de atendimento e tarifas)
+```
+
+Regra prática: a contabilidade é a fonte da receita quando está conectada. Processadores fornecem tarifas e datas. Lojas fornecem as divisões por produto.
+
+---
+
+## Armadilha: um grupo some em vez de mostrar zero
+
+**Por que importa:** se Portland não vendeu nada nesta semana e a linha some, o dono supõe que os dados estão quebrados e vai procurar. Um zero é informação; uma linha ausente é ruído.
+
+### Errado
+
+```
+Vendas por local:
   Salem      USD 18,200
   Eugene     USD 19,000
 ```
 
-Portland existed last week. Where did it go?
+Portland existia na semana passada. Para onde foi?
 
-### Good
+### Certo
 
 ```
-Sales by location:
+Vendas por local:
   Salem      USD 18,200
   Eugene     USD 19,000
-  Portland   USD 0        (no sales recorded this period)
+  Portland   USD 0        (nenhuma venda registrada neste período)
 ```
 
 ---
 
-## Gotcha: grouped rows don't tie to the total
+## Armadilha: linhas agrupadas não batem com o total
 
-**Why it matters:** An owner who adds your columns and gets a different number stops trusting every report you produce after that.
+**Por que importa:** um dono que soma suas colunas e obtém outro número deixa de confiar em todo relatório que você produzir depois.
 
-### Bad
+### Errado
 
-Publish the total and the breakdown without checking they agree.
+Publicar o total e a divisão sem conferir se concordam.
 
-### Good
+### Certo
 
-Check the sum before delivering. If they genuinely don't tie, say why:
+Confira a soma antes de entregar. Se realmente não baterem, diga por quê:
 
 ```
-Sales by location sums to USD 41,900. Total sales is USD 43,200.
-The USD 1,300 gap is unallocated invoices with no location set.
+Vendas por local somam USD 41,900. Vendas totais são USD 43,200.
+A diferença de USD 1,300 são faturas não alocadas, sem local definido.
 ```
 
-Naming the gap builds more trust than hiding it.
+Citar a diferença gera mais confiança do que escondê-la.
 
 ---
 
-## Gotcha: re-interviewing about a saved report
+## Armadilha: entrevistar de novo sobre um relatório salvo
 
-**Why it matters:** The whole promise of this skill is "describe it once." Asking the same five questions every month breaks that promise and the owner stops using it.
+**Por que importa:** toda a promessa desta habilidade é "descreva uma vez". Fazer as mesmas cinco perguntas todo mês quebra essa promessa, e o dono para de usá-la.
 
-### Bad
-
-```
-Owner: "Run the Monday report."
-Claude: "Sure — which metrics would you like, and what period should it cover?"
-```
-
-### Good
+### Errado
 
 ```
-Owner: "Run the Monday report."
-Claude: [reads relatorios-salvos.md, finds it, runs it]
-        "Monday operating pack — week of Jul 20..."
+Dono: "Rode o relatório de segunda."
+Claude: "Claro! Que métricas você quer, e que período deve cobrir?"
 ```
 
-Always read `relatorios-salvos.md` first.
+### Certo
+
+```
+Dono: "Rode o relatório de segunda."
+Claude: [lê relatorios-salvos.md, acha, roda]
+        "Pacote operacional de segunda — semana de 20 de jul..."
+```
+
+Leia sempre `relatorios-salvos.md` primeiro.
 
 ---
 
-## Gotcha: a plausible number filled in for a missing one
+## Armadilha: um número plausível no lugar de um ausente
 
-**Why it matters:** This is the most serious failure in the skill. A report is a document owners act on and forward. An invented figure that looks reasonable can survive several hands before anyone catches it.
+**Por que importa:** é a falha mais grave desta habilidade. Um relatório é um documento com que os donos agem e que encaminham. Um valor inventado que parece razoável pode passar por várias mãos antes que alguém perceba.
 
-### Bad
-
-```
-Labor — approximately 30% of revenue
-```
-
-Where did that come from? Nowhere. Payroll accounts didn't return.
-
-### Good
+### Errado
 
 ```
-Labor — n/a (QuickBooks payroll accounts unavailable this run)
+Mão de obra — aproximadamente 30% da receita
 ```
 
-Never estimate, never round toward a guess, never carry last period's figure forward silently.
+De onde veio isso? De lugar nenhum. As contas de folha não retornaram.
+
+### Certo
+
+```
+Mão de obra — n/d (contas de folha do QuickBooks indisponíveis nesta execução)
+```
+
+Nunca estime, nunca arredonde em direção a um palpite, nunca repita em silêncio o valor do período anterior.
 
 ---
 
-## Gotcha: leading with the table
+## Armadilha: começar pela tabela
 
-**Why it matters:** Owners asked for a report because they want a decision. A wall of numbers hands the analysis back to them, which is the job they were trying to hand off.
+**Por que importa:** donos pedem um relatório porque querem uma decisão. Uma parede de números devolve a análise a eles, que é o trabalho que tentavam delegar.
 
-### Bad
+### Errado
 
-Open with a 40-row table, then a summary underneath it.
+Abrir com uma tabela de 40 linhas e um resumo embaixo.
 
-### Good
+### Certo
 
-Open with the one sentence that matters, three headline metrics, three findings. Everything else goes in the workbook.
+Abrir com a única frase que importa, três métricas principais, três achados. Todo o resto vai na planilha.

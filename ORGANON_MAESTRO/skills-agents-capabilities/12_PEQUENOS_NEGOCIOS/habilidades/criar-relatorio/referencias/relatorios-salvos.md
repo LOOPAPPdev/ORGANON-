@@ -1,50 +1,50 @@
-# Saved Reports
+# Relatórios salvos
 
-Report definitions the owner has already built. **Read this file before asking any questions** — re-interviewing someone about a report they defined last month is the fastest way to make this skill feel broken.
+Definições de relatórios que o dono já criou. **Leia este arquivo antes de fazer qualquer pergunta**: entrevistar alguém de novo sobre um relatório definido no mês passado é o jeito mais rápido de fazer esta habilidade parecer quebrada.
 
-Append a new entry after each Step 7. Never overwrite an entry; if a report changes, add a revision line beneath it with the date.
+Acrescente uma nova entrada depois de cada Etapa 7. Nunca sobrescreva uma entrada; se um relatório mudar, acrescente uma linha de revisão embaixo dele com a data.
 
-**When this file can't be written to, save the definition next to the owner's work instead.** In an installed runtime the skill folder is often read-only, so appending here fails. Don't drop the definition and don't pretend it saved. Write it to `definicoes-de-relatorios.md` in the working directory, and tell the owner exactly where it went and what to do with it:
+**Quando não for possível gravar neste arquivo, salve a definição junto do trabalho do dono.** Em um ambiente instalado, a pasta da habilidade costuma ser só de leitura, então acrescentar aqui falha. Não descarte a definição e não finja que salvou. Grave em `definicoes-de-relatorios.md` no diretório de trabalho e diga ao dono exatamente onde ela foi parar e o que fazer com ela:
 
-> "Saved the definition to definicoes-de-relatorios.md in this folder. Keep that file with your reports — drop it back in the chat next time and I'll rerun this without asking you anything."
+> "Salvei a definição em definicoes-de-relatorios.md nesta pasta. Guarde esse arquivo com seus relatórios; solte-o de volta na conversa da próxima vez e eu rodo isto de novo sem perguntar nada."
 
-On the next run, check both places: this file first, then `definicoes-de-relatorios.md` in the working directory, then anything the owner attached.
+Na próxima execução, confira os dois lugares: este arquivo primeiro, depois `definicoes-de-relatorios.md` no diretório de trabalho, depois o que o dono anexou.
 
 ---
 
-## How to match a request to a saved report
+## Como associar um pedido a um relatório salvo
 
-Owners rarely use the report's exact name. Match on intent:
+Donos raramente usam o nome exato do relatório. Associe pela intenção:
 
-| Owner says | Match to |
+| O dono diz | Associe a |
 |---|---|
-| "run the weekly one" | The only report with weekly cadence, or ask which if several |
-| "same as last time" | Most recently run report |
-| "the Monday numbers" | Report whose cadence is Monday |
-| "my sales report" | Report whose primary metric is sales |
+| "rode o semanal" | O único relatório com recorrência semanal, ou pergunte qual, se houver vários |
+| "o mesmo da última vez" | Relatório rodado mais recentemente |
+| "os números de segunda" | Relatório cuja recorrência é segunda-feira |
+| "meu relatório de vendas" | Relatório cuja métrica principal é vendas |
 
-If two or more reports plausibly match, list them by name and ask which — one short question, not a re-interview.
+Se dois ou mais relatórios puderem corresponder, liste-os pelo nome e pergunte qual: uma pergunta curta, não uma nova entrevista.
 
-If nothing matches, treat it as a new report and go to Step 2.
-
----
-
-## Entry format
-
-```
-### <Report name>
-Created:   <YYYY-MM-DD>
-Last run:  <YYYY-MM-DD>
-Cadence:   <one-off | weekly | monthly | quarterly>
-
-<the full spec, in the format from especificacao-do-relatorio.md>
-
-Revisions:
-  <YYYY-MM-DD> — <what changed and why>
-```
+Se nada corresponder, trate como relatório novo e vá para a Etapa 2.
 
 ---
 
-## Reports
+## Formato da entrada
 
-*No saved reports yet. The first one gets appended here after its first run.*
+```
+### <Nome do relatório>
+Criado em:         <AAAA-MM-DD>
+Última execução:   <AAAA-MM-DD>
+Recorrência:       <avulsa | semanal | mensal | trimestral>
+
+<a especificação completa, no formato de especificacao-do-relatorio.md>
+
+Revisões:
+  <AAAA-MM-DD> — <o que mudou e por quê>
+```
+
+---
+
+## Relatórios
+
+*Nenhum relatório salvo ainda. O primeiro será acrescentado aqui depois da primeira execução.*

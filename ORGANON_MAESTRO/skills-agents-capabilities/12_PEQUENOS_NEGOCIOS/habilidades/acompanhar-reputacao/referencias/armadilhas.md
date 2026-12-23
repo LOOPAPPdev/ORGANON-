@@ -1,164 +1,164 @@
-# Gotchas — acompanhar-reputacao
+# Armadilhas — acompanhar-reputacao
 
-## Gotcha: Posting a public response without approval
+## Armadilha: publicar uma resposta sem aprovação
 
-**Why it matters:** A review response is permanent, public, and attributed to
-the owner by name. It is read by every future customer who finds the review.
-There is no version of "we'll fix it next run" that undoes it.
+**Por que importa:** a resposta a uma avaliação é permanente, pública e atribuída
+ao dono pelo nome. É lida por todo cliente futuro que encontrar a avaliação.
+Não existe versão de "corrigimos na próxima execução" que desfaça isso.
 
-### ✗ Bad
+### ✗ Errado
 
-Draft eight responses, post them all, then show the owner what went out.
+Redigir oito respostas, publicar todas e depois mostrar ao dono o que saiu.
 
-### ✓ Good
+### ✓ Certo
 
-Present each draft next to the review it answers and get a yes on that one
-before posting it. Approve one at a time — a batch approval on eight public
-responses is how the wrong one goes live.
-
----
-
-## Gotcha: Blending rating averages across platforms
-
-**Why it matters:** Google's 4.3 and Yelp's 4.0 describe different populations
-of reviewers. An average of the two is a number that exists nowhere, and the
-owner will repeat it to a customer or put it on a truck.
-
-### ✗ Bad
-
-> Your overall rating is 4.2 across 45 reviews.
-
-### ✓ Good
-
-> Google: 4.3 (34 reviews), down from 4.6 last quarter.
-> Yelp: 4.0 (11 visible). Different reviewer pools — not averaged.
+Apresente cada rascunho ao lado da avaliação que responde e obtenha um sim para
+aquele antes de publicá-lo. Aprove um por vez: uma aprovação em lote de oito
+respostas públicas é como a errada vai ao ar.
 
 ---
 
-## Gotcha: Treating a partial web scrape as a complete pull
+## Armadilha: misturar médias de notas entre plataformas
 
-**Why it matters:** Public review pages paginate, truncate, and reorder. A
-report built on the first page reads as the whole picture, so the owner
-concludes there are no new complaints when there are three on page two.
+**Por que importa:** o 4.3 do Google e o 4.0 do Yelp descrevem populações diferentes
+de avaliadores. A média das duas é um número que não existe em lugar nenhum, e o
+dono vai repeti-lo a um cliente ou pintá-lo em um caminhão.
 
-### ✗ Bad
+### ✗ Errado
 
-> Yelp reviews: 6
+> Sua nota geral é 4.2 em 45 avaliações.
 
-### ✓ Good
+### ✓ Certo
 
-> Yelp (web, partial): 6 — page shows most recent only
-
-Then ask for an export once. It takes the owner two minutes and fixes every
-run afterward.
+> Google: 4.3 (34 avaliações), contra 4.6 no trimestre passado.
+> Yelp: 4.0 (11 visíveis). Grupos de avaliadores diferentes; sem média entre eles.
 
 ---
 
-## Gotcha: Ranking quiet customers by silence alone
+## Armadilha: tratar uma leitura parcial da web como completa
 
-**Why it matters:** A list sorted by longest gap fills with annual customers
-who are perfectly happy and one-time buyers who were never coming back. The
-owner works the top of the list, finds it worthless, and stops using it.
+**Por que importa:** páginas públicas de avaliações se dividem, cortam e reordenam. Um
+relatório feito com a primeira página parece o quadro inteiro, então o dono
+conclui que não há reclamações novas quando há três na página dois.
 
-### ✗ Bad
+### ✗ Errado
 
-Sort every customer by days since last order and hand over 200 names.
+> Avaliações do Yelp: 6
 
-### ✓ Good
+### ✓ Certo
 
-Measure each customer against their own median interval, then rank by past
-value. Fifteen names the owner will actually call beats two hundred they
-won't. Put anyone who left a bad review and then went quiet at the top
-regardless of value — they said what was wrong and left anyway.
+> Yelp (web, parcial): 6 — a página mostra só as mais recentes
 
----
-
-## Gotcha: Offering a discount the owner never authorized
-
-**Why it matters:** A win-back message that promises 20% off is a commitment
-the owner has to honor once it lands. Drafting it before asking turns a churn
-problem into a margin problem, and the owner finds out when the customer
-redeems it.
-
-### ✗ Bad
-
-> Hi Dana — we've missed you. Here's 20% off your next service.
-
-Nobody agreed to 20%.
-
-### ✓ Good
-
-Ask what is on the table before drafting: an offer, a plain note, or a call
-from the owner. Draft only inside that answer, and say plainly when a call
-beats a coupon — an email to someone who spent USD 9,000 reads as a mailing list.
+Depois peça uma exportação, uma vez. Leva dois minutos do dono e corrige toda
+execução seguinte.
 
 ---
 
-## Gotcha: Arguing with a reviewer in public
+## Armadilha: ordenar clientes que sumiram só pelo silêncio
 
-**Why it matters:** The audience is not the reviewer. It is the next customer
-reading the exchange, deciding how this business behaves when provoked. A
-correct, well-evidenced rebuttal still loses that reader.
+**Por que importa:** uma lista ordenada pelo maior intervalo se enche de clientes anuais
+perfeitamente satisfeitos e de compradores únicos que nunca voltariam. O
+dono trabalha o topo da lista, acha inútil e para de usá-la.
 
-### ✗ Bad
+### ✗ Errado
 
-> Our records show the technician arrived within the scheduled window and our
-> policy clearly states parts orders take 5-7 business days.
+Ordenar todos os clientes por dias desde o último pedido e entregar 200 nomes.
 
-### ✓ Good
+### ✓ Certo
 
-Correct one factual point, offer a real contact route, and stop. Under 60
-words. If the review breaks platform rules, explain the removal path to the
-owner honestly — including that most requests are declined — rather than
-promising it will come down.
-
----
-
-## Gotcha: PayPal rate limits on dispute queries
-
-**Why it matters:** PayPal's disputes API throttles aggressively on date windows with many disputes. Silent retries burn the user's time with no feedback.
-
-### ✗ Bad
-Retry 3× automatically with no feedback. User sees a spinner for 30+ seconds before an error.
-
-### ✓ Good
-On the first rate-limit error, skip PayPal, add `PayPal: rate-limited — not included` to the Sources section, and continue with the remaining connectors. Mention that the user can try again with a narrower date window.
+Meça cada cliente contra o próprio intervalo mediano e depois ordene pelo valor
+passado. Quinze nomes para quem o dono vai mesmo ligar vencem duzentos para quem não
+vai. Ponha no topo, seja qual for o valor, quem deixou uma avaliação ruim e depois
+sumiu: a pessoa disse o que estava errado e saiu mesmo assim.
 
 ---
 
-## Gotcha: Verbatim quotes paraphrased or summarized
+## Armadilha: oferecer um desconto que o dono nunca autorizou
 
-**Why it matters:** The owner needs to see the actual customer words — not Claude's interpretation. Paraphrase destroys the credibility of the report.
+**Por que importa:** uma mensagem de reconquista que promete 20% de desconto é um compromisso
+que o dono tem de honrar quando ela chega. Redigi-la antes de perguntar transforma um problema de
+perda de clientes em um problema de margem, e o dono descobre quando o cliente
+usa o desconto.
 
-### ✗ Bad
-**Theme: Slow shipping** (8 signals)
-> Customers reported that deliveries arrived later than expected.
+### ✗ Errado
 
-### ✓ Good
-**Theme: Slow shipping** (8 signals)
-> "Ordered 2 weeks ago and still nothing — this is unacceptable." — [Gmail]
-> "Package was 10 days late and support never responded." — [Zoho Desk]
+> Oi, Dana, sentimos sua falta. Aqui vão 20% de desconto no próximo serviço.
 
----
+Ninguém concordou com 20%.
 
-## Gotcha: HubSpot returning 0 tickets treated as an error
+### ✓ Certo
 
-**Why it matters:** Test portals and new accounts legitimately have 0 tickets. Surfacing a warning creates noise and erodes trust.
-
-### ✗ Bad
-> ⚠️ HubSpot returned 0 tickets. Check your connection or permissions.
-
-### ✓ Good
-Record `HubSpot tickets: 0` in the Sources section and continue. Only flag a connector issue if authentication itself fails.
+Pergunte o que está na mesa antes de redigir: uma oferta, uma mensagem simples ou uma ligação
+do dono. Redija só dentro dessa resposta e diga com clareza quando uma ligação
+vence um cupom: um e-mail para quem gastou USD 9,000 parece mala direta.
 
 ---
 
-## Gotcha: Gmail keyword list too narrow
+## Armadilha: discutir com um avaliador em público
 
-**Why it matters:** Customers don't use standard complaint keywords. A 1-star experience often surfaces as "took forever" or "never again," not "disappointed."
+**Por que importa:** o público não é o avaliador. É o próximo cliente que
+lê a troca e decide como este negócio se comporta quando provocado. Uma
+réplica correta e bem fundamentada ainda perde esse leitor.
 
-### ✗ Bad
-Search only for: `refund cancel unhappy`
+### ✗ Errado
 
-### ✓ Good
-Use the full seed list in `fontes.md`, which includes phrasings like "took forever" and "never again." Let theme extraction filter signal from noise — over-inclusion is cheaper than a missed theme.
+> Nossos registros mostram que o técnico chegou dentro da janela agendada, e nossa
+> política diz claramente que pedidos de peças levam de 5-7 dias úteis.
+
+### ✓ Certo
+
+Corrija um ponto factual, ofereça um caminho real de contato e pare. Menos de 60
+palavras. Se a avaliação viola as regras da plataforma, explique ao dono com
+honestidade o caminho de remoção, inclusive que a maioria dos pedidos é recusada, em vez
+de prometer que ela vai sair.
+
+---
+
+## Armadilha: limites do PayPal nas buscas de contestações
+
+**Por que importa:** a API de contestações do PayPal limita com rigor janelas de datas com muitas contestações. Novas tentativas em silêncio gastam o tempo do usuário sem retorno.
+
+### ✗ Errado
+Tentar de novo 3× automaticamente sem avisar. O usuário vê um indicador girando por 30+ segundos antes de um erro.
+
+### ✓ Certo
+No primeiro erro de limite, pule o PayPal, acrescente `PayPal: rate-limited — not included` à seção Fontes e continue com os demais conectores. Mencione que o usuário pode tentar de novo com uma janela de datas menor.
+
+---
+
+## Armadilha: citações literais parafraseadas ou resumidas
+
+**Por que importa:** o dono precisa ver as palavras reais do cliente, não a interpretação do Claude. A paráfrase destrói a credibilidade do relatório.
+
+### ✗ Errado
+**Tema: envio lento** (8 sinais)
+> Os clientes relataram que as entregas chegaram mais tarde do que o esperado.
+
+### ✓ Certo
+**Tema: envio lento** (8 sinais)
+> "Pedi há 2 semanas e ainda nada; isso é inaceitável." — [Gmail]
+> "O pacote atrasou 10 dias e o suporte nunca respondeu." — [Zoho Desk]
+
+---
+
+## Armadilha: tratar 0 chamados no HubSpot como erro
+
+**Por que importa:** portais de teste e contas novas têm 0 chamados de forma legítima. Mostrar um aviso cria ruído e desgasta a confiança.
+
+### ✗ Errado
+> ⚠️ O HubSpot retornou 0 chamados. Verifique sua conexão ou suas permissões.
+
+### ✓ Certo
+Registre `HubSpot tickets: 0` na seção Fontes e continue. Só aponte um problema de conector se a própria autenticação falhar.
+
+---
+
+## Armadilha: lista de palavras do Gmail estreita demais
+
+**Por que importa:** clientes não usam palavras padrão de reclamação. Uma experiência de 1 estrela aparece muitas vezes como "demorou uma eternidade" ou "nunca mais", não como "decepcionado".
+
+### ✗ Errado
+Procurar só por: `refund cancel unhappy`
+
+### ✓ Certo
+Use a lista completa de `fontes.md`, que inclui expressões como "demorou uma eternidade" e "nunca mais" ("took forever" e "never again"). Deixe a extração de temas separar o sinal do ruído: incluir demais custa menos do que perder um tema.

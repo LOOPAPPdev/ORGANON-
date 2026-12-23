@@ -1,123 +1,123 @@
-# Review responses
+# Respostas a avaliações
 
-Every response is drafted for approval and posted only after the owner reads
-it. A public response cannot be taken back.
+Toda resposta é redigida para aprovação e publicada só depois que o dono a
+lê. Uma resposta pública não pode ser retirada.
 
-Read `../../../compartilhado/perfil-de-voz.md` before drafting. These go out under the
-owner's name, in public, permanently. A guessed voice is worse here than
-anywhere else in the plugin.
+Leia `../../../compartilhado/perfil-de-voz.md` antes de redigir. Elas saem em
+nome do dono, em público, para sempre. Uma voz adivinhada é pior aqui do que
+em qualquer outro lugar do plugin.
 
-**Under 60 words.** A long reply reads as arguing, whatever it says.
+**Menos de 60 palavras.** Uma resposta longa parece discussão, diga o que disser.
 
 ---
 
-## Negative review
+## Avaliação negativa
 
-Four parts, in order:
+Quatro partes, em ordem:
 
-1. **Name the specific thing.** Not "we're sorry for your experience."
-   "You waited nine days for a part" — the reviewer needs to see they were
-   read.
-2. **Say what changed,** if anything genuinely did. If nothing has, skip this
-   rather than inventing a policy.
-3. **Move it offline with a real route.** A name and a number, not "please
-   contact us."
-4. **Stop.** No policy explanation, no context about how busy the season was.
+1. **Cite a coisa específica.** Não "lamentamos sua experiência".
+   "Você esperou nove dias por uma peça": o avaliador precisa ver que foi
+   lido.
+2. **Diga o que mudou,** se algo de fato mudou. Se nada mudou, pule isto
+   em vez de inventar uma política.
+3. **Leve para fora com um caminho real.** Um nome e um número, não "entre em
+   contato conosco".
+4. **Pare.** Sem explicação de política, sem contexto sobre como a temporada foi corrida.
 
-### ✗ Bad
+### ✗ Errado
 
-> We're sorry you feel this way. Our records show the technician arrived
-> within the scheduled window and our policy clearly states that parts
-> orders can take 5-7 business days. We pride ourselves on customer service
-> and hope you'll give us another chance.
+> Lamentamos que você se sinta assim. Nossos registros mostram que o técnico chegou
+> dentro da janela agendada, e nossa política diz claramente que pedidos de
+> peças podem levar de 5-7 dias úteis. Temos orgulho do nosso atendimento
+> e esperamos que você nos dê outra chance.
 
-Defensive, cites policy at someone who is upset, and reads as a rebuttal to
-every future customer who finds it.
+Defensiva, cita política para alguém que está chateado e parece uma réplica para
+todo cliente futuro que a encontrar.
 
-### ✓ Good
+### ✓ Certo
 
-> Nine days for a blower motor is too long, and you shouldn't have had to
-> chase us for updates. We've changed how we order parts so this doesn't
-> repeat. Call me directly at 555-0142 and I'll make the wait right.
+> Nove dias por um motor de ventilador é demais, e você não deveria ter precisado
+> correr atrás de notícias. Mudamos o jeito de pedir peças para isso não se
+> repetir. Me ligue direto no 555-0142 e eu compenso a espera.
 > — Ray
 
 ---
 
-## Positive review
+## Avaliação positiva
 
-Short, specific, and clearly written by a person. Thank them for the thing
-they actually mentioned. A copy-pasted "Thanks for the 5 stars!" under
-fourteen reviews in a row tells every reader the responses are automated.
+Curta, específica e claramente escrita por uma pessoa. Agradeça a coisa
+que ela de fato mencionou. Um "Obrigado pelas 5 estrelas!" copiado e colado em
+quatorze avaliações seguidas diz a todo leitor que as respostas são automáticas.
 
-### ✓ Good
+### ✓ Certo
 
-> Thanks Dana. Marcus said the crawlspace was a tight one — glad it's running
-> right. Give us a shout when it's time for the fall check.
+> Obrigado, Dana. O Marcus disse que aquele porão era apertado; que bom que está
+> funcionando direito. Dê um alô quando for a hora da revisão de outono.
 > — Ray
 
 ---
 
-## Mixed review
+## Avaliação mista
 
-Answer both halves honestly. Owners tend to reply only to the compliment,
-which reads as ducking the complaint.
+Responda às duas metades com honestidade. Donos tendem a responder só ao elogio,
+o que parece fugir da reclamação.
 
-### ✓ Good
+### ✓ Certo
 
-> Thanks for the kind words about the install. You're right about the
-> scheduling — we double-booked that Thursday and you paid for it. We've
-> moved to same-day confirmation calls since. — Ray
-
----
-
-## Unfair or false review
-
-Stay calm, correct the one factual point, and stop. The audience is not the
-reviewer; it is the next customer reading the exchange, and they are watching
-how the business behaves under provocation.
-
-### ✓ Good
-
-> We don't have a record of a service call at this address, so this may be a
-> mix-up with another company. If we did work for you, call me at 555-0142
-> and I'll sort it out. — Ray
-
-**Escalation.** Removal is worth requesting only when a review clearly breaks
-the platform's rules — wrong business, no actual transaction, personal
-attacks, or an obvious conflict of interest. Explain to the owner what the
-platform's bar actually is, that most requests are declined, and that a calm
-public reply usually does more good than a removal fight. Never tell the owner
-a review will be removed; the platform decides.
+> Obrigado pelas palavras sobre a instalação. Você tem razão sobre o
+> agendamento: marcamos em duplicidade naquela quinta e você pagou por isso. Desde
+> então confirmamos por telefone no mesmo dia. — Ray
 
 ---
 
-## Approval flow
+## Avaliação injusta ou falsa
 
-Present each draft with the review it answers, so the owner judges them
-together:
+Mantenha a calma, corrija o único ponto factual e pare. O público não é o
+avaliador; é o próximo cliente que lê a troca, e ele observa
+como o negócio se comporta sob provocação.
+
+### ✓ Certo
+
+> Não temos registro de um atendimento neste endereço, então pode ser uma
+> confusão com outra empresa. Se fizemos algum trabalho para você, me ligue no 555-0142
+> e eu resolvo. — Ray
+
+**Escalada.** Só vale pedir remoção quando uma avaliação claramente viola
+as regras da plataforma: negócio errado, nenhuma transação real, ataques
+pessoais ou um conflito de interesses óbvio. Explique ao dono qual é de fato o
+critério da plataforma, que a maioria dos pedidos é recusada e que uma resposta
+pública calma costuma fazer mais bem do que uma briga por remoção. Nunca diga ao dono que
+uma avaliação será removida; quem decide é a plataforma.
+
+---
+
+## Fluxo de aprovação
+
+Apresente cada rascunho com a avaliação que responde, para que o dono julgue os dois
+juntos:
 
 ```
-★☆☆☆☆  Google · Jul 12 · Dana R.
-"Waited nine days for a part and had to call three times to get an update."
+★☆☆☆☆  Google · 12 de jul · Dana R.
+"Esperei nove dias por uma peça e tive de ligar três vezes para ter notícia."
 
-Draft reply:
-  Nine days for a blower motor is too long, and you shouldn't have had to
-  chase us for updates. We've changed how we order parts so this doesn't
-  repeat. Call me directly at 555-0142 and I'll make the wait right. — Ray
+Resposta redigida:
+  Nove dias por um motor de ventilador é demais, e você não deveria ter
+  precisado correr atrás de notícias. Mudamos o jeito de pedir peças para isso
+  não se repetir. Me ligue direto no 555-0142 e eu compenso a espera. — Ray
 
-Post this, edit it, or skip it?
+Publico, edito ou pulo?
 ```
 
-Approve one at a time. A batch approval on eight public responses is how a
-wrong one goes live.
+Aprove uma por vez. Uma aprovação em lote de oito respostas públicas é como uma
+errada vai ao ar.
 
 ---
 
-## Timing
+## Prazo
 
-Respond to negative reviews within a couple of days. A complaint answered
-promptly reads as a business paying attention; the same words a month later
-read as damage control.
+Responda a avaliações negativas em um ou dois dias. Uma reclamação respondida
+logo mostra um negócio atento; as mesmas palavras um mês depois
+parecem contenção de danos.
 
-Do not respond to a review the owner has already answered. Check for an
-existing owner response before drafting anything.
+Não responda a uma avaliação que o dono já respondeu. Verifique se há
+uma resposta existente do dono antes de redigir qualquer coisa.

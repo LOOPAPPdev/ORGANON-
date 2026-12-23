@@ -13,126 +13,126 @@ description: >
   de indicadores". Use mesmo quando ele citar as métricas sem usar a palavra relatório.
 ---
 
-# Report Builder
+# Criar relatório
 
-The owner describes a report once. You build it, run it, and save the definition so it never has to be described again.
+O dono descreve um relatório uma vez. Você o monta, roda e salva a definição, para que ele nunca mais precise ser descrito.
 
-Owners are pulling numbers out of three dashboards by hand and trying to find the story themselves. The job is to end that.
+Donos tiram números de três painéis à mão e tentam achar a história sozinhos. O trabalho é acabar com isso.
 
-## Step 1 — Check for an existing definition
+## Etapa 1 — Procurar uma definição existente
 
-Before anything else, read `referencias/relatorios-salvos.md` and check whether this report already exists. Also check for a `definicoes-de-relatorios.md` in the working directory — that's where definitions land when the skill folder isn't writable (see Step 7).
+Antes de qualquer coisa, leia `referencias/relatorios-salvos.md` e verifique se este relatório já existe. Procure também um `definicoes-de-relatorios.md` no diretório de trabalho: é para lá que as definições vão quando a pasta da habilidade não permite gravação (veja a Etapa 7).
 
-If the owner says "same report as last time," "run the weekly one," or names a report you have a definition for, skip straight to Step 4 and run it. Re-interviewing someone about a report they already defined is the fastest way to make this skill feel broken.
+Se o dono disser "o mesmo relatório da última vez", "rode o semanal" ou citar um relatório que você já tem definido, vá direto à Etapa 4 e rode. Entrevistar alguém de novo sobre um relatório já definido é o jeito mais rápido de fazer esta habilidade parecer quebrada.
 
-If nothing matches, continue.
+Se nada corresponder, continue.
 
-## Step 2 — Turn the description into a spec
+## Etapa 2 — Transformar a descrição em especificação
 
-Owners describe reports loosely: "every Monday, sales by location versus last year, AR aging, and labor percent." That sentence contains four separate decisions. Resolve them into a spec using the format in `referencias/especificacao-do-relatorio.md`:
+Donos descrevem relatórios de forma solta: "toda segunda, vendas por local contra o ano passado, contas a receber por idade e percentual de mão de obra". Essa frase contém quatro decisões separadas. Resolva-as em uma especificação no formato de `referencias/especificacao-do-relatorio.md`:
 
-- **Metrics** — each one named, with its formula and source
-- **Grouping** — by location, product, customer, channel, rep
-- **Comparison** — versus prior period, versus last year, versus target
-- **Period** — the window each run covers
-- **Cadence** — one-off, weekly, monthly, quarterly
+- **Métricas** — cada uma com nome, fórmula e fonte
+- **Agrupamento** — por local, produto, cliente, canal, vendedor
+- **Comparação** — contra o período anterior, contra o ano passado, contra a meta
+- **Período** — a janela que cada execução cobre
+- **Recorrência** — avulsa, semanal, mensal, trimestral
 
-Infer what you reasonably can. "Sales by location vs last year" gives you the metric, the grouping, and the comparison — don't ask about those. Ask only about what's genuinely ambiguous, and ask it in one batch rather than one question at a time.
+Deduza o que for razoável. "Vendas por local contra o ano passado" dá a métrica, o agrupamento e a comparação; não pergunte sobre isso. Pergunte só sobre o que é realmente ambíguo, e em um único bloco, não uma pergunta por vez.
 
-The two questions worth asking almost every time:
+As duas perguntas que valem quase sempre:
 
-- Which period does each run cover — calendar month, trailing 30 days, month-to-date?
-- Is a number like "labor percent" measured against revenue or against total costs?
+- Que período cada execução cobre: mês do calendário, últimos 30 dias, mês até a data?
+- Um número como "percentual de mão de obra" é medido contra a receita ou contra os custos totais?
 
-Getting these wrong produces a report that looks right and is quietly wrong, which is worse than asking.
+Errar nisso produz um relatório que parece certo e está errado em silêncio, o que é pior do que perguntar.
 
-## Step 3 — Confirm the spec, once
+## Etapa 3 — Confirmar a especificação, uma vez
 
-Show the resolved spec back in a compact block. Ask for one confirmation, then build. Do not walk the owner through the spec field by field — they described this in one sentence and expect one answer.
+Mostre a especificação resolvida em um bloco compacto. Peça uma confirmação e monte. Não percorra a especificação campo por campo: o dono descreveu isto em uma frase e espera uma resposta.
 
-If they correct something, apply it and go. Do not re-confirm a second time.
+Se ele corrigir algo, aplique e siga. Não confirme uma segunda vez.
 
-## Step 4 — Pull the data
+## Etapa 4 — Puxar os dados
 
-Dispatch every source call in a single parallel batch. See `referencias/fontes-de-dados.md` for the metric-to-tool mapping.
+Dispare todas as chamadas às fontes em um único lote paralelo. Veja `referencias/fontes-de-dados.md` para a correspondência entre métrica e ferramenta.
 
-Sources, tried simultaneously:
+Fontes, tentadas ao mesmo tempo:
 
-- **The ledger** — MYOB, NetSuite, QuickBooks, Xero, or Zoho Books, whichever is connected; peers per `../../compartilhado/neutralidade-de-conectores.md`. P&L lines, revenue, expenses, AR aging, AP, class and location splits. MYOB is P&L, AR, and payables only, three financial years back. If two ledgers are connected, ask which is the source of record and take totals from that one
-- **HubSpot** — deals, stages, owners, close dates, pipeline value
-- **PayPal, Square, Stripe** — settlements, fees, refunds, transaction detail
-- **Shopify** — orders, SKU-level revenue, fulfillment status
-- **Ramp, Expensify** — card spend and expense detail. Both are read sources here; Expensify is read-only search
+- **O sistema contábil** — MYOB, NetSuite, QuickBooks, Xero ou Zoho Books, o que estiver conectado; equivalentes conforme `../../compartilhado/neutralidade-de-conectores.md`. Linhas do resultado, receita, despesas, contas a receber por idade, contas a pagar, divisões por classe e local. O MYOB só dá resultado, contas a receber e contas a pagar, três exercícios para trás. Se dois sistemas contábeis estiverem conectados, pergunte qual é a fonte oficial e tire os totais desse
+- **HubSpot** — negociações, fases, responsáveis, datas de fechamento, valor do funil
+- **PayPal, Square, Stripe** — liquidações, tarifas, reembolsos, detalhe das transações
+- **Shopify** — pedidos, receita por SKU, situação do atendimento
+- **Ramp, Expensify** — gastos no cartão e detalhe de despesas. Aqui ambos são fontes de leitura; o Expensify só faz buscas de leitura
 
-If a source errors or returns nothing, record it and move on. Never block the whole report on one bad connector.
+Se uma fonte der erro ou não retornar nada, registre e siga. Nunca bloqueie o relatório inteiro por um conector ruim.
 
-**No connectors at all is a supported path, not a failure.** Ask for a CSV or XLSX export, read it, and build the identical report from the file. Say so plainly: "I don't see a connected data source. Export the sales report from your system and drop it here — I'll build the same report from that." Owners with tool sprawl live in this mode, and the report is just as good.
+**Nenhum conector é um caminho previsto, não uma falha.** Peça uma exportação CSV ou XLSX, leia-a e monte o relatório idêntico a partir do arquivo. Diga isso com clareza: "Não vejo uma fonte de dados conectada. Exporte o relatório de vendas do seu sistema e solte aqui; monto o mesmo relatório com ele." Donos com ferramentas espalhadas vivem neste modo, e o relatório é tão bom quanto.
 
-## Step 5 — Compute and sanity-check
+## Etapa 5 — Calcular e conferir
 
-Compute every metric named in the spec. Then check the results before showing them. Read `referencias/armadilhas.md` for the failure modes that actually happen.
+Calcule toda métrica citada na especificação. Depois confira os resultados antes de mostrá-los. Leia `referencias/armadilhas.md` para os modos de falha que de fato acontecem.
 
-The checks that catch real errors:
+As conferências que pegam erros reais:
 
-- **Period boundaries.** A partial current month compared against a full prior month always looks like a collapse. Either compare like-for-like or label the partial period explicitly.
-- **Double-counting.** A Shopify order and its Stripe settlement are one sale. If both sources are connected, pick one as the revenue source and note which.
-- **Empty groups.** A location with no sales this period should appear with a zero, not vanish. A disappearing row reads as a data problem.
-- **Totals that don't tie.** If the grouped rows don't sum to the total, say so rather than publishing a number you can't defend.
+- **Limites do período.** Um mês atual parcial comparado com um mês anterior completo sempre parece um desabamento. Compare iguais com iguais ou rotule explicitamente o período parcial.
+- **Contagem dupla.** Um pedido do Shopify e a liquidação dele no Stripe são uma venda só. Se as duas fontes estiverem conectadas, escolha uma como fonte de receita e diga qual.
+- **Grupos vazios.** Um local sem vendas no período deve aparecer com zero, não sumir. Uma linha que desaparece parece problema de dados.
+- **Totais que não batem.** Se as linhas agrupadas não somam o total, diga isso em vez de publicar um número que você não consegue defender.
 
-## Step 6 — Deliver
+## Etapa 6 — Entregar
 
-Two artifacts, always, in this order.
+Dois artefatos, sempre, nesta ordem.
 
-**The chat summary comes first.** Follow `referencias/modelo-de-saida.md`. Lead with what changed and what it means, not with a table dump. The owner asked for a report because they want a decision, not a spreadsheet.
+**O resumo na conversa vem primeiro.** Siga `referencias/modelo-de-saida.md`. Comece pelo que mudou e pelo que significa, não por uma tabela despejada. O dono pediu um relatório porque quer uma decisão, não uma planilha.
 
-Writing rules, same as every reporting skill in this plugin:
+Regras de redação, as mesmas de toda habilidade de relatório deste plugin:
 
-- Numbers lead, words follow. Not "sales were strong" — "USD 43,200, up 8% versus last year."
-- Every number carries its comparison. A figure with no baseline is a missed insight.
-- Name the outlier. "Portland is down 22%, the only location below last year" beats "results were mixed."
-- Three findings maximum in the summary. The workbook holds everything else.
+- Os números vêm primeiro, as palavras depois. Não "as vendas foram fortes", e sim "USD 43,200, alta de 8% contra o ano passado".
+- Todo número leva sua comparação. Um valor sem base é uma percepção perdida.
+- Cite o ponto fora da curva. "Portland caiu 22%, o único local abaixo do ano passado" vence "os resultados foram mistos".
+- No máximo três achados no resumo. A planilha guarda todo o resto.
 
-**Then the XLSX.** One tab per metric group, a summary tab first, raw pulled data on a final tab so the owner can check your math. Build it with a script rather than by hand.
+**Depois o XLSX.** Uma aba por grupo de métricas, uma aba de resumo primeiro, os dados brutos puxados em uma aba final, para que o dono possa conferir suas contas. Monte-o com um script, não à mão.
 
-**Then the report page, per the owner's stored output preference — never default to a markdown file.** Check the `## Business context` block's `Output preference` (shared style guide rule, `../../compartilhado/estilo-do-artefato.md`):
+**Depois a página do relatório, conforme a preferência de saída salva do dono; nunca use um arquivo markdown como padrão.** Verifique o `Output preference` do bloco `## Business context` (regra do guia de estilo compartilhado, `../../compartilhado/estilo-do-artefato.md`):
 
-- **Visual artifact (the default):** render the report as an HTML page in the house style — each headline metric is a stat tile with its comparison as the context line; the grouped rows (by location, product, rep) are a table with right-aligned tabular-nums; any metric versus target carries a status pill (good on target, warn slipping, critical missed); the three findings open the page in their own panel; "n/a" sources go in one quiet footer line. Additive to the chat summary and the workbook, never a replacement.
-- **docx / md / notion / canva preference:** deliver the same content in that form — a DOCX or markdown file, a Notion page created via the connector (named destination, never overwriting), or a Canva Doc created via the Canva connector (a new design each run, named with the date; tables become lists); fall back to the visual artifact if Notion or Canva is not connected — and say that is why. The XLSX still ships alongside.
-- **Best for skill:** use the visual artifact — a report is read on screen and compared week to week.
+- **Artefato visual (o padrão):** apresente o relatório como página HTML no estilo da casa: cada métrica principal é um bloco de número com a comparação na linha de contexto; as linhas agrupadas (por local, produto, vendedor) são uma tabela alinhada à direita com tabular-nums; toda métrica com meta leva uma etiqueta de situação (good na meta, warn escorregando, critical não atingida); os três achados abrem a página em painel próprio; fontes "n/d" vão em uma linha discreta no rodapé. É um acréscimo ao resumo na conversa e à planilha, nunca um substituto.
+- **Preferência docx / md / notion / canva:** entregue o mesmo conteúdo nessa forma: um arquivo DOCX ou markdown, uma página do Notion criada pelo conector (destino indicado, sem nunca sobrescrever) ou um Canva Doc criado pelo conector do Canva (um design novo a cada execução, com a data no nome; tabelas viram listas); se o Notion ou o Canva não estiver conectado, use o artefato visual e diga que o motivo é esse. O XLSX ainda acompanha.
+- **O melhor para a habilidade:** use o artefato visual; um relatório é lido na tela e comparado semana a semana.
 
-## Step 7 — Save the definition
+## Etapa 7 — Salvar a definição
 
-Append the spec to `referencias/relatorios-salvos.md` with the date it was created and the cadence. This is what makes the report recurring instead of one-off.
+Acrescente a especificação a `referencias/relatorios-salvos.md` com a data de criação e a recorrência. É isso que torna o relatório recorrente em vez de avulso.
 
-If that file can't be written — the skill folder is read-only in most installed runtimes — write the definition to `definicoes-de-relatorios.md` in the owner's working directory instead and say where it went. A definition that silently failed to save is the same bug as never saving it.
+Se não for possível gravar esse arquivo (a pasta da habilidade é só de leitura na maioria dos ambientes instalados), grave a definição em `definicoes-de-relatorios.md` no diretório de trabalho do dono e diga onde ela foi parar. Uma definição que falhou em silêncio ao salvar é o mesmo defeito que nunca salvá-la.
 
-If the owner asked for a cadence, confirm it in one line: "Saved. I'll run this the first Monday of each month." Scheduling is a property of this skill — no separate command needed.
+Se o dono pediu uma recorrência, confirme em uma linha: "Salvo. Vou rodar isto na primeira segunda de cada mês." O agendamento é uma propriedade desta habilidade; não precisa de um comando separado.
 
-## After the run
+## Depois da execução
 
-One line: the report ran and the definition is saved. Then the single most relevant next step, with at most two others nearby:
+Uma linha: o relatório rodou e a definição está salva. Depois o próximo passo mais relevante, com no máximo outros dois por perto:
 
-- "The weekly pack, on schedule" runs `/entregar-relatorios` to wrap this in context on a cadence.
-- "How's the business doing?" runs `ver-pulso-do-negocio` for the picture around these numbers.
-- "Cash forecast" runs `prever-fluxo-de-caixa` when the report raised a cash question.
+- "O pacote semanal, no agendamento" roda `/entregar-relatorios` para embrulhar isto com contexto e recorrência.
+- "Como está o negócio?" roda `ver-pulso-do-negocio` para o quadro em torno destes números.
+- "Previsão de caixa" roda `prever-fluxo-de-caixa` quando o relatório levantou uma dúvida de caixa.
 
-Max three offers. Never repeat an offer the owner declined this session.
+No máximo três ofertas. Nunca repita uma oferta que o dono recusou nesta sessão.
 
-## What not to do
+## O que não fazer
 
-- **Do not interview the owner about a report they already defined.** Check `relatorios-salvos.md` first, every time.
-- **Do not ask permission to pull data.** The skill was invoked. Run it.
-- **Do not invent a number.** If a source returned nothing, write "n/a" and name the source. A plausible-looking guess in a report the owner forwards to their bank is a serious failure.
-- **Do not lead with the table.** The summary is the product; the workbook is the appendix.
-- **Do not treat "no connectors" as a blocker.** The CSV path is a first-class mode.
+- **Não entreviste o dono sobre um relatório que ele já definiu.** Confira `relatorios-salvos.md` antes, toda vez.
+- **Não peça permissão para puxar dados.** A habilidade foi acionada. Rode.
+- **Não invente um número.** Se uma fonte não retornou nada, escreva "n/d" e cite a fonte. Um palpite plausível em um relatório que o dono encaminha ao banco é uma falha grave.
+- **Não comece pela tabela.** O resumo é o produto; a planilha é o apêndice.
+- **Não trate "nenhum conector" como impedimento.** O caminho por CSV é um modo de primeira classe.
 
-## Reference files
+## Arquivos de referência
 
-- `referencias/especificacao-do-relatorio.md` — the spec format, with worked examples
-- `referencias/fontes-de-dados.md` — metric to connector mapping, with fallbacks
-- `referencias/modelo-de-saida.md` — exact structure for the chat summary and the workbook
-- `referencias/relatorios-salvos.md` — stored report definitions, appended to over time
-- `referencias/armadilhas.md` — the failure modes that produce confidently wrong reports
+- `referencias/especificacao-do-relatorio.md` — o formato da especificação, com exemplos resolvidos
+- `referencias/fontes-de-dados.md` — correspondência entre métrica e conector, com alternativas
+- `referencias/modelo-de-saida.md` — estrutura exata do resumo na conversa e da planilha
+- `referencias/relatorios-salvos.md` — definições de relatórios guardadas, acrescentadas com o tempo
+- `referencias/armadilhas.md` — os modos de falha que produzem relatórios errados com confiança
 
 ## Usar uma ferramenta que não está na lista
 

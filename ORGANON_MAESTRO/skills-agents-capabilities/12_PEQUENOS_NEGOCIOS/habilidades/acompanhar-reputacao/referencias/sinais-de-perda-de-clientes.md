@@ -1,110 +1,111 @@
-# Quiet customers and win-backs
+# Clientes que sumiram e reconquistas
 
-Most customers do not complain before they leave. They just stop. Finding them
-is a data job, not a sentiment job.
+A maioria dos clientes não reclama antes de sair. Só para. Achá-los
+é um trabalho de dados, não de percepção.
 
 ---
 
-## Set the rhythm per customer, not per business
+## Definir o ritmo por cliente, não pelo negócio
 
-A customer is quiet when their gap has stretched well past *their own* normal
-interval. Comparing everyone to a single company-wide average produces a list
-full of annual customers who are perfectly happy.
+Um cliente sumiu quando o intervalo passou bem do *próprio* intervalo
+normal. Comparar todos com uma única média da empresa produz uma lista
+cheia de clientes anuais perfeitamente satisfeitos.
 
-For each customer with three or more orders or jobs:
+Para cada cliente com três ou mais pedidos ou trabalhos:
 
 ```
-their normal interval = median gap between their own orders
-quiet                 = current gap > 2× their normal interval
-gone                  = current gap > 3× their normal interval
+intervalo normal dele = intervalo mediano entre os próprios pedidos
+sumiu                 = intervalo atual > 2× o intervalo normal
+perdido               = intervalo atual > 3× o intervalo normal
 ```
 
-With fewer than three orders there is no rhythm to measure. Compare those to
-the business's median instead, and label them as an estimate in the report.
+Com menos de três pedidos não há ritmo a medir. Compare esses com
+a mediana do negócio e rotule-os como estimativa no relatório.
 
-| Customer | Normal interval | Current gap | Read |
+| Cliente | Intervalo normal | Intervalo atual | Leitura |
 |---|---|---|---|
-| Dana R. | 3 months | 7 months | Quiet — worth a call |
-| Kirby St. LLC | 12 months | 13 months | Normal — leave alone |
-| M. Alvarez | 6 weeks | 5 months | Gone — win-back |
+| Dana R. | 3 meses | 7 meses | Sumiu; vale uma ligação |
+| Kirby St. LLC | 12 meses | 13 meses | Normal; deixe em paz |
+| M. Alvarez | 6 semanas | 5 meses | Perdido; reconquista |
 
 ---
 
-## Rank by what the relationship was worth
+## Ordenar pelo que a relação valia
 
-Sort the quiet list by past value, not by length of silence. The owner has
-time for fifteen conversations, not two hundred, and the fifteen should be the
-ones that mattered.
+Ordene a lista pelo valor passado, não pela duração do silêncio. O dono tem
+tempo para quinze conversas, não duzentas, e as quinze devem ser as
+que importavam.
 
-Value in order of usefulness: lifetime spend, then order frequency, then most
-recent order size. Use whatever the connected data actually supports and say
-which one you used.
+Valor, em ordem de utilidade: gasto total, depois frequência de pedidos, depois
+tamanho do pedido mais recente. Use o que os dados conectados de fato permitirem e diga
+qual usou.
 
-**The strongest signal is a pairing:** a customer who left a negative review
-and then stopped ordering. Flag those at the top regardless of value. They
-told the business exactly what was wrong and then left anyway, and they are
-the most winnable because the fix is already known.
-
----
-
-## Shopify order patterns as sentiment
-
-Behavior leads reviews by weeks. Reading it early is the only chance to fix
-something before it becomes public.
-
-Worth surfacing:
-
-- **Fulfillment time drifting up** across a period. Compare the window to the
-  prior one and report both numbers.
-- **Repeat refunds against one product** or one date range. Three refunds on
-  the same SKU is a product problem, not three unhappy people.
-- **Partial or split shipments** rising. These generate "where is the rest of
-  my order" contacts a week or two later.
-- **First-order customers who never came back,** as a share of the window.
-
-Report what the data shows and nothing beyond it. If refund reasons are not
-recorded in the data, say they are unavailable rather than inferring why
-people asked for money back.
+**O sinal mais forte é um par:** um cliente que deixou uma avaliação negativa
+e depois parou de comprar. Aponte esses no topo, seja qual for o valor. Eles
+disseram ao negócio exatamente o que estava errado e saíram mesmo assim, e são
+os mais recuperáveis, porque a correção já é conhecida.
 
 ---
 
-## Designing the win-back
+## Padrões de pedidos do Shopify como percepção
 
-One message per customer, referencing something real: what they bought, what
-was fixed, the season their equipment gets serviced. Generic "we miss you"
-mail is exactly what they already delete.
+O comportamento antecede as avaliações em semanas. Lê-lo cedo é a única chance de corrigir
+algo antes que vire público.
 
-Confirm what the owner can actually honor before drafting. Never invent a
-discount, credit, free service, or priority slot. Ask:
+Vale mostrar:
+
+- **Tempo de atendimento aumentando** ao longo de um período. Compare a janela com a
+  anterior e relate os dois números.
+- **Reembolsos repetidos de um produto** ou de um intervalo de datas. Três reembolsos do
+  mesmo SKU são um problema do produto, não três pessoas insatisfeitas.
+- **Envios parciais ou divididos** aumentando. Eles geram contatos de "cadê o resto do
+  meu pedido" uma ou duas semanas depois.
+- **Clientes de primeiro pedido que nunca voltaram,** como parcela da janela.
+
+Relate o que os dados mostram e nada além. Se os motivos dos reembolsos não
+estiverem registrados nos dados, diga que estão indisponíveis em vez de deduzir por que
+as pessoas pediram o dinheiro de volta.
+
+---
+
+## Como desenhar a reconquista
+
+Uma mensagem por cliente, citando algo real: o que comprou, o que
+foi consertado, a estação em que o equipamento recebe manutenção. E-mail genérico de "sentimos sua falta"
+é exatamente o que eles já excluem.
+
+Confirme o que o dono pode de fato honrar antes de redigir. Nunca invente um
+desconto, crédito, serviço grátis ou vaga prioritária. Pergunte:
 
 ```
-Before I draft these — what's actually on the table for a win-back?
+Antes de redigir: o que está de fato na mesa para uma reconquista?
 
-  Something like a discount or a free check-up
-  A straight personal note with no offer
-  A call from you rather than an email
+  Algo como um desconto ou uma revisão grátis
+  Uma mensagem pessoal simples, sem oferta
+  Uma ligação sua em vez de um e-mail
 
-For the four highest-value names I'd suggest the call. An email to someone
-who spent USD 9,000 with you reads as a mailing list.
+Para os quatro nomes de maior valor eu sugeriria a ligação. Um e-mail para
+quem gastou USD 9,000 com você parece mala direta.
 ```
 
-**Offer strength by segment:**
+**Força da oferta por segmento:**
 
-| Segment | What usually works |
+| Segmento | O que costuma funcionar |
 |---|---|
-| High value, left a bad review | A personal call. No offer up front — the apology is the offer |
-| High value, no complaint | A note from the owner, naming the last job |
-| Mid value, seasonal business | A timely reminder, no discount needed |
-| Low value, one-time buyer | A single low-cost offer, then stop |
+| Alto valor, deixou avaliação ruim | Uma ligação pessoal. Sem oferta de início: o pedido de desculpas é a oferta |
+| Alto valor, sem reclamação | Uma mensagem do dono, citando o último trabalho |
+| Valor médio, negócio sazonal | Um lembrete na hora certa, sem precisar de desconto |
+| Baixo valor, comprador único | Uma única oferta de baixo custo, e parar |
 
-**Stop after one.** A second and third win-back attempt to someone who has not
-replied damages the brand and, for email, damages deliverability for everyone
-else. One good message, then leave them alone.
+**Pare depois de uma.** Uma segunda e uma terceira tentativa com quem não
+respondeu prejudicam a marca e, no e-mail, prejudicam a entrega para todos os
+outros. Uma boa mensagem, e depois deixe a pessoa em paz.
 
 ---
 
-## Approval
+## Aprovação
 
-Every win-back is drafted for approval and sent one at a time. The owner
-approves the message and the offer inside it. An offer that goes out before
-the owner has agreed to honor it turns a churn problem into a refund problem.
+Toda reconquista é redigida para aprovação e enviada uma por vez. O dono
+aprova a mensagem e a oferta dentro dela. Uma oferta que sai antes de
+o dono concordar em honrá-la transforma um problema de perda de clientes em um problema
+de reembolso.

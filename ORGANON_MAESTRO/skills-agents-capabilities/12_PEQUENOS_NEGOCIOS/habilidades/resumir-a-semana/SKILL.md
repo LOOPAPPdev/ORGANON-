@@ -34,7 +34,7 @@ Não recalcule nenhum número que esta etapa produziu. As etapas seguintes o cit
 
 Rode `criar-relatorio` só no modo de relatório salvo.
 
-- **Entra:** a data de hoje e "Monday" como correspondência de recorrência.
+- **Entra:** a data de hoje e "segunda-feira" como correspondência de recorrência.
 - **Sai:** o resumo na conversa de todo relatório salvo cuja recorrência seja semanal ou de segunda-feira, conforme o arquivo de relatórios salvos de criar-relatorio (`../criar-relatorio/referencias/relatorios-salvos.md`).
 - **Aprovação:** nenhuma.
 
