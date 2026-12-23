@@ -1,237 +1,237 @@
-# Gotchas
+# Armadilhas
 
-Failure modes. Several of these are security issues, and the owner will not be thinking about any of them.
-
----
-
-## Gotcha: asking the owner to paste a password
-
-**Why it matters:** The most serious failure in this skill. A password in a conversation is a credential in a place it was never meant to be, and it usually grants far more access than the integration needs.
-
-### Bad
-
-```
-What's your ServiceTrade login? I'll set up the connection.
-```
-
-### Good
-
-```
-This needs a read-only API token, not your login. Create one under
-Settings → API, then add it through the connector settings — don't paste it
-here.
-```
-
-Tokens and OAuth only. If a system offers nothing but password auth, say so and let the owner decide with that knowledge rather than working around it.
-
-Whatever the credential type, it goes into the platform's own credential storage — never into a file, a prompt, or a URL.
+Modos de falha. Vários são problemas de segurança, e o dono não estará pensando em nenhum deles.
 
 ---
 
-## Gotcha: using the owner's own login instead of a dedicated integration user
+## Armadilha: pedir ao dono que cole uma senha
 
-**Why it matters:** Access tied to the owner's personal login can't be revoked later without locking them out of their own account.
+**Por que importa:** a falha mais grave desta habilidade. Uma senha em uma conversa é uma credencial em um lugar onde nunca deveria estar, e em geral concede muito mais acesso do que a integração precisa.
 
-### Bad
+### Errado
 
-Connect the integration using the owner's own username and password, or their personal OAuth session, because it's the account already sitting in front of them.
+```
+Qual é o seu login do ServiceTrade? Eu configuro a conexão.
+```
 
-### Good
+### Certo
 
-Where the platform supports it, create a dedicated integration user (or a scoped token tied to one) for the connector instead. Access can be revoked later without touching the owner's own login.
+```
+Isto precisa de um token de API só de leitura, não do seu login. Crie um em
+Settings → API e acrescente-o pelas configurações do conector; não cole
+aqui.
+```
+
+Só tokens e OAuth. Se um sistema não oferecer nada além de autenticação por senha, diga isso e deixe o dono decidir com esse conhecimento em vez de contornar.
+
+Seja qual for o tipo de credencial, ela vai para o armazenamento de credenciais da própria plataforma, nunca para um arquivo, um prompt ou uma URL.
 
 ---
 
-## Gotcha: creating a connector before saying what it reaches
+## Armadilha: usar o login do próprio dono em vez de um usuário dedicado de integração
 
-**Why it matters:** An owner who doesn't know what a connector can see or do before it's created can't meaningfully say yes to it.
+**Por que importa:** o acesso preso ao login pessoal do dono não pode ser revogado depois sem trancá-lo para fora da própria conta.
 
-### Bad
+### Errado
 
-Connect first, mention the scope only if asked.
+Conectar a integração com o usuário e a senha do próprio dono, ou com a sessão OAuth pessoal dele, porque é a conta que já está à frente.
 
-### Good
+### Certo
 
-```
-The Zapier connection needs ServiceTrade connected inside your Zapier
-account. It'll see work orders and customers. It can't change anything or
-see billing.
-
-Connect it in Zapier under Apps → ServiceTrade — sign in there directly,
-don't paste any password here.
-```
+Onde a plataforma permitir, crie para o conector um usuário dedicado de integração (ou um token de escopo limitado ligado a um). O acesso pode ser revogado depois sem tocar no login do dono.
 
 ---
 
-## Gotcha: requesting more access than the job needs
+## Armadilha: criar um conector antes de dizer o que ele alcança
 
-**Why it matters:** A connector with write access to the system of record can do damage the owner has no way to reverse or even notice.
+**Por que importa:** um dono que não sabe o que um conector pode ver ou fazer antes de ele ser criado não consegue de fato dizer sim a ele.
 
-### Bad
+### Errado
 
-Request full access because it is simpler than working out the minimum.
+Conectar primeiro, mencionar o escopo só se perguntarem.
 
-### Good
-
-```
-Read-only is enough for this — it only needs to see work orders. If you later
-want it creating them, that's a separate change and I'd add approval gates.
-```
-
-Narrow scope, stated in plain terms, before anything is created.
-
----
-
-## Gotcha: building before checking
-
-**Why it matters:** An hour spent building something that already existed is an hour the owner paid for nothing.
-
-### Bad
-
-Start creating a Zapier connection immediately — or worse, start writing custom code against the tool's REST API.
-
-### Good
-
-Check the Claude connector directory and MCP registry first, then Zapier, then scheduled exports. Report the finding, then build — and the build is the Zapier connection, never hand-written API code.
-
----
-
-## Gotcha: an unbounded scope
-
-**Why it matters:** "Connect my ERP" has no definition of done. It becomes a project, stalls, and the owner concludes the whole capability doesn't work.
-
-### Bad
-
-Accept "connect my ERP" as the requirement.
-
-### Good
+### Certo
 
 ```
-What would you do with it first? If it's "see open work orders in my morning
-brief," that's buildable this afternoon. The whole system is a bigger
-conversation.
-```
+A conexão pelo Zapier precisa do ServiceTrade conectado dentro da sua conta do
+Zapier. Ela vai ver ordens de serviço e clientes. Não consegue mudar nada nem
+ver o faturamento.
 
-Start with one endpoint that unblocks one thing.
-
----
-
-## Gotcha: not checking the plan tier
-
-**Why it matters:** API access is frequently gated to higher subscription tiers. Building against an API the owner cannot use is a wasted afternoon, and it happens often.
-
-### Bad
-
-Read the docs, build the connector, discover at test time that the token endpoint returns 403.
-
-### Good
-
-```
-One thing before I build: ServiceTrade puts API access on Pro and above.
-Which plan are you on?
+Conecte no Zapier em Apps → ServiceTrade; entre por lá diretamente,
+não cole nenhuma senha aqui.
 ```
 
 ---
 
-## Gotcha: overselling reliability
+## Armadilha: pedir mais acesso do que o trabalho precisa
 
-**Why it matters:** A custom connector is not a first-party integration. An owner who thinks it is will not investigate when their data quietly goes stale.
+**Por que importa:** um conector com acesso de gravação à fonte oficial pode causar um dano que o dono não tem como reverter nem perceber.
 
-### Bad
+### Errado
 
-```
-All set — ServiceTrade is connected.
-```
+Pedir acesso total porque é mais simples do que descobrir o mínimo.
 
-### Good
+### Certo
 
 ```
-Connected. Worth knowing how this breaks:
-  - The token expires in 90 days. I'll flag it before then.
-  - If they change their API, this stops working. No warning from their side.
-  - If work orders ever show as zero and that seems wrong, it's probably this,
-    not your data.
+Só leitura basta para isto; ele só precisa ver ordens de serviço. Se depois
+você quiser que ele as crie, é outra mudança e eu acrescentaria pontos de aprovação.
 ```
 
-The third line is the important one. It teaches the owner to recognize the failure instead of trusting a wrong answer.
+Escopo estreito, dito em termos simples, antes de qualquer coisa ser criada.
 
 ---
 
-## Gotcha: silent failure
+## Armadilha: criar antes de verificar
 
-**Why it matters:** A connector that stops working without saying so produces confidently wrong output. The morning brief shows no open work orders and the owner believes it.
+**Por que importa:** uma hora gasta criando algo que já existia é uma hora que o dono pagou por nada.
 
-### Bad
+### Errado
 
-Return an empty result when the fetch fails.
+Começar na hora a criar uma conexão no Zapier ou, pior, começar a escrever código próprio contra a API REST da ferramenta.
 
-### Good
+### Certo
 
-Distinguish "no records" from "could not fetch," and surface the second:
-
-```
-Work orders: unavailable — ServiceTrade returned an auth error. This is a
-connector problem, not an empty queue.
-```
-
-For scheduled exports, check the file's age. If it is older than the expected interval, say so.
+Verifique primeiro o diretório de conectores do Claude e o registro MCP, depois o Zapier, depois exportações agendadas. Relate o achado e só então crie; e o que se cria é a conexão no Zapier, nunca código de API escrito à mão.
 
 ---
 
-## Gotcha: a write connector with no approval gate
+## Armadilha: um escopo sem limite
 
-**Why it matters:** A connector that can modify the system of record unattended can do damage nobody notices for weeks.
+**Por que importa:** "conecte meu ERP" não tem definição de pronto. Vira um projeto, trava, e o dono conclui que a capacidade inteira não funciona.
 
-### Bad
+### Errado
 
-Build write access because the owner asked for it, with no gate.
+Aceitar "conecte meu ERP" como requisito.
 
-### Good
-
-Every write is gated, and the gate states what will change:
+### Certo
 
 ```
-This would mark WO-4471 complete and set the close date to today.
-Confirm?
+O que você faria com ele primeiro? Se for "ver as ordens de serviço abertas no resumo da
+manhã", dá para criar hoje à tarde. O sistema inteiro é uma conversa
+maior.
 ```
 
-This holds regardless of what the owner requested. It is not a preference.
+Comece com um endpoint que desbloqueia uma coisa.
 
 ---
 
-## Gotcha: a surprise Zapier bill
+## Armadilha: não verificar o plano contratado
 
-**Why it matters:** Zapier bills per task. An owner who discovers a USD 70 monthly charge blames the integration, and they are right to.
+**Por que importa:** o acesso à API costuma ficar restrito a planos superiores. Criar contra uma API que o dono não pode usar é uma tarde perdida, e acontece muito.
 
-### Bad
+### Errado
 
-Build the Zapier connection, mention nothing about cost.
+Ler a documentação, criar o conector, descobrir na hora do teste que o endpoint do token retorna 403.
 
-### Good
+### Certo
 
 ```
-This runs through Zapier — about 40 tasks a day at your volume, which is
-their USD 30 tier. Fine if it's worth it, but worth knowing first.
+Uma coisa antes de eu criar: o ServiceTrade só dá acesso à API do plano Pro para cima.
+Em que plano você está?
 ```
 
 ---
 
-## Gotcha: choosing clever over boring
+## Armadilha: exagerar a confiabilidade
 
-**Why it matters:** The owner cannot debug anything. A clever integration that breaks in November is worse than a dull one that never does.
+**Por que importa:** um conector próprio não é uma integração oficial. Um dono que pensa que é não vai investigar quando os dados envelhecerem em silêncio.
 
-### Bad
-
-Build a screen-level workaround because it is more automatic than a weekly export.
-
-### Good
+### Errado
 
 ```
-I could automate this by driving their web interface, but it'd break any time
-they change the page and you'd get no warning.
-
-Can you export the CSV once a week instead? Less clever, still working next
-year.
+Tudo pronto: o ServiceTrade está conectado.
 ```
 
-Recommending the manual step is often the right call, and owners respect being told which is which.
+### Certo
+
+```
+Conectado. Vale saber como isto quebra:
+  - O token expira em 90 dias. Aviso antes disso.
+  - Se eles mudarem a API, isto para de funcionar. Sem aviso do lado deles.
+  - Se as ordens de serviço aparecerem como zero e isso parecer errado, provavelmente é isto,
+    não os seus dados.
+```
+
+A terceira linha é a importante. Ela ensina o dono a reconhecer a falha em vez de confiar em uma resposta errada.
+
+---
+
+## Armadilha: falha silenciosa
+
+**Por que importa:** um conector que para de funcionar sem avisar produz uma saída errada com ar de certeza. O resumo da manhã não mostra ordens de serviço abertas, e o dono acredita.
+
+### Errado
+
+Retornar um resultado vazio quando a busca falha.
+
+### Certo
+
+Diferencie "nenhum registro" de "não foi possível buscar" e mostre o segundo:
+
+```
+Ordens de serviço: indisponível — o ServiceTrade retornou um erro de autenticação. É um
+problema do conector, não uma fila vazia.
+```
+
+Para exportações agendadas, verifique a idade do arquivo. Se for mais velho do que o intervalo esperado, diga isso.
+
+---
+
+## Armadilha: um conector de gravação sem ponto de aprovação
+
+**Por que importa:** um conector que pode modificar a fonte oficial sem supervisão pode causar um dano que ninguém percebe por semanas.
+
+### Errado
+
+Criar acesso de gravação porque o dono pediu, sem ponto de aprovação.
+
+### Certo
+
+Toda gravação passa por aprovação, e a aprovação declara o que vai mudar:
+
+```
+Isto marcaria a WO-4471 como concluída e definiria a data de encerramento como hoje.
+Confirma?
+```
+
+Isto vale não importa o que o dono tenha pedido. Não é uma preferência.
+
+---
+
+## Armadilha: uma conta surpresa do Zapier
+
+**Por que importa:** o Zapier cobra por tarefa. Um dono que descobre uma cobrança mensal de USD 70 culpa a integração, e tem razão.
+
+### Errado
+
+Criar a conexão no Zapier e não mencionar o custo.
+
+### Certo
+
+```
+Isto passa pelo Zapier: cerca de 40 tarefas por dia no seu volume, que é o
+plano de USD 30 deles. Tudo bem se valer a pena, mas é bom saber antes.
+```
+
+---
+
+## Armadilha: escolher o esperto em vez do sem graça
+
+**Por que importa:** o dono não consegue depurar nada. Uma integração esperta que quebra em novembro é pior do que uma sem graça que nunca quebra.
+
+### Errado
+
+Criar um contorno pela tela porque é mais automático do que uma exportação semanal.
+
+### Certo
+
+```
+Eu poderia automatizar isto operando a página deles, mas quebraria toda vez
+que mudassem a página, e você não teria aviso.
+
+Dá para você exportar o CSV uma vez por semana? Menos esperto, e ainda vai funcionar no
+ano que vem.
+```
+
+Recomendar o passo manual muitas vezes é a decisão certa, e donos respeitam quem diz qual é qual.

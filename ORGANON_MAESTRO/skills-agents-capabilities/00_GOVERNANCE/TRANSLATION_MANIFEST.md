@@ -5,10 +5,10 @@
 | `small-business` → `pequenos-negocios` | Total |
 |---|---|
 | Arquivos com identificadores migrados | 214 de 214 |
-| Arquivos traduzidos por completo | 140 |
-| Skills com descrição traduzida e corpo pendente | 11 |
-| Arquivos com todo o texto pendente | 62 |
-| Palavras traduzidas | 135036 de 214238 (63.0%) |
+| Arquivos traduzidos por completo | 145 |
+| Skills com descrição traduzida e corpo pendente | 10 |
+| Arquivos com todo o texto pendente | 58 |
+| Palavras traduzidas | 141176 de 214238 (65.9%) |
 
 ## Regra de nomes
 
@@ -125,11 +125,11 @@
 | `skills/build-agent/reference/gotchas.md` | `habilidades/criar-agente/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
 | `skills/build-agent/reference/capture.md` | `habilidades/criar-agente/referencias/captura-da-rotina.md` | Traduzido | — | paridade estrutural |
 | `skills/build-agent/reference/skill_authoring.md` | `habilidades/criar-agente/referencias/escrever-habilidade.md` | Traduzido | — | paridade estrutural |
-| `skills/build-connector/SKILL.md` | `habilidades/criar-conector/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
-| `skills/build-connector/reference/gotchas.md` | `habilidades/criar-conector/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/build-connector/reference/paths.md` | `habilidades/criar-conector/referencias/caminhos-de-conexao.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/build-connector/reference/discovery.md` | `habilidades/criar-conector/referencias/descobrir-ferramenta.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/build-connector/reference/use-zapier.md` | `habilidades/criar-conector/referencias/usar-zapier.md` | Pendente | só identificadores e caminhos migrados | links |
+| `skills/build-connector/SKILL.md` | `habilidades/criar-conector/SKILL.md` | Traduzido | — | paridade estrutural |
+| `skills/build-connector/reference/gotchas.md` | `habilidades/criar-conector/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
+| `skills/build-connector/reference/paths.md` | `habilidades/criar-conector/referencias/caminhos-de-conexao.md` | Traduzido | — | paridade estrutural |
+| `skills/build-connector/reference/discovery.md` | `habilidades/criar-conector/referencias/descobrir-ferramenta.md` | Traduzido | — | paridade estrutural |
+| `skills/build-connector/reference/use-zapier.md` | `habilidades/criar-conector/referencias/usar-zapier.md` | Traduzido | — | paridade estrutural |
 | `skills/canva-creator/SKILL.md` | `habilidades/criar-pecas-no-canva/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
 | `skills/canva-creator/reference/canva-api.md` | `habilidades/criar-pecas-no-canva/referencias/api-do-canva.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/canva-creator/reference/gotchas.md` | `habilidades/criar-pecas-no-canva/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |

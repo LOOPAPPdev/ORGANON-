@@ -1,120 +1,120 @@
-# Discovery
+# Descoberta
 
-This file gives instructions on how to discover ways to connect to the named tool, in a specific order. Once a section turns up a match, stop — no need to go down the other paths. Most of the time something already exists, and finding it takes ten minutes against an hour of building.
-
----
-
-## 1. Search Claude native connectors
-
-**Primary — `ToolSearch`.** Check whether Claude can already reach this tool:
-
-1. Call `ToolSearch` with the exact product name as the query, e.g. `ToolSearch({query: "ServiceTrade", max_results: 5})`.
-2. If that returns nothing relevant, retry once with the vendor's category instead of the brand name (e.g. `"field service management"`).
-
-`ToolSearch` only finds connectors already configured for this session — a miss here doesn't rule out a server existing that just hasn't been added yet. A hit may come back twice, as the owner's own entry and as the plugin's `pequenos-negocios:<name>` registration; that is one connector: use whichever entry is authorized, the owner's if both (`../../../compartilhado/neutralidade-de-conectores.md`, "Um conector, dois registros").
-
-**Secondary — search the MCP Registry.** If `ToolSearch` comes up empty, check whether an MCP server exists for this tool anywhere in the open ecosystem:
-
-1. Check `ToolSearch` for a `SearchMcpRegistry` tool — some hosts expose this natively. If it's available, call it with the product name.
-2. Otherwise, call `WebFetch` on `https://registry.modelcontextprotocol.io/v0.1/servers?search=<exact product name>` — a public, no-auth API with the same underlying data.
-
-If any of the above turns up a match, this is the answer: guiding the owner through connecting it is the whole job, and the best outcome. Otherwise, continue to section 2.
+Este arquivo dá instruções para descobrir formas de conectar à ferramenta citada, em uma ordem específica. Quando uma seção achar uma correspondência, pare; não é preciso seguir os outros caminhos. Na maior parte das vezes algo já existe, e achá-lo leva dez minutos contra uma hora de criação.
 
 ---
 
-## 2. Search Zapier connections
+## 1. Procurar conectores nativos do Claude
 
-**Primary path — the Zapier MCP is present.** This plugin declares it in `.mcp.json`, so this is normally the case:
+**Principal — `ToolSearch`.** Verifique se o Claude já alcança esta ferramenta:
 
-1. Call `ToolSearch` for `discover_zapier_actions` — Zapier's own app/action discovery tool — then run it with the exact product name from Step 1.
-2. If it's listed, check for the specific trigger or action this use case needs, not just that the app itself is on Zapier. An app that is on Zapier but lacks the one action the scope needs is not a match — say so plainly and continue to section 3.
+1. Chame `ToolSearch` com o nome exato do produto como consulta, ex.: `ToolSearch({query: "ServiceTrade", max_results: 5})`.
+2. Se não voltar nada relevante, tente mais uma vez com a categoria do fornecedor em vez da marca (ex.: `"field service management"`).
 
-**Fallback — the Zapier MCP isn't installed or isn't reachable.** Check the public app directory directly instead:
+`ToolSearch` só acha conectores já configurados para esta sessão; não achar aqui não exclui que exista um servidor que apenas ainda não foi acrescentado. Um resultado pode voltar em dobro, como a entrada do próprio dono e como o registro `pequenos-negocios:<name>` do plugin; isso é um conector: use a entrada que estiver autorizada, a do dono se ambas estiverem (`../../../compartilhado/neutralidade-de-conectores.md`, "Um conector, dois registros").
 
-1. WebFetch `zapier.com/apps/<product-slug>/integrations.md` — the markdown mirror, not the HTML page — to see if the app is listed and what it integrates with.
-2. Treat this as lower-confidence than the MCP path — it confirms the app exists on Zapier, but not which specific trigger or action is available. Confirm that once the MCP connection is available.
-3. If it's still unclear which surface to use, `zapier.com/llms.txt` and `zapier.com/.well-known/ai-catalog.json` are Zapier's own machine-readable indexes of its discovery surfaces (MCP, SDK, app directory) — a map of where to look, not a search tool themselves.
+**Secundário — procure no registro MCP.** Se `ToolSearch` voltar vazio, verifique se existe um servidor MCP para esta ferramenta em algum lugar do ecossistema aberto:
 
-**Fit and cost.** Zapier is a good fit when the need is a lookup or an action on demand, the volume is low, or the alternative is a fragile custom build. It is a poor fit for pulling large volumes of historical data, or anywhere a per-task cost would add up — Zapier bills per task. See `zapier.com/pricing.md` for plan tiers and how tasks are billed before committing to this path; the estimate goes in front of the owner (`usar-zapier.md`, "Estimating the task bill").
+1. Procure em `ToolSearch` uma ferramenta `SearchMcpRegistry`; alguns ambientes a oferecem de forma nativa. Se estiver disponível, chame-a com o nome do produto.
+2. Se não, chame `WebFetch` em `https://registry.modelcontextprotocol.io/v0.1/servers?search=<exact product name>`, uma API pública, sem autenticação, com os mesmos dados.
 
-If no connection is found for this app or service, continue to section 3.
+Se qualquer um dos acima achar uma correspondência, esta é a resposta: orientar o dono na conexão é o trabalho inteiro, e o melhor resultado. Se não, siga para a seção 2.
 
 ---
 
-## 3. Search for a documented API
+## 2. Procurar conexões no Zapier
 
-Most modern SaaS has an API, even when the pricing page doesn't mention it. This is for context on what's technically possible — never a path to hand-build against, per the skill's own rule.
+**Caminho principal — o MCP do Zapier está presente.** Este plugin o declara em `.mcp.json`, então este costuma ser o caso:
 
-1. WebFetch `docs.<vendor>.com` or `developer.<vendor>.com` — most vendors publish API docs at one of these.
-2. If neither resolves, search the vendor's support knowledge base for "API," and check the owner's account settings for an API key section — a key section is proof one exists even when undocumented.
-3. If still nothing, check the vendor's community forum for integration questions — API existence often surfaces there before it's officially documented.
+1. Chame `ToolSearch` para `discover_zapier_actions`, a ferramenta do próprio Zapier para descobrir aplicativos e ações, e depois rode-a com o nome exato do produto da Etapa 1.
+2. Se estiver listado, verifique o gatilho ou a ação específica de que este caso de uso precisa, não só se o aplicativo está no Zapier. Um aplicativo que está no Zapier, mas não tem a única ação que o escopo exige, não é uma correspondência: diga isso com clareza e siga para a seção 3.
 
-What to establish once found — auth, endpoints, and limits; skip the SDK docs, tutorials, and marketing pages:
+**Alternativa — o MCP do Zapier não está instalado ou não responde.** Verifique diretamente o diretório público de aplicativos:
 
-| Question | Why it matters |
+1. Use WebFetch em `zapier.com/apps/<product-slug>/integrations.md` (o espelho em markdown, não a página HTML) para ver se o aplicativo está listado e com o que se integra.
+2. Trate isto como menos confiável do que o caminho do MCP: confirma que o aplicativo existe no Zapier, mas não que gatilho ou ação específica está disponível. Confirme isso quando a conexão MCP estiver disponível.
+3. Se ainda não estiver claro que superfície usar, `zapier.com/llms.txt` e `zapier.com/.well-known/ai-catalog.json` são os índices do próprio Zapier, legíveis por máquina, das superfícies de descoberta dele (MCP, SDK, diretório de aplicativos): um mapa de onde procurar, não uma ferramenta de busca em si.
+
+**Adequação e custo.** O Zapier é adequado quando a necessidade é uma consulta ou uma ação sob demanda, o volume é baixo ou a alternativa é uma criação própria frágil. É inadequado para puxar grandes volumes de dados históricos ou onde quer que um custo por tarefa se acumule: o Zapier cobra por tarefa. Veja em `zapier.com/pricing.md` os planos e como as tarefas são cobradas antes de se comprometer com este caminho; a estimativa vai para o dono (`usar-zapier.md`, "Estimar a conta de tarefas").
+
+Se nenhuma conexão for achada para este aplicativo ou serviço, siga para a seção 3.
+
+---
+
+## 3. Procurar uma API documentada
+
+A maioria dos SaaS modernos tem uma API, mesmo quando a página de preços não a menciona. Isto serve de contexto sobre o que é tecnicamente possível; nunca é um caminho para criar à mão, conforme a regra da própria habilidade.
+
+1. Use WebFetch em `docs.<vendor>.com` ou `developer.<vendor>.com`; a maioria dos fornecedores publica a documentação da API em um desses.
+2. Se nenhum resolver, procure "API" na base de conhecimento do suporte do fornecedor e verifique nas configurações da conta do dono se há uma seção de chaves de API: uma seção de chaves é prova de que existe uma, mesmo sem documentação.
+3. Se ainda não houver nada, procure perguntas sobre integração no fórum da comunidade do fornecedor; a existência de uma API costuma aparecer lá antes de ser documentada oficialmente.
+
+O que estabelecer depois de achada (autenticação, endpoints e limites; pule a documentação do SDK, os tutoriais e as páginas de marketing):
+
+| Pergunta | Por que importa |
 |---|---|
-| Auth method | OAuth and tokens are fine. Password-only is a problem worth flagging. |
-| Rate limits | Determines whether a daily pull is viable |
-| The specific endpoints needed | Not the whole API, just what Step 1 scoped |
-| Whether the owner's plan includes API access | Frequently gated to higher tiers — check before building |
-| Whether writes are supported | Determines what is possible, and what gates are needed |
-| The changelog | How often the API breaks — context on the tool's overall reliability, even though nothing gets built against it |
+| Método de autenticação | OAuth e tokens servem. Só senha é um problema que vale apontar. |
+| Limites de requisições | Define se uma busca diária é viável |
+| Os endpoints específicos necessários | Não a API inteira, só o que a Etapa 1 definiu |
+| Se o plano do dono inclui acesso à API | Muitas vezes restrito a planos superiores; verifique antes de criar |
+| Se há suporte a gravação | Define o que é possível e que pontos de aprovação são necessários |
+| O registro de mudanças | Com que frequência a API quebra: contexto sobre a confiabilidade geral da ferramenta, mesmo que nada seja criado contra ela |
 
-**Check the plan tier early.** Building against an API the owner's subscription doesn't include is a wasted afternoon, and it happens often.
+**Verifique cedo o plano contratado.** Criar contra uma API que a assinatura do dono não inclui é uma tarde perdida, e acontece muito.
 
-**Documented API or not, this never stops the search — it's context for what you'll say next, never a build path.** Continue to section 4.
-
----
-
-## 4. Check for a scheduled export
-
-Underrated and often the best answer.
-
-Many systems can email a report or drop a CSV on a schedule — daily, weekly, monthly. If the need is "pull work orders each morning," a scheduled export into a watched inbox does it with almost nothing to break, and nothing to connect on Claude's side — the owner configures it in their own settings.
-
-Where to look: reporting settings, scheduled reports, subscriptions, automated delivery.
-
-**This is not a lesser option.** It has no tokens to expire, no rate limits, no vendor API changes, and no per-task bill. For a once-daily need it is often strictly better than a live integration. Its weakness is latency and a quiet failure mode — the setup and the staleness check are in `caminhos-de-conexao.md`, section 3.
+**Com ou sem API documentada, isto nunca encerra a busca: é contexto para o que você vai dizer em seguida, nunca um caminho de criação.** Siga para a seção 4.
 
 ---
 
-## 5. Genuinely nothing
+## 4. Procurar uma exportação agendada
 
-Rarer than it looks, but real — some older on-premise and vertical systems have no external surface at all.
+Subestimada e muitas vezes a melhor resposta.
 
-Say so honestly, and give the options that remain:
+Muitos sistemas conseguem enviar um relatório por e-mail ou depositar um CSV em horário marcado: diário, semanal, mensal. Se a necessidade é "puxar as ordens de serviço toda manhã", uma exportação agendada para uma caixa vigiada resolve com quase nada para quebrar e nada para conectar do lado do Claude; o dono configura nas próprias configurações.
 
-```
-Straight answer: JobBoss on-premise has no API and isn't on Zapier. Nothing
-clean here.
+Onde procurar: configurações de relatórios, relatórios agendados, assinaturas, entrega automática.
 
-Two things that would work:
-  - It can export to CSV manually. If you drop that file weekly, everything
-    downstream works from it.
-  - There's a scheduled report feature that emails a PDF. Messier to parse,
-    but automatic.
-
-The CSV is more reliable. Want to try that?
-```
-
-An honest no with a workaround is more useful than a fragile screen-scraping build the owner cannot maintain.
+**Não é uma opção inferior.** Não tem tokens para expirar, nem limites de requisições, nem mudanças de API do fornecedor, nem conta por tarefa. Para uma necessidade de uma vez por dia, muitas vezes é estritamente melhor do que uma integração ao vivo. O ponto fraco é a demora e um modo de falha silencioso; a configuração e a verificação de dados velhos estão em `caminhos-de-conexao.md`, seção 3.
 
 ---
 
-## Reporting the finding
+## 5. Nada, de verdade
 
-Before building anything, state what was found and what it means in time:
+Mais raro do que parece, mas real: alguns sistemas antigos, instalados no local ou setoriais, não têm nenhuma superfície externa.
+
+Diga isso com honestidade e dê as opções que restam:
 
 ```
-ServiceTrade isn't in the Claude connector directory, but it's on Zapier
-with work-order searches that cover what you need.
+Resposta direta: o JobBoss instalado no local não tem API e não está no Zapier. Nada
+limpo aqui.
 
-One thing: at your volume this lands on Zapier's paid tier. Worth knowing
-before we build.
+Duas coisas funcionariam:
+  - Ele consegue exportar para CSV à mão. Se você soltar esse arquivo toda semana, tudo
+    adiante funciona a partir dele.
+  - Há um recurso de relatório agendado que envia um PDF por e-mail. Mais trabalhoso de ler,
+    mas automático.
 
-Setup is about twenty minutes on your side. Want me to walk you through it?
+O CSV é mais confiável. Quer tentar esse?
 ```
 
-Remember the rule from the skill: even when the discovery turns up a clean documented API, that is context, not a build path — the build path is Zapier, or a scheduled export when Zapier lacks the tool.
+Um não honesto com um contorno é mais útil do que uma criação frágil de raspagem de tela que o dono não consegue manter.
 
-Cost, effort, and blocker in three lines. That is enough for the owner to decide.
+---
+
+## Relatar o achado
+
+Antes de criar qualquer coisa, declare o que foi achado e o que isso significa em tempo:
+
+```
+O ServiceTrade não está no diretório de conectores do Claude, mas está no Zapier,
+com buscas de ordens de serviço que cobrem o que você precisa.
+
+Uma coisa: no seu volume isto cai no plano pago do Zapier. É bom saber
+antes de criarmos.
+
+A configuração leva uns vinte minutos da sua parte. Quer que eu conduza você?
+```
+
+Lembre a regra da habilidade: mesmo quando a descoberta acha uma API limpa e documentada, isso é contexto, não um caminho de criação; o caminho de criação é o Zapier, ou uma exportação agendada quando o Zapier não tem a ferramenta.
+
+Custo, esforço e impedimento em três linhas. Basta para o dono decidir.
