@@ -1,122 +1,122 @@
-# Salesforce objects, fields, and activity types
+# Objetos, campos e tipos de atividade do Salesforce
 
-The Salesforce objects and fields the `manter-crm` skill reads and writes,
-and how it reaches them. Only the fields listed here are in scope; everything
-else in the org is left alone.
+Os objetos e campos do Salesforce que a habilidade `manter-crm` lê e grava,
+e como ela os alcança. Só os campos listados aqui estão no escopo; todo o
+resto da organização é deixado em paz.
 
-**Source of these names.** Standard-object API names, plus the Headless 360
-tool contract Salesforce published. Any operation name `discover` returns is
-the truth over this file.
-
----
-
-## How the connector works
-
-Salesforce is reached through the Headless 360 server, which the owner adds
-as a custom connector (it has a per-org address and its own OAuth client, so
-it is not in the plugin manifest). It exposes four tools, and every step in
-this skill is the same three-beat flow:
-
-1. `discover` — say what you need in plain words ("find a contact by email",
-   "open opportunities with no recent activity", "log a completed call").
-   It returns ranked operations.
-2. `describe` — the one you pick. Read its parameters and any ordered steps
-   before calling. Never skip this: parameter names are the operation's,
-   not this file's.
-3. `dispatch_readonly` for any read; `dispatch` only for the one write the
-   owner approved. `dispatch` runs as the signed-in user with that user's
-   access, and there is no delete operation, which matches this skill's
-   first gate.
-
-Shape notes are in `../../../compartilhado/formatos-de-chamada.md`.
+**Origem destes nomes.** Nomes de API dos objetos padrão, mais o contrato de ferramentas do Headless 360
+que o Salesforce publicou. Qualquer nome de operação que `discover` devolver é
+a verdade acima deste arquivo.
 
 ---
 
-## Contacts — write (`Contact`)
+## Como o conector funciona
 
-| Field | Usage |
+O Salesforce é alcançado pelo servidor Headless 360, que o dono adiciona
+como conector personalizado (ele tem um endereço por organização e um cliente OAuth próprio, por isso
+não está no manifesto do plugin). Ele expõe quatro ferramentas, e toda etapa desta
+habilidade é o mesmo fluxo em três tempos:
+
+1. `discover` — diga em palavras simples o que precisa ("achar um contato pelo e-mail",
+   "oportunidades abertas sem atividade recente", "registrar uma ligação concluída").
+   Devolve operações em ordem de relevância.
+2. `describe` — a que você escolher. Leia os parâmetros e qualquer sequência de etapas
+   antes de chamar. Nunca pule isto: os nomes dos parâmetros são os da operação,
+   não os deste arquivo.
+3. `dispatch_readonly` para qualquer leitura; `dispatch` só para a única gravação que o
+   dono aprovou. `dispatch` roda como o usuário conectado, com o acesso
+   desse usuário, e não existe operação de exclusão, o que corresponde ao primeiro
+   ponto de aprovação desta habilidade.
+
+As notas sobre formatos estão em `../../../compartilhado/formatos-de-chamada.md`.
+
+---
+
+## Contatos — gravação (`Contact`)
+
+| Campo | Uso |
 |---|---|
-| `Email` | Primary identifier for lookup and dedupe. Always set on creation. |
-| `FirstName` | From the email signature or calendar invite if available. |
-| `LastName` | Required by Salesforce. From the signature or invite; if unknown, ask before creating — do not invent one. |
-| `AccountId` | Set only when the company is unambiguous (an existing Account matching the email domain). Otherwise leave blank and say so. |
+| `Email` | Identificador principal para busca e eliminação de duplicatas. Sempre preenchido na criação. |
+| `FirstName` | Da assinatura do e-mail ou do convite da agenda, se disponível. |
+| `LastName` | Exigido pelo Salesforce. Da assinatura ou do convite; se desconhecido, pergunte antes de criar; não invente um. |
+| `AccountId` | Preenchido só quando a empresa é inequívoca (uma Account existente que corresponde ao domínio do e-mail). Senão, deixe em branco e diga isso. |
 
-Do not write any other contact field. `OwnerId`, `LeadSource`, and any custom
-field are user-managed.
+Não grave nenhum outro campo de contato. `OwnerId`, `LeadSource` e todo campo
+personalizado são administrados pelo usuário.
 
-## Contacts — read (for lookup)
+## Contatos — leitura (para busca)
 
-| Field | Usage |
+| Campo | Uso |
 |---|---|
-| `Email` | Search key. Salesforce email matching is case-insensitive. |
-| `FirstName` · `LastName` · `Account.Name` | Shown to the owner during ambiguity resolution. |
-| `Id` | The `WhoId` on any activity logged against this person. |
+| `Email` | Chave de busca. A correspondência de e-mail do Salesforce não distingue maiúsculas. |
+| `FirstName` · `LastName` · `Account.Name` | Mostrados ao dono ao resolver ambiguidades. |
+| `Id` | O `WhoId` de toda atividade registrada para esta pessoa. |
 
-A person may exist as a `Lead` rather than a `Contact` (unconverted). Search
-both by email, with `IsConverted = false` on the Lead side — a converted lead's
-row persists and would otherwise match beside the Contact it became. A match
-on an unconverted `Lead` is reported as a lead, and the activity is
-logged with `WhoId` = the lead's `Id` **and no `WhatId`** — Salesforce
-rejects an activity that names a Lead and an Opportunity together. Say the
-deal is unset and that it attaches once the lead is converted.
+Uma pessoa pode existir como `Lead` em vez de `Contact` (não convertida). Procure
+nos dois pelo e-mail, com `IsConverted = false` do lado do Lead: a linha de um lead convertido
+persiste e, sem isso, corresponderia ao lado do Contact em que se transformou. Uma correspondência
+em um `Lead` não convertido é relatada como lead, e a atividade é
+registrada com `WhoId` = o `Id` do lead **e sem `WhatId`**: o Salesforce
+rejeita uma atividade que cita um Lead e uma Opportunity juntos. Diga que a
+negociação está sem definição e que ela é associada quando o lead for convertido.
 
-## Opportunities — read (all cleanup and resolution paths)
+## Oportunidades — leitura (todos os caminhos de limpeza e identificação)
 
-| Field | Usage |
+| Campo | Uso |
 |---|---|
-| `Name` | Shown to the owner; fuzzy-matched against the email subject or meeting title |
-| `StageName` | Read-only during cleanup — flag discrepancies, never change |
-| `Amount` | Read during cleanup; flag if a recent email or meeting implies a change |
-| `CloseDate` | Read during cleanup; flag if in the past on an open opportunity |
-| `NextStep` | Read, and propose updates during cleanup |
-| `OwnerId` → `Owner.Name` | Shown to the owner; never changed |
-| `IsClosed` | Open-pipeline filter |
-| `LastActivityDate` | Stale-deal detection. Set by completed Tasks and Events; **null on a record with no logged activity ever** — treat null as the quietest deal, not as "no data" |
-| `OpportunityContactRoles` (subquery) | Whether the email or meeting participants are on the opportunity. A child object, not a column: `SELECT Id, (SELECT ContactId, Role FROM OpportunityContactRoles) FROM Opportunity WHERE Id = ...` |
+| `Name` | Mostrado ao dono; correspondência aproximada com o assunto do e-mail ou o título da reunião |
+| `StageName` | Só leitura na limpeza: sinalize divergências, nunca mude |
+| `Amount` | Lido na limpeza; sinalize se um e-mail ou uma reunião recente indicar mudança |
+| `CloseDate` | Lido na limpeza; sinalize se estiver no passado em uma oportunidade aberta |
+| `NextStep` | Leia e proponha atualizações na limpeza |
+| `OwnerId` → `Owner.Name` | Mostrado ao dono; nunca alterado |
+| `IsClosed` | Filtro do funil aberto |
+| `LastActivityDate` | Detecção de negociações paradas. Definido por Tasks e Events concluídos; **nulo em um registro sem nenhuma atividade registrada**: trate nulo como a negociação mais quieta, não como "sem dados" |
+| `OpportunityContactRoles` (subconsulta) | Se os participantes do e-mail ou da reunião estão na oportunidade. Um objeto filho, não uma coluna: `SELECT Id, (SELECT ContactId, Role FROM OpportunityContactRoles) FROM Opportunity WHERE Id = ...` |
 
-## Opportunities — write (cleanup path only, with approval)
+## Oportunidades — gravação (só no caminho de limpeza, com aprovação)
 
-| Field | Rule |
+| Campo | Regra |
 |---|---|
-| `NextStep` | Proposed from the extracted next step; written only on approval |
-| `CloseDate` | Proposed when the evidence names a date; written only on approval |
-| `StageName`, `Amount` | **Never written by this skill.** Flag and defer; stage drives the forecast the owner reports to other people |
+| `NextStep` | Proposto a partir do próximo passo extraído; gravado só com aprovação |
+| `CloseDate` | Proposto quando a evidência cita uma data; gravado só com aprovação |
+| `StageName`, `Amount` | **Nunca gravados por esta habilidade.** Sinalize e deixe para ele; a fase alimenta a previsão que o dono informa a outras pessoas |
 
-Never create an Opportunity unprompted. Never close one.
+Nunca crie uma Opportunity sem pedido. Nunca feche uma.
 
-## Activities — write
+## Atividades — gravação
 
-| Activity | Object | Fields |
+| Atividade | Objeto | Campos |
 |---|---|---|
-| Call | `Task` | `Subject`, `Description` (the summary, never the transcript), `ActivityDate` (the real date), `Status` = Completed, `TaskSubtype` = Call, `WhoId` (contact or lead), `WhatId` (opportunity) |
-| Email | `Task` | Same, `TaskSubtype` = Email |
-| Meeting | `Event` | `Subject`, `Description`, `StartDateTime` and `EndDateTime` (the real times), `WhoId`, `WhatId` |
+| Ligação | `Task` | `Subject`, `Description` (o resumo, nunca a transcrição), `ActivityDate` (a data real), `Status` = Completed, `TaskSubtype` = Call, `WhoId` (contato ou lead), `WhatId` (oportunidade) |
+| E-mail | `Task` | Os mesmos, `TaskSubtype` = Email |
+| Reunião | `Event` | `Subject`, `Description`, `StartDateTime` e `EndDateTime` (os horários reais), `WhoId`, `WhatId` |
 
-`WhoId` takes a Contact or Lead `Id`; `WhatId` takes an Opportunity or Account
-`Id`. Either may stand alone: a deal-only activity (`WhatId` set, no `WhoId`) is
-valid, and so is a contact-only one. The single constraint is that a Lead
-`WhoId` requires an empty `WhatId`. An activity with neither is orphaned and
-invisible from the deal; if the deal cannot be resolved, log against the
-contact and say the deal is unset.
+`WhoId` recebe o `Id` de um Contact ou Lead; `WhatId` recebe o `Id` de uma Opportunity ou
+Account. Qualquer um pode vir sozinho: uma atividade só da negociação (`WhatId` preenchido, sem `WhoId`) é
+válida, e uma só do contato também. A única restrição é que um
+`WhoId` de Lead exige `WhatId` vazio. Uma atividade sem nenhum dos dois fica órfã e
+invisível a partir da negociação; se a negociação não puder ser identificada, registre no
+contato e diga que a negociação está sem definição.
 
-## Association rules
+## Regras de associação
 
-- A contact joins an opportunity through `OpportunityContactRole`; propose
-  adding a participant who is on the email or meeting but not on the
-  opportunity, never add silently.
-- A contact's company is `AccountId`. If the email domain matches exactly one
-  Account, propose it; if it matches none or several, leave it blank and say
-  so.
+- Um contato entra em uma oportunidade por `OpportunityContactRole`; proponha
+  incluir um participante que está no e-mail ou na reunião, mas não na
+  oportunidade; nunca inclua em silêncio.
+- A empresa de um contato é `AccountId`. Se o domínio do e-mail corresponder exatamente a uma
+  Account, proponha-a; se não corresponder a nenhuma ou a várias, deixe em branco e diga
+  isso.
 
 ---
 
-## What the Salesforce path cannot do here
+## O que o caminho do Salesforce não consegue fazer aqui
 
-- **Delete.** No operation exists; the skill never wanted one.
-- **Arbitrary joins in one read.** SOQL covers parent lookups (contact →
-  account, opportunity → account) and one level of child subquery (an
-  opportunity's contact roles); anything wider is two reads, and the report
-  says so.
-- **Bypass the user's own access.** `dispatch` runs as the signed-in owner.
-  A field they cannot edit in Salesforce cannot be edited from here either,
-  and the error is reported as that, not as a plugin failure.
+- **Excluir.** Não existe operação; a habilidade nunca quis uma.
+- **Junções arbitrárias em uma só leitura.** SOQL cobre buscas no registro pai (contato →
+  conta, oportunidade → conta) e um nível de subconsulta de filhos (os papéis de contato
+  de uma oportunidade); qualquer coisa mais ampla são duas leituras, e o relatório
+  diz isso.
+- **Contornar o acesso do próprio usuário.** `dispatch` roda como o dono conectado.
+  Um campo que ele não pode editar no Salesforce também não pode ser editado daqui,
+  e o erro é relatado como isso, não como falha do plugin.

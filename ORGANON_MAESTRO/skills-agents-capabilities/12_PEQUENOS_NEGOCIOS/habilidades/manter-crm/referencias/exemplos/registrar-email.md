@@ -1,50 +1,50 @@
-# Example: log email to an existing deal (happy path)
+# Exemplo: registrar um e-mail em uma negociação existente (caminho ideal)
 
-A worked scenario for the email path — contact exists, deal resolves unambiguously, activity logs cleanly.
+Um cenário resolvido do caminho do e-mail: o contato existe, a negociação é identificada sem ambiguidade, a atividade é registrada sem problemas.
 
-## Setup
+## Situação
 
-- User is viewing an email thread with subject "Acme Q2 pricing follow-up"
-- Thread has three messages between the user and `sarah.lin@acme.com` over the last two days
-- `sarah.lin@acme.com` is an existing contact in HubSpot
-- She is associated to exactly one open deal: "Acme Q2 Expansion" (proposal sent, USD 18K, close date May 15)
+- O usuário está vendo uma conversa de e-mail com o assunto "Acme Q2 pricing follow-up"
+- A conversa tem três mensagens entre o usuário e `sarah.lin@acme.com` nos últimos dois dias
+- `sarah.lin@acme.com` é um contato existente no HubSpot
+- Ela está associada a exatamente uma negociação aberta: "Acme Q2 Expansion" (proposta enviada, USD 18K, data de fechamento 15 de maio)
 
-## User says
+## O usuário diz
 
-> "Add this thread to the deal."
+> "Inclua esta conversa na negociação."
 
-## Skill behavior
+## Comportamento da habilidade
 
-**Step 1 — Identify intent.**
-Email path (user said "this thread").
+**Etapa 1 — Identificar a intenção.**
+Caminho do e-mail (o usuário disse "esta conversa").
 
-**Step 2 — Gather context.**
-Reads the thread. Subject: "Acme Q2 pricing follow-up." Latest message (yesterday, 4:12pm) from Sarah: *"Confirmed, 50 seats at USD 360/seat works. Sending the signed SOW Friday."* Primary external contact: `sarah.lin@acme.com`.
+**Etapa 2 — Reunir contexto.**
+Lê a conversa. Assunto: "Acme Q2 pricing follow-up". Última mensagem (ontem, 4:12pm) de Sarah: *"Confirmado, 50 licenças a USD 360/licença funciona. Envio a SOW assinada na sexta."* Contato externo principal: `sarah.lin@acme.com`.
 
-**Step 3 — Resolve contact + deal.**
-Looks up `sarah.lin@acme.com` → contact exists (Sarah Lin, Acme Corp). Finds open deals associated to her: exactly one, "Acme Q2 Expansion." Match is unambiguous.
+**Etapa 3 — Identificar contato + negociação.**
+Procura `sarah.lin@acme.com` → o contato existe (Sarah Lin, Acme Corp). Encontra as negociações abertas associadas a ela: exatamente uma, "Acme Q2 Expansion". A correspondência não é ambígua.
 
-**Step 4 — Execute.**
-Writes an email activity on Acme Q2 Expansion:
+**Etapa 4 — Executar.**
+Grava uma atividade de e-mail em Acme Q2 Expansion:
 - `hs_email_subject`: Acme Q2 pricing follow-up
-- `hs_email_text`: "Sarah confirmed 50 seats at USD 360/seat (USD 18K). Signed SOW coming Friday."
-- `hs_timestamp`: yesterday, 4:12pm
-- Associated contact: Sarah Lin
-- Associated deal: Acme Q2 Expansion
+- `hs_email_text`: "Sarah confirmou 50 licenças a USD 360/licença (USD 18K). SOW assinada chega na sexta."
+- `hs_timestamp`: ontem, 4:12pm
+- Contato associado: Sarah Lin
+- Negociação associada: Acme Q2 Expansion
 
-**Step 5 — Approval gate.**
-Contact already existed, no creation announcement needed. Activity write happens inline — no separate gate because the user explicitly asked.
+**Etapa 5 — Ponto de aprovação.**
+O contato já existia, nenhum anúncio de criação necessário. A gravação da atividade acontece na hora: sem aprovação separada, porque o usuário pediu explicitamente.
 
-**Step 6 — Report.**
+**Etapa 6 — Relatar.**
 
-> Logged email activity to Acme Q2 Expansion:
-> *"Sarah confirmed 50 seats at USD 360/seat (USD 18K). Signed SOW coming Friday."*
-> Timestamped yesterday 4:12pm. No contact created — Sarah was already on the deal.
+> Atividade de e-mail registrada em Acme Q2 Expansion:
+> *"Sarah confirmou 50 licenças a USD 360/licença (USD 18K). SOW assinada chega na sexta."*
+> Com data e hora de ontem, 4:12pm. Nenhum contato criado — Sarah já estava na negociação.
 > [HubSpot: Acme Q2 Expansion]
 
-## What makes this the happy path
+## O que faz deste o caminho ideal
 
-- Single unambiguous deal association — no fuzzy match needed
-- Contact already existed — no creation flow
-- Thread subject is descriptive — usable as-is for activity title
-- Summary focuses on decisions and numbers, not full thread transcript
+- Uma única associação de negociação, sem ambiguidade: nenhuma correspondência aproximada necessária
+- O contato já existia: nenhum fluxo de criação
+- O assunto da conversa é descritivo: serve como está para o título da atividade
+- O resumo foca nas decisões e nos números, não na transcrição da conversa inteira

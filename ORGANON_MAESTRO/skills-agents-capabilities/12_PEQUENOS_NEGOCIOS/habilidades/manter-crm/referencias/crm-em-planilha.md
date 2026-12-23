@@ -1,125 +1,125 @@
-# The Lightweight CRM
+# O CRM leve
 
-For owners with no CRM at all — a large share of this segment. Telling them to go buy HubSpot is not an answer, and it is the point where the skill would otherwise stop being useful.
+Para donos sem CRM nenhum, uma grande parcela deste segmento. Dizer que comprem o HubSpot não é resposta, e é o ponto em que a habilidade deixaria de ser útil.
 
-Build them one in a spreadsheet or Notion and maintain it exactly the same way.
-
----
-
-## Where it lives
-
-**Google Sheets or Excel** — the default. Every owner can open it, share it, and take it with them.
-
-**Notion** — when they already use it. Better for notes, worse for anything numeric.
-
-**Monday.com** — when they already use it, and the strongest of these three. Board items act
-as records, per-column updates work, and the contact timeline already holds emails, calls,
-meetings and notes. Read and write both. If the owner is in Monday.com daily, maintaining
-their boards beats building a sheet they will forget to open.
-
-**A local file** — when nothing is connected. Still works.
-
-Ask once, then stop asking.
+Monte um para eles em uma planilha ou no Notion e mantenha-o exatamente do mesmo jeito.
 
 ---
 
-## Structure
+## Onde ele fica
 
-Four tabs. Resist adding more — every extra field is one that goes stale and makes the sheet feel like homework.
+**Google Sheets ou Excel** — o padrão. Todo dono consegue abrir, compartilhar e levar consigo.
 
-### Contacts
+**Notion** — quando ele já usa. Melhor para notas, pior para tudo que é numérico.
 
-| Column | Notes |
+**Monday.com** — quando ele já usa, e o mais forte destes três. Itens de quadro funcionam
+como registros, atualizações por coluna funcionam e a linha do tempo do contato já traz e-mails, ligações,
+reuniões e notas. Leia e grave nos dois. Se o dono está no Monday.com todo dia, manter
+os quadros dele vence montar uma planilha que ele vai esquecer de abrir.
+
+**Um arquivo local** — quando nada está conectado. Ainda funciona.
+
+Pergunte uma vez e depois pare de perguntar.
+
+---
+
+## Estrutura
+
+Quatro abas. Resista a acrescentar mais: todo campo extra é um que envelhece e faz a planilha parecer lição de casa.
+
+### Contatos
+
+| Coluna | Observações |
 |---|---|
-| Name | |
-| Company | |
-| Email | |
-| Phone | |
-| Role | |
-| First seen | Date |
-| Last contact | Auto-updated on every logged activity |
-| Notes | |
+| Nome | |
+| Empresa | |
+| E-mail | |
+| Telefone | |
+| Cargo | |
+| Visto pela primeira vez | Data |
+| Último contato | Atualizado automaticamente a cada atividade registrada |
+| Notas | |
 
-### Deals
+### Negociações
 
-| Column | Notes |
+| Coluna | Observações |
 |---|---|
-| Deal | Short name the owner recognizes |
-| Company | |
-| Contact | |
-| Value | |
-| Stage | Keep it to four: New, Quoted, Won, Lost |
-| Next step | The single most important column |
-| Next step date | |
-| Last activity | Auto-updated |
-| Source | How they found the business |
-| Notes | |
+| Negociação | Nome curto que o dono reconhece |
+| Empresa | |
+| Contato | |
+| Valor | |
+| Fase | Mantenha em quatro: Nova, Orçada, Ganha, Perdida |
+| Próximo passo | A coluna isolada mais importante |
+| Data do próximo passo | |
+| Última atividade | Atualizada automaticamente |
+| Origem | Como a pessoa achou o negócio |
+| Notas | |
 
-**Four stages, not eight.** Owners without a CRM do not need a pipeline taxonomy; they need to know what to do next. More stages means more records sitting in the wrong one.
+**Quatro fases, não oito.** Donos sem CRM não precisam de uma taxonomia de funil; precisam saber o que fazer em seguida. Mais fases significam mais registros parados na fase errada.
 
-### Activity
+### Atividade
 
-| Column | Notes |
+| Coluna | Observações |
 |---|---|
-| Date | When it happened, not when it was logged |
-| Type | Email, call, meeting, note |
-| Contact | |
-| Deal | |
-| Summary | Three to five lines |
-| Next step set | Yes or no |
+| Data | Quando aconteceu, não quando foi registrada |
+| Tipo | E-mail, ligação, reunião, nota |
+| Contato | |
+| Negociação | |
+| Resumo | De três a cinco linhas |
+| Próximo passo definido | Sim ou não |
 
-Append only. Never edit history — this tab is the record the owner relies on when they cannot remember what was agreed.
+Só acréscimos. Nunca edite o histórico: esta aba é o registro em que o dono confia quando não consegue lembrar o que foi combinado.
 
-### Queue
+### Fila
 
-A filtered view, not a fourth data set: every open deal with no next step, or with a next-step date in the past. This is the tab the owner actually opens.
-
----
-
-## Maintaining it
-
-Identical to the HubSpot path. Same modes, same approval gates, same rules.
-
-- Log activity from email, calendar, and transcripts
-- Update Last contact and Last activity automatically
-- Propose field changes, never write stage or value without approval
-- Draft follow-ups on quiet deals
-- Keep the queue current
-
-The only real difference is that resolving a contact means matching a row rather than searching an API. Match on email address first, then on name and company — and when it's ambiguous, ask rather than guessing. A wrongly merged row is harder to unpick in a spreadsheet than in a CRM.
+Uma visão filtrada, não um quarto conjunto de dados: toda negociação aberta sem próximo passo ou com data de próximo passo no passado. É a aba que o dono de fato abre.
 
 ---
 
-## Introducing it
+## Como mantê-lo
 
-Do not present this as a downgrade. For most of these owners it is the first time their pipeline has existed anywhere but their head.
+Idêntico ao caminho do HubSpot. Os mesmos modos, os mesmos pontos de aprovação, as mesmas regras.
 
-```
-You don't have a CRM connected, so I'll build you one in Sheets. Four tabs —
-contacts, deals, activity, and a queue of what needs a next step.
+- Registre atividades de e-mail, agenda e transcrições
+- Atualize Último contato e Última atividade automaticamente
+- Proponha mudanças de campos, nunca grave fase ou valor sem aprovação
+- Redija acompanhamentos para negociações quietas
+- Mantenha a fila em dia
 
-It's not a toy. I'll keep it current the same way I would HubSpot: log your
-calls and emails automatically, draft follow-ups when a deal goes quiet, and
-flag anything with no next step. And it exports cleanly if you ever move to
-a real CRM.
-```
-
-The last sentence matters. Owners avoid spreadsheet systems because they fear being stuck in one.
+A única diferença real é que identificar um contato significa achar uma linha em vez de consultar uma API. Compare primeiro pelo endereço de e-mail, depois por nome e empresa; quando for ambíguo, pergunte em vez de adivinhar. Uma linha unida por engano é mais difícil de desfazer em uma planilha do que em um CRM.
 
 ---
 
-## When to suggest they upgrade
+## Como apresentá-lo
 
-Only when the data says so, and only once:
-
-- More than about 150 open deals
-- More than one person needing to edit at the same time
-- They start asking for reporting the sheet cannot do
+Não o apresente como um rebaixamento. Para a maioria destes donos, é a primeira vez que o funil existe em algum lugar além da cabeça deles.
 
 ```
-You're at 180 open deals and Teri's editing this too. That's about where a
-spreadsheet starts costing you more than it saves. Worth a look at HubSpot —
-everything here exports straight in.
+Você não tem um CRM conectado, então vou montar um no Sheets. Quatro abas —
+contatos, negociações, atividade e uma fila do que precisa de um próximo passo.
+
+Não é brinquedo. Vou mantê-lo em dia do mesmo jeito que faria com o HubSpot: registrar suas
+ligações e e-mails automaticamente, redigir acompanhamentos quando uma negociação ficar quieta e
+sinalizar tudo que estiver sem próximo passo. E ele é exportado sem problemas se um dia você mudar para
+um CRM de verdade.
 ```
 
-Say it once. Do not repeat it. An owner who has decided against a CRM has usually decided for a reason, and nagging is how a useful skill becomes an annoying one.
+A última frase importa. Donos evitam sistemas em planilha porque têm medo de ficar presos em um.
+
+---
+
+## Quando sugerir que ele suba de nível
+
+Só quando os dados disserem isso, e só uma vez:
+
+- Mais de cerca de 150 negociações abertas
+- Mais de uma pessoa precisando editar ao mesmo tempo
+- Ele começa a pedir relatórios que a planilha não consegue fazer
+
+```
+Você está com 180 negociações abertas e Teri também edita isto. É mais ou menos aí que uma
+planilha começa a custar mais do que economiza. Vale dar uma olhada no HubSpot —
+tudo que está aqui é exportado direto para lá.
+```
+
+Diga uma vez. Não repita. Um dono que decidiu não ter CRM em geral decidiu por um motivo, e insistir é o que transforma uma habilidade útil em uma irritante.

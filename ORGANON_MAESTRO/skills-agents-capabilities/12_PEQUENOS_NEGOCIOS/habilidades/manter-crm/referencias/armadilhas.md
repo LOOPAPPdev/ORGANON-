@@ -1,110 +1,110 @@
-# Gotchas
+# Armadilhas
 
-Edge cases where the `manter-crm` skill is most likely to produce bad CRM data. Each entry uses the Good / Bad pattern.
-
----
-
-## Gotcha: Creating a duplicate contact when the email is already in HubSpot under a different case
-
-**Why it matters:** HubSpot dedupes on exact email match. `Sarah.Lin@acme.com` and `sarah.lin@acme.com` are treated as distinct, but an owner who already created one will see a silent duplicate appear. That destroys the owner's trust in the skill.
-
-### ✗ Bad
-
-> Searched HubSpot for `Sarah.Lin@acme.com` — no match. Creating new contact: Sarah Lin (Sarah.Lin@acme.com).
-
-New contact is created; owner's existing `sarah.lin@acme.com` contact now has a duplicate.
-
-### ✓ Good
-
-> Searched HubSpot for `sarah.lin@acme.com` (case-insensitive) — no match. Creating new contact: Sarah Lin (sarah.lin@acme.com). Announcing before write.
-
-Always normalize email to lowercase before lookup. Announce the creation so the owner can catch misses.
+Casos-limite em que a habilidade `manter-crm` tem mais chance de produzir dados ruins no CRM. Cada entrada usa o padrão Certo / Errado.
 
 ---
 
-## Gotcha: Writing the full email thread as the activity body
+## Armadilha: criar um contato duplicado quando o e-mail já está no HubSpot com outra grafia de maiúsculas
 
-**Why it matters:** HubSpot activities are signal surfaces for fast scanning, not a transcript archive. A 12-message thread pasted into the activity body is useless; a three-sentence summary of what was agreed is actionable.
+**Por que importa:** o HubSpot elimina duplicatas pela correspondência exata do e-mail. `Sarah.Lin@acme.com` e `sarah.lin@acme.com` são tratados como distintos, mas um dono que já criou um deles verá uma duplicata surgir em silêncio. Isso destrói a confiança dele na habilidade.
 
-### ✗ Bad
+### ✗ Errado
 
-> **Activity body:**
-> *From: Sarah Lin — Thu Apr 9…*
-> *Hi! Following up on our call, here are the specs we discussed…*
-> *[1,200 more words]*
+> Procurei `Sarah.Lin@acme.com` no HubSpot — nenhuma correspondência. Criando novo contato: Sarah Lin (Sarah.Lin@acme.com).
 
-Owner scrolls past it every time.
+O novo contato é criado; o contato `sarah.lin@acme.com` que o dono já tinha agora tem uma duplicata.
 
-### ✓ Good
+### ✓ Certo
 
-> **Activity body:** Sarah confirmed scope for Q2 expansion — 50 seats, USD 18K ACV, start date June 1. She'll send the signed SOW by Friday. No open questions.
+> Procurei `sarah.lin@acme.com` no HubSpot (sem distinguir maiúsculas) — nenhuma correspondência. Criando novo contato: Sarah Lin (sarah.lin@acme.com). Aviso antes de gravar.
 
-Summary names the decisions, the numbers, and the next step.
+Sempre converta o e-mail para minúsculas antes da busca. Anuncie a criação para que o dono pegue os erros.
 
 ---
 
-## Gotcha: Auto-creating a deal when the right one can't be resolved
+## Armadilha: gravar a conversa de e-mail inteira como corpo da atividade
 
-**Why it matters:** Duplicate deals are very hard to untangle in HubSpot — they split activity history, confuse reporting, and the owner usually notices weeks later when a forecast looks wrong.
+**Por que importa:** as atividades do HubSpot são superfícies de sinal para leitura rápida, não um arquivo de transcrições. Uma conversa de 12 mensagens colada no corpo da atividade é inútil; um resumo de três frases do que foi combinado permite agir.
 
-### ✗ Bad
+### ✗ Errado
 
-> No open deal found for Sarah Lin at Acme. Creating new deal: "Acme — new opportunity" and logging the call to it.
+> **Corpo da atividade:**
+> *De: Sarah Lin — qui, 9 de abr…*
+> *Oi! Dando sequência à nossa ligação, aqui estão as especificações que discutimos…*
+> *[mais 1,200 palavras]*
 
-Now there are two Acme deals and the owner has no idea which one is real.
+O dono passa direto por isso toda vez.
 
-### ✓ Good
+### ✓ Certo
 
-> No open deal found for Sarah Lin at Acme. Which deal should I log this to? Options: (1) Acme Q2 Expansion (closed-won Feb), (2) Acme Renewal 2027 (open). Or do you want to skip logging for now?
+> **Corpo da atividade:** Sarah confirmou o escopo da expansão do Q2 — 50 licenças, USD 18K de valor anual do contrato, início em 1º de junho. Ela envia a SOW assinada até sexta. Nenhuma pergunta em aberto.
 
-Ask. Never create a deal on behalf of the owner.
-
----
-
-## Gotcha: Resolving against an empty portal
-
-**Why it matters:** A brand-new HubSpot portal returns zero contacts and zero deals, and every resolution step then "fails" in a way that reads like a data problem. The skill starts proposing contacts to create and deals to log against, and the owner ends up with a CRM seeded by a logging run instead of by their own setup.
-
-### ✗ Bad
-
-> No contact found for sarah@acme.com. Creating contact. No open deal found — which deal should I log this to? (none listed)
-
-The portal has nothing in it. There is no deal to pick.
-
-### ✓ Good
-
-> Your CRM has no contacts or deals yet — it looks brand new. I can keep this call log in the spreadsheet CRM until it is populated (on HubSpot, I can also start its own setup). Which?
-
-Check the counts first (Step 3). An empty portal is a setup question, not a resolution problem. Do not use `get_user_details`' `onboarded` flag as the test: a portal full of contacts can still report `onboarded: false`. The flag says whether HubSpot's guided setup ran, not whether there is data.
+O resumo cita as decisões, os números e o próximo passo.
 
 ---
 
-## Gotcha: Proposing a deal stage change based on email language
+## Armadilha: criar automaticamente uma negociação quando a certa não pode ser identificada
 
-**Why it matters:** "We're moving forward" in an email doesn't always mean "advance to closed-won." Customers say it when they're moving forward with evaluation, or with a procurement step. Owners have context the skill doesn't. Auto-advancing stage is destructive to the pipeline.
+**Por que importa:** negociações duplicadas são muito difíceis de desembaraçar no HubSpot: dividem o histórico de atividades, confundem os relatórios, e o dono em geral só percebe semanas depois, quando uma previsão parece errada.
 
-### ✗ Bad
+### ✗ Errado
 
-> Email from Sarah says "we're moving forward." Proposing `dealstage` → Closed Won. Writing now.
+> Nenhuma negociação aberta encontrada para Sarah Lin na Acme. Criando nova negociação: "Acme — nova oportunidade" e registrando a ligação nela.
 
-### ✓ Good
+Agora há duas negociações da Acme e o dono não faz ideia de qual é a real.
 
-> Flagging: the Apr 18 email from Sarah ("we're moving forward with the Anthropic evaluation") may indicate stage movement. Current stage is "Proposal Sent." Do you want to advance it? I won't change stage without your explicit go-ahead.
+### ✓ Certo
 
-Surface the evidence, hold the write.
+> Nenhuma negociação aberta encontrada para Sarah Lin na Acme. Em qual negociação devo registrar isto? Opções: (1) Acme Q2 Expansion (ganha em fev), (2) Acme Renewal 2027 (aberta). Ou prefere não registrar por enquanto?
+
+Pergunte. Nunca crie uma negociação em nome do dono.
 
 ---
 
-## Gotcha: Overwriting an owner-set next-step during cleanup
+## Armadilha: tentar identificar registros em um portal vazio
 
-**Why it matters:** The owner may have set a next step that reflects context the skill can't see — a phone call, a Slack thread, a private note. Overwriting it because a recent email suggests something different erases real work.
+**Por que importa:** um portal novo do HubSpot devolve zero contatos e zero negociações, e toda etapa de identificação então "falha" de um jeito que parece um problema de dados. A habilidade começa a propor contatos a criar e negociações em que registrar, e o dono acaba com um CRM semeado por uma execução de registro em vez da própria configuração dele.
 
-### ✗ Bad
+### ✗ Errado
 
-> `hs_next_step` currently says "wait for legal review." Latest email from Sarah says "let's schedule pricing review." Updating `hs_next_step` to "schedule pricing review."
+> Nenhum contato encontrado para sarah@acme.com. Criando contato. Nenhuma negociação aberta encontrada — em qual negociação devo registrar isto? (nenhuma listada)
 
-### ✓ Good
+O portal não tem nada dentro. Não há negociação para escolher.
 
-> `hs_next_step` currently reads "wait for legal review" (set by you 3 days ago). The Apr 19 email from Sarah suggests a pricing review is also needed. Propose appending or replacing? Current → Proposed: "wait for legal review" → "wait for legal review; then schedule pricing review." Approve?
+### ✓ Certo
 
-Show the current value, propose the change explicitly, wait for approval.
+> Seu CRM ainda não tem contatos nem negociações — parece novo em folha. Posso manter este registro de ligações no CRM em planilha até ele ter dados (no HubSpot, também posso iniciar a configuração dele próprio). Qual prefere?
+
+Verifique primeiro as contagens (Etapa 3). Um portal vazio é uma questão de configuração, não um problema de identificação. Não use a marca `onboarded` de `get_user_details` como teste: um portal cheio de contatos ainda pode informar `onboarded: false`. A marca diz se a configuração guiada do HubSpot rodou, não se há dados.
+
+---
+
+## Armadilha: propor uma mudança de fase com base na linguagem de um e-mail
+
+**Por que importa:** "Vamos seguir em frente" em um e-mail nem sempre significa "avance para ganha". Clientes dizem isso quando seguem em frente com a avaliação ou com uma etapa de compras. Os donos têm um contexto que a habilidade não tem. Avançar a fase automaticamente é destrutivo para o funil.
+
+### ✗ Errado
+
+> O e-mail de Sarah diz "vamos seguir em frente". Propondo `dealstage` → Closed Won. Gravando agora.
+
+### ✓ Certo
+
+> Alerta: o e-mail de Sarah de 18 de abr ("vamos seguir em frente com a avaliação da Anthropic") pode indicar mudança de fase. A fase atual é "Proposal Sent". Quer avançá-la? Não mudo a fase sem sua autorização explícita.
+
+Mostre a evidência, segure a gravação.
+
+---
+
+## Armadilha: sobrescrever na limpeza um próximo passo definido pelo dono
+
+**Por que importa:** o dono pode ter definido um próximo passo que reflete um contexto que a habilidade não vê: um telefonema, uma conversa no Slack, uma nota particular. Sobrescrevê-lo porque um e-mail recente sugere outra coisa apaga trabalho de verdade.
+
+### ✗ Errado
+
+> `hs_next_step` hoje diz "esperar a revisão jurídica". O último e-mail de Sarah diz "vamos marcar a revisão de preços". Atualizando `hs_next_step` para "marcar a revisão de preços".
+
+### ✓ Certo
+
+> `hs_next_step` hoje diz "esperar a revisão jurídica" (definido por você há 3 dias). O e-mail de Sarah de 19 de abr sugere que uma revisão de preços também é necessária. Proponho acrescentar ou substituir? Atual → Proposto: "esperar a revisão jurídica" → "esperar a revisão jurídica; depois marcar a revisão de preços". Aprova?
+
+Mostre o valor atual, proponha a mudança de forma explícita, espere a aprovação.

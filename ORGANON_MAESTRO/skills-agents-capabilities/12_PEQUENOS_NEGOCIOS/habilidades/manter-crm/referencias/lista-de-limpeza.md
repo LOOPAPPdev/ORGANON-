@@ -1,82 +1,82 @@
-# Cleanup checklist
+# Lista de limpeza
 
-The fields the `manter-crm` skill checks during a deal cleanup, plus the evidence needed to flag each. This runs when the user says "clean up HubSpot," "clean up Salesforce," or "is this deal up to date" scoped to a specific deal.
+Os campos que a habilidade `manter-crm` verifica na limpeza de uma negociação, mais a evidência necessária para sinalizar cada um. Roda quando o usuário diz "limpe o HubSpot", "limpe o Salesforce" ou "esta negociação está em dia?" sobre uma negociação específica.
 
-Work through every item. Present findings as a review list; write only what the user approves.
+Percorra todos os itens. Apresente o que achou como uma lista de revisão; grave só o que o usuário aprovar.
 
-**Field names below are HubSpot's.** On Salesforce the same checks read these fields on `Opportunity`, through the discover → describe → dispatch_readonly flow in `campos-do-salesforce.md`:
+**Os nomes de campos abaixo são os do HubSpot.** No Salesforce, as mesmas verificações leem estes campos em `Opportunity`, pelo fluxo discover → describe → dispatch_readonly de `campos-do-salesforce.md`:
 
-| Check | HubSpot | Salesforce |
+| Verificação | HubSpot | Salesforce |
 |---|---|---|
-| 1. Last activity | `notes_last_updated` | `LastActivityDate` (null = nothing ever logged) |
-| 2. Next step | `hs_next_step` | `NextStep` |
-| 3. Stage | `dealstage` | `StageName` — flag only, never written |
-| 4. Close date | `closedate` | `CloseDate` |
-| 5. Amount | `amount` | `Amount` — flag only, never written |
-| 6. Associated contacts | deal associations | `OpportunityContactRoles` subquery; a missing person is created as a `Contact` (or reported as an existing unconverted `Lead`) before a role is proposed |
-| 7. Notes | notes on the deal | `Task` and `Event` records against the opportunity; a clarifying note is a new `Task` with `Status` = Completed, never an edit |
+| 1. Última atividade | `notes_last_updated` | `LastActivityDate` (nulo = nada jamais registrado) |
+| 2. Próximo passo | `hs_next_step` | `NextStep` |
+| 3. Fase | `dealstage` | `StageName` — só alerta, nunca gravado |
+| 4. Data de fechamento | `closedate` | `CloseDate` |
+| 5. Valor | `amount` | `Amount` — só alerta, nunca gravado |
+| 6. Contatos associados | associações da negociação | subconsulta `OpportunityContactRoles`; uma pessoa ausente é criada como `Contact` (ou relatada como um `Lead` não convertido existente) antes de um papel ser proposto |
+| 7. Notas | notas da negociação | registros `Task` e `Event` da oportunidade; uma nota de esclarecimento é uma nova `Task` com `Status` = Completed, nunca uma edição |
 
-## 1. Last activity date
+## 1. Data da última atividade
 
-**Check:** Is the deal's `notes_last_updated` older than the most recent real interaction (email or meeting) involving its associated contacts?
+**Verificação:** o `notes_last_updated` da negociação é mais antigo do que a interação real mais recente (e-mail ou reunião) com os contatos associados?
 
-**Evidence to flag:** An email thread or calendar event in the last 14 days with one of the deal's contacts, newer than `notes_last_updated`.
+**Evidência para sinalizar:** uma conversa de e-mail ou um evento da agenda nos últimos 14 dias com um dos contatos da negociação, mais novo do que `notes_last_updated`.
 
-**Proposed action:** Offer to log the missing activity. Don't mark the deal itself; logging the activity updates `notes_last_updated` automatically.
+**Ação proposta:** ofereça registrar a atividade que falta. Não altere a negociação em si; registrar a atividade atualiza `notes_last_updated` automaticamente.
 
-## 2. Next-step field (`hs_next_step`)
+## 2. Campo do próximo passo (`hs_next_step`)
 
-**Check:** Does the current `hs_next_step` still reflect what was agreed in the latest email or meeting?
+**Verificação:** o `hs_next_step` atual ainda reflete o que foi combinado no último e-mail ou reunião?
 
-**Evidence to flag:** The field says "send pricing" and a subsequent email shows pricing was sent. Or the field is blank and a recent meeting explicitly set a next action.
+**Evidência para sinalizar:** o campo diz "enviar preços" e um e-mail posterior mostra que os preços foram enviados. Ou o campo está em branco e uma reunião recente definiu explicitamente uma próxima ação.
 
-**Proposed action:** Propose a new value (or blank if the step is completed). Show current → proposed side-by-side.
+**Ação proposta:** proponha um novo valor (ou em branco, se o passo foi concluído). Mostre atual → proposto lado a lado.
 
-## 3. Deal stage (`dealstage`)
+## 3. Fase da negociação (`dealstage`)
 
-**Check:** Do recent interactions suggest the deal has moved stage — e.g., proposal sent, contract signed, lost to a competitor?
+**Verificação:** as interações recentes sugerem que a negociação mudou de fase, por exemplo, proposta enviada, contrato assinado, perdida para um concorrente?
 
-**Evidence to flag:** Explicit language in email/meeting notes like "we're moving forward," "we signed," "we went with [competitor]," or a change in meeting cadence.
+**Evidência para sinalizar:** linguagem explícita em notas de e-mail/reunião, como "vamos seguir em frente", "assinamos", "ficamos com [concorrente]", ou uma mudança na cadência das reuniões.
 
-**Proposed action:** **Flag only — never change stage automatically.** Surface the evidence and let the user decide.
+**Ação proposta:** **Só alerta; nunca mude a fase automaticamente.** Mostre a evidência e deixe o usuário decidir.
 
-## 4. Close date (`closedate`)
+## 4. Data de fechamento (`closedate`)
 
-**Check:** Has the latest email/meeting referenced a revised timeline that conflicts with the current `closedate`?
+**Verificação:** o último e-mail/reunião citou um prazo revisado que conflita com o `closedate` atual?
 
-**Evidence to flag:** Phrases like "pushing to Q3," "we'll sign by end of month," or "delayed until next quarter."
+**Evidência para sinalizar:** frases como "vai ficar para o Q3", "assinamos até o fim do mês" ou "adiado para o próximo trimestre".
 
-**Proposed action:** Propose an updated date. Show current → proposed.
+**Ação proposta:** proponha uma data atualizada. Mostre atual → proposto.
 
-## 5. Amount (`amount`)
+## 5. Valor (`amount`)
 
-**Check:** Has the latest email/meeting mentioned a different deal size?
+**Verificação:** o último e-mail/reunião mencionou um tamanho de negociação diferente?
 
-**Evidence to flag:** Explicit revised pricing in a pricing email, expanded scope in a meeting, or reduced scope the customer accepted.
+**Evidência para sinalizar:** preços revisados explícitos em um e-mail de preços, escopo ampliado em uma reunião ou escopo reduzido que o cliente aceitou.
 
-**Proposed action:** Propose an updated amount. Show current → proposed.
+**Ação proposta:** proponha um valor atualizado. Mostre atual → proposto.
 
-## 6. Associated contacts
+## 6. Contatos associados
 
-**Check:** Are there people on recent emails or meetings with the deal's contacts who aren't themselves associated to the deal?
+**Verificação:** há pessoas em e-mails ou reuniões recentes com os contatos da negociação que não estão, elas mesmas, associadas à negociação?
 
-**Evidence to flag:** An email CC or meeting attendee whose domain matches an existing deal contact's domain but who isn't on the deal.
+**Evidência para sinalizar:** alguém em cópia no e-mail ou participante de reunião cujo domínio corresponde ao de um contato da negociação, mas que não está na negociação.
 
-**Proposed action:** Propose adding the missing contact(s) to the deal. Create the contact in the CRM first if they don't exist yet (Salesforce: a `Contact`, then an `OpportunityContactRole`; both announced before writing).
+**Ação proposta:** proponha incluir o(s) contato(s) que falta(m) na negociação. Crie antes o contato no CRM, se ainda não existir (Salesforce: um `Contact`, depois um `OpportunityContactRole`; os dois anunciados antes de gravar).
 
-## 7. Notes hygiene
+## 7. Limpeza das notas
 
-**Check:** Are there notes or activities older than 90 days that explicitly contradict the current deal state?
+**Verificação:** há notas ou atividades com mais de 90 dias que contradizem explicitamente o estado atual da negociação?
 
-**Evidence to flag:** A note saying "customer is lost" on a deal still in an open stage, or a note with an outdated contract amount.
+**Evidência para sinalizar:** uma nota que diz "cliente perdido" em uma negociação ainda em fase aberta, ou uma nota com um valor de contrato desatualizado.
 
-**Proposed action:** Add a new note clarifying the current state — **never edit or delete** the old note. Append, don't rewrite history.
+**Ação proposta:** acrescente uma nova nota que esclareça o estado atual; **nunca edite nem apague** a nota antiga. Acrescente, não reescreva o histórico.
 
-## Output format
+## Formato de saída
 
-Present findings as a numbered list, each item showing:
-- What was flagged
-- The evidence (email subject + date, or meeting title + date)
-- The proposed action (or "flag only" for stage changes)
+Apresente o que achou como uma lista numerada, cada item mostrando:
+- O que foi sinalizado
+- A evidência (assunto do e-mail + data, ou título da reunião + data)
+- A ação proposta (ou "só alerta" para mudanças de fase)
 
-Then ask for approval item-by-item or bulk-approve. Write only what's approved.
+Depois peça aprovação item por item ou em bloco. Grave só o que for aprovado.

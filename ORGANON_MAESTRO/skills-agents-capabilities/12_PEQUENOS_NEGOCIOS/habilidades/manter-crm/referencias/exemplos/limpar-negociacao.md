@@ -1,83 +1,83 @@
-# Example: clean up a stale deal
+# Exemplo: limpar uma negociação parada
 
-Worked scenario for the cleanup path — user asks the skill to audit one specific deal, skill surfaces findings and waits for approval.
+Cenário resolvido do caminho de limpeza: o usuário pede à habilidade que audite uma negociação específica; a habilidade mostra o que achou e espera aprovação.
 
-## Setup
+## Situação
 
-- Deal: "Acme Q2 Expansion" — stage "Proposal Sent," amount USD 18K, close date May 15, next step "send pricing," `notes_last_updated` 22 days ago
-- Deal has two associated contacts: Sarah Lin and Ben Rivera
-- Last 14 days of email with Sarah include an Apr 18 thread titled "Re: Acme pricing" where Sarah confirmed the pricing and said "we'll sign once our legal review wraps, should be mid-June"
-- A calendar event on Apr 20 titled "Acme — legal review walkthrough" included a new person, `maria.chen@acme.com`, who is not in HubSpot and not on the deal
-- No email, meeting, or note suggests the deal has moved stage
+- Negociação: "Acme Q2 Expansion" — fase "Proposal Sent", valor USD 18K, data de fechamento 15 de maio, próximo passo "enviar preços", `notes_last_updated` há 22 dias
+- A negociação tem dois contatos associados: Sarah Lin e Ben Rivera
+- Os últimos 14 dias de e-mail com Sarah incluem uma conversa de 18 de abr intitulada "Re: Acme pricing", em que Sarah confirmou os preços e disse "assinamos quando nossa revisão jurídica terminar, deve ser em meados de junho"
+- Um evento da agenda em 20 de abr intitulado "Acme — legal review walkthrough" incluiu uma pessoa nova, `maria.chen@acme.com`, que não está no HubSpot nem na negociação
+- Nenhum e-mail, reunião ou nota sugere que a negociação mudou de fase
 
-## User says
+## O usuário diz
 
-> "Clean up the Acme Q2 Expansion deal."
+> "Limpe a negociação Acme Q2 Expansion."
 
-## Skill behavior
+## Comportamento da habilidade
 
-**Step 1 — Identify intent.**
-Cleanup path, scoped to one named deal.
+**Etapa 1 — Identificar a intenção.**
+Caminho de limpeza, limitado a uma negociação citada.
 
-**Step 2 — Gather context.**
-Pulls the deal record. Pulls email threads from the last 14 days involving Sarah and Ben. Pulls calendar events from the same window.
+**Etapa 2 — Reunir contexto.**
+Puxa o registro da negociação. Puxa as conversas de e-mail dos últimos 14 dias que envolvem Sarah e Ben. Puxa os eventos da agenda da mesma janela.
 
-**Step 3 — Resolve.**
-Deal explicitly named — no resolution needed. Contacts on recent emails/meetings: Sarah (on deal), Ben (on deal), Maria Chen (not on deal, not in HubSpot).
+**Etapa 3 — Identificar.**
+Negociação citada explicitamente: nenhuma identificação necessária. Contatos em e-mails/reuniões recentes: Sarah (na negociação), Ben (na negociação), Maria Chen (fora da negociação, fora do HubSpot).
 
-**Step 4 — Walk the cleanup checklist.**
+**Etapa 4 — Percorrer a lista de limpeza.**
 
-Skill does NOT write anything yet. Produces this review list:
+A habilidade ainda NÃO grava nada. Produz esta lista de revisão:
 
-> **Cleanup review — Acme Q2 Expansion**
+> **Revisão de limpeza — Acme Q2 Expansion**
 >
-> **1. Last activity date.** Deal shows 22 days old. Newer activity found: Apr 18 email from Sarah ("Re: Acme pricing"), Apr 20 meeting ("Acme — legal review walkthrough"). Neither is logged to HubSpot.
-> **→ Propose:** Log the Apr 18 email and the Apr 20 meeting as activities on this deal.
+> **1. Data da última atividade.** A negociação mostra 22 dias. Atividade mais recente encontrada: e-mail de Sarah de 18 de abr ("Re: Acme pricing"), reunião de 20 de abr ("Acme — legal review walkthrough"). Nenhum dos dois está registrado no HubSpot.
+> **→ Proposta:** Registrar o e-mail de 18 de abr e a reunião de 20 de abr como atividades desta negociação.
 >
-> **2. Next-step field.** Currently "send pricing." The Apr 18 email shows pricing was sent and confirmed by Sarah.
-> **→ Propose:** `hs_next_step`: "send pricing" → "wait for legal review sign-off."
+> **2. Campo do próximo passo.** Hoje "enviar preços". O e-mail de 18 de abr mostra que os preços foram enviados e confirmados por Sarah.
+> **→ Proposta:** `hs_next_step`: "enviar preços" → "esperar a aprovação da revisão jurídica."
 >
-> **3. Deal stage.** Currently "Proposal Sent." No evidence of stage movement — Sarah said they'll sign *after* legal review. Stage is consistent with reality.
-> **→ Flag only — no change.**
+> **3. Fase da negociação.** Hoje "Proposal Sent". Nenhuma evidência de mudança de fase: Sarah disse que assinam *depois* da revisão jurídica. A fase é coerente com a realidade.
+> **→ Só alerta — sem mudança.**
 >
-> **4. Close date.** Currently May 15. Sarah's Apr 18 email says "should be mid-June."
-> **→ Propose:** `closedate`: May 15 → June 15.
+> **4. Data de fechamento.** Hoje 15 de maio. O e-mail de Sarah de 18 de abr diz "deve ser em meados de junho."
+> **→ Proposta:** `closedate`: 15 de maio → 15 de junho.
 >
-> **5. Amount.** Currently USD 18K. Apr 18 email confirms 50 seats at USD 360 = USD 18K. No change needed.
-> **→ No action.**
+> **5. Valor.** Hoje USD 18K. O e-mail de 18 de abr confirma 50 licenças a USD 360 = USD 18K. Nenhuma mudança necessária.
+> **→ Sem ação.**
 >
-> **6. Associated contacts.** Maria Chen (`maria.chen@acme.com`) attended the Apr 20 legal review meeting. Not on the deal, not in HubSpot.
-> **→ Propose:** Create the contact and associate to the deal.
+> **6. Contatos associados.** Maria Chen (`maria.chen@acme.com`) participou da reunião de revisão jurídica de 20 de abr. Não está na negociação nem no HubSpot.
+> **→ Proposta:** Criar o contato e associá-lo à negociação.
 >
-> **7. Notes hygiene.** No conflicting notes found in the last 90 days.
-> **→ No action.**
+> **7. Limpeza das notas.** Nenhuma nota conflitante encontrada nos últimos 90 dias.
+> **→ Sem ação.**
 >
-> Approve items 1, 2, 4, 6 to write? Or specify which ones.
+> Aprova a gravação dos itens 1, 2, 4, 6? Ou diga quais.
 
-**Step 5 — Approval gate.**
-Waits for the user. User replies: *"Yes to all except 4 — leave close date alone, she might be optimistic."*
+**Etapa 5 — Ponto de aprovação.**
+Espera o usuário. O usuário responde: *"Sim para todos, menos o 4 — deixe a data de fechamento como está, ela pode estar otimista."*
 
-**Step 6 — Execute approved items.**
-- Logs the Apr 18 email as an email activity
-- Logs the Apr 20 meeting as a call activity with attendees Sarah, Ben, and (newly created) Maria
-- Updates `hs_next_step` to "wait for legal review sign-off"
-- Does NOT update `closedate`
-- Creates Maria Chen contact and associates to the deal
+**Etapa 6 — Executar os itens aprovados.**
+- Registra o e-mail de 18 de abr como atividade de e-mail
+- Registra a reunião de 20 de abr como atividade de ligação, com os participantes Sarah, Ben e Maria (recém-criada)
+- Atualiza `hs_next_step` para "esperar a aprovação da revisão jurídica"
+- NÃO atualiza `closedate`
+- Cria o contato Maria Chen e o associa à negociação
 
-**Report.**
+**Relatório.**
 
-> Wrote changes to Acme Q2 Expansion:
-> - Logged Apr 18 email and Apr 20 call activities
-> - Updated next step to "wait for legal review sign-off"
-> - Created contact Maria Chen (maria.chen@acme.com) and added to deal
-> Close date unchanged per your call.
-> Deal stage was flagged as consistent with reality — no change needed.
+> Mudanças gravadas em Acme Q2 Expansion:
+> - Registradas as atividades de e-mail de 18 de abr e de ligação de 20 de abr
+> - Próximo passo atualizado para "esperar a aprovação da revisão jurídica"
+> - Contato Maria Chen (maria.chen@acme.com) criado e incluído na negociação
+> Data de fechamento sem mudança, conforme sua decisão.
+> A fase da negociação foi sinalizada como coerente com a realidade — nenhuma mudança necessária.
 > [HubSpot: Acme Q2 Expansion]
 
-## What this example demonstrates
+## O que este exemplo demonstra
 
-- Every field check from `../lista-de-limpeza.md` applied to one deal
-- Side-by-side current → proposed framing for every proposed change
-- Stage change correctly held as flag-only
-- User selectively approves items — skill honors the exact selection
-- Contact creation folded into the same approval cycle
+- Toda verificação de campo de `../lista-de-limpeza.md` aplicada a uma negociação
+- Apresentação lado a lado, atual → proposto, em toda mudança proposta
+- Mudança de fase mantida corretamente só como alerta
+- O usuário aprova itens de forma seletiva; a habilidade respeita a seleção exata
+- Criação de contato incluída no mesmo ciclo de aprovação

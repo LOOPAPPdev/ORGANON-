@@ -5,10 +5,10 @@
 | `small-business` → `pequenos-negocios` | Total |
 |---|---|
 | Arquivos com identificadores migrados | 214 de 214 |
-| Arquivos traduzidos por completo | 194 |
-| Skills com descrição traduzida e corpo pendente | 2 |
-| Arquivos com todo o texto pendente | 17 |
-| Palavras traduzidas | 197061 de 214238 (92.0%) |
+| Arquivos traduzidos por completo | 204 |
+| Skills com descrição traduzida e corpo pendente | 1 |
+| Arquivos com todo o texto pendente | 8 |
+| Palavras traduzidas | 205684 de 214238 (96.0%) |
 
 ## Regra de nomes
 
@@ -182,16 +182,16 @@
 | `skills/ad-manager/reference/data_sources.md` | `habilidades/gerenciar-anuncios/referencias/fontes-de-dados.md` | Traduzido | — | paridade estrutural |
 | `skills/ad-manager/reference/change_playbook.md` | `habilidades/gerenciar-anuncios/referencias/roteiro-de-mudancas.md` | Traduzido | — | paridade estrutural |
 | `skills/ad-manager/reference/ad_copy.md` | `habilidades/gerenciar-anuncios/referencias/texto-de-anuncio.md` | Traduzido | — | paridade estrutural |
-| `skills/crm-autopilot/SKILL.md` | `habilidades/manter-crm/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
-| `skills/crm-autopilot/reference/gotchas.md` | `habilidades/manter-crm/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/crm-autopilot/reference/hubspot-fields.md` | `habilidades/manter-crm/referencias/campos-do-hubspot.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/crm-autopilot/reference/salesforce-fields.md` | `habilidades/manter-crm/referencias/campos-do-salesforce.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/crm-autopilot/reference/lightweight_crm.md` | `habilidades/manter-crm/referencias/crm-em-planilha.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/crm-autopilot/reference/examples/cleanup-deal.md` | `habilidades/manter-crm/referencias/exemplos/limpar-negociacao.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/crm-autopilot/reference/examples/log-email-happy-path.md` | `habilidades/manter-crm/referencias/exemplos/registrar-email.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/crm-autopilot/reference/examples/log-call-happy-path.md` | `habilidades/manter-crm/referencias/exemplos/registrar-ligacao.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/crm-autopilot/reference/cleanup-checklist.md` | `habilidades/manter-crm/referencias/lista-de-limpeza.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/crm-autopilot/reference/standing_mode.md` | `habilidades/manter-crm/referencias/modo-continuo.md` | Pendente | só identificadores e caminhos migrados | links |
+| `skills/crm-autopilot/SKILL.md` | `habilidades/manter-crm/SKILL.md` | Traduzido | — | paridade estrutural |
+| `skills/crm-autopilot/reference/gotchas.md` | `habilidades/manter-crm/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
+| `skills/crm-autopilot/reference/hubspot-fields.md` | `habilidades/manter-crm/referencias/campos-do-hubspot.md` | Traduzido | — | paridade estrutural |
+| `skills/crm-autopilot/reference/salesforce-fields.md` | `habilidades/manter-crm/referencias/campos-do-salesforce.md` | Traduzido | — | paridade estrutural |
+| `skills/crm-autopilot/reference/lightweight_crm.md` | `habilidades/manter-crm/referencias/crm-em-planilha.md` | Traduzido | — | paridade estrutural |
+| `skills/crm-autopilot/reference/examples/cleanup-deal.md` | `habilidades/manter-crm/referencias/exemplos/limpar-negociacao.md` | Traduzido | — | paridade estrutural |
+| `skills/crm-autopilot/reference/examples/log-email-happy-path.md` | `habilidades/manter-crm/referencias/exemplos/registrar-email.md` | Traduzido | — | paridade estrutural |
+| `skills/crm-autopilot/reference/examples/log-call-happy-path.md` | `habilidades/manter-crm/referencias/exemplos/registrar-ligacao.md` | Traduzido | — | paridade estrutural |
+| `skills/crm-autopilot/reference/cleanup-checklist.md` | `habilidades/manter-crm/referencias/lista-de-limpeza.md` | Traduzido | — | paridade estrutural |
+| `skills/crm-autopilot/reference/standing_mode.md` | `habilidades/manter-crm/referencias/modo-continuo.md` | Traduzido | — | paridade estrutural |
 | `skills/seo-ai-visibility/SKILL.md` | `habilidades/melhorar-visibilidade-online/SKILL.md` | Traduzido | — | paridade estrutural |
 | `skills/seo-ai-visibility/reference/gotchas.md` | `habilidades/melhorar-visibilidade-online/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
 | `skills/seo-ai-visibility/reference/catalog_refresh.md` | `habilidades/melhorar-visibilidade-online/referencias/atualizar-catalogo.md` | Traduzido | — | paridade estrutural |

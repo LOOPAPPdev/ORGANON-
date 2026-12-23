@@ -1,68 +1,68 @@
-# Example: log a call with a missing contact
+# Exemplo: registrar uma ligação com um contato ausente
 
-Worked scenario for the call path — calendar event has three attendees, one of them isn't in HubSpot yet.
+Cenário resolvido do caminho da ligação: o evento da agenda tem três participantes, e um deles ainda não está no HubSpot.
 
-## Setup
+## Situação
 
-- User just finished a 30-minute Google Meet titled "Acme — technical deep dive" at 10:00am
-- Attendees on the calendar invite: the user, `sarah.lin@acme.com`, `ben.rivera@acme.com`
-- Sarah Lin is an existing HubSpot contact on the "Acme Q2 Expansion" deal
-- Ben Rivera is NOT in HubSpot
-- The Acme Q2 Expansion deal is the only open deal for Sarah
+- O usuário acabou de terminar um Google Meet de 30 minutos intitulado "Acme — technical deep dive" às 10:00am
+- Participantes no convite da agenda: o usuário, `sarah.lin@acme.com`, `ben.rivera@acme.com`
+- Sarah Lin é um contato existente no HubSpot, na negociação "Acme Q2 Expansion"
+- Ben Rivera NÃO está no HubSpot
+- A negociação Acme Q2 Expansion é a única negociação aberta de Sarah
 
-## User says
+## O usuário diz
 
-> "Log this call."
+> "Registre esta ligação."
 
-## Skill behavior
+## Comportamento da habilidade
 
-**Step 1 — Identify intent.**
-Call path. No specific event named — falls back to the most recent completed meeting in the last 24 hours.
+**Etapa 1 — Identificar a intenção.**
+Caminho da ligação. Nenhum evento específico citado: recorre à reunião concluída mais recente das últimas 24 horas.
 
-**Step 2 — Gather context.**
-Finds the "Acme — technical deep dive" event from 10:00am. Confirms with the user before proceeding:
+**Etapa 2 — Reunir contexto.**
+Encontra o evento "Acme — technical deep dive" das 10:00am. Confirma com o usuário antes de prosseguir:
 
-> *"Logging the 'Acme — technical deep dive' call from 10:00am this morning — correct?"*
+> *"Registrando a ligação 'Acme — technical deep dive' das 10:00am de hoje — correto?"*
 
-User confirms.
+O usuário confirma.
 
-Reads event details: 30 minutes, external attendees `sarah.lin@acme.com` and `ben.rivera@acme.com`. No description on the event.
+Lê os detalhes do evento: 30 minutos, participantes externos `sarah.lin@acme.com` e `ben.rivera@acme.com`. Sem descrição no evento.
 
-**Step 3 — Resolve contact + deal.**
-- Looks up `sarah.lin@acme.com` → exists (Sarah Lin, on Acme Q2 Expansion).
-- Looks up `ben.rivera@acme.com` → does not exist.
-- Announces contact creation:
+**Etapa 3 — Identificar contato + negociação.**
+- Procura `sarah.lin@acme.com` → existe (Sarah Lin, em Acme Q2 Expansion).
+- Procura `ben.rivera@acme.com` → não existe.
+- Anuncia a criação do contato:
 
-> *"Ben Rivera (ben.rivera@acme.com) isn't in HubSpot. Creating the contact and associating to the Acme Q2 Expansion deal."*
+> *"Ben Rivera (ben.rivera@acme.com) não está no HubSpot. Criando o contato e associando à negociação Acme Q2 Expansion."*
 
-Creates the contact with `email`, `firstname: Ben`, `lastname: Rivera`, `company: Acme` (inferred from email domain). Associates to the deal.
+Cria o contato com `email`, `firstname: Ben`, `lastname: Rivera`, `company: Acme` (deduzida do domínio do e-mail). Associa à negociação.
 
-Deal resolution: Sarah's only open deal is Acme Q2 Expansion — unambiguous match.
+Identificação da negociação: a única negociação aberta de Sarah é Acme Q2 Expansion; correspondência sem ambiguidade.
 
-**Step 4 — Execute.**
-Writes a call activity on Acme Q2 Expansion:
+**Etapa 4 — Executar.**
+Grava uma atividade de ligação em Acme Q2 Expansion:
 - `hs_call_title`: Acme — technical deep dive
-- `hs_call_body`: "Meeting held; notes to be added." (No description on the calendar event; placeholder surfaced to user so they know to add detail.)
+- `hs_call_body`: "Reunião realizada; notas a acrescentar." (Sem descrição no evento da agenda; o texto provisório é mostrado ao usuário para que saiba que deve acrescentar detalhes.)
 - `hs_call_duration`: 30 min
-- `hs_timestamp`: 10:00am today
-- Associated contacts: Sarah Lin, Ben Rivera
-- Associated deal: Acme Q2 Expansion
+- `hs_timestamp`: 10:00am de hoje
+- Contatos associados: Sarah Lin, Ben Rivera
+- Negociação associada: Acme Q2 Expansion
 
-**Step 5 — Approval gate.**
-Announced the contact creation before writing. Activity write is inline per the user's explicit "log this call" request.
+**Etapa 5 — Ponto de aprovação.**
+A criação do contato foi anunciada antes da gravação. A gravação da atividade é feita na hora, conforme o pedido explícito do usuário, "registre esta ligação".
 
-**Step 6 — Report.**
+**Etapa 6 — Relatar.**
 
-> Logged call activity to Acme Q2 Expansion:
+> Atividade de ligação registrada em Acme Q2 Expansion:
 > *"Acme — technical deep dive" (30 min, 10:00am)*
-> Created new contact: Ben Rivera (ben.rivera@acme.com) — associated to the deal.
-> Call body is a placeholder — add your notes if you want them on the deal timeline.
+> Novo contato criado: Ben Rivera (ben.rivera@acme.com) — associado à negociação.
+> O corpo da ligação é provisório — acrescente suas notas se as quiser na linha do tempo da negociação.
 > [HubSpot: Acme Q2 Expansion]
 
-## What this example demonstrates
+## O que este exemplo demonstra
 
-- Fallback to most-recent-meeting when the user doesn't specify an event
-- Confirmation before acting on inferred context
-- Contact creation with inferred company from email domain
-- Placeholder body with user notification when no meeting notes exist
-- Associating multiple contacts (existing + newly created) to the same activity
+- Recurso à reunião mais recente quando o usuário não especifica um evento
+- Confirmação antes de agir sobre contexto deduzido
+- Criação de contato com a empresa deduzida do domínio do e-mail
+- Corpo provisório com aviso ao usuário quando não existem notas da reunião
+- Associação de vários contatos (existente + recém-criado) à mesma atividade

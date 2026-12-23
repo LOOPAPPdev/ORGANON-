@@ -1,62 +1,62 @@
-# HubSpot fields and activity types
+# Campos e tipos de atividade do HubSpot
 
-The specific HubSpot objects, properties, and activity types the `manter-crm` skill reads from and writes to. Only the fields listed here are in-scope for this skill — everything else in HubSpot is untouched.
+Os objetos, propriedades e tipos de atividade específicos do HubSpot que a habilidade `manter-crm` lê e grava. Só os campos listados aqui estão no escopo desta habilidade; todo o resto do HubSpot fica intocado.
 
-## Contacts — write
+## Contatos — gravação
 
-| Field         | Usage                                                                                  |
+| Campo         | Uso                                                                                    |
 |---------------|----------------------------------------------------------------------------------------|
-| `email`       | Primary identifier for lookup + dedupe. Always set on creation.                        |
-| `firstname`   | Set from email signature or calendar invite if available. Leave blank if unknown.      |
-| `lastname`    | Set from email signature or calendar invite if available. Leave blank if unknown.      |
-| `company`     | Set from email signature domain or calendar organization if available.                 |
+| `email`       | Identificador principal para busca + eliminação de duplicatas. Sempre preenchido na criação. |
+| `firstname`   | Preenchido pela assinatura do e-mail ou pelo convite da agenda, se disponível. Deixe em branco se desconhecido. |
+| `lastname`    | Preenchido pela assinatura do e-mail ou pelo convite da agenda, se disponível. Deixe em branco se desconhecido. |
+| `company`     | Preenchido pelo domínio da assinatura do e-mail ou pela organização da agenda, se disponível. |
 
-Do not write any other contact properties. Owner, lifecycle stage, and lead source are user-managed fields — never overwrite.
+Não grave nenhuma outra propriedade de contato. Responsável, estágio do ciclo de vida e origem do contato são campos administrados pelo usuário: nunca sobrescreva.
 
-## Contacts — read (for lookup)
+## Contatos — leitura (para busca)
 
-| Field         | Usage                                                              |
+| Campo         | Uso                                                                |
 |---------------|--------------------------------------------------------------------|
-| `email`       | Search key. Case-insensitive exact match.                          |
-| `firstname` · `lastname` · `company` | Displayed to the user during ambiguity resolution. |
-| `hs_object_id`| Used for association with deals and activities.                    |
+| `email`       | Chave de busca. Correspondência exata sem distinguir maiúsculas.   |
+| `firstname` · `lastname` · `company` | Mostrados ao usuário ao resolver ambiguidades. |
+| `hs_object_id`| Usado para associar a negociações e atividades.                    |
 
-## Deals — read (all cleanup + resolution paths)
+## Negociações — leitura (todos os caminhos de limpeza + identificação)
 
-| Field                       | Usage                                                    |
+| Campo                       | Uso                                                      |
 |-----------------------------|----------------------------------------------------------|
-| `dealname`                  | Displayed to the user; used for fuzzy match against email/meeting topic |
-| `dealstage`                 | Read-only during cleanup — flag discrepancies, never change |
-| `amount`                    | Read during cleanup; flag if recent email/meeting implies change |
-| `closedate`                 | Read during cleanup; flag if outdated                    |
-| `hs_next_step`              | Read + propose updates during cleanup                    |
-| `hubspot_owner_id`          | Displayed to the user; never changed                     |
-| `notes_last_updated`        | Used to detect stale deals. This is HubSpot's "Last Activity Date" on the deal object. There is no `hs_lastactivitydate` property — do not look for one |
-| Associated contacts         | Used to determine whether recent email/meeting participants are on the deal |
+| `dealname`                  | Mostrado ao usuário; usado na correspondência aproximada com o tema do e-mail/da reunião |
+| `dealstage`                 | Só leitura na limpeza: sinalize divergências, nunca mude |
+| `amount`                    | Lido na limpeza; sinalize se um e-mail/uma reunião recente indicar mudança |
+| `closedate`                 | Lido na limpeza; sinalize se desatualizado               |
+| `hs_next_step`              | Leia + proponha atualizações na limpeza                  |
+| `hubspot_owner_id`          | Mostrado ao usuário; nunca alterado                      |
+| `notes_last_updated`        | Usado para detectar negociações paradas. É a "Last Activity Date" do HubSpot no objeto de negociação. Não existe propriedade `hs_lastactivitydate`; não a procure |
+| Contatos associados         | Usados para determinar se os participantes de e-mails/reuniões recentes estão na negociação |
 
-## Deals — write (cleanup path only, with approval)
+## Negociações — gravação (só no caminho de limpeza, com aprovação)
 
-| Field           | Rule                                                             |
+| Campo           | Regra                                                            |
 |-----------------|------------------------------------------------------------------|
-| `hs_next_step`  | Propose updates; write only with explicit user approval          |
-| `closedate`     | Propose updates; write only with explicit user approval          |
-| `amount`        | Propose updates; write only with explicit user approval          |
-| Contact assoc.  | Propose adding missing deal participants; write only with approval |
+| `hs_next_step`  | Proponha atualizações; grave só com aprovação explícita do usuário |
+| `closedate`     | Proponha atualizações; grave só com aprovação explícita do usuário |
+| `amount`        | Proponha atualizações; grave só com aprovação explícita do usuário |
+| Assoc. de contato | Proponha incluir participantes que faltam na negociação; grave só com aprovação |
 
-**Never write** `dealstage`, `pipeline`, `hubspot_owner_id`, or any custom property during cleanup. Those are owner-managed.
+**Nunca grave** `dealstage`, `pipeline`, `hubspot_owner_id` nem propriedade personalizada alguma durante a limpeza. São administrados pelo dono.
 
-## Activities — write
+## Atividades — gravação
 
-| Activity type                  | Used by        | Fields set                                                               |
+| Tipo de atividade              | Usado por      | Campos preenchidos                                                       |
 |--------------------------------|----------------|--------------------------------------------------------------------------|
-| Email engagement (`EMAIL`)     | Email path     | `hs_email_subject` (thread subject), `hs_email_text` (summary, not full thread), `hs_timestamp` (latest message time), associated contact(s) + deal |
-| Call engagement (`CALL`)       | Call path      | `hs_call_title` (event title), `hs_call_body` (summary), `hs_call_duration` (from calendar), `hs_timestamp` (event start), associated contact(s) + deal |
-| Note (`NOTE`)                  | Cleanup path   | `hs_note_body` (when flagging something for future review that doesn't fit a field update) |
+| Atividade de e-mail (`EMAIL`)  | Caminho do e-mail | `hs_email_subject` (assunto da conversa), `hs_email_text` (resumo, não a conversa inteira), `hs_timestamp` (hora da última mensagem), contato(s) + negociação associados |
+| Atividade de ligação (`CALL`)  | Caminho da ligação | `hs_call_title` (título do evento), `hs_call_body` (resumo), `hs_call_duration` (da agenda), `hs_timestamp` (início do evento), contato(s) + negociação associados |
+| Nota (`NOTE`)                  | Caminho da limpeza | `hs_note_body` (ao sinalizar para revisão futura algo que não cabe em uma atualização de campo) |
 
-Use HubSpot's standard engagement vocabulary. Do not invent custom activity types.
+Use o vocabulário padrão de atividades do HubSpot. Não invente tipos de atividade personalizados.
 
-## Association rules
+## Regras de associação
 
-- Every activity must associate to the deal AND to at least one contact.
-- If a contact is created on-the-fly during activity logging, associate it to the deal in the same operation so the activity shows up on both the contact and deal timelines.
-- Do not associate a contact to a deal during an activity-logging flow unless the contact is actually a participant in that email thread or meeting.
+- Toda atividade precisa estar associada à negociação E a pelo menos um contato.
+- Se um contato for criado na hora durante o registro da atividade, associe-o à negociação na mesma operação, para que a atividade apareça nas linhas do tempo do contato e da negociação.
+- Não associe um contato a uma negociação em um fluxo de registro de atividade, a menos que ele seja de fato participante daquela conversa de e-mail ou reunião.
