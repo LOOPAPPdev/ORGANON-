@@ -1,70 +1,70 @@
-# Coding Rules
+# Regras de classificação
 
-Getting each bill to the right account, class, and job.
-
----
-
-## The order of evidence
-
-Use the strongest available signal and stop. Stacking weak signals produces confident nonsense.
-
-1. **This vendor's history in this ledger.** If the last eight Ferguson bills went to Materials and Supplies, the ninth almost certainly does too.
-2. **The PO.** A PO written against a job carries the job code with it.
-3. **The line detail.** "Compressor, 3-ton" reads differently from "shop towels."
-4. **The owner's stated rule.** If Ray said once that anything from the uniform service is Overhead, that holds until he changes it.
-5. **Nothing above applies.** Ask.
+Levar cada conta à conta contábil, à classe e ao trabalho certos.
 
 ---
 
-## Confidence threshold
+## A ordem das evidências
 
-Code it automatically when vendor history agrees across at least three prior bills and nothing on this bill contradicts it.
+Use o sinal mais forte disponível e pare. Empilhar sinais fracos produz absurdos com ar de certeza.
 
-Everything else goes on the "needs your call" list with a proposed code and one line of reasoning. Keep that list short and specific — an owner will answer four questions and will ignore forty.
-
----
-
-## Job and class splits
-
-A single supply-house invoice covering three jobs is normal in the trades and is the most common source of bad margin data.
-
-- **Split by line when the lines carry job references.** Many suppliers print the job name or PO on each line.
-- **Split by the owner's allocation when they give one**, and record it so the same vendor gets the same treatment next time.
-- **Do not spread evenly as a default.** An even split across three jobs is a fabricated allocation that will show up later as a margin number nobody can explain.
-
-When the split is genuinely unknown, code the whole bill to the most likely job, flag it as unsplit, and say so. A flagged single-job coding is fixable; an invented three-way split looks correct and never gets revisited.
+1. **O histórico deste fornecedor neste sistema contábil.** Se as últimas oito contas da Ferguson foram para Materiais e Suprimentos, a nona quase certamente também vai.
+2. **O pedido de compra.** Um pedido feito para um trabalho traz o código do trabalho com ele.
+3. **O detalhe das linhas.** "Compressor, 3-ton" se lê diferente de "panos de oficina".
+4. **A regra declarada pelo dono.** Se Ray disse uma vez que tudo do serviço de uniformes é Despesa Geral, isso vale até ele mudar.
+5. **Nada acima se aplica.** Pergunte.
 
 ---
 
-## Categories that routinely go wrong
+## Limite de confiança
 
-| Situation | Right answer | Why |
+Classifique automaticamente quando o histórico do fornecedor concorda em pelo menos três contas anteriores e nada nesta conta o contradiz.
+
+Todo o resto vai para a lista "precisa da sua decisão", com um código proposto e uma linha de motivo. Mantenha essa lista curta e específica: um dono responde a quatro perguntas e ignora quarenta.
+
+---
+
+## Divisão por trabalho e classe
+
+Uma única fatura da loja de materiais que cobre três trabalhos é normal nos ofícios e é a fonte mais comum de dados ruins de margem.
+
+- **Divida por linha quando as linhas trouxerem referências de trabalho.** Muitos fornecedores imprimem o nome do trabalho ou o pedido de compra em cada linha.
+- **Divida pelo rateio do dono quando ele der um** e registre, para que o mesmo fornecedor receba o mesmo tratamento da próxima vez.
+- **Não divida por igual como padrão.** Uma divisão igual entre três trabalhos é um rateio fabricado que vai aparecer depois como um número de margem que ninguém consegue explicar.
+
+Quando a divisão for mesmo desconhecida, classifique a conta inteira no trabalho mais provável, sinalize como não dividida e diga isso. Uma classificação em um só trabalho, sinalizada, tem conserto; uma divisão em três inventada parece correta e nunca é revista.
+
+---
+
+## Categorias que costumam dar errado
+
+| Situação | Resposta certa | Por quê |
 |---|---|---|
-| Equipment over the owner's capitalization threshold | Fixed asset, not expense | It changes the P&L and the tax return. Ask for the threshold once and remember it |
-| Sales tax on a resale purchase | Flag it | The owner may be paying tax they are exempt from |
-| Freight on materials for a job | Job cost, with the materials | Freight parked in overhead hides real job cost |
-| Deposit or prepayment to a vendor | Prepaid or vendor deposit | Expensing a deposit understates the month and double-counts on delivery |
-| Credit memo | Negative bill against the same vendor | Never net it silently into an unrelated invoice |
-| Card charge from Ramp or Expensify | Already paid — code it, do not stage a payment | Paying it again is a real duplicate payment |
+| Equipamento acima do limite de capitalização do dono | Ativo imobilizado, não despesa | Muda o resultado e a declaração de imposto. Pergunte o limite uma vez e lembre |
+| Imposto sobre vendas em uma compra para revenda | Aponte | O dono pode estar pagando um imposto do qual é isento |
+| Frete de materiais para um trabalho | Custo do trabalho, junto com os materiais | Frete estacionado em despesa geral esconde o custo real do trabalho |
+| Sinal ou pagamento antecipado a um fornecedor | Despesa antecipada ou adiantamento a fornecedor | Lançar um sinal como despesa subestima o mês e conta em dobro na entrega |
+| Nota de crédito | Conta negativa no mesmo fornecedor | Nunca a abata em silêncio em uma fatura sem relação |
+| Cobrança de cartão do Ramp ou Expensify | Já paga: classifique, não prepare um pagamento | Pagá-la de novo é um pagamento em duplicidade de verdade |
 
 ---
 
-## Recurring bills
+## Contas recorrentes
 
-Recurring vendors — rent, insurance, the phone bill — code themselves reliably and should. What they do **not** do is approve themselves for payment. Recurrence is evidence about the account code, not consent to spend.
+Fornecedores recorrentes (aluguel, seguro, a conta de telefone) se classificam sozinhos com segurança, e assim deve ser. O que eles **não** fazem é aprovar o próprio pagamento. A recorrência é evidência sobre a conta contábil, não consentimento para gastar.
 
-Flag a recurring bill whose amount moved more than 10% from the prior period. That change is often the only visible sign of a rate increase the owner never agreed to.
+Aponte uma conta recorrente cujo valor mudou mais de 10% em relação ao período anterior. Essa mudança muitas vezes é o único sinal visível de um aumento de tarifa com que o dono nunca concordou.
 
 ---
 
-## Worked example
+## Exemplo resolvido
 
-Ferguson invoice 88231, USD 3,417.02, four lines.
+Fatura 88231 da Ferguson, USD 3,417.02, quatro linhas.
 
-- Lines 1–2, condenser and line set, USD 2,980 — job reference "Maple St" printed on the line, coded to Materials, job Maple St
-- Line 3, shop consumables, USD 196 — no job reference, coded to Shop Supplies, overhead
-- Line 4, freight, USD 241.02 — allocated to Maple St with the materials it carried
+- Linhas 1–2, condensador e conjunto de linhas, USD 2,980 — referência de trabalho "Maple St" impressa na linha, classificadas em Materiais, trabalho Maple St
+- Linha 3, consumíveis de oficina, USD 196 — sem referência de trabalho, classificada em Suprimentos de Oficina, despesa geral
+- Linha 4, frete, USD 241.02 — alocada à Maple St com os materiais que transportou
 
-No question raised. Vendor history and printed line references agreed.
+Nenhuma pergunta feita. O histórico do fornecedor e as referências impressas nas linhas concordaram.
 
-Contrast: a first bill from a new sheet-metal fabricator, USD 8,900, single line reading "fabrication per quote." That one goes to Ray with a proposed code of Subcontractor and the note that it is a new vendor with no history and an amount large enough to matter.
+Contraste: uma primeira conta de um novo fabricante de chapas metálicas, USD 8,900, com uma única linha dizendo "fabrication per quote". Essa vai para Ray com o código proposto Subcontratado e a nota de que é um fornecedor novo, sem histórico, com um valor alto o bastante para importar.

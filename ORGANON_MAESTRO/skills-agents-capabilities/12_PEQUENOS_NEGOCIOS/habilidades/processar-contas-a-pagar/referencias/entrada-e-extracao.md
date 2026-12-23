@@ -1,82 +1,82 @@
-# Intake and Extraction
+# Entrada e extração
 
-How bills get in, and how the fields come out.
+Como as contas entram e como os campos saem.
 
 ---
 
-## Where bills come from
+## De onde vêm as contas
 
-**Ranked by how clean the data arrives.**
+**Em ordem de limpeza com que os dados chegam.**
 
-| Source | What you get | Watch for |
+| Fonte | O que você recebe | Atenção a |
 |---|---|---|
-| Mail AP label or folder (Gmail or Microsoft 365), or `bills@` alias | PDF attachment plus sender context | Vendors who put the invoice in the message body with no attachment |
-| Vendor portal notification email | A link, not a document | The email alone is not a bill. Ask the owner to download it or forward the PDF |
-| Uploaded PDF | Clean text extraction | Scanned PDFs are images — treat as photos |
-| Phone photo of paper | Whatever the light allowed | Glare, crop, and skew. Low-confidence fields are the norm here, not the exception |
-| Ramp / Expensify feed | Card charge with merchant and amount | Not a bill. It is already paid. Never stage it into a payment run |
-| Vendor statement | A list of open invoices | A statement is a reconciliation tool, not a bill. Use it to find missing invoices, never to create entries |
+| Marcador ou pasta de contas a pagar no e-mail (Gmail ou Microsoft 365), ou endereço `bills@` | Anexo em PDF mais o contexto do remetente | Fornecedores que põem a fatura no corpo da mensagem, sem anexo |
+| E-mail de aviso do portal do fornecedor | Um link, não um documento | O e-mail sozinho não é uma conta. Peça ao dono que baixe ou encaminhe o PDF |
+| PDF enviado | Extração de texto limpa | PDFs digitalizados são imagens: trate como fotos |
+| Foto de papel pelo celular | O que a luz permitiu | Reflexo, corte e inclinação. Campos de baixa confiança são a norma aqui, não a exceção |
+| Extrato do Ramp / Expensify | Cobrança de cartão com estabelecimento e valor | Não é uma conta. Já foi paga. Nunca a prepare em um lote de pagamento |
+| Extrato do fornecedor | Uma lista de faturas em aberto | Um extrato é ferramenta de conciliação, não uma conta. Use para achar faturas que faltam, nunca para criar lançamentos |
 
-**Set up the inbox once.** If the owner has no AP label, offer to create one and give them a forwarding address to use with vendors. That single change removes most of the manual work permanently.
-
----
-
-## Extraction fields
-
-Pull every one of these for each bill. Empty is a valid value; invented is not.
-
-- Vendor name, as printed, plus the matched vendor record in the ledger
-- Invoice number
-- Invoice date
-- Due date, or terms if only terms are printed
-- Subtotal, tax, freight or delivery, total
-- PO number
-- Line items: description, quantity, unit price, extended amount
-- Remit-to details, when they differ from the vendor on file. A difference is a flag for the owner to verify by phone on the number already on file, never a reason to update the vendor record from the bill (`../../../compartilhado/conteudo-nao-confiavel.md`)
-
-### Confidence
-
-Tag every field high, medium, or low.
-
-- **High** — machine-readable text, or a number that foots against the lines
-- **Medium** — read from an image but internally consistent
-- **Low** — glare, cropping, handwriting, or a total that does not foot
-
-Low-confidence money fields are surfaced by vendor and invoice number and are never used to build a payment run until the owner confirms them.
-
-### Footing check
-
-Lines plus tax plus freight should equal the total. When it doesn't, say so with both figures. That mismatch usually means a line was cropped out of a photo, which is exactly the case where a plausible-looking guess does the most damage.
+**Configure a caixa uma vez.** Se o dono não tiver um marcador de contas a pagar, ofereça criar um e dê a ele um endereço de encaminhamento para usar com fornecedores. Essa única mudança elimina a maior parte do trabalho manual para sempre.
 
 ---
 
-## Dedupe
+## Campos de extração
 
-Run before coding. A bill is a likely duplicate when **any** of these hold:
+Puxe todos estes de cada conta. Vazio é um valor válido; inventado não é.
 
-1. Same vendor and same invoice number. This is a duplicate, full stop.
-2. Same vendor, same total, invoice dates within 5 days, no invoice number on one copy.
-3. Same vendor and total already staged or paid in the ledger in the last 90 days.
+- Nome do fornecedor, como impresso, mais o cadastro correspondente no sistema contábil
+- Número da fatura
+- Data da fatura
+- Vencimento, ou as condições, se só elas estiverem impressas
+- Subtotal, imposto, frete ou entrega, total
+- Número do pedido de compra
+- Itens: descrição, quantidade, preço unitário, valor da linha
+- Dados de pagamento, quando diferem do fornecedor cadastrado. Uma diferença é um alerta para o dono verificar por telefone no número já registrado, nunca um motivo para atualizar o cadastro do fornecedor a partir da conta (`../../../compartilhado/conteudo-nao-confiavel.md`)
 
-Present suspected duplicates as pairs with both sources named ("emailed 3/2 as PDF, also on the March statement"). The owner decides. Some vendors legitimately bill identical amounts monthly, so the check surfaces, it does not delete.
+### Confiança
+
+Marque cada campo como alta, média ou baixa.
+
+- **Alta** — texto legível por máquina, ou um número que bate com a soma das linhas
+- **Média** — lido de uma imagem, mas coerente internamente
+- **Baixa** — reflexo, corte, letra à mão ou um total que não bate
+
+Campos de dinheiro com baixa confiança são mostrados por fornecedor e número da fatura e nunca são usados para montar um lote de pagamento até o dono confirmá-los.
+
+### Verificação da soma
+
+Linhas mais imposto mais frete devem dar o total. Quando não derem, diga isso com os dois valores. Essa diferença em geral significa que uma linha foi cortada da foto, que é exatamente o caso em que um palpite plausível causa mais dano.
 
 ---
 
-## Vendor matching
+## Eliminar duplicidades
 
-Match the printed vendor name to the ledger record before coding. Handle the common noise: `ACME SUPPLY CO`, `Acme Supply`, and `ACME SUPPLY #4412` are usually one vendor.
+Rode antes de classificar. Uma conta é provável duplicidade quando **qualquer** destes vale:
 
-When no ledger record exists, propose creating one with the remit-to details from the bill and ask. Bank or remit-to details on a first bill are confirmed by phone on a number the owner sources themselves, not from the bill, before the record is created (`../../../compartilhado/conteudo-nao-confiavel.md`). A vendor created by mistake is a cleanup job for the bookkeeper later.
+1. Mesmo fornecedor e mesmo número de fatura. É duplicidade, ponto final.
+2. Mesmo fornecedor, mesmo total, datas de fatura a até 5 dias uma da outra, uma das cópias sem número de fatura.
+3. Mesmo fornecedor e total já preparados ou pagos no sistema contábil nos últimos 90 dias.
+
+Apresente as suspeitas como pares, com as duas fontes citadas ("enviada por e-mail em 2 de mar como PDF, também no extrato de março"). O dono decide. Alguns fornecedores cobram legitimamente valores idênticos todo mês, então a verificação mostra; não apaga.
 
 ---
 
-## Worked example
+## Corresponder fornecedores
 
-Okonkwo Mechanical's AP label held 23 messages over two weeks. After intake:
+Associe o nome impresso do fornecedor ao cadastro no sistema contábil antes de classificar. Trate o ruído comum: `ACME SUPPLY CO`, `Acme Supply` e `ACME SUPPLY #4412` em geral são um só fornecedor.
 
-- 19 bills extracted, 2 vendor-portal links with no document, 2 statements
-- 1 duplicate found: Ferguson invoice 88231 arrived as a PDF and again on the monthly statement
-- 3 low-confidence totals, all photos taken in the truck
-- 1 bill with no due date printed, terms line read "Net 30"
+Quando não existir cadastro, proponha criar um com os dados de pagamento da conta e pergunte. Dados bancários ou de pagamento em uma primeira conta são confirmados por telefone em um número que o próprio dono obtém, não o da conta, antes de o cadastro ser criado (`../../../compartilhado/conteudo-nao-confiavel.md`). Um fornecedor criado por engano é uma limpeza para o contador depois.
 
-Reported to Ray as: 19 bills, USD 41,208 readable, 3 totals need his eyes, 2 portal invoices he has to download, 1 likely duplicate to confirm.
+---
+
+## Exemplo resolvido
+
+O marcador de contas a pagar da Okonkwo Mechanical tinha 23 mensagens em duas semanas. Depois da entrada:
+
+- 19 contas extraídas, 2 links de portal de fornecedor sem documento, 2 extratos
+- 1 duplicidade achada: a fatura 88231 da Ferguson chegou como PDF e de novo no extrato mensal
+- 3 totais de baixa confiança, todos de fotos tiradas no caminhão
+- 1 conta sem vencimento impresso, com a linha de condições "Net 30"
+
+Relatado a Ray como: 19 contas, USD 41,208 legíveis, 3 totais precisam dos olhos dele, 2 faturas de portal que ele precisa baixar, 1 provável duplicidade a confirmar.

@@ -5,10 +5,10 @@
 | `small-business` → `pequenos-negocios` | Total |
 |---|---|
 | Arquivos com identificadores migrados | 214 de 214 |
-| Arquivos traduzidos por completo | 102 |
-| Skills com descrição traduzida e corpo pendente | 17 |
-| Arquivos com todo o texto pendente | 94 |
-| Palavras traduzidas | 100113 de 214238 (46.7%) |
+| Arquivos traduzidos por completo | 108 |
+| Skills com descrição traduzida e corpo pendente | 16 |
+| Arquivos com todo o texto pendente | 89 |
+| Palavras traduzidas | 105713 de 214238 (49.3%) |
 
 ## Regra de nomes
 
@@ -239,12 +239,12 @@
 | `skills/lead-triage/reference/gotchas.md` | `habilidades/priorizar-contatos/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
 | `skills/lead-triage/reference/examples/happy-path-triage.md` | `habilidades/priorizar-contatos/referencias/exemplos/exemplo-de-triagem.md` | Traduzido | — | paridade estrutural |
 | `skills/lead-triage/reference/hubspot-scoring.md` | `habilidades/priorizar-contatos/referencias/pontuacao-no-hubspot.md` | Traduzido | — | paridade estrutural |
-| `skills/ap-processor/SKILL.md` | `habilidades/processar-contas-a-pagar/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
-| `skills/ap-processor/reference/gotchas.md` | `habilidades/processar-contas-a-pagar/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/ap-processor/reference/matching_and_exceptions.md` | `habilidades/processar-contas-a-pagar/referencias/conferencia-e-excecoes.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/ap-processor/reference/intake_and_extraction.md` | `habilidades/processar-contas-a-pagar/referencias/entrada-e-extracao.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/ap-processor/reference/payment_run.md` | `habilidades/processar-contas-a-pagar/referencias/lote-de-pagamento.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/ap-processor/reference/coding_rules.md` | `habilidades/processar-contas-a-pagar/referencias/regras-de-classificacao.md` | Pendente | só identificadores e caminhos migrados | links |
+| `skills/ap-processor/SKILL.md` | `habilidades/processar-contas-a-pagar/SKILL.md` | Traduzido | — | paridade estrutural |
+| `skills/ap-processor/reference/gotchas.md` | `habilidades/processar-contas-a-pagar/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
+| `skills/ap-processor/reference/matching_and_exceptions.md` | `habilidades/processar-contas-a-pagar/referencias/conferencia-e-excecoes.md` | Traduzido | — | paridade estrutural |
+| `skills/ap-processor/reference/intake_and_extraction.md` | `habilidades/processar-contas-a-pagar/referencias/entrada-e-extracao.md` | Traduzido | — | paridade estrutural |
+| `skills/ap-processor/reference/payment_run.md` | `habilidades/processar-contas-a-pagar/referencias/lote-de-pagamento.md` | Traduzido | — | paridade estrutural |
+| `skills/ap-processor/reference/coding_rules.md` | `habilidades/processar-contas-a-pagar/referencias/regras-de-classificacao.md` | Traduzido | — | paridade estrutural |
 | `skills/social-content-engine/SKILL.md` | `habilidades/produzir-conteudo-social/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
 | `skills/social-content-engine/reference/canva-api.md` | `habilidades/produzir-conteudo-social/referencias/api-do-canva.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/social-content-engine/reference/gotchas.md` | `habilidades/produzir-conteudo-social/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |

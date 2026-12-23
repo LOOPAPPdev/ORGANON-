@@ -1,131 +1,131 @@
-# Gotchas
+# Armadilhas
 
-The failure modes that pay a bill twice, pay the wrong one, or quietly wreck the books. Every one of these has a dollar value attached.
-
----
-
-## Gotcha: reading a total that isn't legible
-
-**Why it matters:** The extracted total flows into the coded entry, the payment run, and the cash forecast. A confident wrong number is worse than a blank, because nobody checks a number that looks fine.
-
-### Bad
-
-```
-Watsco, invoice 40218, total USD 1,847.00
-```
-(read from a glare-washed photo where only "1,84" was visible)
-
-### Good
-
-```
-Watsco, invoice 40218 — total unreadable, glare across the amount block.
-Vendor, date, and PO are clear. Send me the figure or a better photo and
-this one's ready.
-```
+Os modos de falha que pagam uma conta duas vezes, pagam a errada ou estragam a contabilidade em silêncio. Cada um deles tem um valor em dinheiro.
 
 ---
 
-## Gotcha: the same invoice on the email and the statement
+## Armadilha: ler um total que não está legível
 
-**Why it matters:** Duplicate payment is the most expensive thing that goes wrong in AP, and it is quiet. The vendor rarely calls to say you overpaid.
+**Por que importa:** o total extraído segue para o lançamento classificado, o lote de pagamento e a previsão de caixa. Um número errado com confiança é pior do que um vazio, porque ninguém confere um número que parece certo.
 
-### Bad
-
-Stage the emailed PDF as a bill. Later, stage the statement line as a second bill because it has a different reference. Pay both.
-
-### Good
-
-Match on vendor plus invoice number before coding anything. Flag the pair, name both sources, and let the owner confirm. Statements never create entries on their own.
-
----
-
-## Gotcha: treating approval of coding as approval to pay
-
-**Why it matters:** These are different decisions. An owner who agreed to file bills has not agreed to move USD 22,000. Getting this wrong once ends the trust relationship that makes the rest of the plugin useful.
-
-### Bad
+### Errado
 
 ```
-Staged 19 bills and scheduled the payment run for Thursday.
+Watsco, fatura 40218, total USD 1,847.00
 ```
+(lido de uma foto lavada de reflexo em que só se via "1,84")
 
-### Good
+### Certo
 
 ```
-19 bills staged in QuickBooks, USD 41,208, all as unpaid.
-Separately: 11 of them are due or discountable this week, USD 22,140.
-Want me to build that payment run?
+Watsco, fatura 40218 — total ilegível, reflexo sobre o bloco do valor.
+Fornecedor, data e pedido de compra estão claros. Mande o valor ou uma foto melhor e
+esta fica pronta.
 ```
 
 ---
 
-## Gotcha: auto-paying the recurring bill
+## Armadilha: a mesma fatura no e-mail e no extrato
 
-**Why it matters:** Recurrence tells you the account code. It tells you nothing about whether the amount is right this month. Rate increases arrive inside recurring bills, and an auto-approved run is where they slip past.
+**Por que importa:** o pagamento em duplicidade é a coisa mais cara que dá errado em contas a pagar, e é silencioso. O fornecedor raramente liga para dizer que você pagou a mais.
 
-### Bad
+### Errado
 
-Insurance bill arrives, matches last month's vendor and account, goes straight into the run.
+Preparar o PDF do e-mail como conta. Depois, preparar a linha do extrato como uma segunda conta porque a referência é outra. Pagar as duas.
 
-### Good
+### Certo
 
-Code it automatically, include it in the proposal, and flag that it moved from USD 1,410 to USD 1,690 — up 20%. The owner may have agreed to that. Often they did not.
-
----
-
-## Gotcha: splitting a job cost evenly because the split is unknown
-
-**Why it matters:** An invented allocation is indistinguishable from a real one three months later, when the owner is trying to work out why the Maple St job lost money.
-
-### Bad
-
-USD 3,400 supply invoice, three jobs open, code USD 1,133 to each.
-
-### Good
-
-Code the whole thing to the most likely job, flag it as unsplit, and ask. A flagged single coding gets fixed. A tidy fake split never does.
+Compare fornecedor mais número da fatura antes de classificar qualquer coisa. Aponte o par, cite as duas fontes e deixe o dono confirmar. Extratos nunca criam lançamentos sozinhos.
 
 ---
 
-## Gotcha: staging a Ramp or Expensify charge as a payable
+## Armadilha: tratar a aprovação da classificação como aprovação de pagamento
 
-**Why it matters:** It is already paid. Staging it creates a liability that does not exist and sets up a genuine double payment.
+**Por que importa:** são decisões diferentes. Um dono que concordou em registrar contas não concordou em mover USD 22,000. Errar isso uma vez encerra a relação de confiança que torna útil o resto do plugin.
 
-### Bad
-
-Card feed and bill inbox both processed into the same payables list.
-
-### Good
-
-Card charges get coded, not staged for payment. Keep them in a separate bucket and say so in the summary.
-
----
-
-## Gotcha: dropping an excluded bill silently
-
-**Why it matters:** A bill held back for a good reason still has a vendor waiting on it. Silence turns a careful exclusion into a late payment.
-
-### Bad
-
-Present a clean run of 11 bills. Say nothing about the 3 that were held.
-
-### Good
+### Errado
 
 ```
-Held 3: Johnstone (billed 12, received 8), Grainger (no receiving record),
-Watsco (total unreadable). None of these are late yet. Two need the vendor.
+Preparei 19 contas e agendei o lote de pagamento para quinta.
+```
+
+### Certo
+
+```
+19 contas preparadas no QuickBooks, USD 41,208, todas como não pagas.
+À parte: 11 delas vencem ou têm desconto nesta semana, USD 22,140.
+Quer que eu monte esse lote de pagamento?
 ```
 
 ---
 
-## Gotcha: creating a vendor record from a bad name read
+## Armadilha: pagar automaticamente a conta recorrente
 
-**Why it matters:** "ACME SUPPLY #4412" as a new vendor splits the history that makes future coding automatic, and it makes the AP aging report wrong.
+**Por que importa:** a recorrência diz a conta contábil. Não diz nada sobre o valor deste mês estar certo. Aumentos de tarifa chegam dentro de contas recorrentes, e um lote aprovado automaticamente é por onde eles passam.
 
-### Bad
+### Errado
 
-New vendor created for every branch number and formatting variant.
+A conta do seguro chega, corresponde ao fornecedor e à conta do mês passado e vai direto para o lote.
 
-### Good
+### Certo
 
-Fuzzy-match against existing vendors first, propose the match, and only create a record when the owner confirms it is genuinely new.
+Classifique automaticamente, inclua na proposta e aponte que passou de USD 1,410 para USD 1,690, alta de 20%. O dono pode ter concordado com isso. Muitas vezes não concordou.
+
+---
+
+## Armadilha: dividir por igual o custo de um trabalho porque a divisão é desconhecida
+
+**Por que importa:** um rateio inventado é indistinguível de um real três meses depois, quando o dono tenta entender por que o trabalho da Maple St deu prejuízo.
+
+### Errado
+
+Fatura de material de USD 3,400, três trabalhos abertos, classificar USD 1,133 em cada.
+
+### Certo
+
+Classifique tudo no trabalho mais provável, sinalize como não dividido e pergunte. Uma classificação única sinalizada é corrigida. Uma divisão falsa e arrumada nunca é.
+
+---
+
+## Armadilha: preparar uma cobrança do Ramp ou do Expensify como conta a pagar
+
+**Por que importa:** ela já foi paga. Prepará-la cria um passivo que não existe e arma um pagamento em dobro de verdade.
+
+### Errado
+
+Extrato do cartão e caixa de contas processados na mesma lista de contas a pagar.
+
+### Certo
+
+Cobranças de cartão são classificadas, não preparadas para pagamento. Mantenha-as em um grupo separado e diga isso no resumo.
+
+---
+
+## Armadilha: descartar em silêncio uma conta excluída
+
+**Por que importa:** uma conta retida por um bom motivo ainda tem um fornecedor esperando por ela. O silêncio transforma uma exclusão cuidadosa em um pagamento atrasado.
+
+### Errado
+
+Apresentar um lote limpo de 11 contas. Não dizer nada sobre as 3 retidas.
+
+### Certo
+
+```
+Retidas 3: Johnstone (cobrou 12, recebidos 8), Grainger (sem registro de recebimento),
+Watsco (total ilegível). Nenhuma delas está atrasada ainda. Duas dependem do fornecedor.
+```
+
+---
+
+## Armadilha: criar um cadastro de fornecedor por causa de um nome mal lido
+
+**Por que importa:** "ACME SUPPLY #4412" como fornecedor novo divide o histórico que torna automática a classificação futura e deixa errado o relatório de contas a pagar por idade.
+
+### Errado
+
+Fornecedor novo criado para cada número de filial e variação de formato.
+
+### Certo
+
+Compare por aproximação com os fornecedores existentes primeiro, proponha a correspondência e só crie um cadastro quando o dono confirmar que é mesmo novo.

@@ -1,77 +1,77 @@
-# Payment Run
+# Lote de pagamento
 
-Proposing what to pay, and the gate in front of it.
-
----
-
-## The gate
-
-Staging coded bills and proposing a payment are two separate approvals with two separate questions.
-
-1. **Coding gate:** "Stage 19 bills totaling USD 41,208 as unpaid bills in QuickBooks?"
-2. **Payment gate:** "Pay these 11 bills, USD 22,140 out of the operating account on Thursday?"
-
-Collapsing these is the single worst thing this skill could do. An owner who says yes to bookkeeping has not said yes to money leaving. Ask twice, always, even when the owner says to just handle it — and if they do say that, explain once why the second question still gets asked.
-
-**State the total before the question, not after.** The dollar amount is what the owner is actually deciding.
+Propor o que pagar, e o ponto de aprovação que vem antes.
 
 ---
 
-## Building the proposal
+## O ponto de aprovação
 
-Order bills into the run by this logic:
+Preparar contas classificadas e propor um pagamento são duas aprovações separadas, com duas perguntas separadas.
 
-1. **Already late** — anything past due, with how late and any relationship risk noted
-2. **Early-pay discount worth taking** — 2/10 net 30 on a USD 10,000 bill is USD 200 for paying 20 days early. Show the dollar value, not the terms code
-3. **Due within the run window** — normally the next 7 to 14 days
-4. **Everything else** — hold
+1. **Aprovação da classificação:** "Preparo 19 contas, no total de USD 41,208, como contas não pagas no QuickBooks?"
+2. **Aprovação do pagamento:** "Pago estas 11 contas, USD 22,140 da conta operacional na quinta?"
 
-Exclude automatically:
+Juntar as duas é a pior coisa que esta habilidade poderia fazer. Um dono que diz sim ao registro contábil não disse sim à saída do dinheiro. Pergunte duas vezes, sempre, mesmo quando o dono disser para simplesmente resolver; e, se ele disser isso, explique uma vez por que a segunda pergunta ainda é feita.
 
-- Bills with unresolved exceptions
-- Bills with a low-confidence total
-- Anything already paid by card through Ramp or Expensify
-- Bills in active dispute
-
-Say what was excluded and why. A silently dropped bill becomes a late bill.
+**Diga o total antes da pergunta, não depois.** O valor em dinheiro é o que o dono de fato decide.
 
 ---
 
-## Cash awareness
+## Montar a proposta
 
-When `prever-fluxo-de-caixa` data is available, show the balance after the run and whether payroll still clears. When it is not available, say that plainly rather than implying the run is affordable.
+Ordene as contas no lote por esta lógica:
 
-If the proposed run would take the balance below the owner's stated floor, say so before asking, and offer a trimmed version. Do not just present a smaller run without explaining what was held back — the owner needs to know a vendor is waiting.
+1. **Já atrasadas** — tudo que venceu, com há quanto tempo e qualquer risco à relação anotado
+2. **Desconto por pagamento antecipado que valha a pena** — 2/10 net 30 em uma conta de USD 10,000 são USD 200 por pagar 20 dias antes. Mostre o valor em dinheiro, não o código das condições
+3. **Vencem dentro da janela do lote** — em geral os próximos 7 a 14 dias
+4. **Todo o resto** — segure
 
----
+Exclua automaticamente:
 
-## Payment methods
+- Contas com exceções não resolvidas
+- Contas com um total de baixa confiança
+- Tudo que já foi pago por cartão pelo Ramp ou Expensify
+- Contas em contestação ativa
 
-Group by how each vendor gets paid: ACH, check, card, or vendor portal. The owner executes the payment in their bank or ledger; this skill stages and proposes.
-
-**No payment is ever initiated here.** Even where a connector technically allows it, the owner presses the button. That boundary is worth more than the two minutes it saves.
-
----
-
-## Short pays and disputes
-
-When the owner wants to pay part of a bill:
-
-- Record the amount being paid and the amount held
-- Draft the note to the vendor explaining the short pay, with the invoice number and the specific line — read the shared voice profile at `../../../compartilhado/perfil-de-voz.md` before writing it
-- Hold the note for approval
-- Keep the disputed balance visible in aging so it does not quietly age into a collections call
+Diga o que foi excluído e por quê. Uma conta descartada em silêncio vira uma conta atrasada.
 
 ---
 
-## Worked example
+## Atenção ao caixa
 
-Ray's Thursday run, proposed:
+Quando houver dados de `prever-fluxo-de-caixa`, mostre o saldo depois do lote e se a folha ainda é coberta. Quando não houver, diga isso com clareza em vez de sugerir que o lote cabe no caixa.
 
-- 11 bills, USD 22,140 total
-- 2 past due: Johnstone USD 1,880 (18 days), Ferguson USD 940 (7 days)
-- 1 discount available: Watsco USD 6,200 at 2/10, worth USD 124 if paid by Friday
-- 3 held: two with quantity variances, one with an unreadable total
-- Balance after run, per the cash snapshot: USD 31,400, payroll of USD 18,900 clears on the 15th
+Se o lote proposto levar o saldo abaixo do piso declarado pelo dono, diga isso antes de perguntar e ofereça uma versão reduzida. Não apresente apenas um lote menor sem explicar o que foi retido: o dono precisa saber que um fornecedor está esperando.
 
-Asked as: "That's USD 22,140 out on Thursday, leaving USD 31,400 against an USD 18,900 payroll on the 15th. Send it?"
+---
+
+## Formas de pagamento
+
+Agrupe pelo modo como cada fornecedor é pago: ACH, cheque, cartão ou portal do fornecedor. O dono executa o pagamento no banco ou no sistema contábil; esta habilidade prepara e propõe.
+
+**Nenhum pagamento é iniciado aqui, nunca.** Mesmo onde um conector tecnicamente permite, quem aperta o botão é o dono. Esse limite vale mais do que os dois minutos que economizaria.
+
+---
+
+## Pagamentos parciais e contestações
+
+Quando o dono quiser pagar parte de uma conta:
+
+- Registre o valor que será pago e o valor retido
+- Redija a nota ao fornecedor explicando o pagamento parcial, com o número da fatura e a linha específica; leia o perfil de voz compartilhado em `../../../compartilhado/perfil-de-voz.md` antes de escrevê-la
+- Segure a nota para aprovação
+- Mantenha o saldo contestado visível no relatório por idade, para que ele não envelheça em silêncio até virar uma ligação de cobrança
+
+---
+
+## Exemplo resolvido
+
+O lote de quinta de Ray, proposto:
+
+- 11 contas, USD 22,140 no total
+- 2 vencidas: Johnstone USD 1,880 (18 dias), Ferguson USD 940 (7 dias)
+- 1 desconto disponível: Watsco USD 6,200 a 2/10, vale USD 124 se pago até sexta
+- 3 retidas: duas com variação de quantidade, uma com total ilegível
+- Saldo depois do lote, pelo retrato do caixa: USD 31,400; a folha de USD 18,900 é paga no dia 15
+
+Perguntado assim: "São USD 22,140 saindo na quinta, deixando USD 31,400 contra uma folha de USD 18,900 no dia 15. Mando?"
