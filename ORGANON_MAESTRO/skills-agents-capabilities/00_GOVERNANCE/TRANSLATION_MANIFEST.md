@@ -5,10 +5,10 @@
 | `small-business` → `pequenos-negocios` | Total |
 |---|---|
 | Arquivos com identificadores migrados | 214 de 214 |
-| Arquivos traduzidos por completo | 97 |
-| Skills com descrição traduzida e corpo pendente | 18 |
-| Arquivos com todo o texto pendente | 98 |
-| Palavras traduzidas | 94493 de 214238 (44.1%) |
+| Arquivos traduzidos por completo | 102 |
+| Skills com descrição traduzida e corpo pendente | 17 |
+| Arquivos com todo o texto pendente | 94 |
+| Palavras traduzidas | 100113 de 214238 (46.7%) |
 
 ## Regra de nomes
 
@@ -258,11 +258,11 @@
 | `skills/ticket-deflector/reference/gotchas.md` | `habilidades/responder-chamados/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
 | `skills/ticket-deflector/reference/examples/deny-refund-request.md` | `habilidades/responder-chamados/referencias/exemplos/negar-reembolso.md` | Traduzido | — | paridade estrutural |
 | `skills/ticket-deflector/reference/examples/respond-refund-request.md` | `habilidades/responder-chamados/referencias/exemplos/responder-pedido-de-reembolso.md` | Traduzido | — | paridade estrutural |
-| `skills/speed-to-lead/SKILL.md` | `habilidades/responder-contatos-rapido/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
-| `skills/speed-to-lead/reference/approval.md` | `habilidades/responder-contatos-rapido/referencias/aprovacao.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/speed-to-lead/reference/gotchas.md` | `habilidades/responder-contatos-rapido/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/speed-to-lead/reference/response_patterns.md` | `habilidades/responder-contatos-rapido/referencias/padroes-de-resposta.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/speed-to-lead/reference/qualification.md` | `habilidades/responder-contatos-rapido/referencias/qualificacao.md` | Pendente | só identificadores e caminhos migrados | links |
+| `skills/speed-to-lead/SKILL.md` | `habilidades/responder-contatos-rapido/SKILL.md` | Traduzido | — | paridade estrutural |
+| `skills/speed-to-lead/reference/approval.md` | `habilidades/responder-contatos-rapido/referencias/aprovacao.md` | Traduzido | — | paridade estrutural |
+| `skills/speed-to-lead/reference/gotchas.md` | `habilidades/responder-contatos-rapido/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
+| `skills/speed-to-lead/reference/response_patterns.md` | `habilidades/responder-contatos-rapido/referencias/padroes-de-resposta.md` | Traduzido | — | paridade estrutural |
+| `skills/speed-to-lead/reference/qualification.md` | `habilidades/responder-contatos-rapido/referencias/qualificacao.md` | Traduzido | — | paridade estrutural |
 | `skills/monday-brief/SKILL.md` | `habilidades/resumir-a-semana/SKILL.md` | Traduzido | — | paridade estrutural |
 | `skills/marketing-monday/SKILL.md` | `habilidades/resumir-marketing-da-semana/SKILL.md` | Traduzido | — | paridade estrutural |
 | `skills/contract-review/SKILL.md` | `habilidades/revisar-contrato/SKILL.md` | Traduzido | — | paridade estrutural |

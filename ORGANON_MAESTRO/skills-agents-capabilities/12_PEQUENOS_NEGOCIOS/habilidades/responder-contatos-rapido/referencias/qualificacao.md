@@ -1,153 +1,153 @@
-# Qualification
+# Qualificação
 
-The owner's criteria, stored once and reused every run. **Read this before asking anything.** Re-interviewing the owner about their criteria on every run makes a skill built for speed feel slow.
-
----
-
-## Deriving criteria without an interview
-
-If no criteria exist yet, do not start with a questionnaire. Derive a draft from evidence and let the owner correct it.
-
-Pull from closed-won deals in HubSpot and paying customers in QuickBooks:
-
-- What services do won deals actually involve
-- What size and type of customer
-- What geography, and how far out they realistically travel
-- What deal sizes are worth their time
-- What patterns show up in deals that were lost or refunded
-
-Then show a draft and ask for one correction pass:
-
-```
-From your last 40 closed deals, it looks like you take on:
-  Commercial, 3+ buildings, within 30 miles, jobs over about USD 2,000.
-  Residential emergency calls you take but they rarely repeat.
-
-Anything I've got wrong?
-```
-
-One question, one answer, done. That is the whole setup.
-
-**With no CRM and no accounting connector**, the same shape still works. Two paths, in order:
-
-1. Ask the owner for a rough sense in a couple of lines — what they take on, who they take it on for, how far they travel, and what is too small to be worth it. Two lines is enough to sort on; do not turn it into a questionnaire.
-2. If they would rather not answer, draft the criteria from the inquiries themselves — the services being asked about, the locations, the sizes — and confirm the draft once.
-
-Either way it ends the same: a written draft, one correction pass, then it lives in this file. Zero connectors is a supported path, not a degraded one.
+Os critérios do dono, guardados uma vez e reutilizados em toda execução. **Leia isto antes de perguntar qualquer coisa.** Entrevistar o dono de novo sobre os critérios a cada execução faz uma habilidade feita para a velocidade parecer lenta.
 
 ---
 
-## The four buckets
+## Extrair critérios sem entrevista
 
-**Hot — route to a human now**
+Se ainda não há critérios, não comece com um questionário. Extraia um rascunho da evidência e deixe o dono corrigir.
 
-Fits the profile and shows urgency. Signals:
+Puxe das negociações ganhas no HubSpot e dos clientes pagantes no QuickBooks:
 
-- Explicit timing: "this week," "urgent," "our system is down"
-- A named budget or an approved project
-- They ask about availability or start dates
-- Repeat customer or a named referral
-- Deal size well above the owner's average
+- Que serviços as negociações ganhas de fato envolvem
+- Que porte e tipo de cliente
+- Que região, e até onde ele realmente vai
+- Que tamanhos de negociação valem o tempo dele
+- Que padrões aparecem nas negociações perdidas ou reembolsadas
 
-**Qualified — reply and book**
+Depois mostre um rascunho e peça uma rodada de correção:
 
-Fits the profile, no time pressure. The default for most good inquiries.
+```
+Pelas suas últimas 40 negociações fechadas, parece que você aceita:
+  Comercial, 3+ prédios, em até 30 milhas, trabalhos acima de uns USD 2,000.
+  Chamados residenciais de emergência você aceita, mas raramente se repetem.
 
-**Unclear — reply with one question**
+Errei em algo?
+```
 
-Not enough information to sort. The reply asks the single question that resolves it — the one whose answer changes the outcome. Not a form, not four questions.
+Uma pergunta, uma resposta, pronto. É toda a configuração.
 
-Most common resolving questions: what service, where, and when.
+**Sem CRM e sem conector contábil**, o mesmo formato ainda funciona. Dois caminhos, em ordem:
 
-**Out of scope — reply honestly, refer on**
+1. Peça ao dono uma noção geral em umas duas linhas: o que aceita, para quem, até onde vai e o que é pequeno demais para valer a pena. Duas linhas bastam para classificar; não transforme isso em um questionário.
+2. Se ele preferir não responder, redija os critérios a partir das próprias consultas (os serviços pedidos, os locais, os portes) e confirme o rascunho uma vez.
 
-Wrong service, outside the area, too small, or something the owner does not do.
-
-**Still answer these.** Thirty seconds of honesty in a small market is worth more than the inquiry was. Say plainly it isn't a fit, and name someone who is when possible. Owners get real referral flow back from this, and the alternative is a public review complaining nobody replied.
+Dos dois jeitos termina igual: um rascunho escrito, uma rodada de correção, e ele passa a viver neste arquivo. Zero conectores é um caminho previsto, não um reduzido.
 
 ---
 
-## Sorting rules
+## Os quatro grupos
 
-**Urgency beats fit for routing.** A marginal-fit inquiry that says "our unit failed and we open tomorrow" is hot. Fit determines what to say; urgency determines how fast a human sees it.
+**Quente — encaminhe a uma pessoa agora**
 
-**When torn between two buckets, take the more attentive one.** Treating a qualified lead as hot costs the owner one glance. Treating a hot lead as qualified can cost the job.
+Corresponde ao perfil e mostra urgência. Sinais:
 
-**Out of scope is about fit, not about tone.** A rude inquiry that fits is still qualified. Route it and let the owner decide.
+- Prazo explícito: "nesta semana", "urgente", "nosso sistema parou" ("this week," "urgent," "our system is down")
+- Um orçamento citado ou um projeto aprovado
+- Pergunta sobre disponibilidade ou datas de início
+- Cliente recorrente ou uma indicação com nome
+- Tamanho da negociação bem acima da média do dono
 
-**One inquiry, one bucket.** If someone asks about three things, sort on the one with the highest value.
+**Qualificado — responda e marque**
 
----
+Corresponde ao perfil, sem pressão de prazo. O padrão para a maioria das boas consultas.
 
-## Criteria format
+**Incerto — responda com uma pergunta**
 
-```
-## Qualification criteria — <owner or business>
-Built:   <date>  ·  From: <n> closed-won deals, <n> customers
-Updated: <date> — <what changed>
+Informação insuficiente para classificar. A resposta faz a única pergunta que resolve, aquela cuja resposta muda o resultado. Não um formulário, não quatro perguntas.
 
-Takes on:
-  Services:  <list>
-  Customer:  <type and size>
-  Geography: <radius or area>
-  Deal size: <floor, if any>
+Perguntas que mais resolvem: que serviço, onde e quando.
 
-Does not take on:
-  <list — this matters as much as the positive criteria>
+**Fora do escopo — responda com honestidade, indique outro**
 
-Hot signals, beyond the defaults:
-  <owner-specific — e.g. "any mention of the Riverside district">
+Serviço errado, fora da região, pequeno demais ou algo que o dono não faz.
 
-Refer out to:
-  <names or firms for common out-of-scope requests>
-```
+**Responda a estes também.** Trinta segundos de honestidade em um mercado pequeno valem mais do que a consulta valia. Diga com clareza que não serve e cite alguém que serve, quando possível. Donos recebem indicações reais de volta por isso, e a alternativa é uma avaliação pública reclamando que ninguém respondeu.
 
 ---
 
-## Worked example
+## Regras de classificação
 
-```
-## Qualification criteria — Okonkwo Mechanical
-Built:   2026-07-27  ·  From: 40 closed-won deals, 340 customers
-Updated: 2026-07-27 — initial
+**A urgência vence a adequação no encaminhamento.** Uma consulta de adequação marginal que diz "nosso equipamento falhou e abrimos amanhã" é quente. A adequação define o que dizer; a urgência define com que rapidez uma pessoa vê.
 
-Takes on:
-  Services:  Commercial HVAC install, service contracts, emergency repair
-  Customer:  Property managers and commercial buildings, 3+ locations preferred
-  Geography: 30 miles of Salem
-  Deal size: Above ~USD 2,000; smaller only for existing customers
+**Na dúvida entre dois grupos, escolha o mais atencioso.** Tratar um contato qualificado como quente custa ao dono uma olhada. Tratar um quente como qualificado pode custar o trabalho.
 
-Does not take on:
-  Residential new construction
-  Refrigeration (commercial kitchen) — no certification
-  Anything past Eugene
+**Fora do escopo diz respeito à adequação, não ao tom.** Uma consulta grosseira que corresponde ainda é qualificada. Encaminhe e deixe o dono decidir.
 
-Hot signals, beyond the defaults:
-  System down or no heat/cooling — always hot regardless of fit
-  Any mention of a multi-building portfolio
-
-Refer out to:
-  Refrigeration → Basin Cooling, ask for Teri
-  Residential new build → Halvorsen Heating
-```
-
-The "does not take on" and "refer out" sections do most of the work. They turn a dead-end inquiry into a thirty-second answer that builds reputation.
+**Uma consulta, um grupo.** Se alguém pergunta sobre três coisas, classifique pela de maior valor.
 
 ---
 
-## Keeping criteria current
-
-When the owner overrides a sort, record why:
+## Formato dos critérios
 
 ```
-Updated: 2026-08-09 — residential emergency now qualified, not out of scope.
-         Ray: "they turn into commercial referrals more than I thought."
-```
+## Critérios de qualificação — <dono ou negócio>
+Criado em:  <data>  ·  A partir de: <n> negociações ganhas, <n> clientes
+Atualizado: <data> — <o que mudou>
 
-An override that happens twice is a criteria change, not an exception. Update the file rather than making the owner correct the same sort every week.
+Aceita:
+  Serviços:              <lista>
+  Cliente:               <tipo e porte>
+  Região:                <raio ou área>
+  Tamanho da negociação: <piso, se houver>
+
+Não aceita:
+  <lista — isto importa tanto quanto os critérios positivos>
+
+Sinais de quente, além do padrão:
+  <específicos do dono — ex.: "qualquer menção ao distrito Riverside">
+
+Indicar para:
+  <nomes ou empresas para pedidos comuns fora do escopo>
+```
 
 ---
 
-## Criteria
+## Exemplo resolvido
 
-*No criteria set yet. The first set gets written here.*
+```
+## Critérios de qualificação — Okonkwo Mechanical
+Criado em:  2026-07-27  ·  A partir de: 40 negociações ganhas, 340 clientes
+Atualizado: 2026-07-27 — inicial
+
+Aceita:
+  Serviços:              instalação de climatização comercial, contratos de serviço, conserto de emergência
+  Cliente:               administradores de imóveis e prédios comerciais, de preferência 3+ locais
+  Região:                30 milhas de Salem
+  Tamanho da negociação: acima de ~USD 2,000; menor só para clientes atuais
+
+Não aceita:
+  Construção residencial nova
+  Refrigeração (cozinha comercial) — sem certificação
+  Nada além de Eugene
+
+Sinais de quente, além do padrão:
+  Sistema parado ou sem aquecimento/refrigeração — sempre quente, seja qual for a adequação
+  Qualquer menção a um portfólio de vários prédios
+
+Indicar para:
+  Refrigeração → Basin Cooling, procurar a Teri
+  Construção residencial nova → Halvorsen Heating
+```
+
+As seções "não aceita" e "indicar para" fazem a maior parte do trabalho. Elas transformam uma consulta sem saída em uma resposta de trinta segundos que constrói reputação.
+
+---
+
+## Manter os critérios em dia
+
+Quando o dono mudar uma classificação, registre o motivo:
+
+```
+Atualizado: 2026-08-09 — emergência residencial agora é qualificada, não fora do escopo.
+            Ray: "elas viram indicações comerciais mais do que eu pensava."
+```
+
+Uma mudança que acontece duas vezes é uma mudança de critério, não uma exceção. Atualize o arquivo em vez de fazer o dono corrigir a mesma classificação toda semana.
+
+---
+
+## Critérios
+
+*Nenhum critério definido ainda. O primeiro conjunto é escrito aqui.*

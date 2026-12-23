@@ -1,184 +1,184 @@
-# Response Patterns
+# Padrões de resposta
 
-Reply structure by bucket, plus the digest format for scheduled runs.
+Estrutura da resposta por grupo, mais o formato do boletim para execuções agendadas.
 
-The shared rule: answer the actual question first. Everything else in the reply is secondary to proving a real person read what they wrote.
-
----
-
-## Qualified — the standard reply
-
-Four parts, under 100 words.
-
-```
-<Greeting per voice profile>
-
-<Answer their specific question.>
-
-<Confirm you can help, in one line.>
-
-<Two or three real calendar slots.>
-
-<Sign-off per voice profile>
-```
-
-**Worked example:**
-
-```
-Hi Dana,
-
-Yes — we cover multi-building portfolios on a single service plan, and six
-buildings is well inside what we handle.
-
-Straight answer on pricing: it depends on unit age and access, but for a
-portfolio that size it usually lands cheaper than per-building contracts.
-
-I could walk the sites Thursday morning or Friday after 1. Either work?
-
-Thanks, Ray
-```
-
-The prospect asked whether the owner handles portfolios and what it costs. Both got answered. The times are real. It took 68 words.
+A regra comum: responda primeiro à pergunta real. Todo o resto da resposta é secundário diante de provar que uma pessoa de verdade leu o que foi escrito.
 
 ---
 
-## Hot — the same reply, faster, plus a human
+## Qualificado — a resposta padrão
 
-Hot leads get the identical reply structure. What changes is that a human is told immediately and the ask gets more direct.
-
-```
-Hi Marcus,
-
-No cooling on a 40,000 sq ft floor is a same-day problem — yes, we can help.
-
-I can have someone there this afternoon. Calling you in the next few minutes
-to confirm the address and access.
-
-Thanks, Ray
-```
-
-Then the routing message to the owner:
+Quatro partes, menos de 100 palavras.
 
 ```
-🔥 HOT — Marcus Ilo, Corwin & Bay Management
-No cooling, 40,000 sq ft commercial floor, needs same day.
-9 buildings, existing portfolio-sized prospect.
-I replied saying you'd call in the next few minutes.
-→ Call 503-555-0142 now.
+<Saudação conforme o perfil de voz>
+
+<Responda à pergunta específica.>
+
+<Confirme que pode ajudar, em uma linha.>
+
+<Dois ou três horários reais do calendário.>
+
+<Despedida conforme o perfil de voz>
 ```
 
-The routing note ends with one instruction. Not a summary, not options.
+**Exemplo resolvido:**
+
+```
+Oi, Dana,
+
+Sim, atendemos portfólios de vários prédios em um só plano de serviço, e seis
+prédios está bem dentro do que tratamos.
+
+Resposta direta sobre preço: depende da idade e do acesso aos equipamentos, mas para um
+portfólio desse tamanho em geral sai mais barato que contratos por prédio.
+
+Eu poderia visitar os locais na quinta de manhã ou na sexta depois das 13 h. Algum serve?
+
+Obrigado, Ray
+```
+
+A pessoa perguntou se o dono atende portfólios e quanto custa. As duas perguntas foram respondidas. Os horários são reais. Foram 68 palavras no original em inglês.
 
 ---
 
-## Unclear — one question
+## Quente — a mesma resposta, mais rápida, e uma pessoa
+
+Contatos quentes recebem a mesma estrutura de resposta. O que muda é que uma pessoa é avisada na hora e o pedido fica mais direto.
 
 ```
-Hi Sam,
+Oi, Marcus,
 
-Happy to help with this — one thing I need first: is this for a commercial
-building or a house? Changes who I'd send and what it runs.
+Um andar de 40,000 pés quadrados sem refrigeração é problema para o mesmo dia; sim, podemos ajudar.
 
-Thanks, Ray
+Consigo ter alguém aí hoje à tarde. Ligo para você nos próximos minutos
+para confirmar o endereço e o acesso.
+
+Obrigado, Ray
 ```
 
-One question, the one that resolves the sort. A four-question form here loses the lead, which is the exact opposite of the point.
+Depois a mensagem de encaminhamento ao dono:
+
+```
+🔥 QUENTE — Marcus Ilo, Corwin & Bay Management
+Sem refrigeração, andar comercial de 40,000 pés quadrados, precisa no mesmo dia.
+9 prédios, possível cliente do porte de portfólio.
+Respondi dizendo que você ligaria nos próximos minutos.
+→ Ligue para 503-555-0142 agora.
+```
+
+A nota de encaminhamento termina com uma instrução. Não um resumo, não opções.
 
 ---
 
-## Out of scope — honest, and refer
+## Incerto — uma pergunta
 
 ```
-Hi Priya,
+Oi, Sam,
 
-Straight answer: commercial kitchen refrigeration isn't something we're
-certified for, so I'd be doing you a disservice taking it on.
+Posso ajudar, sim. Só preciso saber uma coisa antes: é para um prédio
+comercial ou uma casa? Isso muda quem eu mandaria e quanto custa.
 
-Basin Cooling handles this — ask for Teri, tell her I sent you. She's good.
-
-Thanks, Ray
+Obrigado, Ray
 ```
 
-Thirty seconds. In a small market this comes back, and the alternative is a review complaining nobody answered.
-
-If there is no one to refer to, still reply. "Not something we do, sorry — didn't want to leave you hanging" beats silence.
+Uma pergunta, a que resolve a classificação. Um formulário de quatro perguntas aqui perde o contato, que é exatamente o oposto do objetivo.
 
 ---
 
-## Rules across every reply
+## Fora do escopo — honesta, com indicação
 
-**Under 100 words.** They are contacting competitors in the same sitting.
+```
+Oi, Priya,
 
-**Real times only.** Read the calendar. An offered slot that turns out to be taken costs a second exchange at the exact moment speed mattered.
+Resposta direta: não temos certificação para refrigeração de cozinha
+comercial, então eu faria um desserviço a você aceitando.
 
-**No automation disclaimer.** "This is an automated response" undoes the whole benefit. Write as the owner, plainly.
+A Basin Cooling faz isso; procure a Teri e diga que fui eu que indiquei. Ela é boa.
 
-**No invented familiarity.** Reference only what they actually wrote. "I saw you're doing great work" when nobody looked is a tell.
+Obrigado, Ray
+```
 
-**Match their register.** A three-word inquiry gets a short reply. A detailed one gets a fuller answer.
+Trinta segundos. Em um mercado pequeno isso volta, e a alternativa é uma avaliação reclamando que ninguém respondeu.
 
-**Never reply under a human's response.** Check the thread first.
+Se não houver a quem indicar, responda mesmo assim. "Não é algo que fazemos, desculpe; não quis deixar você sem resposta" vence o silêncio.
 
 ---
 
-## The digest, for scheduled runs
+## Regras para toda resposta
 
-```
-## Inbound — <period>
+**Menos de 100 palavras.** A pessoa está contatando concorrentes na mesma sentada.
 
-<count> inquiries · median time to draft <time> · oldest draft waiting <time>
+**Só horários reais.** Leia o calendário. Um horário oferecido que acaba ocupado custa uma segunda troca no momento exato em que a velocidade importava.
 
-🔥 <n> need you now
-   - <name, company> — <one line> → <action> (paged <channel> at <time>)
+**Sem aviso de automação.** "Esta é uma resposta automática" desfaz todo o benefício. Escreva como o dono, de forma simples.
 
-✎ <n> drafted, waiting for your approval
-   - <name> — <what they wanted> · draft proposes <meeting time>
-   - <name> — unclear, draft asks <the question>
-   - <name> — out of scope, draft refers to <referred to>
-   Say "send the qualified ones" or "send all" to approve this batch.
+**Sem familiaridade inventada.** Cite só o que a pessoa de fato escreveu. "Vi que vocês fazem um ótimo trabalho" quando ninguém olhou é um sinal.
 
-⚑ <n> held, no draft
-   - <name> — <what the message asked for> → verify by <channel on file>
+**Acompanhe o registro da pessoa.** Uma consulta de três palavras recebe uma resposta curta. Uma detalhada recebe uma resposta mais completa.
 
-✓ <n> approved and sent since the last digest
-   - <name> — <what they wanted> · <meeting time, if booked>
-
-<Anything unavailable this run.>
-```
-
-**Worked example:**
-
-```
-## Inbound — overnight, Jul 26–27
-
-7 inquiries · median time to draft 4 minutes · oldest draft waiting 6 h 40 m
-
-🔥 1 needs you now
-   - Marcus Ilo, Corwin & Bay — no cooling, 40,000 sq ft, same day
-     → Call 503-555-0142. Paged #sales-hot at 11:52 pm; nobody has picked
-     it up. The draft says you'll ring first thing.
-
-✎ 5 drafted, waiting for your approval
-   - Dana Whitfield, Ridgeline — 6-building service plan · proposes Thu 9:00
-   - Cole Erikson, Fairmount — quote on rooftop replacement · proposes Fri 13:30
-   - Ana Reyes — annual maintenance renewal · proposes Thu 15:00
-   - Sam Yoon — unclear, draft asks if it's commercial or residential
-   - Priya Nandan — out of scope, draft refers to Basin Cooling (Teri)
-   Say "send the qualified ones" to send the first three, or "send all."
-
-⚑ 1 held, no draft
-   - "Terrance Bell" — asks you to pay a deposit to a new account today
-     → sending domain is one letter off. Verify by the number on file.
-
-✓ 0 approved and sent since the last digest
-```
-
-**Lead with the two times.** Four minutes to a draft is the proof this skill works overnight; the oldest-draft number is the nudge to approve the batch, and it is the one that keeps response time honest. Nothing in the digest is described as answered or booked until the owner has approved it.
+**Nunca responda embaixo da resposta de uma pessoa.** Confira a conversa antes.
 
 ---
 
-## What the digest must not become
+## O boletim, para execuções agendadas
 
-A list of everything that happened, with no sorting. The owner reads the first section and acts. If hot leads are buried in a chronological list, the digest has failed at its only job.
+```
+## Recebidos — <período>
 
-Hot first, always. Even if it is the only section with anything in it.
+<quantidade> consultas · mediana até o rascunho <tempo> · rascunho mais antigo esperando há <tempo>
+
+🔥 <n> precisam de você agora
+   - <nome, empresa> — <uma linha> → <ação> (avisado em <canal> às <hora>)
+
+✎ <n> redigidos, esperando sua aprovação
+   - <nome> — <o que queria> · o rascunho propõe <horário da reunião>
+   - <nome> — incerto, o rascunho pergunta <a pergunta>
+   - <nome> — fora do escopo, o rascunho indica <a quem>
+   Diga "envie os qualificados" ou "envie todos" para aprovar este lote.
+
+⚑ <n> retidos, sem rascunho
+   - <nome> — <o que a mensagem pediu> → verifique pelo <canal já registrado>
+
+✓ <n> aprovados e enviados desde o último boletim
+   - <nome> — <o que queria> · <horário da reunião, se marcada>
+
+<O que ficou indisponível nesta execução.>
+```
+
+**Exemplo resolvido:**
+
+```
+## Recebidos — durante a noite, 26–27 de jul
+
+7 consultas · mediana até o rascunho 4 minutos · rascunho mais antigo esperando há 6 h 40 m
+
+🔥 1 precisa de você agora
+   - Marcus Ilo, Corwin & Bay — sem refrigeração, 40,000 pés quadrados, mesmo dia
+     → Ligue para 503-555-0142. Avisado em #sales-hot às 11:52 pm; ninguém
+     assumiu. O rascunho diz que você liga logo cedo.
+
+✎ 5 redigidos, esperando sua aprovação
+   - Dana Whitfield, Ridgeline — plano de serviço para 6 prédios · propõe qui 9:00
+   - Cole Erikson, Fairmount — cotação de troca de equipamento de cobertura · propõe sex 13:30
+   - Ana Reyes — renovação da manutenção anual · propõe qui 15:00
+   - Sam Yoon — incerto, o rascunho pergunta se é comercial ou residencial
+   - Priya Nandan — fora do escopo, o rascunho indica a Basin Cooling (Teri)
+   Diga "envie os qualificados" para enviar os três primeiros, ou "envie todos".
+
+⚑ 1 retido, sem rascunho
+   - "Terrance Bell" — pede que você pague hoje um sinal em uma conta nova
+     → o domínio de envio difere em uma letra. Verifique pelo número já registrado.
+
+✓ 0 aprovados e enviados desde o último boletim
+```
+
+**Comece pelos dois tempos.** Quatro minutos até um rascunho é a prova de que esta habilidade funciona durante a noite; o número do rascunho mais antigo é o empurrão para aprovar o lote, e é o que mantém honesto o tempo de resposta. Nada no boletim é descrito como respondido ou marcado até o dono aprovar.
+
+---
+
+## No que o boletim não pode virar
+
+Uma lista de tudo que aconteceu, sem classificação. O dono lê a primeira seção e age. Se os contatos quentes estão enterrados em uma lista por ordem de chegada, o boletim falhou no seu único trabalho.
+
+Quentes primeiro, sempre. Mesmo que seja a única seção com alguma coisa.
