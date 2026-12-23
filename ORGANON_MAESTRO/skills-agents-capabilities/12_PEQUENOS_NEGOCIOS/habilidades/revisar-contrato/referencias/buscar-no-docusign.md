@@ -1,32 +1,32 @@
-# DocuSign: fetching contracts for review
+# DocuSign: buscar contratos para revisão
 
-Use the DocuSign MCP connector to pull envelopes awaiting signature.
+Use o conector MCP do DocuSign para puxar envelopes que aguardam assinatura.
 
-## Fetch pending envelopes
+## Buscar envelopes pendentes
 
-Use `getEnvelopes` to list envelopes in `sent` or `delivered` status (awaiting recipient action):
+Use `getEnvelopes` para listar envelopes com status `sent` ou `delivered` (aguardando ação do destinatário):
 
 ```
 Tool: getEnvelopes
-Params: { status: "sent" }  // or "delivered"
+Params: { status: "sent" }  // ou "delivered"
 ```
 
-Returns a list of envelopes with: `envelopeId`, `emailSubject`, `createdDateTime`, `status`, `recipients`.
+Retorna uma lista de envelopes com: `envelopeId`, `emailSubject`, `createdDateTime`, `status`, `recipients`.
 
-## Download document from envelope
+## Baixar o documento do envelope
 
-Use `getEnvelope` with the `envelopeId` to get the full envelope details, then download the document for reading.
+Use `getEnvelope` com o `envelopeId` para obter os detalhes completos do envelope e depois baixe o documento para leitura.
 
-## What NOT to do
+## O que NÃO fazer
 
-- Never call `triggerWorkflow` or any action that moves the envelope forward in the signing process.
-- Never call `updateEnvelope` to modify the document.
-- Never call `createEnvelope` — this skill is review-only.
+- Nunca chame `triggerWorkflow` nem qualquer ação que avance o envelope no processo de assinatura.
+- Nunca chame `updateEnvelope` para modificar o documento.
+- Nunca chame `createEnvelope`; esta habilidade só revisa.
 
-## Fallback
+## Alternativa
 
-If DocuSign is not connected or the envelope is not found:
+Se o DocuSign não estiver conectado ou o envelope não for encontrado:
 
 ```
-"DocuSign isn't connected — paste the contract text or attach the file directly."
+"O DocuSign não está conectado; cole o texto do contrato ou anexe o arquivo diretamente."
 ```

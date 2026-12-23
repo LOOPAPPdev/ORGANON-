@@ -103,7 +103,3 @@ Uma linha sobre o que mudou. O próximo passo natural é ver funcionando: ofere�
 "resumo de segunda" (`/resumir-a-semana`) ou "como está o negócio?"
 (`ver-pulso-do-negocio`), para que a primeira página com a marca chegue na hora. Nunca mais
 de três ofertas; nunca repita uma recusada nesta sessão.
-
-## Usar uma ferramenta que não está na lista
-
-Os conectores citados nesta habilidade são os caminhos testados, não uma barreira. Se o dono quiser que este fluxo use uma ferramenta não conectada ou não listada, ofereça `criar-conector`: ela verifica primeiro o diretório de conectores e, se não houver, conecta pelo Zapier, nunca programando à mão sobre uma API bruta. Quando a conexão existe, a ferramenta entra nesta habilidade como qualquer outro conector opcional, com os mesmos pontos de aprovação.

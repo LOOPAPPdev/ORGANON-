@@ -1,97 +1,97 @@
-# Example: SaaS vendor agreement flagged summary
+# Exemplo: resumo com alertas de um contrato de fornecedor SaaS
 
-A worked example of revisar-contrato output. Contract: a SaaS subscription agreement from a mid-size software vendor.
-
----
-
-## Input
-
-> "Review this SaaS agreement before I sign. We're a 12-person consulting firm."
-
-Contract: 18-page SaaS Subscription Agreement, vendor template, governing law: California.
+Um exemplo resolvido da saída de revisar-contrato. Contrato: uma assinatura SaaS de um fornecedor de software de médio porte.
 
 ---
 
-## Output
+## Entrada
 
-### 📋 Contract summary
+> "Revise este contrato SaaS antes de eu assinar. Somos uma consultoria de 12 pessoas."
 
-12-month SaaS subscription, auto-renewing annually. Vendor provides project management software. You pay USD 2,400/year billed monthly. Vendor hosts data; you own your data but grant vendor a broad license to use it for "product improvement." You can terminate with 30 days notice but owe fees through end of the contract term.
+Contrato: SaaS Subscription Agreement de 18 páginas, modelo do fornecedor, lei aplicável: Califórnia.
 
 ---
 
-### 🔴 Red flags (push back before signing)
+## Saída
 
-**1. Uncapped liability**
+### 📋 Resumo do contrato
+
+Assinatura SaaS de 12 meses, com renovação automática anual. O fornecedor oferece software de gestão de projetos. Você paga USD 2,400/ano, cobrados mensalmente. O fornecedor hospeda os dados; os dados são seus, mas você concede ao fornecedor uma licença ampla para usá-los em "melhoria do produto". Você pode rescindir com aviso de 30 dias, mas deve os valores até o fim do prazo do contrato.
+
+---
+
+### 🔴 Alertas vermelhos (contestar antes de assinar)
+
+**1. Responsabilidade sem limite**
 
 > *"IN NO EVENT SHALL VENDOR'S LIABILITY EXCEED THE AMOUNTS ACTUALLY PAID BY CUSTOMER IN THE THREE (3) MONTHS PRECEDING THE CLAIM."*
 
-**Problem:** Three months of fees = USD 600. If a vendor data breach exposes your client data, your recovery is capped at USD 600 — regardless of actual damages. For a consulting firm handling client information, this is inadequate.
+**Problema:** três meses de pagamento = USD 600. Se um vazamento no fornecedor expuser os dados dos seus clientes, sua recuperação fica limitada a USD 600, seja qual for o dano real. Para uma consultoria que trata informações de clientes, isso é inadequado.
 
-**Ask for:** Cap at 12 months of fees paid (USD 2,400), or at a fixed floor of USD 50,000 for data security incidents. Suggested language:
+**Peça:** limite de 12 meses de valores pagos (USD 2,400), ou um piso fixo de USD 50,000 para incidentes de segurança de dados. Redação sugerida:
 
 > *"Vendor's total liability shall not exceed the greater of (a) fees paid in the twelve (12) months preceding the claim or (b) USD 50,000 for claims arising from data security incidents."*
 
 ---
 
-**2. Auto-renewal with 60-day opt-out window**
+**2. Renovação automática com janela de recusa de 60 dias**
 
 > *"This Agreement shall automatically renew for successive one-year terms unless either party provides written notice of non-renewal no less than sixty (60) days prior to the end of the then-current term."*
 
-**Problem:** You have a 60-day window to opt out. Miss it and you're committed to another year. With a USD 2,400/year contract, that's easy to overlook.
+**Problema:** você tem uma janela de 60 dias para recusar. Se perdê-la, fica preso por mais um ano. Com um contrato de USD 2,400/ano, é fácil deixar passar.
 
-**Ask for:** Reduce to 30-day opt-out, or add a reminder obligation from vendor. Alternatively, calendar the opt-out deadline now (2027-04-01 if signing May 1, 2026).
+**Peça:** reduzir para 30 dias, ou acrescentar a obrigação de o fornecedor enviar um lembrete. Como alternativa, marque agora no calendário o prazo de recusa (2027-04-01 se assinar em 1º de maio de 2026).
 
 ---
 
-### 🟡 Yellow flags (negotiate if possible)
+### 🟡 Alertas amarelos (negociar se possível)
 
-**3. Broad data license**
+**3. Licença ampla de dados**
 
 > *"Customer grants Vendor a non-exclusive, worldwide license to use, process, and analyze Customer Data to improve Vendor's products and services."*
 
-**Concern:** Vendor can use your data — including client project data — to train their product. This may conflict with your client confidentiality obligations.
+**Preocupação:** o fornecedor pode usar seus dados, inclusive os de projetos de clientes, para treinar o produto dele. Isso pode conflitar com suas obrigações de confidencialidade com clientes.
 
-**Ask for:** Restrict to aggregated, anonymized usage only. Suggested language:
+**Peça:** restringir a uso agregado e anonimizado. Redação sugerida:
 
 > *"...limited to aggregated, de-identified data and expressly excluding any Customer Data that identifies Customer's clients or projects."*
 
 ---
 
-**4. No termination for cause cure period**
+**4. Sem prazo para corrigir antes da rescisão por justa causa**
 
 > *"Vendor may terminate this Agreement immediately upon Customer's material breach."*
 
-**Concern:** Vendor can cut off access immediately for any "material breach" with no chance to fix it. No definition of "material." You could lose access to your data mid-project.
+**Preocupação:** o fornecedor pode cortar o acesso na hora por qualquer "material breach" (violação material), sem chance de corrigir. Não há definição de "material". Você pode perder o acesso aos dados no meio de um projeto.
 
-**Ask for:** 15-day cure period. Suggested: *"...upon written notice and Customer's failure to cure such breach within fifteen (15) days."*
-
----
-
-### 🟢 Key terms to note
-
-- **Payment:** Monthly, auto-charged. Keep credit card current or service suspends immediately.
-- **Data portability:** You can export your data at any time and for 30 days post-termination. Plan export before cancellation.
-- **Governing law:** California. Any disputes go to Santa Clara County courts.
-- **Uptime SLA:** 99.5% monthly. Credits issued as account credits, not cash.
+**Peça:** prazo de 15 dias para corrigir. Sugestão: *"...upon written notice and Customer's failure to cure such breach within fifteen (15) days."*
 
 ---
 
-### 💡 Negotiation playbook
+### 🟢 Termos-chave a registrar
 
-| Flag | Ask | Framing |
+- **Pagamento:** mensal, com cobrança automática. Mantenha o cartão de crédito válido, ou o serviço é suspenso na hora.
+- **Portabilidade de dados:** você pode exportar seus dados a qualquer momento e por 30 dias após a rescisão. Planeje a exportação antes de cancelar.
+- **Lei aplicável:** Califórnia. Qualquer disputa vai aos tribunais do condado de Santa Clara.
+- **SLA de disponibilidade:** 99.5% ao mês. Créditos concedidos na conta, não em dinheiro.
+
+---
+
+### 💡 Roteiro de negociação
+
+| Alerta | Pedido | Como apresentar |
 |------|-----|---------|
-| Liability cap | Raise to 12 months (USD 2,400) or USD 50K for security incidents | "We handle client data — we need the liability cap to reflect actual risk" |
-| Auto-renewal window | Reduce to 30 days | "60 days is tight for a small team — 30 is more typical" |
-| Data license | Restrict to anonymized/aggregated | "Our client agreements restrict how we share their project data" |
-| Termination cure | Add 15-day cure period | "We need a chance to fix issues before access is cut off" |
+| Limite de responsabilidade | Subir para 12 meses (USD 2,400) ou USD 50K em incidentes de segurança | "Tratamos dados de clientes; o limite de responsabilidade precisa refletir o risco real" |
+| Janela da renovação automática | Reduzir para 30 dias | "60 dias é apertado para uma equipe pequena; 30 é mais comum" |
+| Licença de dados | Restringir a anonimizados/agregados | "Nossos contratos com clientes restringem como compartilhamos os dados dos projetos deles" |
+| Correção antes da rescisão | Acrescentar prazo de 15 dias | "Precisamos de uma chance de corrigir problemas antes de o acesso ser cortado" |
 
 ---
 
-*This is not legal advice. For binding decisions, consult an attorney.*
+*Isto não é aconselhamento jurídico. Para decisões vinculantes, consulte um advogado.*
 
 ---
 
-## Redline DOCX
+## DOCX com marcações
 
-A redlined DOCX with these suggested changes marked in tracked-changes format was exported to: `contract-review-redline-2026-05-01.docx`
+Um DOCX com estas mudanças sugeridas marcadas no formato de controle de alterações foi exportado para: `contract-review-redline-2026-05-01.docx`

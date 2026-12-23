@@ -1,105 +1,105 @@
-# Gotchas
+# Armadilhas
 
-Edge cases in contract analysis. Good / Bad pairs.
-
----
-
-## Gotcha: Flagging standard boilerplate as a red flag
-
-**Why it matters:** Over-flagging trains the user to ignore the summary. If everything is a red flag, nothing is.
-
-### ✗ Bad
-
-```
-Contract has a standard mutual NDA confidentiality clause, 2-year duration.
-Claude: "🔴 Red flag: Confidentiality clause imposes obligations on both parties."
-```
-
-Standard mutual NDA is market-norm. Flagging it as a red flag destroys signal-to-noise ratio.
-
-### ✓ Good
-
-```
-Contract has a standard mutual NDA confidentiality clause, 2-year duration.
-Claude: [skips; does not flag]
-```
-
-Reserve red flags for genuinely non-standard terms. If a clause is boilerplate and fair, omit it.
+Casos-limite na análise de contratos. Pares Certo / Errado.
 
 ---
 
-## Gotcha: Missing clauses aren't missing from the analysis
+## Armadilha: apontar cláusula padrão como alerta vermelho
 
-**Why it matters:** For SMBs, the absence of standard protections (liability cap, change order process, consequential damages waiver) is often more dangerous than an unfavorable clause — the default legal position fills the gap, usually in the counterparty's favor.
+**Por que importa:** alertas demais ensinam o usuário a ignorar o resumo. Se tudo é alerta vermelho, nada é.
 
-### ✗ Bad
-
-```
-Contract has no liability cap.
-Claude: [no mention; only analyzes clauses that are present]
-```
-
-User signs thinking liability is limited. It isn't.
-
-### ✓ Good
+### ✗ Errado
 
 ```
-Contract has no liability cap.
-Claude: "🔴 Missing: No liability cap. This contract contains no limitation-of-liability
-clause. Under default law, your exposure is uncapped. Standard practice is to cap at
-fees paid in the prior 12 months. Suggest adding: 'Each party's total liability shall
-not exceed the fees paid or payable in the 12 months preceding the claim.'"
+O contrato tem uma cláusula padrão de confidencialidade mútua, com duração de 2 anos.
+Claude: "🔴 Alerta vermelho: a cláusula de confidencialidade impõe obrigações às duas partes."
 ```
 
-Treat absent-but-standard clauses as red flags. Explicitly label them "Missing."
+O NDA mútuo padrão é norma do mercado. Apontá-lo como alerta vermelho destrói a relação entre sinal e ruído.
+
+### ✓ Certo
+
+```
+O contrato tem uma cláusula padrão de confidencialidade mútua, com duração de 2 anos.
+Claude: [pula; não aponta]
+```
+
+Reserve os alertas vermelhos para termos realmente fora do padrão. Se uma cláusula é padrão e justa, omita-a.
 
 ---
 
-## Gotcha: Large PDFs truncated mid-analysis
+## Armadilha: cláusulas ausentes não ficam fora da análise
 
-**Why it matters:** Contracts over 20–30 pages often have the most dangerous terms in exhibits, schedules, or "Order Forms" at the back. If the PDF is read only up to page 15, key terms are silently missed.
+**Por que importa:** para pequenos negócios, a ausência de proteções padrão (limite de responsabilidade, processo de pedido de alteração, renúncia a danos indiretos) costuma ser mais perigosa do que uma cláusula desfavorável: a regra legal padrão preenche a lacuna, em geral a favor da outra parte.
 
-### ✗ Bad
-
-```
-Skill reads pages 1–10 of a 40-page MSA. Schedules A–D (starting page 28) contain
-the IP assignment and liability cap. Skill produces a "clean" summary.
-```
-
-### ✓ Good
+### ✗ Errado
 
 ```
-Read the PDF in chunks: pages 1–10, 11–20, 21–40. Analyze all chunks before
-producing the summary. If a section heading mentions "Schedule," "Exhibit," or
-"Appendix," flag it explicitly and ensure it was read.
+O contrato não tem limite de responsabilidade.
+Claude: [não menciona; só analisa as cláusulas presentes]
 ```
 
-Always read the full document. Use the `pages` parameter to chunk large PDFs.
+O usuário assina achando que a responsabilidade é limitada. Não é.
+
+### ✓ Certo
+
+```
+O contrato não tem limite de responsabilidade.
+Claude: "🔴 Ausente: sem limite de responsabilidade. Este contrato não contém cláusula de
+limitação de responsabilidade. Pela lei padrão, sua exposição não tem teto. A prática padrão é limitar
+ao valor pago nos 12 meses anteriores. Sugiro acrescentar: 'A responsabilidade total de cada parte
+não excederá os valores pagos ou devidos nos 12 meses anteriores à reclamação.'"
+```
+
+Trate cláusulas ausentes mas padrão como alertas vermelhos. Rotule-as explicitamente como "Ausente".
 
 ---
 
-## Gotcha: Counterparty template vs. negotiated draft
+## Armadilha: PDFs grandes cortados no meio da análise
 
-**Why it matters:** Recommendations should match the negotiating context. Pushing back hard on a startup's first-draft agreement is different from pushing back on a Fortune 500 procurement template — the latter is often non-negotiable on 80% of its terms.
+**Por que importa:** contratos com mais de 20–30 páginas costumam ter os termos mais perigosos em anexos, apêndices ou "Order Forms" no fim. Se o PDF é lido só até a página 15, termos-chave se perdem em silêncio.
 
-### ✗ Bad
-
-```
-Fortune 500 vendor agreement with standard procurement terms.
-Claude: "🔴 This Net-60 payment term should be renegotiated to Net-30.
-         Their legal team will likely accept the change."
-```
-
-Unrealistic recommendation wastes the user's political capital.
-
-### ✓ Good
+### ✗ Errado
 
 ```
-Claude: "🟡 Net-60 payment terms. This is longer than typical (Net-30 is standard),
-         but common in large enterprise procurement templates. Worth asking for
-         Net-45 as a compromise — they may accept it, especially for recurring work.
-         Note: if this is a Fortune 500 template, payment terms are often non-negotiable
-         in the first engagement."
+A habilidade lê as páginas 1–10 de um MSA de 40 páginas. Os Anexos A–D (a partir da página 28) contêm
+a cessão de propriedade intelectual e o limite de responsabilidade. A habilidade produz um resumo "sem problemas".
 ```
 
-Match the recommendation to the power dynamic. Label it yellow, not red. Acknowledge the reality.
+### ✓ Certo
+
+```
+Leia o PDF em partes: páginas 1–10, 11–20, 21–40. Analise todas as partes antes de
+produzir o resumo. Se um título de seção mencionar "Schedule", "Exhibit" ou
+"Appendix" (anexo, apêndice), aponte isso explicitamente e garanta que foi lido.
+```
+
+Leia sempre o documento inteiro. Use o parâmetro `pages` para dividir PDFs grandes.
+
+---
+
+## Armadilha: modelo da outra parte ou minuta negociada
+
+**Por que importa:** as recomendações devem combinar com o contexto da negociação. Contestar com força a primeira minuta de uma startup é diferente de contestar um modelo de compras da Fortune 500: este costuma ser inegociável em 80% dos termos.
+
+### ✗ Errado
+
+```
+Acordo com fornecedor da Fortune 500 com termos padrão de compras.
+Claude: "🔴 Este prazo de pagamento Net-60 deve ser renegociado para Net-30.
+         O jurídico deles provavelmente aceitará a mudança."
+```
+
+Uma recomendação irrealista desperdiça o capital político do usuário.
+
+### ✓ Certo
+
+```
+Claude: "🟡 Prazo de pagamento Net-60. É mais longo que o típico (Net-30 é o padrão),
+         mas comum em modelos de compras de grandes empresas. Vale pedir
+         Net-45 como meio-termo; podem aceitar, sobretudo em trabalho recorrente.
+         Nota: se for um modelo da Fortune 500, os prazos de pagamento costumam ser inegociáveis
+         na primeira contratação."
+```
+
+Ajuste a recomendação à relação de poder. Rotule como amarelo, não vermelho. Reconheça a realidade.

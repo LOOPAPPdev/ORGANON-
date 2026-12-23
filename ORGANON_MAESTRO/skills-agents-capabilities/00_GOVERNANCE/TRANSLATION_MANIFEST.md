@@ -5,10 +5,10 @@
 | `small-business` → `pequenos-negocios` | Total |
 |---|---|
 | Arquivos com identificadores migrados | 214 de 214 |
-| Arquivos traduzidos por completo | 59 |
-| Skills com descrição traduzida e corpo pendente | 25 |
-| Arquivos com todo o texto pendente | 129 |
-| Palavras traduzidas | 61626 de 214238 (28.8%) |
+| Arquivos traduzidos por completo | 69 |
+| Skills com descrição traduzida e corpo pendente | 23 |
+| Arquivos com todo o texto pendente | 121 |
+| Palavras traduzidas | 69380 de 214238 (32.4%) |
 
 ## Regra de nomes
 
@@ -254,10 +254,10 @@
 | `skills/social-content-engine/reference/publishing.md` | `habilidades/produzir-conteudo-social/referencias/publicacao.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/reactivate/SKILL.md` | `habilidades/reativar-clientes/SKILL.md` | Traduzido | — | paridade estrutural |
 | `skills/restock/SKILL.md` | `habilidades/repor-estoque/SKILL.md` | Traduzido | — | paridade estrutural |
-| `skills/ticket-deflector/SKILL.md` | `habilidades/responder-chamados/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
-| `skills/ticket-deflector/reference/gotchas.md` | `habilidades/responder-chamados/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/ticket-deflector/reference/examples/deny-refund-request.md` | `habilidades/responder-chamados/referencias/exemplos/negar-reembolso.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/ticket-deflector/reference/examples/respond-refund-request.md` | `habilidades/responder-chamados/referencias/exemplos/responder-pedido-de-reembolso.md` | Pendente | só identificadores e caminhos migrados | links |
+| `skills/ticket-deflector/SKILL.md` | `habilidades/responder-chamados/SKILL.md` | Traduzido | — | paridade estrutural |
+| `skills/ticket-deflector/reference/gotchas.md` | `habilidades/responder-chamados/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
+| `skills/ticket-deflector/reference/examples/deny-refund-request.md` | `habilidades/responder-chamados/referencias/exemplos/negar-reembolso.md` | Traduzido | — | paridade estrutural |
+| `skills/ticket-deflector/reference/examples/respond-refund-request.md` | `habilidades/responder-chamados/referencias/exemplos/responder-pedido-de-reembolso.md` | Traduzido | — | paridade estrutural |
 | `skills/speed-to-lead/SKILL.md` | `habilidades/responder-contatos-rapido/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
 | `skills/speed-to-lead/reference/approval.md` | `habilidades/responder-contatos-rapido/referencias/aprovacao.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/speed-to-lead/reference/gotchas.md` | `habilidades/responder-contatos-rapido/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
@@ -265,12 +265,12 @@
 | `skills/speed-to-lead/reference/qualification.md` | `habilidades/responder-contatos-rapido/referencias/qualificacao.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/monday-brief/SKILL.md` | `habilidades/resumir-a-semana/SKILL.md` | Traduzido | — | paridade estrutural |
 | `skills/marketing-monday/SKILL.md` | `habilidades/resumir-marketing-da-semana/SKILL.md` | Traduzido | — | paridade estrutural |
-| `skills/contract-review/SKILL.md` | `habilidades/revisar-contrato/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
-| `skills/contract-review/reference/gotchas.md` | `habilidades/revisar-contrato/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/contract-review/reference/docusign-fetch.md` | `habilidades/revisar-contrato/referencias/buscar-no-docusign.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/contract-review/reference/gmail-fetch.md` | `habilidades/revisar-contrato/referencias/buscar-no-gmail.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/contract-review/reference/m365-fetch.md` | `habilidades/revisar-contrato/referencias/buscar-no-m365.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/contract-review/reference/examples/flagged-summary-saas.md` | `habilidades/revisar-contrato/referencias/exemplos/resumo-com-alertas-saas.md` | Pendente | só identificadores e caminhos migrados | links |
+| `skills/contract-review/SKILL.md` | `habilidades/revisar-contrato/SKILL.md` | Traduzido | — | paridade estrutural |
+| `skills/contract-review/reference/gotchas.md` | `habilidades/revisar-contrato/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
+| `skills/contract-review/reference/docusign-fetch.md` | `habilidades/revisar-contrato/referencias/buscar-no-docusign.md` | Traduzido | — | paridade estrutural |
+| `skills/contract-review/reference/gmail-fetch.md` | `habilidades/revisar-contrato/referencias/buscar-no-gmail.md` | Traduzido | — | paridade estrutural |
+| `skills/contract-review/reference/m365-fetch.md` | `habilidades/revisar-contrato/referencias/buscar-no-m365.md` | Traduzido | — | paridade estrutural |
+| `skills/contract-review/reference/examples/flagged-summary-saas.md` | `habilidades/revisar-contrato/referencias/exemplos/resumo-com-alertas-saas.md` | Traduzido | — | paridade estrutural |
 | `skills/smb-router/SKILL.md` | `habilidades/roteador-pequenos-negocios/SKILL.md` | Traduzido | — | paridade estrutural |
 | `skills/smb-router/reference/connector-map.md` | `habilidades/roteador-pequenos-negocios/referencias/mapa-de-conectores.md` | Traduzido | — | paridade estrutural |
 | `skills/hiring-screener/SKILL.md` | `habilidades/selecionar-candidatos/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |

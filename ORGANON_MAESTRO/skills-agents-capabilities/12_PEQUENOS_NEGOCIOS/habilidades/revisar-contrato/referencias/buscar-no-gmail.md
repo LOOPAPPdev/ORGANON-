@@ -1,30 +1,30 @@
-# Gmail: finding contract attachments
+# Gmail: achar contratos anexados
 
-Use the Gmail MCP connector to find contract attachments in recent email.
+Use o conector MCP do Gmail para achar contratos anexados em e-mails recentes.
 
-## Search for contract emails
+## Procurar e-mails com contrato
 
-Use `search_threads` with a query targeting recent emails with attachments:
-
-```
-Query: "has:attachment (contract OR agreement OR NDA OR MSA OR SOW) newer_than:14d"
-```
-
-## What to do with results
-
-1. Present a short list (subject, sender, date) if multiple candidates match.
-2. Ask the user to confirm which one before downloading.
-3. Use `get_thread` to fetch the full thread, then locate and read the attachment.
-
-## Fallback
-
-If Gmail is not connected or no matching attachment is found:
+Use `search_threads` com uma busca voltada a e-mails recentes com anexos:
 
 ```
-"I didn't find a recent contract attachment in Gmail — can you forward it or attach the file directly?"
+Query: "has:attachment (contract OR agreement OR NDA OR MSA OR SOW OR contrato OR acordo) newer_than:14d"
 ```
 
-## What NOT to do
+## O que fazer com os resultados
 
-- Do not read emails unrelated to the contract (no general inbox trawl).
-- Do not send any reply or draft email during the review workflow.
+1. Apresente uma lista curta (assunto, remetente, data) se vários candidatos corresponderem.
+2. Peça ao usuário que confirme qual é antes de baixar.
+3. Use `get_thread` para buscar a conversa completa e depois localize e leia o anexo.
+
+## Alternativa
+
+Se o Gmail não estiver conectado ou nenhum anexo correspondente for encontrado:
+
+```
+"Não achei um contrato anexado recente no Gmail; você pode encaminhá-lo ou anexar o arquivo diretamente?"
+```
+
+## O que NÃO fazer
+
+- Não leia e-mails sem relação com o contrato (sem varredura geral da caixa de entrada).
+- Não envie nenhuma resposta nem redija e-mail durante a revisão.

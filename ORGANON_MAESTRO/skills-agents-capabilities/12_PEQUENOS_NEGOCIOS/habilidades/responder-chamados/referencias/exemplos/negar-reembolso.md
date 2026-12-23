@@ -1,98 +1,98 @@
-# Example: Refund request outside policy — declined, alternative offered
+# Exemplo: pedido de reembolso fora da política — recusado, com alternativa
 
-**Scenario:** A long-standing customer is angry. She wants a refund on an item bought fourteen months ago. The written policy allows returns for 60 days. The item is still covered by a two-year manufacturer warranty. The owner forwards the email and says "answer this one, she's a good customer."
+**Cenário:** uma cliente antiga está irritada. Ela quer o reembolso de um item comprado há quatorze meses. A política escrita permite devoluções por 60 dias. O item ainda está coberto por uma garantia de dois anos do fabricante. O dono encaminha o e-mail e diz "responda este, ela é uma boa cliente".
 
-This is the harder case. The reply says no, and it still has to keep the customer.
+Este é o caso mais difícil. A resposta diz não, e ainda precisa manter a cliente.
 
 ---
 
-## Customer email (forwarded)
+## E-mail da cliente (encaminhado)
 
-> **Subject:** This is ridiculous
+> **Assunto:** Isto é ridículo
 >
-> I have bought from you for four years and spent thousands. The stand mixer I got from you has started making a grinding noise and now it barely turns. I want my money back. I am not paying to fix something that should not have broken in the first place.
+> Compro de vocês há quatro anos e já gastei milhares. A batedeira que comprei começou a fazer um barulho de atrito e agora mal gira. Quero meu dinheiro de volta. Não vou pagar para consertar algo que nem deveria ter quebrado.
 >
 > — Deb Whitaker
 
 ---
 
-## Step 2 — PayPal lookup result
+## Etapa 2 — Resultado da consulta no PayPal
 
-Found 1 transaction matching deb.whitaker@email.com:
+Encontrada 1 transação para deb.whitaker@email.com:
 
-- **Transaction ID:** PP-5512-XXXX
-- **Amount:** USD 329.00
-- **Date:** 2025-05-14 (14 months ago)
-- **Status:** Completed
-- **Refund issued:** No
-
----
-
-## Step 3 — HubSpot lookup result
-
-Contact found: Deb Whitaker (deb.whitaker@email.com)
-- Lifecycle stage: Customer
-- Prior orders: 11
-- Notes: "Repeat customer since 2022. Referred two others."
+- **ID da transação:** PP-5512-XXXX
+- **Valor:** USD 329.00
+- **Data:** 2025-05-14 (há 14 meses)
+- **Status:** Concluída
+- **Reembolso emitido:** Não
 
 ---
 
-## Step 4 — Policy check (the step that decides this reply)
+## Etapa 3 — Resultado da consulta no HubSpot
 
-Read before drafting:
-
-- **Refund policy:** returns and refunds accepted within 60 days of purchase, item unused or defective on arrival. Fourteen months is well outside it.
-- **Help-centre article "Appliance warranty claims":** stand mixers carry a two-year manufacturer warranty covering motor and gearbox failure. The business files the claim on the customer's behalf; the manufacturer ships a repair or a replacement unit.
-
-So: the refund she asked for is not available, and a real remedy that costs her nothing is.
-
-**What not to do here.** Do not draft a refund because she is a good customer and the email is angry. Eleven orders is a reason to handle her carefully, not a reason to invent an exception the owner never wrote. If the owner wants to make an exception, that is the owner's call, made after reading the draft.
+Contato encontrado: Deb Whitaker (deb.whitaker@email.com)
+- Fase do ciclo de vida: Customer
+- Pedidos anteriores: 11
+- Notas: "Cliente recorrente desde 2022. Indicou outras duas pessoas."
 
 ---
 
-## Step 5 — Draft reply (presented to owner for review)
+## Etapa 4 — Checagem da política (a etapa que decide esta resposta)
 
-> **Subject:** Re: This is ridiculous
+Lido antes de redigir:
+
+- **Política de reembolso:** devoluções e reembolsos aceitos em até 60 dias da compra, item sem uso ou com defeito na chegada. Quatorze meses está bem fora disso.
+- **Artigo da central de ajuda "Acionamento de garantia de eletrodomésticos":** batedeiras têm garantia de dois anos do fabricante, que cobre falha de motor e engrenagens. O negócio aciona a garantia em nome do cliente; o fabricante conserta ou envia uma unidade nova.
+
+Portanto: o reembolso que ela pediu não está disponível, e existe uma solução real que não custa nada a ela.
+
+**O que não fazer aqui.** Não redija um reembolso porque ela é boa cliente e o e-mail está irritado. Onze pedidos são motivo para tratá-la com cuidado, não motivo para inventar uma exceção que o dono nunca escreveu. Se o dono quiser abrir uma exceção, a decisão é dele, tomada depois de ler o rascunho.
+
+---
+
+## Etapa 5 — Rascunho da resposta (apresentado ao dono para revisão)
+
+> **Assunto:** Re: Isto é ridículo
 >
-> Hi Deb,
+> Oi, Deb,
 >
-> A grinding motor at fourteen months is not what should happen, and I'm sorry you're dealing with it.
+> Um motor com barulho de atrito aos quatorze meses não é o que deveria acontecer, e sinto muito que você esteja passando por isso.
 >
-> Straight answer on the refund: our returns window is 60 days, so I can't refund the mixer. What I can do is better than it sounds — that model has a two-year manufacturer warranty that covers exactly this, motor and gearbox. I file the claim for you, you don't pay anything, and they either repair it or send a replacement unit.
+> Resposta direta sobre o reembolso: nosso prazo de devolução é de 60 dias, então não posso reembolsar a batedeira. O que posso fazer é melhor do que parece: esse modelo tem garantia de dois anos do fabricante, que cobre exatamente isto, motor e engrenagens. Eu aciono a garantia por você, você não paga nada, e eles consertam ou enviam uma unidade nova.
 >
-> If you can send me a short video of the noise it's making, I'll open the claim today. Usual turnaround is about two weeks.
+> Se puder me mandar um vídeo curto do barulho, abro o acionamento hoje mesmo. O prazo usual é de umas duas semanas.
 >
-> [Owner name]
+> [Nome do dono]
 >
-> *[Note: Refund declined per the 60-day policy. Warranty claim offered per the appliance warranty article. If you want to make an exception for her, tell me and I'll redraft.]*
+> *[Nota: reembolso recusado conforme a política de 60 dias. Acionamento da garantia oferecido conforme o artigo de garantia de eletrodomésticos. Se quiser abrir uma exceção para ela, me diga e eu refaço o rascunho.]*
 
-Three things the draft does: it says no early and plainly, it gives the reason once without apologising for the policy twice, and it lands on the thing she can actually do next.
+Três coisas que o rascunho faz: diz não cedo e com clareza, dá o motivo uma vez sem pedir desculpas pela política duas vezes, e termina no que ela pode de fato fazer em seguida.
 
 ---
 
-## Step 6 — Owner reviews
+## Etapa 6 — O dono revisa
 
-The owner replies: "Good. Send it, and if the claim gets denied I'll eat the repair cost."
+O dono responde: "Bom. Envie, e se a garantia for negada eu banco o conserto."
 
-That second half is a new commitment the owner just made. It does not go in this email — it goes in the notes, so it is there if the claim is denied.
-
----
-
-## Step 7 — Refund approval prompt
-
-Skipped. No refund is being issued, so no refund prompt is shown. Never show a refund confirmation for a declined request; it invites an accidental yes.
+Essa segunda metade é um novo compromisso que o dono acabou de assumir. Ela não entra neste e-mail; entra nas notas, para estar lá se a garantia for negada.
 
 ---
 
-## Step 8 — Send + HubSpot note
+## Etapa 7 — Pedido de aprovação do reembolso
 
-Reply sent via Gmail.
-
-HubSpot note logged on Deb Whitaker's contact:
-> "Ticket Deflector — 2026-07-27: Refund requested on PP-5512-XXXX (USD 329, 14 months old). Declined — outside 60-day window. Offered manufacturer warranty claim (motor/gearbox, 2-year). Awaiting video from customer. Owner has agreed to cover repair cost personally if the warranty claim is denied."
+Pulado. Nenhum reembolso está sendo emitido, então nenhum pedido de reembolso é mostrado. Nunca mostre uma confirmação de reembolso para um pedido recusado; isso convida a um sim acidental.
 
 ---
 
-## Step 9 — Report
+## Etapa 8 — Envio + nota no HubSpot
 
-> Reply sent to Deb Whitaker · Refund declined, outside the 60-day window · Warranty claim offered, waiting on her video · HubSpot note logged, including your offer to cover the repair if the claim fails.
+Resposta enviada pelo Gmail.
+
+Nota registrada no contato de Deb Whitaker no HubSpot:
+> "Responder chamados — 2026-07-27: reembolso pedido em PP-5512-XXXX (USD 329, há 14 meses). Recusado: fora do prazo de 60 dias. Oferecido acionamento da garantia do fabricante (motor/engrenagens, 2 anos). Aguardando vídeo da cliente. O dono concordou em cobrir pessoalmente o custo do conserto se a garantia for negada."
+
+---
+
+## Etapa 9 — Relatório
+
+> Resposta enviada a Deb Whitaker · Reembolso recusado, fora do prazo de 60 dias · Acionamento da garantia oferecido, aguardando o vídeo dela · Nota registrada no HubSpot, inclusive sua oferta de cobrir o conserto se a garantia falhar.

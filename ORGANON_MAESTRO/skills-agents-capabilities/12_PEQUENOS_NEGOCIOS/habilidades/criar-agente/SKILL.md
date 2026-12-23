@@ -101,7 +101,3 @@ O dono agora tem uma habilidade com nome que pode acionar ou agendar. Se a nova 
 - `referencias/captura-da-rotina.md` — como obter um quadro completo da tarefa sem interrogatório
 - `referencias/escrever-habilidade.md` — a estrutura, o frontmatter e onde ficam os pontos de aprovação
 - `referencias/armadilhas.md` — os modos de falha que produzem uma habilidade que ninguém usa
-
-## Usar uma ferramenta que não está na lista
-
-Os conectores citados nesta habilidade são os caminhos testados, não uma barreira. Se o dono quiser que este fluxo use uma ferramenta não conectada ou não listada, ofereça `criar-conector`: ela verifica primeiro o diretório de conectores e, se não houver, conecta pelo Zapier, nunca programando à mão sobre uma API bruta. Quando a conexão existe, a ferramenta entra nesta habilidade como qualquer outro conector opcional, com os mesmos pontos de aprovação.

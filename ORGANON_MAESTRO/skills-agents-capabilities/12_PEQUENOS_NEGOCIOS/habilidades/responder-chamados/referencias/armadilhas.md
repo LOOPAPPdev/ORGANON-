@@ -1,57 +1,57 @@
-# Gotchas — responder-chamados
+# Armadilhas — responder-chamados
 
-Edge cases where this skill is most likely to go wrong.
+Casos-limite em que esta habilidade tem mais chance de errar.
 
 ---
 
-## Gotcha: Matching the owner's voice, not a generic "professional" tone
+## Armadilha: usar a voz do dono, não um tom "profissional" genérico
 
-**Why it matters:** The value of this skill is that responses sound like the owner wrote them. A bland corporate draft gets rewritten from scratch — wasted effort.
+**Por que importa:** o valor desta habilidade é que as respostas soam como se o dono as tivesse escrito. Um rascunho corporativo sem graça é reescrito do zero: esforço perdido.
 
-### ✗ Bad
+### ✗ Errado
 
-> Dear Customer,
+> Prezado cliente,
 >
-> Thank you for reaching out. We apologize for any inconvenience and are committed to resolving your issue in a timely manner. Please allow 3–5 business days for processing.
+> Agradecemos seu contato. Pedimos desculpas por qualquer inconveniente e estamos comprometidos em resolver sua questão em tempo hábil. Aguarde de 3–5 dias úteis para o processamento.
 >
-> Sincerely, Customer Support
+> Atenciosamente, Atendimento ao Cliente
 
-### ✓ Good
+### ✓ Certo
 
-Read `../../../compartilhado/perfil-de-voz.md` first and draft in the owner's actual register. If that file holds no profile yet, follow its "When there is no sample" instruction — ask for three emails the owner was happy with. If they decline or have nothing handy, write plainly and say the draft is un-voiced rather than inventing a personality. A short, direct owner gets a short direct draft. A warm, chatty owner gets warmth and their punctuation quirks preserved.
-
----
-
-## Gotcha: Flagging data gaps inline, not at the end
-
-**Why it matters:** If PayPal has no matching transaction and the draft says "your refund of USD 64.00 is being processed," the owner will send a false claim. Data gaps must be visible at the point they affect the message.
-
-### ✗ Bad
-
-Draft the reply as if all data is available, then add a footnote: "Note: I couldn't find a PayPal transaction."
-
-### ✓ Good
-
-Insert the gap notice inside the draft at the exact sentence where it matters:
-
-> Hi Sarah, thanks for reaching out. I've looked into your order *[Note: No PayPal transaction found for this email — verify order ID before sending]* and want to get this sorted.
-
-The owner sees the problem before clicking send.
+Leia antes `../../../compartilhado/perfil-de-voz.md` e redija no registro real do dono. Se esse arquivo ainda não tiver um perfil, siga a instrução "Quando não há amostra" dele: peça três e-mails de que o dono gostou. Se ele recusar ou não tiver nada à mão, escreva de forma simples e diga que o rascunho está sem voz própria, em vez de inventar uma personalidade. Um dono curto e direto recebe um rascunho curto e direto. Um dono caloroso e falante recebe calor e as manias de pontuação dele preservadas.
 
 ---
 
-## Gotcha: Multiple PayPal transactions for the same customer
+## Armadilha: apontar lacunas de dados dentro do texto, não no fim
 
-**Why it matters:** A customer with two orders — one refunded, one not — will break a simple "most recent" lookup and produce the wrong draft.
+**Por que importa:** se o PayPal não tem transação correspondente e o rascunho diz "seu reembolso de USD 64.00 está sendo processado", o dono vai enviar uma afirmação falsa. Lacunas de dados precisam estar visíveis no ponto em que afetam a mensagem.
 
-### ✗ Bad
+### ✗ Errado
 
-Auto-pick the most recent transaction and proceed without telling the owner.
+Redigir a resposta como se todos os dados estivessem disponíveis e depois acrescentar uma nota de rodapé: "Nota: não encontrei uma transação no PayPal."
 
-### ✓ Good
+### ✓ Certo
 
-Surface all matching transactions and pause:
+Insira o aviso da lacuna dentro do rascunho, na frase exata em que importa:
 
-> *"Found 2 PayPal transactions for this customer: (1) USD 49.00 · 2026-03-14 · Completed · (2) USD 129.00 · 2026-04-01 · Completed. Which one is this about?"*
+> Oi, Sarah, obrigado pelo contato. Verifiquei seu pedido *[Nota: nenhuma transação do PayPal encontrada para este e-mail; confira o ID do pedido antes de enviar]* e quero resolver isto.
 
-Wait for the owner to confirm before writing the draft.
+O dono vê o problema antes de clicar em enviar.
+
+---
+
+## Armadilha: várias transações do PayPal para o mesmo cliente
+
+**Por que importa:** um cliente com dois pedidos, um reembolsado e outro não, quebra uma consulta simples de "mais recente" e produz o rascunho errado.
+
+### ✗ Errado
+
+Escolher automaticamente a transação mais recente e prosseguir sem avisar o dono.
+
+### ✓ Certo
+
+Mostre todas as transações correspondentes e pare:
+
+> *"Encontrei 2 transações do PayPal deste cliente: (1) USD 49.00 · 2026-03-14 · Concluída · (2) USD 129.00 · 2026-04-01 · Concluída. É sobre qual delas?"*
+
+Espere o dono confirmar antes de escrever o rascunho.

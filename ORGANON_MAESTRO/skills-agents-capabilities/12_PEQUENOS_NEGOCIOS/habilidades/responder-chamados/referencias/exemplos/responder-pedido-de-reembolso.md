@@ -1,77 +1,77 @@
-# Example: Refund request — PayPal transaction found
+# Exemplo: pedido de reembolso — transação do PayPal encontrada
 
-**Scenario:** A customer emails saying their product arrived damaged and they want a full refund. The owner forwards the email and says "answer this customer."
+**Cenário:** uma cliente escreve dizendo que o produto chegou danificado e quer o reembolso total. O dono encaminha o e-mail e diz "responda este cliente".
 
 ---
 
-## Customer email (forwarded)
+## E-mail da cliente (encaminhado)
 
-> **Subject:** Damaged product — need refund
+> **Assunto:** Produto danificado, preciso de reembolso
 >
-> Hi, I ordered a cutting board set last month and it arrived cracked. I'd like a full refund please. My order number is PP-3847-XXXX.
+> Oi, pedi um conjunto de tábuas de corte no mês passado e ele chegou rachado. Quero o reembolso total, por favor. O número do meu pedido é PP-3847-XXXX.
 >
 > — Sarah M.
 
 ---
 
-## Step 2 — PayPal lookup result
+## Etapa 2 — Resultado da consulta no PayPal
 
-Found 1 transaction matching sarah.m@email.com:
+Encontrada 1 transação para sarah.m@email.com:
 
-- **Transaction ID:** PP-3847-XXXX
-- **Amount:** USD 64.00
-- **Date:** 2026-03-28
-- **Status:** Completed
-- **Refund issued:** No
-
----
-
-## Step 3 — HubSpot lookup result
-
-Contact found: Sarah M. (sarah.m@email.com)
-- Lifecycle stage: Customer
-- Prior orders: 2
-- Notes: "Returning customer — sent holiday promo Dec 2025."
+- **ID da transação:** PP-3847-XXXX
+- **Valor:** USD 64.00
+- **Data:** 2026-03-28
+- **Status:** Concluída
+- **Reembolso emitido:** Não
 
 ---
 
-## Step 4 — Draft reply (presented to owner for review)
+## Etapa 3 — Resultado da consulta no HubSpot
 
-> **Subject:** Re: Damaged product — need refund
+Contato encontrado: Sarah M. (sarah.m@email.com)
+- Fase do ciclo de vida: Customer
+- Pedidos anteriores: 2
+- Notas: "Cliente recorrente; recebeu a promoção de fim de ano em dez 2025."
+
+---
+
+## Etapa 4 — Rascunho da resposta (apresentado ao dono para revisão)
+
+> **Assunto:** Re: Produto danificado, preciso de reembolso
 >
-> Hi Sarah,
+> Oi, Sarah,
 >
-> So sorry to hear your cutting board set arrived cracked — that's definitely not okay. I've pulled up your order and I'm issuing a full refund of USD 64.00. You should see it back on your original payment method within 3–5 business days.
+> Sinto muito que seu conjunto de tábuas tenha chegado rachado; isso definitivamente não está certo. Localizei seu pedido e estou emitindo o reembolso total de USD 64.00. Ele deve voltar à sua forma de pagamento original em 3–5 dias úteis.
 >
-> Thanks for letting me know, and I appreciate your patience. Really sorry about this.
+> Obrigado por me avisar e pela paciência. Peço mesmo desculpas por isso.
 >
-> [Owner name]
+> [Nome do dono]
 
 ---
 
-## Step 5 — Owner approves draft (no edits)
+## Etapa 5 — O dono aprova o rascunho (sem edições)
 
 ---
 
-## Step 6 — Refund approval prompt
+## Etapa 6 — Pedido de aprovação do reembolso
 
-> *"Issue refund of USD 64.00 to Sarah M. (sarah.m@email.com) for transaction PP-3847-XXXX? Reply Y to proceed."*
+> *"Emitir reembolso de USD 64.00 para Sarah M. (sarah.m@email.com) da transação PP-3847-XXXX? Responda S para prosseguir."*
 
-Owner replies: **Y**
+O dono responde: **S**
 
-→ Refund issued via PayPal.
-
----
-
-## Step 7 — Send + HubSpot note
-
-Reply sent via Gmail.
-
-HubSpot note logged on Sarah M.'s contact:
-> "Ticket Deflector — 2026-04-23: Customer reported damaged product. Full refund of USD 64.00 issued via PayPal (PP-3847-XXXX). Reply sent via email."
+→ Reembolso emitido pelo PayPal.
 
 ---
 
-## Step 8 — Report
+## Etapa 7 — Envio + nota no HubSpot
 
-> Reply sent to Sarah M. · Refund of USD 64.00 issued (PP-3847-XXXX) · HubSpot note logged.
+Resposta enviada pelo Gmail.
+
+Nota registrada no contato de Sarah M. no HubSpot:
+> "Responder chamados — 2026-04-23: cliente relatou produto danificado. Reembolso total de USD 64.00 emitido pelo PayPal (PP-3847-XXXX). Resposta enviada por e-mail."
+
+---
+
+## Etapa 8 — Relatório
+
+> Resposta enviada a Sarah M. · Reembolso de USD 64.00 emitido (PP-3847-XXXX) · Nota registrada no HubSpot.
