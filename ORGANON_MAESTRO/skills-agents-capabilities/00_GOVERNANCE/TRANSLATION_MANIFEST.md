@@ -5,10 +5,10 @@
 | `small-business` → `pequenos-negocios` | Total |
 |---|---|
 | Arquivos com identificadores migrados | 214 de 214 |
-| Arquivos traduzidos por completo | 163 |
-| Skills com descrição traduzida e corpo pendente | 7 |
-| Arquivos com todo o texto pendente | 43 |
-| Palavras traduzidas | 160312 de 214238 (74.8%) |
+| Arquivos traduzidos por completo | 169 |
+| Skills com descrição traduzida e corpo pendente | 6 |
+| Arquivos com todo o texto pendente | 38 |
+| Palavras traduzidas | 166874 de 214238 (77.9%) |
 
 ## Regra de nomes
 
@@ -192,12 +192,12 @@
 | `skills/crm-autopilot/reference/examples/log-call-happy-path.md` | `habilidades/manter-crm/referencias/exemplos/registrar-ligacao.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/crm-autopilot/reference/cleanup-checklist.md` | `habilidades/manter-crm/referencias/lista-de-limpeza.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/crm-autopilot/reference/standing_mode.md` | `habilidades/manter-crm/referencias/modo-continuo.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/seo-ai-visibility/SKILL.md` | `habilidades/melhorar-visibilidade-online/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
-| `skills/seo-ai-visibility/reference/gotchas.md` | `habilidades/melhorar-visibilidade-online/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/seo-ai-visibility/reference/catalog_refresh.md` | `habilidades/melhorar-visibilidade-online/referencias/atualizar-catalogo.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/seo-ai-visibility/reference/audit_checklist.md` | `habilidades/melhorar-visibilidade-online/referencias/lista-de-auditoria.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/seo-ai-visibility/reference/content_rewrite.md` | `habilidades/melhorar-visibilidade-online/referencias/reescrever-conteudo.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/seo-ai-visibility/reference/ai_visibility.md` | `habilidades/melhorar-visibilidade-online/referencias/visibilidade-em-ia.md` | Pendente | só identificadores e caminhos migrados | links |
+| `skills/seo-ai-visibility/SKILL.md` | `habilidades/melhorar-visibilidade-online/SKILL.md` | Traduzido | — | paridade estrutural |
+| `skills/seo-ai-visibility/reference/gotchas.md` | `habilidades/melhorar-visibilidade-online/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
+| `skills/seo-ai-visibility/reference/catalog_refresh.md` | `habilidades/melhorar-visibilidade-online/referencias/atualizar-catalogo.md` | Traduzido | — | paridade estrutural |
+| `skills/seo-ai-visibility/reference/audit_checklist.md` | `habilidades/melhorar-visibilidade-online/referencias/lista-de-auditoria.md` | Traduzido | — | paridade estrutural |
+| `skills/seo-ai-visibility/reference/content_rewrite.md` | `habilidades/melhorar-visibilidade-online/referencias/reescrever-conteudo.md` | Traduzido | — | paridade estrutural |
+| `skills/seo-ai-visibility/reference/ai_visibility.md` | `habilidades/melhorar-visibilidade-online/referencias/visibilidade-em-ia.md` | Traduzido | — | paridade estrutural |
 | `skills/call-list/SKILL.md` | `habilidades/montar-lista-de-ligacoes/SKILL.md` | Traduzido | — | paridade estrutural |
 | `skills/tax-season-organizer/SKILL.md` | `habilidades/organizar-documentos-fiscais/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
 | `skills/tax-season-organizer/reference/gotchas.md` | `habilidades/organizar-documentos-fiscais/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |

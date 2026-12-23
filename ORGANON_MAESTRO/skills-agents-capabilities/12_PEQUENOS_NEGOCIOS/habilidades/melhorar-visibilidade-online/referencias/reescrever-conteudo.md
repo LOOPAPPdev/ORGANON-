@@ -1,113 +1,113 @@
-# Content Rewrite
+# Reescrita de conteúdo
 
-How to write pages that read well to a customer and quote accurately when a machine reads them. These are the same thing more often than the SEO industry admits.
+Como escrever páginas que se leem bem para um cliente e são citadas com exatidão quando uma máquina as lê. As duas coisas são a mesma com mais frequência do que o setor de SEO admite.
 
-Read [the shared voice profile](../../../compartilhado/perfil-de-voz.md) before writing anything in the owner's name. A page that sounds like a marketing agency wrote it is the exact thing the owner is trying to avoid.
-
----
-
-## The structure
-
-1. **Answer the question in the first two sentences.** Whatever the page is about, say it immediately. Machines quote openings; people read them and leave if the answer is not there.
-2. **Then the specifics.** Prices, timelines, what is included, what is not, where you work.
-3. **Then the context.** Why it matters, how the work is done, what to expect.
-4. **One clear next step.** Call, book, ask.
-
-Most small-business pages do this backwards — three paragraphs of company history, then the answer, then a phone number in the footer.
+Leia [o perfil de voz compartilhado](../../../compartilhado/perfil-de-voz.md) antes de escrever qualquer coisa em nome do dono. Uma página que parece escrita por uma agência de marketing é exatamente o que o dono tenta evitar.
 
 ---
 
-## What makes a passage quotable
+## A estrutura
 
-| Do | Instead of |
+1. **Responda à pergunta nas duas primeiras frases.** Seja qual for o assunto da página, diga-o de imediato. Máquinas citam aberturas; pessoas as leem e vão embora se a resposta não estiver lá.
+2. **Depois os detalhes.** Preços, prazos, o que está incluído, o que não está, onde você atua.
+3. **Depois o contexto.** Por que importa, como o trabalho é feito, o que esperar.
+4. **Um próximo passo claro.** Ligar, marcar, perguntar.
+
+A maioria das páginas de pequenos negócios faz o contrário: três parágrafos de história da empresa, depois a resposta, depois um telefone no rodapé.
+
+---
+
+## O que torna um trecho citável
+
+| Faça | Em vez de |
 |---|---|
-| "Tune-ups start at USD 89 and take about an hour." | "Competitive pricing on our comprehensive service." |
-| "We work in Hackensack, Paramus, Teaneck, Englewood, and Fort Lee." | "Proudly serving the tri-state area." |
-| "Emergency service, 7 days, usually on site within 2 hours." | "Fast, reliable response when you need us most." |
-| "Family-owned since 2009. NJ HVACR license 19HC00123400." | "Decades of trusted experience." |
+| "Revisões a partir de USD 89, com cerca de uma hora de duração." | "Preços competitivos no nosso serviço completo." |
+| "Atuamos em Hackensack, Paramus, Teaneck, Englewood e Fort Lee." | "Temos orgulho de atender toda a região tri-state." |
+| "Atendimento de emergência, 7 dias, em geral no local em até 2 horas." | "Resposta rápida e confiável quando você mais precisa." |
+| "Empresa familiar desde 2009. Licença HVACR de NJ 19HC00123400." | "Décadas de experiência e confiança." |
 
-The pattern: a specific, checkable fact in a complete sentence. Adjectives are unquotable because they say nothing a machine can verify or a customer can act on.
-
----
-
-## Titles and meta descriptions
-
-**Title** — under about 60 characters, unique, says what the page is, leads with the thing being searched for.
-
-```
-Bad:   Home | Okonkwo Mechanical | Your Trusted HVAC Partner Since 2009
-Good:  Commercial HVAC Service in Bergen County NJ | Okonkwo Mechanical
-```
-
-**Meta description** — under about 155 characters, reads like a person, contains a reason to click.
-
-```
-Bad:   Okonkwo Mechanical provides HVAC solutions to residential and
-       commercial customers with quality service and competitive pricing.
-Good:  HVAC repair, installation, and maintenance across Bergen County.
-       Tune-ups from USD 89. Emergency service 7 days. Family-owned since 2009.
-```
+O padrão: um fato específico e verificável em uma frase completa. Adjetivos não são citáveis porque não dizem nada que uma máquina possa verificar ou com que um cliente possa agir.
 
 ---
 
-## Question pages
+## Títulos e metadescrições
 
-Customers ask questions out loud now, so a page organized around real questions performs on both sides.
-
-Use questions the owner actually gets. Pull them from email, the inbox, quote requests, and reviews. Invented FAQs read like invented FAQs.
+**Título** — menos de cerca de 60 caracteres, único, diz o que é a página, começa pelo que está sendo buscado.
 
 ```
-## How much does an AC tune-up cost?
-
-USD 89 for a standard residential system. That covers a full system check,
-coil cleaning, refrigerant level, and a written report on anything that
-looks likely to fail. Takes about an hour. Second system at the same
-address is USD 60.
-
-## How fast can you get here in an emergency?
-
-Usually within 2 hours during business hours, same day outside them. If
-we can't make it in that window we'll say so on the phone rather than
-leave you waiting.
+Errado:  Início | Okonkwo Mechanical | Seu parceiro de confiança em climatização desde 2009
+Certo:   Climatização comercial no condado de Bergen NJ | Okonkwo Mechanical
 ```
 
-Short answer first, then the detail. Then mark the section up as `FAQPage` schema, because the content genuinely is a FAQ.
+**Metadescrição** — menos de cerca de 155 caracteres, parece escrita por uma pessoa, traz um motivo para clicar.
+
+```
+Errado:  A Okonkwo Mechanical oferece soluções de climatização para clientes
+         residenciais e comerciais com serviço de qualidade e preços competitivos.
+Certo:   Conserto, instalação e manutenção de climatização no condado de Bergen.
+         Revisões a partir de USD 89. Emergência 7 dias. Empresa familiar desde 2009.
+```
 
 ---
 
-## Location pages
+## Páginas de perguntas
 
-Real local pages, or none. Ten pages with the town name swapped are duplicate content — search engines discount them and assistants learn nothing.
+Os clientes agora fazem perguntas em voz alta, então uma página organizada em torno de perguntas reais funciona dos dois lados.
 
-A location page earns its existence with something true and specific to that place: the buildings served there, the response time from the shop, a local job, a permit or code particular to the town.
+Use perguntas que o dono de fato recebe. Tire-as do e-mail, da caixa de entrada, dos pedidos de orçamento e das avaliações. Perguntas frequentes inventadas parecem inventadas.
 
-If there is nothing specific to say about a town, list it on the main service-area page instead. That is a better outcome than a thin page.
+```
+## Quanto custa uma revisão do ar-condicionado?
+
+USD 89 para um sistema residencial padrão. Cobre a verificação completa do sistema,
+limpeza das serpentinas, nível do refrigerante e um relatório escrito de tudo que
+parece prestes a falhar. Leva cerca de uma hora. Um segundo sistema no mesmo
+endereço custa USD 60.
+
+## Em quanto tempo vocês chegam em uma emergência?
+
+Em geral em até 2 horas no horário comercial, no mesmo dia fora dele. Se
+não conseguirmos chegar nesse prazo, dizemos isso ao telefone em vez de
+deixar você esperando.
+```
+
+A resposta curta primeiro, depois o detalhe. Depois marque a seção com o schema `FAQPage`, porque o conteúdo é de fato uma lista de perguntas frequentes.
 
 ---
 
-## Where the honesty rule bites
+## Páginas de localidades
 
-**Never write a fact the owner has not confirmed.** Rewriting is not inventing. Specific detail is what makes the page work, which creates constant pressure to fill gaps with plausible numbers.
+Páginas locais de verdade, ou nenhuma. Dez páginas com o nome da cidade trocado são conteúdo duplicado: os mecanismos de busca as desvalorizam e os assistentes não aprendem nada.
 
-The move is to ask, in a batch, once:
+Uma página de localidade justifica a existência com algo verdadeiro e específico daquele lugar: os prédios atendidos ali, o tempo de resposta a partir da oficina, um trabalho local, um alvará ou uma norma própria da cidade.
 
-```
-To write these pages properly I need six things confirmed:
-
-1. Standard tune-up price — the site says USD 89, is that current?
-2. Emergency response time you'll actually stand behind
-3. Which towns you'll drive to, and which you won't
-4. License number as it should appear
-5. Year founded — the About page says 2009, the footer says 2011
-6. Saturday hours — the site and your Google listing disagree
-```
-
-Then write. Leave a visible gap rather than a guess where an answer does not come back: "PRICE TO CONFIRM" is a fine thing to hand an owner. A made-up price on a live page is not.
+Se não há nada específico a dizer sobre uma cidade, liste-a na página principal de área de atendimento. É um resultado melhor do que uma página magra.
 
 ---
 
-## Length
+## Onde a regra da honestidade aperta
 
-There is no target word count. Write until the question is answered, then stop.
+**Nunca escreva um fato que o dono não confirmou.** Reescrever não é inventar. O detalhe específico é o que faz a página funcionar, o que cria uma pressão constante para preencher lacunas com números plausíveis.
 
-Thin pages fail because they do not answer anything, not because they are short. Padding a 200-word page to 1,200 words with filler makes it worse for both readers and machines.
+A saída é perguntar, em um lote, uma vez:
+
+```
+Para escrever estas páginas direito, preciso de seis confirmações:
+
+1. Preço da revisão padrão — o site diz USD 89, está atual?
+2. O tempo de resposta de emergência que você de fato garante
+3. A que cidades você vai e a quais não vai
+4. O número da licença como deve aparecer
+5. Ano de fundação — a página Sobre diz 2009, o rodapé diz 2011
+6. Horário de sábado — o site e seu cadastro no Google discordam
+```
+
+Depois escreva. Deixe uma lacuna visível em vez de um palpite onde não vier resposta: "PREÇO A CONFIRMAR" é algo perfeitamente aceitável para entregar a um dono. Um preço inventado em uma página no ar não é.
+
+---
+
+## Tamanho
+
+Não há contagem de palavras alvo. Escreva até a pergunta estar respondida, depois pare.
+
+Páginas magras falham porque não respondem a nada, não porque são curtas. Encher uma página de 200 palavras até 1,200 com enrolação a piora tanto para leitores quanto para máquinas.

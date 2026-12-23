@@ -1,134 +1,134 @@
-# Audit Checklist
+# Lista de auditoria
 
-Everything to check on a crawl, and how to rank what comes back.
+Tudo que verificar em uma varredura e como ordenar o que voltar.
 
-This runs on any public website with no connector. Fetch the pages, read the HTML, and record what is there.
+Roda em qualquer site público sem conector. Busque as páginas, leia o HTML e registre o que está lá.
 
 ---
 
-## What to fetch
+## O que buscar
 
-| Target | Why |
+| Alvo | Por quê |
 |---|---|
-| Homepage | Titles, main claims, structured data, navigation |
-| Each service or category page | The pages that should rank for what customers search |
-| Location pages | Local search depends on these existing and being distinct |
-| Contact and about | Where hours, address, service area, and credentials live |
-| Blog or resources, recent items | Whether content is current and whether it answers real questions |
-| `/robots.txt` | Crawler rules, including AI crawlers |
-| `/sitemap.xml` | Whether pages are discoverable at all |
-| `/llms.txt` | Usually absent — that is a finding |
+| Página inicial | Títulos, principais alegações, dados estruturados, navegação |
+| Cada página de serviço ou categoria | As páginas que deveriam aparecer para o que os clientes buscam |
+| Páginas de localidades | A busca local depende de que existam e sejam distintas |
+| Contato e sobre | Onde ficam horários, endereço, área de atendimento e credenciais |
+| Blog ou materiais, itens recentes | Se o conteúdo está em dia e se responde a perguntas reais |
+| `/robots.txt` | Regras dos robôs, inclusive os de IA |
+| `/sitemap.xml` | Se as páginas podem sequer ser descobertas |
+| `/llms.txt` | Em geral ausente — isso é um achado |
 
-Name anything unreachable. A 404 on a page linked from the main menu is itself a finding.
+Cite tudo que não puder ser alcançado. Um 404 em uma página ligada ao menu principal já é um achado.
 
 ---
 
-## Technical checks
+## Verificações técnicas
 
-| Check | Pass looks like |
+| Verificação | Aprovado é assim |
 |---|---|
-| Robots rules | No blanket disallow blocking search or AI crawlers by accident |
-| Sitemap | Present, current, listing real URLs, referenced in robots.txt |
-| HTTPS | Whole site, no mixed content |
-| Renders without JavaScript | Main content present in the raw HTML response |
-| Canonical tags | One per page, pointing at itself unless deliberately consolidating |
-| Mobile layout | Readable and tappable at phone width |
-| Page speed | Main content visible in a couple of seconds on a normal connection |
-| Broken links | None in the main navigation or on money pages |
-| Duplicate content | Not the same paragraph across ten location pages with the town swapped |
+| Regras do robots | Nenhum bloqueio geral que barre por acidente robôs de busca ou de IA |
+| Sitemap | Presente, atual, com URLs reais, citado no robots.txt |
+| HTTPS | Site inteiro, sem conteúdo misto |
+| Exibe sem JavaScript | Conteúdo principal presente na resposta em HTML bruto |
+| Tags canônicas | Uma por página, apontando para si mesma, a menos que haja consolidação proposital |
+| Formato no celular | Legível e tocável na largura do telefone |
+| Velocidade da página | Conteúdo principal visível em alguns segundos em uma conexão normal |
+| Links quebrados | Nenhum na navegação principal nem nas páginas que geram dinheiro |
+| Conteúdo duplicado | Não o mesmo parágrafo em dez páginas de localidades com a cidade trocada |
 
 ---
 
-## On-page checks, per page
+## Verificações na página, por página
 
-| Check | Pass looks like |
+| Verificação | Aprovado é assim |
 |---|---|
-| Title tag | Present, unique, under about 60 characters, says what the page is |
-| Meta description | Present, unique, under about 155 characters, reads like a person wrote it |
-| H1 | Exactly one, matching what the page is about |
-| Heading order | H2s and H3s in a sensible nesting, not chosen for how they look |
-| Image alt text | Descriptive of the image, not a keyword list |
-| Internal links | Money pages reachable in two clicks from the homepage |
-| Word count | Enough to answer the question. No target number — thin is a symptom, not the disease |
-| Contact info | Consistent name, address, phone across every page |
+| Tag de título | Presente, única, menos de cerca de 60 caracteres, diz o que é a página |
+| Metadescrição | Presente, única, menos de cerca de 155 caracteres, parece escrita por uma pessoa |
+| H1 | Exatamente um, igual ao assunto da página |
+| Ordem dos cabeçalhos | H2s e H3s em um encaixe sensato, não escolhidos pela aparência |
+| Texto alternativo da imagem | Descreve a imagem, não é uma lista de palavras-chave |
+| Links internos | Páginas que geram dinheiro alcançáveis em dois cliques a partir da inicial |
+| Contagem de palavras | O bastante para responder à pergunta. Sem número-alvo: página magra é sintoma, não a doença |
+| Dados de contato | Nome, endereço e telefone consistentes em todas as páginas |
 
 ---
 
-## Content checks
+## Verificações de conteúdo
 
-- Does each page answer a question a customer would actually type or ask out loud?
-- Are the facts a customer needs — price range, service area, hours, what is included — stated plainly, or buried in marketing prose?
-- Is anything contradicted elsewhere on the site? Two different phone numbers is common and costly.
-- Is anything out of date? Prices, staff, service areas, copyright year.
-- Is there a page for each real service, or one page listing everything?
+- Cada página responde a uma pergunta que um cliente de fato digitaria ou faria em voz alta?
+- Os fatos de que um cliente precisa (faixa de preço, área de atendimento, horários, o que está incluído) estão declarados com clareza ou enterrados em texto de marketing?
+- Algo é contradito em outra parte do site? Dois telefones diferentes é comum e caro.
+- Algo está desatualizado? Preços, equipe, áreas de atendimento, ano dos direitos autorais.
+- Há uma página para cada serviço real ou uma página que lista tudo?
 
 ---
 
-## Off-site checks
+## Verificações fora do site
 
-| Source | Why it matters |
+| Fonte | Por que importa |
 |---|---|
-| Google Business Profile | Claimed, complete, hours correct, categories right |
-| Industry directories | Trade-specific listings that assistants and search both read |
-| Review platforms | Presence and recency, not just star count |
-| Local citations | Name, address, phone matching the site exactly |
+| Google Business Profile | Reivindicado, completo, horários corretos, categorias certas |
+| Diretórios do setor | Cadastros específicos do ramo que assistentes e busca leem |
+| Plataformas de avaliação | Presença e atualidade, não só número de estrelas |
+| Citações locais | Nome, endereço e telefone exatamente iguais aos do site |
 
-Mismatched details across listings are one of the most common causes of a business being described wrong by both search and assistants.
-
----
-
-## Scoring
-
-Score every finding on two axes. Rank by impact first.
-
-| Impact | Meaning |
-|---|---|
-| High | Blocks discovery entirely, or states something false about the business |
-| Medium | Reduces how well a page performs or how accurately it is understood |
-| Low | Real improvement, no urgency |
-
-| Effort | Meaning |
-|---|---|
-| Small | One file, one field, under an hour |
-| Medium | A page rewrite or a batch of edits |
-| Large | Structural — new pages, a template change, a developer |
-
-The usual order, which holds for most small sites:
-
-1. Unblock crawlers that are accidentally disallowed — high impact, small effort
-2. Fix content that only renders in JavaScript — high impact, varies
-3. Correct wrong or contradictory facts — high impact, small effort
-4. Add schema.org structured data — high impact, small effort
-5. Publish llms.txt — medium impact, small effort
-6. Claim and complete business listings — high impact, medium effort
-7. Fix titles and meta descriptions — medium impact, small effort
-8. Rewrite thin or unanswering content — high impact, large effort
+Dados que não batem entre cadastros são uma das causas mais comuns de um negócio ser descrito errado tanto pela busca quanto pelos assistentes.
 
 ---
 
-## Reporting the audit
+## Pontuação
 
-Five findings in the body. Everything else in an appendix.
+Pontue todo achado em dois eixos. Ordene primeiro por impacto.
+
+| Impacto | Significado |
+|---|---|
+| Alto | Impede por completo a descoberta ou declara algo falso sobre o negócio |
+| Médio | Reduz o desempenho de uma página ou a exatidão com que é entendida |
+| Baixo | Melhora real, sem urgência |
+
+| Esforço | Significado |
+|---|---|
+| Pequeno | Um arquivo, um campo, menos de uma hora |
+| Médio | A reescrita de uma página ou um lote de edições |
+| Grande | Estrutural: páginas novas, mudança de modelo, um desenvolvedor |
+
+A ordem usual, que vale para a maioria dos sites pequenos:
+
+1. Desbloquear robôs barrados por acidente — alto impacto, pequeno esforço
+2. Corrigir conteúdo que só aparece com JavaScript — alto impacto, varia
+3. Corrigir fatos errados ou contraditórios — alto impacto, pequeno esforço
+4. Acrescentar dados estruturados do schema.org — alto impacto, pequeno esforço
+5. Publicar o llms.txt — médio impacto, pequeno esforço
+6. Reivindicar e completar os cadastros do negócio — alto impacto, médio esforço
+7. Corrigir títulos e metadescrições — médio impacto, pequeno esforço
+8. Reescrever conteúdo magro ou que não responde — alto impacto, grande esforço
+
+---
+
+## Relatar a auditoria
+
+Cinco achados no corpo. Todo o resto em um apêndice.
 
 ```
-Okonkwo Mechanical — Search and AI Visibility Audit
-Crawled 2026-07-27 · 14 pages · okonkwomechanical.com
+Okonkwo Mechanical — Auditoria de visibilidade em buscas e em IA
+Varredura em 2026-07-27 · 14 páginas · okonkwomechanical.com
 
-The one-line version: the site reads fine to people, but AI crawlers are
-blocked by a line in robots.txt and there's no structured data anywhere, so
-assistants can't confirm basic facts about the business.
+Em uma linha: as pessoas leem o site sem problema, mas os robôs de IA estão
+bloqueados por uma linha no robots.txt e não há dados estruturados em lugar nenhum, então
+os assistentes não conseguem confirmar fatos básicos sobre o negócio.
 
-Fix these five, in order:
+Corrija estes cinco, em ordem:
 
-1. robots.txt blocks GPTBot and ClaudeBot        High impact · 10 minutes
-2. No schema.org markup on any page              High impact · 1 hour
-3. Service area says "tri-state" — no towns      High impact · 30 minutes
-4. Google Business Profile hours are wrong       High impact · 15 minutes
-5. No llms.txt                                   Medium impact · 20 minutes
+1. robots.txt bloqueia GPTBot e ClaudeBot            Alto impacto · 10 minutos
+2. Nenhuma marcação schema.org em nenhuma página     Alto impacto · 1 hora
+3. Área de atendimento diz "tri-state" — sem cidades Alto impacto · 30 minutos
+4. Horários errados no Google Business Profile       Alto impacto · 15 minutos
+5. Sem llms.txt                                      Médio impacto · 20 minutos
 
-Nine more findings in the appendix, none urgent.
+Mais nove achados no apêndice, nenhum urgente.
 
-What I could not check: the customer portal at /account is behind a login.
+O que não pude verificar: o portal do cliente em /account está atrás de um login.
 ```
 
-**No overall score.** A single number invites comparison to a competitor's number that does not exist and hides which fix matters.
+**Nenhuma nota geral.** Um número único convida à comparação com um número de concorrente que não existe e esconde que correção importa.

@@ -1,126 +1,126 @@
-# Catalog Refresh
+# Atualização do catálogo
 
-The bulk product pass for stores. Score every product, rewrite the worst, apply in approved batches.
+O trabalho em massa de produtos para lojas. Pontue todo produto, reescreva os piores, aplique em lotes aprovados.
 
-Shopify and Wix are the connected paths. Wix exposes a full read/write site API, so a bulk
-catalog and site refresh applies directly there the same way it does on Shopify — the
-scoring, the revenue ordering, and the batch gates below are identical on both.
+Shopify e Wix são os caminhos conectados. O Wix expõe uma API completa de leitura e gravação do site, então uma atualização
+em massa do catálogo e do site se aplica direto lá, do mesmo jeito que no Shopify: a
+pontuação, a ordenação por receita e os pontos de aprovação por lote abaixo são idênticos nos dois.
 
-Without either, work from a product CSV export and hand back a corrected CSV for import —
-the scoring and the rewriting are identical again.
+Sem nenhum dos dois, trabalhe com uma exportação de produtos em CSV e devolva um CSV corrigido para importação:
+a pontuação e a reescrita são idênticas de novo.
 
 ---
 
-## What gets scored
+## O que é pontuado
 
-Four fields per product, each pass or fail with a reason.
+Quatro campos por produto, cada um aprovado ou reprovado com um motivo.
 
-| Field | Passes when |
+| Campo | Passa quando |
 |---|---|
-| Title | Says what the product is in plain terms. Not a bare SKU, not a keyword pile. Under about 70 characters |
-| Description | Answers what it is, what it fits, what is included, and what makes it different. At least a few real sentences |
-| Image alt text | Present on every image and describes the image. Not the product title copied in |
-| SEO title and description | Present, unique, under the length limits, distinct from the product title |
+| Título | Diz o que é o produto em termos simples. Não um SKU solto, não uma pilha de palavras-chave. Menos de cerca de 70 caracteres |
+| Descrição | Responde o que é, em que serve, o que vem incluído e o que o torna diferente. Pelo menos algumas frases de verdade |
+| Texto alternativo da imagem | Presente em toda imagem e descreve a imagem. Não o título do produto copiado |
+| Título e descrição de SEO | Presentes, únicos, abaixo dos limites de tamanho, diferentes do título do produto |
 
-A fifth check worth running: **duplicate descriptions**. Stores routinely have the same paragraph on forty products. Flag the clusters.
-
----
-
-## The scoring pass
-
-Run across the whole catalog first, before writing anything. The owner needs to see the size of the problem.
-
-```
-Catalog scan — 412 products
-
-Missing SEO description        318   77%
-Missing or duplicate alt text  287   70%
-Description under 40 words     201   49%
-Duplicate description text      94   23%  (11 clusters)
-Title is a bare SKU             38    9%
-
-Fully complete                  41   10%
-
-Worst 25 by revenue: 19 have no SEO fields and 22 have no alt text. Those
-are the ones losing money, so they go first.
-```
-
-**Order by revenue, not by score.** Fixing a product that sells one unit a year is a waste of the owner's approval attention. Sort by units sold or revenue over the last 90 days and start at the top. Say that this is what you are doing.
+Uma quinta verificação que vale rodar: **descrições duplicadas**. Lojas costumam ter o mesmo parágrafo em quarenta produtos. Sinalize os grupos.
 
 ---
 
-## Rewriting
+## A pontuação
 
-Read [the shared voice profile](../../../compartilhado/perfil-de-voz.md). Product copy carries the store's voice as much as email does.
-
-**Titles.** What it is, then the distinguishing detail. Brand, model, size, and material where they matter to a buyer.
+Rode primeiro no catálogo inteiro, antes de escrever qualquer coisa. O dono precisa ver o tamanho do problema.
 
 ```
-Bad:   HVAC-FLT-2025-B
-Bad:   Best Premium High Quality Air Filter Furnace AC HVAC MERV 13 Cheap
-Good:  MERV 13 Pleated Furnace Filter — 20x25x1, 6-Pack
+Varredura do catálogo — 412 produtos
+
+Sem descrição de SEO                      318   77%
+Texto alternativo ausente ou duplicado    287   70%
+Descrição com menos de 40 palavras        201   49%
+Texto de descrição duplicado               94   23%  (11 grupos)
+Título é um SKU solto                      38    9%
+
+Totalmente completos                       41   10%
+
+Piores 25 por receita: 19 não têm campos de SEO e 22 não têm texto alternativo. São
+os que estão perdendo dinheiro, então vão primeiro.
 ```
 
-**Descriptions.** First sentence says what it is and who it is for. Then specifics — dimensions, compatibility, what is in the box, how long it lasts. Then anything genuinely distinguishing.
-
-```
-MERV 13 pleated filter for standard 20x25x1 furnace and AC returns. Catches
-pollen, dust, pet dander, and smoke particles down to 0.3 microns — the
-grade most allergy sufferers want. Six filters, about a year of coverage
-at the recommended 60-day change. Fits most residential systems built
-after 1995; measure your existing filter before ordering.
-```
-
-**Alt text.** Describe the image, for someone who cannot see it. This is an accessibility requirement first and a search benefit second.
-
-```
-Bad:   MERV 13 filter buy online best price
-Good:  White pleated furnace filter, front view, showing the 20x25x1 size
-       printed on the cardboard frame
-```
-
-**Never invent product facts.** Dimensions, materials, compatibility, certifications, and country of origin come from the existing product data or from the owner. When they are missing, write around them and flag it — "compatibility list needed for 14 products" — rather than guessing. A wrong compatibility claim generates returns.
+**Ordene por receita, não por pontuação.** Corrigir um produto que vende uma unidade por ano desperdiça a atenção de aprovação do dono. Ordene por unidades vendidas ou receita nos últimos 90 dias e comece pelo topo. Diga que é isso que está fazendo.
 
 ---
 
-## Batch approval
+## Reescrever
 
-**Batches of 20 to 25. Every batch gets its own yes.** A rewrite pattern that looked fine on three samples and is wrong across 400 products is a very long afternoon of undo.
+Leia [o perfil de voz compartilhado](../../../compartilhado/perfil-de-voz.md). O texto de produto leva a voz da loja tanto quanto o e-mail.
 
-Before the first batch, show three full before-and-after examples and get agreement on the pattern. Fixing the approach on three products costs nothing.
+**Títulos.** O que é, depois o detalhe que distingue. Marca, modelo, tamanho e material onde importam para quem compra.
 
 ```
-Batch 3 of 17 — products 51-75, ranked by 90-day revenue
-
-Changing:  25 titles, 25 descriptions, 61 alt texts, 25 SEO descriptions
-Sample:    <3 full before-and-after pairs>
-Not touching: prices, inventory, variants, collections, publish status
-Reversible: Yes — original values saved to catalog-backup-2026-07-27.csv
-
-Apply these 25?
+Errado:  HVAC-FLT-2025-B
+Errado:  Melhor Filtro de Ar Premium Alta Qualidade Aquecedor Ar HVAC MERV 13 Barato
+Certo:   Filtro plissado MERV 13 para aquecedor — 20x25x1, pacote com 6
 ```
 
-Rules that keep this safe:
+**Descrições.** A primeira frase diz o que é e para quem é. Depois os detalhes: dimensões, compatibilidade, o que vem na caixa, quanto dura. Depois o que de fato distinguir.
 
-- **Save the originals before the first write.** A CSV of the current values, always, no exception.
-- **Never touch price, inventory, variants, or publish status.** This skill edits how products are described. Nothing else.
-- **Stop on the first surprise.** If a write errors or a field comes back different from what was sent, stop the run and report rather than continuing through the remaining batches.
-- **Report per batch.** Applied, skipped, failed, with product names.
+```
+Filtro plissado MERV 13 para retornos padrão 20x25x1 de aquecedor e ar-condicionado. Retém
+pólen, poeira, pelos de animais e partículas de fumaça de até 0.3 mícron — o
+grau que a maioria das pessoas com alergia quer. Seis filtros, cerca de um ano de uso
+na troca recomendada de 60 dias. Serve na maioria dos sistemas residenciais feitos
+depois de 1995; meça seu filtro atual antes de pedir.
+```
+
+**Texto alternativo.** Descreva a imagem para alguém que não pode vê-la. É primeiro um requisito de acessibilidade e só depois um benefício de busca.
+
+```
+Errado:  filtro MERV 13 comprar online melhor preço
+Certo:   Filtro de aquecedor branco plissado, vista frontal, com o tamanho 20x25x1
+         impresso na moldura de papelão
+```
+
+**Nunca invente fatos de produto.** Dimensões, materiais, compatibilidade, certificações e país de origem vêm dos dados existentes do produto ou do dono. Quando faltarem, escreva sem eles e sinalize ("falta a lista de compatibilidade de 14 produtos") em vez de adivinhar. Uma alegação errada de compatibilidade gera devoluções.
 
 ---
 
-## Structured data for products
+## Aprovação por lote
 
-Once descriptions are clean, add `Product` schema with `Offer`. Most store platforms generate it — check what is already there before adding a second, conflicting block.
+**Lotes de 20 a 25. Todo lote recebe o próprio sim.** Um padrão de reescrita que parecia bom em três amostras e está errado em 400 produtos é uma tarde muito longa de desfazer.
 
-Only mark up what is true and visible: price, availability, brand, SKU, and ratings that come from real reviews on the page.
+Antes do primeiro lote, mostre três exemplos completos de antes e depois e obtenha acordo sobre o padrão. Corrigir a abordagem em três produtos não custa nada.
+
+```
+Lote 3 de 17 — produtos 51-75, ordenados pela receita de 90 dias
+
+Mudando:      25 títulos, 25 descrições, 61 textos alternativos, 25 descrições de SEO
+Amostra:      <3 pares completos de antes e depois>
+Sem mexer em: preços, estoque, variantes, coleções, situação de publicação
+Reversível:   Sim — valores originais salvos em catalog-backup-2026-07-27.csv
+
+Aplico estes 25?
+```
+
+Regras que mantêm isto seguro:
+
+- **Salve os originais antes da primeira gravação.** Um CSV dos valores atuais, sempre, sem exceção.
+- **Nunca mexa em preço, estoque, variantes ou situação de publicação.** Esta habilidade edita como os produtos são descritos. Nada mais.
+- **Pare na primeira surpresa.** Se uma gravação der erro ou um campo voltar diferente do que foi enviado, pare a execução e relate em vez de seguir pelos lotes restantes.
+- **Relate por lote.** Aplicados, pulados, com falha, com os nomes dos produtos.
 
 ---
 
-## Without Shopify or Wix
+## Dados estruturados para produtos
 
-Ask for the product export — most platforms have one — and return a corrected file for import.
+Quando as descrições estiverem limpas, acrescente o schema `Product` com `Offer`. A maioria das plataformas de loja o gera: verifique o que já existe antes de acrescentar um segundo bloco conflitante.
 
-Say the path plainly: "Export your products to CSV, send me the file, and I'll send back a version with the titles, descriptions, alt text, and SEO fields rewritten. You import it and check the first few before letting it run."
+Marque só o que é verdadeiro e visível: preço, disponibilidade, marca, SKU e notas que vêm de avaliações reais na página.
 
-Same scoring, same revenue ordering, same batching in the review. The only difference is the owner clicks import.
+---
+
+## Sem Shopify nem Wix
+
+Peça a exportação de produtos (a maioria das plataformas tem uma) e devolva um arquivo corrigido para importação.
+
+Diga o caminho com clareza: "Exporte seus produtos para CSV, me mande o arquivo, e eu devolvo uma versão com títulos, descrições, texto alternativo e campos de SEO reescritos. Você importa e confere os primeiros antes de deixar rodar."
+
+A mesma pontuação, a mesma ordenação por receita, os mesmos lotes na revisão. A única diferença é que o dono clica em importar.
