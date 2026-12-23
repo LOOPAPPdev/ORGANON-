@@ -21,8 +21,8 @@ Cada frase foi enviada a um modelo real, em um turno, só com a ferramenta de sk
 | Plugin e modelo | Resultado |
 |---|---|
 | Traduzido, modelo padrão da sessão | 17 de 18 frases ativaram a skill esperada |
-| Traduzido, modelo pequeno | 7 de 16 |
-| Original em inglês, modelo pequeno | 0 de 10. São as frases equivalentes às que falharam no traduzido, mais uma |
+| Traduzido, modelo pequeno | 6 de 16 |
+| Original em inglês, modelo pequeno | 0 de 10. São as frases equivalentes às 10 que falharam no traduzido |
 
 Nenhuma frase ativou uma skill errada. A frase que falhou, "veja meu e-mail", falha igual no original ("check my email"): o modelo procura antes um conector de e-mail. "Organize minha caixa de entrada" ativa `organizar-emails`.
 
