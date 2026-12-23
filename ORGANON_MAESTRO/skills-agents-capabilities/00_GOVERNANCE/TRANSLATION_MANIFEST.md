@@ -5,10 +5,10 @@
 | `small-business` → `pequenos-negocios` | Total |
 |---|---|
 | Arquivos com identificadores migrados | 214 de 214 |
-| Arquivos traduzidos por completo | 204 |
-| Skills com descrição traduzida e corpo pendente | 1 |
-| Arquivos com todo o texto pendente | 8 |
-| Palavras traduzidas | 205684 de 214238 (96.0%) |
+| Arquivos traduzidos por completo | 213 |
+| Skills com descrição traduzida e corpo pendente | 0 |
+| Arquivos com todo o texto pendente | 0 |
+| Palavras traduzidas | 214238 de 214238 (100.0%) |
 
 ## Regra de nomes
 
@@ -107,15 +107,15 @@
 | `skills/invoice-chase/reference/examples/firm-reminder.md` | `habilidades/cobrar-faturas/referencias/exemplos/lembrete-firme.md` | Traduzido | — | paridade estrutural |
 | `skills/invoice-chase/reference/examples/gentle-reminder.md` | `habilidades/cobrar-faturas/referencias/exemplos/lembrete-gentil.md` | Traduzido | — | paridade estrutural |
 | `skills/invoice-chase/reference/v2_sources.md` | `habilidades/cobrar-faturas/referencias/fontes-v2.md` | Traduzido | — | paridade estrutural |
-| `skills/month-end-prep/SKILL.md` | `habilidades/conciliar-o-mes/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
-| `skills/month-end-prep/reference/gotchas.md` | `habilidades/conciliar-o-mes/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/month-end-prep/reference/quickbooks-reconcile.md` | `habilidades/conciliar-o-mes/referencias/conciliar-quickbooks.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/month-end-prep/reference/xero-reconcile.md` | `habilidades/conciliar-o-mes/referencias/conciliar-xero.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/month-end-prep/reference/zoho-books-reconcile.md` | `habilidades/conciliar-o-mes/referencias/conciliar-zoho-books.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/month-end-prep/reference/examples/pl-narrative.md` | `habilidades/conciliar-o-mes/referencias/exemplos/narrativa-do-resultado.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/month-end-prep/reference/v2_sources.md` | `habilidades/conciliar-o-mes/referencias/fontes-v2.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/month-end-prep/reference/close-packet-format.md` | `habilidades/conciliar-o-mes/referencias/formato-do-pacote-de-fechamento.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/month-end-prep/reference/paypal-settlements.md` | `habilidades/conciliar-o-mes/referencias/repasses-do-paypal.md` | Pendente | só identificadores e caminhos migrados | links |
+| `skills/month-end-prep/SKILL.md` | `habilidades/conciliar-o-mes/SKILL.md` | Traduzido | — | paridade estrutural |
+| `skills/month-end-prep/reference/gotchas.md` | `habilidades/conciliar-o-mes/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
+| `skills/month-end-prep/reference/quickbooks-reconcile.md` | `habilidades/conciliar-o-mes/referencias/conciliar-quickbooks.md` | Traduzido | — | paridade estrutural |
+| `skills/month-end-prep/reference/xero-reconcile.md` | `habilidades/conciliar-o-mes/referencias/conciliar-xero.md` | Traduzido | — | paridade estrutural |
+| `skills/month-end-prep/reference/zoho-books-reconcile.md` | `habilidades/conciliar-o-mes/referencias/conciliar-zoho-books.md` | Traduzido | — | paridade estrutural |
+| `skills/month-end-prep/reference/examples/pl-narrative.md` | `habilidades/conciliar-o-mes/referencias/exemplos/narrativa-do-resultado.md` | Traduzido | — | paridade estrutural |
+| `skills/month-end-prep/reference/v2_sources.md` | `habilidades/conciliar-o-mes/referencias/fontes-v2.md` | Traduzido | — | paridade estrutural |
+| `skills/month-end-prep/reference/close-packet-format.md` | `habilidades/conciliar-o-mes/referencias/formato-do-pacote-de-fechamento.md` | Traduzido | — | paridade estrutural |
+| `skills/month-end-prep/reference/paypal-settlements.md` | `habilidades/conciliar-o-mes/referencias/repasses-do-paypal.md` | Traduzido | — | paridade estrutural |
 | `skills/smb-onboard/SKILL.md` | `habilidades/configurar-pequeno-negocio/SKILL.md` | Traduzido | — | paridade estrutural |
 | `skills/smb-onboard/reference/gotchas.md` | `habilidades/configurar-pequeno-negocio/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
 | `skills/smb-onboard/reference/examples/happy-path.md` | `habilidades/configurar-pequeno-negocio/referencias/exemplos/exemplo-completo.md` | Traduzido | — | paridade estrutural |

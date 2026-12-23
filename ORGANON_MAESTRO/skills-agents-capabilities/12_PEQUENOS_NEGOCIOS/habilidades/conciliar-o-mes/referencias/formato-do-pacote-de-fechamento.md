@@ -1,127 +1,127 @@
-# Close Packet Format Reference
+# Referência do formato do pacote de fechamento
 
-The close packet is two files: an xlsx workbook and a one-page PDF summary.
+O pacote de fechamento são dois arquivos: uma pasta de trabalho xlsx e um resumo em PDF de uma página.
 
-## File naming
+## Nomes dos arquivos
 
 ```
 close-packet-2024-03.xlsx
 close-packet-2024-03-summary.pdf
 ```
 
-Use ISO 8601 year-month (`YYYY-MM`) in the filename. Default save location is the
-Desktop; use the user's preferred path if specified.
+Use ano-mês no padrão ISO 8601 (`YYYY-MM`) no nome do arquivo. O local padrão para salvar é a
+área de trabalho; use o caminho preferido do usuário, se indicado.
 
 ---
 
-## xlsx workbook — three sheets
+## Pasta de trabalho xlsx — três abas
 
-### Sheet 1: P&L
+### Aba 1: Resultado
 
-A formatted copy of the ledger's P&L for the target month. Two-column layout:
-**Category** and **Amount**.
+Uma cópia formatada do resultado do sistema contábil no mês-alvo. Layout de duas colunas:
+**Categoria** e **Valor**.
 
-Required rows (in order):
-1. Revenue subtotal
-2. COGS subtotal
-3. **Gross Profit** (bold)
-4. **Gross Margin %** (bold, formatted as %)
-5. Operating expenses by category (each on its own row)
-6. Total Operating Expenses
-7. **Net Income** (bold)
+Linhas obrigatórias (na ordem):
+1. Subtotal de receita
+2. Subtotal de CMV
+3. **Lucro bruto** (negrito)
+4. **% de margem bruta** (negrito, formatada como %)
+5. Despesas operacionais por categoria (cada uma na própria linha)
+6. Total de despesas operacionais
+7. **Lucro líquido** (negrito)
 
-Include a MoM comparison column if prior-month data is available. Format amounts as
-currency using the business's ISO code, never a bare symbol: `"AUD "#,##0.00`,
+Inclua uma coluna de comparação com o mês anterior se houver dados dele. Formate os valores como
+moeda com o código ISO do negócio, nunca um símbolo solto: `"AUD "#,##0.00`,
 `"GBP "#,##0.00`, `"USD "#,##0.00` (`../../../compartilhado/moeda-e-pais.md`).
-Negative values in red.
+Valores negativos em vermelho.
 
-### Sheet 2: Reconciliation
+### Aba 2: Conciliação
 
-Side-by-side comparison of ledger deposits vs. processor settlements.
+Comparação lado a lado dos depósitos do sistema contábil com os repasses dos processadores.
 
-Columns:
-| Column | Source |
+Colunas:
+| Coluna | Origem |
 |---|---|
-| Date (Ledger) | Ledger deposit date |
-| Amount (Ledger) | Ledger deposit amount |
-| Processor | PayPal / Shopify / Square / Stripe |
-| Date (Processor) | Processor arrival date |
-| Amount (Processor) | Processor net payout |
-| Delta | Ledger amount minus processor amount |
-| Status | RECONCILED / MISSING_IN_LEDGER / UNMATCHED_DEPOSIT / DATE_MISMATCH / UNRECONCILED_IN_LEDGER |
+| Data (sistema contábil) | Data do depósito no sistema contábil |
+| Valor (sistema contábil) | Valor do depósito no sistema contábil |
+| Processador | PayPal / Shopify / Square / Stripe |
+| Data (processador) | Data de chegada no processador |
+| Valor (processador) | Repasse líquido do processador |
+| Diferença | Valor do sistema contábil menos o valor do processador |
+| Situação | RECONCILED / MISSING_IN_LEDGER / UNMATCHED_DEPOSIT / DATE_MISMATCH / UNRECONCILED_IN_LEDGER |
 
-`UNRECONCILED_IN_LEDGER` is the bank-feed case: the payout is a ledger line that has
-not yet been matched to a document (the usual Xero shape).
+`UNRECONCILED_IN_LEDGER` é o caso do extrato bancário integrado: o repasse é uma linha do sistema contábil que
+ainda não foi associada a um documento (o formato usual no Xero).
 
-Color-code the Status column:
-- RECONCILED → green fill
-- DATE_MISMATCH or UNRECONCILED_IN_LEDGER → yellow fill
-- MISSING_IN_LEDGER or UNMATCHED_DEPOSIT → red fill
+Use cores na coluna Situação:
+- RECONCILED → preenchimento verde
+- DATE_MISMATCH ou UNRECONCILED_IN_LEDGER → preenchimento amarelo
+- MISSING_IN_LEDGER ou UNMATCHED_DEPOSIT → preenchimento vermelho
 
-### Sheet 3: Action Items
+### Aba 3: Itens de ação
 
-Any open flags from the checklist. Columns:
-| Column | Notes |
+Todo alerta em aberto da lista. Colunas:
+| Coluna | Observações |
 |---|---|
-| Category | Needs Attention (uncategorized or unreconciled) / Missing Receipt / Duplicate / Reconciliation Flag |
-| Date | Transaction date |
-| Amount | Amount, in the business's currency |
-| Vendor / Customer | Name |
-| Description | What's wrong and what to do |
+| Categoria | Precisa de atenção (sem categoria ou não conciliado) / Comprovante ausente / Duplicata / Alerta de conciliação |
+| Data | Data da transação |
+| Valor | Valor, na moeda do negócio |
+| Fornecedor / Cliente | Nome |
+| Descrição | O que está errado e o que fazer |
 
-If there are no open items, show a single row: "No open action items — books are clean."
+Se não houver itens em aberto, mostre uma única linha: "Nenhum item de ação em aberto — a contabilidade está limpa."
 
-### Sheet 4: Payroll (only when a payroll connector is connected)
+### Aba 4: Folha (só quando há um conector de folha conectado)
 
-The Step 5a totals beside what the ledger recorded. One row per payroll run
-plus a contractor row and a total row. Columns:
+Os totais da Etapa 5a ao lado do que o sistema contábil registrou. Uma linha por execução da folha
+mais uma linha de prestadores e uma de total. Colunas:
 
-| Column | Source |
+| Coluna | Origem |
 |---|---|
-| Run | Check date, or "Contractors" for the contractor-payments row |
-| Gross pay | Payroll connector `totals.gross_pay` |
-| Employer taxes | `totals.employer_taxes` |
-| Employee taxes | `totals.employee_taxes` |
-| Net pay | `totals.net_pay`; contractor row uses `total.wages` |
-| Ledger payroll expense | The month's payroll expense lines from the ledger, matched by date |
-| Delta | Ledger minus (net pay + employer taxes), flagged above 0.50 |
+| Execução | Data do pagamento, ou "Prestadores" na linha de pagamentos a prestadores |
+| Pagamento bruto | `totals.gross_pay` do conector de folha |
+| Impostos do empregador | `totals.employer_taxes` |
+| Impostos do funcionário | `totals.employee_taxes` |
+| Pagamento líquido | `totals.net_pay`; a linha de prestadores usa `total.wages` |
+| Despesa de folha no sistema contábil | As linhas de despesa de folha do mês no sistema contábil, associadas por data |
+| Diferença | Sistema contábil menos (pagamento líquido + impostos do empregador), sinalizada acima de 0.50 |
 
-Totals only. No employee names or per-person amounts on this sheet — the run
-count and the month totals are what an accountant needs. Footnote when Gusto
-supplied the contractor row: "Contractor payments cover US contractors only."
+Só totais. Nenhum nome de funcionário ou valor por pessoa nesta aba: a
+contagem de execuções e os totais do mês são o que um contador precisa. Nota de rodapé quando o Gusto
+forneceu a linha de prestadores: "Os pagamentos a prestadores cobrem só prestadores dos EUA."
 
 ---
 
-## PDF summary — one page
+## Resumo em PDF — uma página
 
-Layout (top to bottom):
+Layout (de cima para baixo):
 
 ```
-[Business Name]                    Close Packet — [Month Year]
+[Nome do negócio]                  Pacote de fechamento — [Mês Ano]
 ────────────────────────────────────────────────────────────
 
-KEY FIGURES
-Revenue        AUD XX,XXX
-Gross Margin   XX%
-Net Income     AUD XX,XXX
-Payroll        AUD XX,XXX (X runs)     [only when a payroll connector is connected]
+NÚMEROS PRINCIPAIS
+Receita          AUD XX,XXX
+Margem bruta     XX%
+Lucro líquido    AUD XX,XXX
+Folha            AUD XX,XXX (X execuções)     [só quando há um conector de folha conectado]
 
-P&L SUMMARY
-[150–250 word plain-English narrative from Step 7]
+RESUMO DO RESULTADO
+[narrativa de 150–250 palavras em linguagem simples, da Etapa 7]
 
-ACTION ITEMS
-X items needing attention · X missing receipts · X open flags
-[or "Books are clean — no open items." if all clear]
+ITENS DE AÇÃO
+X itens precisam de atenção · X comprovantes ausentes · X alertas em aberto
+[ou "A contabilidade está limpa — nenhum item em aberto." se tudo estiver certo]
 
 ────────────────────────────────────────────────────────────
-Prepared [Date] · Powered by Claude
+Preparado em [Data] · Feito com Claude
 ```
 
-Use a clean sans-serif font (Helvetica or equivalent). No logo required. Keep
-margins ≥ 0.75 in on all sides so it prints cleanly. The currency code in the key
-figures is the business's own (`AUD` above is an example).
+Use uma fonte limpa sem serifa (Helvetica ou equivalente). Nenhum logotipo exigido. Mantenha
+margens ≥ 0.75 pol. em todos os lados para imprimir bem. O código da moeda nos números
+principais é o do próprio negócio (`AUD` acima é um exemplo).
 
-**Generating the PDF:** Use the `xlsxwriter` or `reportlab` Python library if running
-a script, or instruct Claude to render the content and export via the Desktop
-connector's print-to-PDF capability. The user can also print the PDF from the xlsx
-P&L sheet if a script isn't available.
+**Como gerar o PDF:** use a biblioteca Python `xlsxwriter` ou `reportlab` se estiver rodando
+um script, ou instrua Claude a montar o conteúdo e exportá-lo pela
+função de imprimir em PDF do conector Desktop. O usuário também pode imprimir o PDF a partir da
+aba Resultado do xlsx se não houver um script disponível.

@@ -13,315 +13,310 @@ description: >
   "escreva a narrativa do resultado deste mês".
 ---
 
-# Month End Prep
+# Preparação do fim do mês
 
-## Quick start
+## Início rápido
 
-Connect your bookkeeping ledger and at least one payment processor, then say "let's
-close the month." Claude walks you through each step of the checklist, pausing for
-your input at each gate before moving forward.
+Conecte o sistema contábil e pelo menos um processador de pagamentos e diga "vamos
+fechar o mês." Claude conduz você por cada etapa da lista e para à espera da
+sua resposta em cada ponto de aprovação antes de seguir.
 
-Any connected ledger runs the close. Each has a reference file for its reads and
-its "needs attention" signal: [referencias/conciliar-quickbooks.md](referencias/conciliar-quickbooks.md),
+Qualquer sistema contábil conectado roda o fechamento. Cada um tem um arquivo de referência com as leituras e
+o sinal de "precisa de atenção": [referencias/conciliar-quickbooks.md](referencias/conciliar-quickbooks.md),
 [referencias/conciliar-xero.md](referencias/conciliar-xero.md),
-[referencias/conciliar-zoho-books.md](referencias/conciliar-zoho-books.md); NetSuite and MYOB
-are in [referencias/fontes-v2.md](referencias/fontes-v2.md). Ledgers are peers
-(`../../compartilhado/neutralidade-de-conectores.md`): if two are connected, ask which holds the
-books being closed, read the other only for what it uniquely holds, and never sum a
-figure across both.
+[referencias/conciliar-zoho-books.md](referencias/conciliar-zoho-books.md); NetSuite e MYOB
+estão em [referencias/fontes-v2.md](referencias/fontes-v2.md). Os sistemas contábeis são equivalentes
+(`../../compartilhado/neutralidade-de-conectores.md`): se dois estiverem conectados, pergunte qual guarda a
+contabilidade que está sendo fechada, leia o outro só pelo que apenas ele guarda e nunca some um
+número entre os dois.
 
-Every amount is in the business's currency (`../../compartilhado/moeda-e-pais.md`).
-The thresholds below (0.50, 0.01, 25) are in that currency.
+Todo valor fica na moeda do negócio (`../../compartilhado/moeda-e-pais.md`).
+Os limites abaixo (0.50, 0.01, 25) estão nessa moeda.
 
-If a connector is missing, Claude falls back to asking for a CSV export — it won't
-silently skip a step.
+Se faltar um conector, Claude recorre a pedir uma exportação em CSV; não
+pula uma etapa em silêncio.
 
-## Workflow
+## Fluxo de trabalho
 
-Work through these steps in order. Each step has a completion state; don't advance
-until the current step is settled.
+Percorra estas etapas na ordem. Cada etapa tem um estado de conclusão; não avance
+até a etapa atual estar resolvida.
 
-### Step 1 — Agree on the target month
+### Etapa 1 — Combinar o mês-alvo
 
-Ask the user which month to close. Default to the prior calendar month if they don't
-specify. Confirm before pulling any data.
+Pergunte ao usuário que mês fechar. Use o mês-calendário anterior como padrão se ele não
+especificar. Confirme antes de puxar qualquer dado.
 
-### Step 2 — Pull the ledger's P&L and register
+### Etapa 2 — Puxar o resultado e o registro do sistema contábil
 
-Fetch:
-- Profit & Loss report for the target month (revenue, COGS, gross margin, operating
-  expenses, net income)
-- The register, as the ledger's reference file defines it. QuickBooks: the
-  transaction list, every income and expense line. Xero: bills, invoices, and the
-  bank-transaction queue, with that scope stated in the packet. Zoho Books: invoices,
-  expenses, and purchase orders, with the P&L itself coming from an export because the
-  connector has no report endpoint.
+Busque:
+- O relatório de resultado do mês-alvo (receita, CMV, margem bruta, despesas
+  operacionais, lucro líquido)
+- O registro, como o arquivo de referência do sistema contábil o define. QuickBooks: a
+  lista de transações, toda linha de receita e despesa. Xero: contas, faturas e a
+  fila de transações bancárias, com esse escopo declarado no pacote. Zoho Books: faturas,
+  despesas e pedidos de compra, com o próprio resultado vindo de uma exportação, porque o
+  conector não tem endpoint de relatórios.
 
-Flag immediately, using the ledger's own "needs attention" signal:
-- **QuickBooks** — uncategorized lines ("Uncategorized," blank, "Ask My Accountant")
-  and its Needs Review flag
-- **Xero** — bank lines still unreconciled at month end
-- **Zoho Books** — the `uncategorized_transactions` count on each bank account
+Sinalize de imediato, usando o sinal de "precisa de atenção" do próprio sistema contábil:
+- **QuickBooks** — linhas sem categoria ("Uncategorized", em branco, "Ask My Accountant")
+  e a marca Needs Review dele
+- **Xero** — linhas bancárias ainda não conciliadas no fim do mês
+- **Zoho Books** — a contagem `uncategorized_transactions` em cada conta bancária
 
-Present the count ("14 transactions need attention") and list them for the user to
-resolve in the ledger before proceeding. Don't advance with open items unless the
-user explicitly says "skip for now."
+Apresente a contagem ("14 transações precisam de atenção") e liste-as para o usuário
+resolver no sistema contábil antes de prosseguir. Não avance com itens em aberto, a menos que o
+usuário diga explicitamente "pule por enquanto."
 
-See [referencias/conciliar-quickbooks.md](referencias/conciliar-quickbooks.md),
-[referencias/conciliar-xero.md](referencias/conciliar-xero.md), and
-[referencias/conciliar-zoho-books.md](referencias/conciliar-zoho-books.md) for field
-mappings and API notes.
+Veja [referencias/conciliar-quickbooks.md](referencias/conciliar-quickbooks.md),
+[referencias/conciliar-xero.md](referencias/conciliar-xero.md) e
+[referencias/conciliar-zoho-books.md](referencias/conciliar-zoho-books.md) para a correspondência
+de campos e as notas de API.
 
-### Step 3 — Pull payment processor settlements
+### Etapa 3 — Puxar os repasses dos processadores de pagamento
 
-Fetch settlement reports from PayPal, Square, Stripe, or Shopify — whichever are
-connected — for the same calendar month.
+Busque os relatórios de liquidação do PayPal, Square, Stripe ou Shopify, os que estiverem
+conectados, do mesmo mês-calendário.
 
-**Check the bank feed first.** When a processor pays out through a bank feed, the
-payout is already a ledger line and the question is whether it has been matched.
-Find unreconciled bank lines naming a processor and list them per processor as the
-action items before doing any CSV match. This applies to any ledger that carries a
-bank feed with a reconciled state — the usual case in Xero, and QuickBooks bank-feed
-lines when the connector exposes them. MYOB holds no bank side, and Zoho Books exposes
-balances but no bank-transaction list, so a MYOB or Zoho Books close goes straight to
-the CSV match below.
+**Verifique primeiro o extrato bancário automático.** Quando um processador repassa por um extrato bancário integrado, o
+repasse já é uma linha do sistema contábil, e a questão é se ela foi associada.
+Encontre as linhas bancárias não conciliadas que citam um processador e liste-as por processador como os
+itens de ação antes de fazer qualquer correspondência por CSV. Isso vale para todo sistema contábil com
+extrato integrado e estado de conciliação: o caso usual no Xero, e as linhas de extrato
+do QuickBooks quando o conector as expõe. O MYOB não guarda o lado bancário, e o Zoho Books expõe
+saldos, mas nenhuma lista de transações bancárias; então um fechamento no MYOB ou no Zoho Books vai direto para
+a correspondência por CSV abaixo.
 
-**Compare net to net, or every line looks broken.** The ledger records the net bank
-deposit; the processor's report shows the gross sale. Match those directly and every
-row shows a discrepancy the exact size of the fee. Use the processor's **net payout**
-(gross minus fees) — see [referencias/armadilhas.md](referencias/armadilhas.md).
+**Compare líquido com líquido, ou toda linha parecerá quebrada.** O sistema contábil registra o depósito
+bancário líquido; o relatório do processador mostra a venda bruta. Compare os dois diretamente e toda
+linha mostra uma diferença do tamanho exato da tarifa. Use o **repasse líquido** do processador
+(bruto menos tarifas); veja [referencias/armadilhas.md](referencias/armadilhas.md).
 
-Match each settlement deposit against the ledger's bank deposit line:
-- **Match** — amount and date agree within 2 days → mark as reconciled
-- **Difference < 0.50** — rounding/fee; note but don't flag
-- **Difference ≥ 0.50** — flag with the delta amount
-- **Settlement exists, no ledger deposit** — flag as "missing in the ledger"
-- **Ledger deposit exists, no settlement** — flag as "deposit not in processor data"
+Compare cada depósito de liquidação com a linha de depósito bancário do sistema contábil:
+- **Correspondência** — valor e data coincidem em até 2 dias → marque como conciliado
+- **Diferença < 0.50** — arredondamento/tarifa; anote, mas não sinalize
+- **Diferença ≥ 0.50** — sinalize com o valor da diferença
+- **Existe a liquidação, não há depósito no sistema contábil** — sinalize como "ausente no sistema contábil"
+- **Existe o depósito no sistema contábil, não há liquidação** — sinalize como "depósito fora dos dados do processador"
 
-See [referencias/repasses-do-paypal.md](referencias/repasses-do-paypal.md) for settlement
-report field mappings (PayPal, Square, Stripe) and
-[referencias/fontes-v2.md](referencias/fontes-v2.md) for Shopify.
+Veja [referencias/repasses-do-paypal.md](referencias/repasses-do-paypal.md) para a
+correspondência de campos dos relatórios de liquidação (PayPal, Square, Stripe) e
+[referencias/fontes-v2.md](referencias/fontes-v2.md) para o Shopify.
 
-### Step 4 — Detect suspicious duplicates
+### Etapa 4 — Detectar duplicatas suspeitas
 
-Scan the register for likely duplicate charges or deposits. Flag a transaction as a
-suspicious duplicate when **all three** match:
-- Same amount (within 0.01)
-- Same vendor or customer name
-- Posted within 5 calendar days of each other
+Percorra o registro em busca de prováveis cobranças ou depósitos duplicados. Sinalize uma transação como
+duplicata suspeita quando **os três** coincidirem:
+- O mesmo valor (até 0.01 de diferença)
+- O mesmo nome de fornecedor ou cliente
+- Lançadas com até 5 dias corridos de intervalo
 
-Scan what the ledger actually holds. In QuickBooks that is the transaction list,
-with split rows grouped by transaction id first. In Xero a bill keyed twice makes two
-unpaid documents and no bank line, so scan bills and invoices (same contact, same
-total, within 5 days, both unpaid or one paid inside the window) rather than bank
-lines — the mapping is in [referencias/conciliar-xero.md](referencias/conciliar-xero.md).
-Zoho Books is the same shape: scan invoices and expenses as documents
+Percorra o que o sistema contábil de fato guarda. No QuickBooks é a lista de transações,
+com as linhas divididas agrupadas antes pelo ID da transação. No Xero, uma conta digitada duas vezes gera dois
+documentos em aberto e nenhuma linha bancária, então percorra contas e faturas (mesmo contato, mesmo
+total, em até 5 dias, as duas em aberto ou uma paga dentro da janela) em vez de linhas
+bancárias; a correspondência está em [referencias/conciliar-xero.md](referencias/conciliar-xero.md).
+O Zoho Books tem o mesmo formato: percorra faturas e despesas como documentos
 ([referencias/conciliar-zoho-books.md](referencias/conciliar-zoho-books.md)).
 
-Present flagged pairs to the user. They decide whether each is legitimate (e.g., a
-recurring weekly subscription) or a real duplicate to void.
+Apresente os pares sinalizados ao usuário. Ele decide se cada um é legítimo (por exemplo, uma
+assinatura semanal recorrente) ou uma duplicata real a anular.
 
-**The 5-day window is a filter, not a guarantee.** It catches the same charge keyed
-twice without drowning the owner in recurring weekly bills, but a real double payment
-three weeks apart slips through. Say what was scanned ("repeats within 5 days"), and
-widen the window for a vendor they're suspicious about rather than calling it clean.
+**A janela de 5 dias é um filtro, não uma garantia.** Ela pega a mesma cobrança digitada
+duas vezes sem afogar o dono em contas semanais recorrentes, mas um pagamento em dobro de verdade
+com três semanas de intervalo passa. Diga o que foi percorrido ("repetições em até 5 dias") e
+amplie a janela para um fornecedor de que ele desconfie, em vez de dar tudo como limpo.
 
-See [referencias/armadilhas.md](referencias/armadilhas.md) for common false-positive patterns
-and how to distinguish them.
+Veja [referencias/armadilhas.md](referencias/armadilhas.md) para os padrões comuns de falso positivo
+e como distingui-los.
 
-### Step 5 — Receipts check
+### Etapa 5 — Verificação de comprovantes
 
-Check the ledger first: an attachment on the transaction counts as a receipt on file
-(`AttachmentCount` in QuickBooks; `has_attachments` in Xero, returned only with
-`include_line_items=true`; `has_attachment` on Zoho Books invoices and expenses). Then,
-if the Desktop connector is available, scan the
-receipts folder (ask the user for the path; default `~/Documents/Receipts`) for the
-target month.
+Verifique primeiro o sistema contábil: um anexo na transação conta como comprovante registrado
+(`AttachmentCount` no QuickBooks; `has_attachments` no Xero, devolvido só com
+`include_line_items=true`; `has_attachment` em faturas e despesas do Zoho Books). Depois,
+se o conector Desktop estiver disponível, percorra a
+pasta de comprovantes (pergunte o caminho ao usuário; padrão `~/Documents/Receipts`) do
+mês-alvo.
 
-For each expense transaction above 25 with no attached document:
-- Check for a matching receipt file (match by amount ± 0.50 and date within 3 days)
-- **Matched** → note as "receipt on file"
-- **Not matched** → flag as "missing receipt"
+Para cada transação de despesa acima de 25 sem documento anexado:
+- Procure um arquivo de comprovante correspondente (valor ± 0.50 e data em até 3 dias)
+- **Encontrado** → anote como "comprovante registrado"
+- **Não encontrado** → sinalize como "comprovante ausente"
 
-List missing receipts. The user can supply the file or mark as "receipt not required"
-(e.g., a recurring auto-pay with no receipt).
+Liste os comprovantes ausentes. O usuário pode fornecer o arquivo ou marcar como "comprovante não exigido"
+(por exemplo, um débito automático recorrente sem comprovante).
 
-If Desktop connector is not available, ask the user to confirm which expenses they have
-receipts for — don't silently skip this step.
+Se o conector Desktop não estiver disponível, peça ao usuário que confirme de quais despesas tem
+comprovante; não pule esta etapa em silêncio.
 
-### Step 5a — Payroll cross-check
+### Etapa 5a — Conferência cruzada da folha
 
-Runs only when a payroll connector is connected (Gusto or QuickBooks Payroll — peers,
-whichever is connected). Otherwise skip it and say the packet carries no payroll column.
+Roda só quando há um conector de folha conectado (Gusto ou QuickBooks Payroll, equivalentes,
+o que estiver conectado). Senão, pule e diga que o pacote não traz coluna de folha.
 
-Pull what was actually paid in the month, totals only:
+Puxe o que de fato foi pago no mês, só totais:
 
-- **Gusto** — `list_payrolls` with `include=totals`, keeping the payrolls whose
-  `check_date` falls in the target month. From each `totals`: `gross_pay`,
-  `employer_taxes`, `employee_taxes`, `net_pay`. Then `list_contractor_payments` for
-  the same date range with `group_by_date=true`, taking `total.wages` and
-  `total.reimbursements`. Contractor totals cover US contractors only — say so in the
-  packet footnote.
-- **QuickBooks Payroll** — `qbo_payroll_get_company_last_payroll_run` for the most
-  recent run; earlier runs in the month come from the payroll summary export.
-  (Confirm before the first close.)
+- **Gusto** — `list_payrolls` com `include=totals`, mantendo as folhas cujo
+  `check_date` cai no mês-alvo. De cada `totals`: `gross_pay`,
+  `employer_taxes`, `employee_taxes`, `net_pay`. Depois `list_contractor_payments` no
+  mesmo intervalo de datas com `group_by_date=true`, usando `total.wages` e
+  `total.reimbursements`. Os totais de prestadores cobrem só prestadores dos EUA; diga isso na
+  nota de rodapé do pacote.
+- **QuickBooks Payroll** — `qbo_payroll_get_company_last_payroll_run` para a
+  execução mais recente; as execuções anteriores do mês vêm da exportação do resumo da folha.
+  (Confirme antes do primeiro fechamento.)
 
-Cross-check against the ledger: net pay plus employer taxes plus contractor wages should
-appear as the month's payroll expense lines. A difference above 0.50 is a reconciliation
-item — usually a run posted to the wrong month, or a payroll journal not yet posted.
+Confira com o sistema contábil: pagamento líquido mais impostos do empregador mais salários de prestadores devem
+aparecer como as linhas de despesa de folha do mês. Uma diferença acima de 0.50 é um item de
+conciliação: em geral uma execução lançada no mês errado ou um lançamento de folha ainda não feito.
 
-**Totals only, never people.** The packet carries the month's totals and the count of
-runs. No employee name, rate, or per-person amount leaves the connector — that is
-payroll data, and `preparar-folha` is where it belongs. See
-[referencias/fontes-v2.md](referencias/fontes-v2.md) for the field mapping.
+**Só totais, nunca pessoas.** O pacote traz os totais do mês e a contagem de
+execuções. Nenhum nome de funcionário, taxa ou valor por pessoa sai do conector: isso são
+dados de folha, e o lugar deles é `preparar-folha`. Veja
+[referencias/fontes-v2.md](referencias/fontes-v2.md) para a correspondência de campos.
 
-### Step 6 — Owner sign-off gate
+### Etapa 6 — Ponto de aprovação do dono
 
-Present a summary before going further:
+Apresente um resumo antes de ir adiante:
 
 ```
-Needs attention (uncategorized or unreconciled):  X of X resolved
-Settlement discrepancies:                        X flagged, X resolved
-Suspicious duplicates:                           X flagged, X cleared
-Missing receipts:                                X outstanding
-Payroll cross-check:                             matched / X difference / no payroll connector
+Precisa de atenção (sem categoria ou não conciliado):  X de X resolvidos
+Diferenças de liquidação:                              X sinalizadas, X resolvidas
+Duplicatas suspeitas:                                  X sinalizadas, X liberadas
+Comprovantes ausentes:                                 X pendentes
+Conferência cruzada da folha:                          bate / diferença de X / sem conector de folha
 ```
 
-Ask: "Ready to write the P&L summary and export the close packet?"
+Pergunte: "Posso escrever o resumo do resultado e exportar o pacote de fechamento?"
 
-**Do not proceed to Steps 7–8 without explicit confirmation.**
+**Não prossiga para as Etapas 7–8 sem confirmação explícita.**
 
-### Step 7 — Write the P&L narrative
+### Etapa 7 — Escrever a narrativa do resultado
 
-Write a plain-English summary of the month — the kind an owner would share with their
-spouse or accountant, not a CFO memo. Aim for 150–250 words.
+Escreva um resumo do mês em linguagem simples, do tipo que um dono dividiria com o
+cônjuge ou o contador, não um memorando de diretor financeiro. Mire em 150–250 palavras.
 
-Structure:
-1. **Headline** — one sentence: "March came in at AUD 12,400 net, up 6% from February." Currency code, never a bare symbol.
-2. **Revenue** — what drove the number; name products, services, or customers if
-   the data shows concentration.
-3. **Gross margin** — whether it held, rose, or compressed, and the main reason why.
-4. **Key expenses** — any line that moved more than 10% MoM or is outside the normal
-   range; one sentence each.
-5. **Bottom line** — net income vs. prior month; ask if they have a target to compare.
-6. **Watch list** — 1–3 things to monitor next month.
+Estrutura:
+1. **Manchete** — uma frase: "Março fechou com AUD 12,400 líquidos, alta de 6% sobre fevereiro." Código da moeda, nunca um símbolo solto.
+2. **Receita** — o que puxou o número; cite produtos, serviços ou clientes se
+   os dados mostrarem concentração.
+3. **Margem bruta** — se ela se manteve, subiu ou encolheu, e o principal motivo.
+4. **Principais despesas** — toda linha que mudou mais de 10% sobre o mês anterior ou está fora da
+   faixa normal; uma frase cada.
+5. **Resultado final** — lucro líquido comparado ao mês anterior; pergunte se há uma meta para comparar.
+6. **Lista de atenção** — 1–3 coisas a acompanhar no próximo mês.
 
-Avoid jargon; define anything that isn't plain English ("MoM" = month over month).
+Evite jargão; defina tudo que não for linguagem simples ("MoM" = sobre o mês anterior).
 
-See [referencias/exemplos/narrativa-do-resultado.md](referencias/exemplos/narrativa-do-resultado.md) for a
-worked example.
+Veja [referencias/exemplos/narrativa-do-resultado.md](referencias/exemplos/narrativa-do-resultado.md) para um
+exemplo resolvido.
 
-### Step 8 — Export the close packet
+### Etapa 8 — Exportar o pacote de fechamento
 
-Produce two files:
+Produza dois arquivos:
 
-**`close-packet-[YYYY-MM].xlsx`** — three sheets, four when a payroll connector is connected:
-- `P&L` — the ledger's P&L data, formatted
-- `Reconciliation` — matched and flagged transactions side by side
-- `Action Items` — any outstanding flags (uncategorized, missing receipts, etc.)
-- `Payroll` — the Step 5a totals beside the ledger's payroll expense, with the delta
+**`close-packet-[YYYY-MM].xlsx`** — três abas, quatro quando há um conector de folha conectado:
+- `Resultado` — os dados de resultado do sistema contábil, formatados
+- `Conciliação` — transações correspondidas e sinalizadas lado a lado
+- `Itens de ação` — todo alerta pendente (sem categoria, comprovantes ausentes etc.)
+- `Folha` — os totais da Etapa 5a ao lado da despesa de folha do sistema contábil, com a diferença
 
-**`close-packet-[YYYY-MM]-summary.pdf`** — one page:
-- Month and business name at the top
-- Key figures (revenue, gross margin %, net income)
-- The P&L narrative from Step 7
-- Count of open action items, if any
+**`close-packet-[YYYY-MM]-summary.pdf`** — uma página:
+- Mês e nome do negócio no topo
+- Números principais (receita, % de margem bruta, lucro líquido)
+- A narrativa do resultado da Etapa 7
+- Contagem de itens de ação em aberto, se houver
 
-Save both to the Desktop (or a path the user specifies). Confirm the file locations.
+Salve os dois na área de trabalho (ou em um caminho que o usuário indicar). Confirme onde os arquivos ficaram.
 
-See [referencias/formato-do-pacote-de-fechamento.md](referencias/formato-do-pacote-de-fechamento.md) for column
-specs and PDF layout details.
+Veja [referencias/formato-do-pacote-de-fechamento.md](referencias/formato-do-pacote-de-fechamento.md) para as
+especificações das colunas e os detalhes do layout do PDF.
 
-Also deliver the close as a page, per the owner's stored output preference —
-never default to a markdown file. Check the `## Business context` block's
-`Output preference` (shared style guide rule, `../../compartilhado/estilo-do-artefato.md`):
+Entregue também o fechamento como página, conforme a preferência de saída salva do dono;
+nunca use um arquivo markdown como padrão. Verifique o `Output preference` do bloco
+`## Business context` (regra do guia de estilo compartilhado, `../../compartilhado/estilo-do-artefato.md`):
 
-- **Visual artifact (the default):** render the close as an HTML page in the
-  house style — additive to the chat summary and the files, never a
-  replacement. Revenue, gross margin percent, and net income are stat tiles
-  with their month-over-month change as context lines; the reconciliation
-  results are a table with tabular-nums amounts; each flag carries a status
-  pill — good for reconciled, warn for missing receipts and uncategorized
-  items, critical for unresolved settlement gaps and duplicates; the P&L
-  narrative and the open-items checklist each get a panel.
-- **docx / md / notion / canva preference:** deliver the same content in that
-  form — a DOCX or markdown file, a Notion page created via the connector
-  (named destination, never overwriting), or a Canva Doc created via the Canva
-  connector (a new design each run, named with the date; tables become
-  lists); fall back to the visual artifact if Notion or Canva is not
-  connected — and say that is why. The packet xlsx and PDF keep their
-  formats.
-- **Best for skill:** use the visual artifact — the close is reviewed on
-  screen before the packet goes to the accountant.
+- **Artefato visual (o padrão):** apresente o fechamento como página HTML no
+  estilo da casa, somado ao resumo na conversa e aos arquivos, nunca no
+  lugar deles. Receita, porcentagem de margem bruta e lucro líquido são blocos de número
+  com a variação sobre o mês anterior como linha de contexto; os resultados da
+  conciliação são uma tabela com valores em tabular-nums; cada alerta leva uma etiqueta
+  de situação: good para conciliado, warn para comprovantes ausentes e itens sem
+  categoria, critical para diferenças de liquidação não resolvidas e duplicatas; a
+  narrativa do resultado e a lista de itens em aberto ganham um painel cada.
+- **Preferência docx / md / notion / canva:** entregue o mesmo conteúdo nessa forma: um arquivo DOCX ou markdown, uma página do Notion criada pelo conector (destino indicado, sem nunca sobrescrever) ou um Canva Doc criado pelo conector do Canva (um design novo a cada execução, com a data no nome; tabelas viram listas); se o Notion ou o Canva não estiver conectado, use o artefato visual e diga que o motivo é esse. O xlsx e o PDF do pacote mantêm os próprios
+  formatos.
+- **O melhor para a habilidade:** use o artefato visual; o fechamento é revisado na
+  tela antes de o pacote ir ao contador.
 
-### Step 9 — After the close
+### Etapa 9 — Depois do fechamento
 
-Say in one line what closed and what is still open. Then offer the single most
-relevant next step, plus at most two others nearby:
+Diga em uma linha o que fechou e o que ainda está em aberto. Depois ofereça o próximo passo
+mais relevante, mais no máximo outros dois por perto:
 
-- "Cash forecast" runs `prever-fluxo-de-caixa` off the freshly closed numbers.
-- "Build me a report" runs `criar-relatorio` to publish and distribute the packet.
-- "Taxes" runs `/preparar-impostos` when quarter or year end is near — offered only when the
-  business context says Country is US, since that chain's tax math is US federal.
+- "Previsão de caixa" roda `prever-fluxo-de-caixa` com os números recém-fechados.
+- "Monte um relatório" roda `criar-relatorio` para publicar e distribuir o pacote.
+- "Impostos" roda `/preparar-impostos` quando o fim do trimestre ou do ano está perto; só é oferecido quando o
+  contexto do negócio diz que Country é EUA, já que a conta de impostos dessa sequência é federal dos EUA.
 
-Max three offers. Never repeat an offer the owner declined this session.
+No máximo três ofertas. Nunca repita uma oferta que o dono recusou nesta sessão.
 
-## Approval gates
+## Pontos de aprovação
 
-- **Never run reconciliation on a month that has been filed.** Confirm the books are
-  still open before pulling data.
-- **Never void or modify a ledger transaction directly.** Surface flags; the owner
-  makes changes in the ledger.
-- **Always pause at Step 6** before producing outputs. Unresolved flags must be
-  acknowledged or explicitly skipped.
-- **Never reproduce per-person pay, SSNs, or bank numbers** in the close package
-  beyond the journal totals (`../../compartilhado/dados-pessoais.md`).
+- **Nunca rode a conciliação em um mês já declarado.** Confirme que a contabilidade ainda está
+  aberta antes de puxar dados.
+- **Nunca anule nem modifique diretamente uma transação do sistema contábil.** Mostre os alertas; o dono
+  faz as mudanças no sistema contábil.
+- **Sempre pare na Etapa 6** antes de produzir as saídas. Alertas não resolvidos precisam ser
+  reconhecidos ou pulados explicitamente.
+- **Nunca reproduza pagamento por pessoa, SSNs ou números bancários** no pacote de fechamento
+  além dos totais dos lançamentos (`../../compartilhado/dados-pessoais.md`).
 
-## Graceful degradation
+## Quando falta um conector
 
-| Missing connector | Fallback |
+| Conector ausente | Alternativa |
 |---|---|
-| QuickBooks | Ask for **two separate exports** — the Profit & Loss report, and the Transaction Detail by Account report. One file will not carry both; asking for "a QB export" gets you one of them and a second round trip |
-| Xero | Ask for **two exports** — the Profit and Loss report, and the Account Transactions report with all accounts selected — plus the unreconciled line count from the bank reconciliation screen, which no export carries |
-| NetSuite or MYOB | Ask for the P&L and the transaction detail for the month as two exports; MYOB holds no bank balances, so the bank side comes from a statement |
-| Zoho Books | Even when connected, ask for the **Profit and Loss** export (no report endpoint) and a **bank statement** (no bank-transaction feed); the register and the uncategorised count come from the connector. Not connected: add the Account Transactions export |
-| Payment processor | Ask for a settlement CSV from the processor's website. It must include the fee column, not just the gross amount, or the net-to-net match in Step 3 can't be done |
-| Payment processor connected but returns zero payouts for the period | Treat as a data gap, not a clean zero. Say the connector returned nothing for the month, ask for the same settlement CSV (fee column included), and name the gap in the report rather than reconciling against an empty set |
-| Payroll connector (Gusto, QuickBooks Payroll) | Skip Step 5a. The packet has no Payroll sheet and the summary says "no payroll connector"; the ledger's payroll expense lines still appear in the P&L unchecked |
-| Desktop (receipts) | Ask the user to confirm receipt status for each flagged expense |
+| QuickBooks | Peça **duas exportações separadas**: o relatório Profit & Loss e o relatório Transaction Detail by Account. Um arquivo não traz os dois; pedir "uma exportação do QB" rende um deles e uma segunda ida e volta |
+| Xero | Peça **duas exportações**: o relatório Profit and Loss e o relatório Account Transactions com todas as contas selecionadas, mais a contagem de linhas não conciliadas da tela de conciliação bancária, que nenhuma exportação traz |
+| NetSuite ou MYOB | Peça o resultado e o detalhe de transações do mês como duas exportações; o MYOB não guarda saldos bancários, então o lado bancário vem de um extrato |
+| Zoho Books | Mesmo conectado, peça a exportação **Profit and Loss** (sem endpoint de relatórios) e um **extrato bancário** (sem lista de transações bancárias); o registro e a contagem de itens sem categoria vêm do conector. Não conectado: acrescente a exportação Account Transactions |
+| Processador de pagamentos | Peça um CSV de liquidação do site do processador. Ele precisa trazer a coluna de tarifas, não só o valor bruto, ou a comparação líquido com líquido da Etapa 3 não pode ser feita |
+| Processador de pagamentos conectado, mas que devolve zero repasses no período | Trate como lacuna de dados, não como um zero limpo. Diga que o conector não devolveu nada para o mês, peça o mesmo CSV de liquidação (com a coluna de tarifas) e cite a lacuna no relatório em vez de conciliar com um conjunto vazio |
+| Conector de folha (Gusto, QuickBooks Payroll) | Pule a Etapa 5a. O pacote não tem aba Folha e o resumo diz "sem conector de folha"; as linhas de despesa de folha do sistema contábil ainda aparecem no resultado, sem conferência |
+| Desktop (comprovantes) | Peça ao usuário que confirme a situação do comprovante de cada despesa sinalizada |
 
-## More sources
+## Mais fontes
 
-Read `referencias/fontes-v2.md` for the mapping:
+Leia `referencias/fontes-v2.md` para a correspondência:
 
-- **Shopify** — settlement reconciliation as a first-class leg. Orders, payouts, and fees each land differently, and it's a common source of unexplained gaps
-- **NetSuite** — a ledger of record, common at the larger end of the segment; reports and SuiteQL supply the P&L and register
-- **Xero** — a ledger of record with its own register shape (bills, invoices, bank queue) and its own attention signal (unreconciled bank lines); mapped in `referencias/conciliar-xero.md`
-- **MYOB** — P&L and AR/AP balances; no bank balances, so the bank side of the close comes from a statement
-- **Zoho Books** — a ledger of record with a document register (invoices, expenses, purchase orders), bank balances with an uncategorised count as the attention signal, and no report or bank-feed endpoints, so the P&L and the payout match come from exports; mapped in `referencias/conciliar-zoho-books.md`
-- **Ramp, Expensify** — card and expense detail, which closes the gap between what was spent and what was coded
-- **Gusto, QuickBooks Payroll** — payroll actually run: gross pay, employer taxes, net pay, and contractor payments as month totals, so Step 5a reconciles the ledger's payroll expense against what was paid rather than what was planned. Totals only; no per-person data enters the packet
+- **Shopify** — conciliação de repasses como frente de primeira classe. Pedidos, repasses e tarifas entram cada um de um jeito, e isso é uma fonte comum de diferenças sem explicação
+- **NetSuite** — um sistema contábil oficial, comum na ponta maior do segmento; relatórios e SuiteQL fornecem o resultado e o registro
+- **Xero** — um sistema contábil oficial com formato de registro próprio (contas, faturas, fila bancária) e sinal de atenção próprio (linhas bancárias não conciliadas); correspondência em `referencias/conciliar-xero.md`
+- **MYOB** — resultado e saldos a receber/a pagar; sem saldos bancários, então o lado bancário do fechamento vem de um extrato
+- **Zoho Books** — um sistema contábil oficial com registro por documentos (faturas, despesas, pedidos de compra), saldos bancários com a contagem de itens sem categoria como sinal de atenção e sem endpoints de relatórios ou de extrato, então o resultado e a correspondência de repasses vêm de exportações; correspondência em `referencias/conciliar-zoho-books.md`
+- **Ramp, Expensify** — detalhe de cartões e despesas, que fecha a lacuna entre o que foi gasto e o que foi classificado
+- **Gusto, QuickBooks Payroll** — a folha que de fato rodou: pagamento bruto, impostos do empregador, pagamento líquido e pagamentos a prestadores como totais do mês, para que a Etapa 5a concilie a despesa de folha do sistema contábil com o que foi pago e não com o que foi planejado. Só totais; nenhum dado por pessoa entra no pacote
 
-Same close sequence, same packet. More sources reconciled.
+A mesma sequência de fechamento, o mesmo pacote. Mais fontes conciliadas.
 
-**QuickBooks summary fields lie.** Read `../../compartilhado/armadilhas-de-relatorios-quickbooks.md` before quoting any total from a QuickBooks summary object: the AP aging summary nets vendor credits into its buckets and can show a negative overdue figure, and the P&L summary can report expenses as zero against real rows. Total the rows, or use the detail call.
+**Os campos de resumo do QuickBooks mentem.** Leia `../../compartilhado/armadilhas-de-relatorios-quickbooks.md` antes de citar qualquer total de um objeto de resumo do QuickBooks: o resumo de contas a pagar por idade abate créditos de fornecedores nas faixas e pode mostrar um valor vencido negativo, e o resumo de resultado pode informar despesas como zero apesar de linhas reais. Some as linhas ou use a chamada de detalhe.
 
-## Reference files
+## Arquivos de referência
 
-- [referencias/conciliar-quickbooks.md](referencias/conciliar-quickbooks.md) — QB field
-  mappings, API pagination, common data issues
-- [referencias/conciliar-xero.md](referencias/conciliar-xero.md) — Xero register
-  definition, unreconciled-line signal, document-level duplicate scan, attachments
-- [referencias/conciliar-zoho-books.md](referencias/conciliar-zoho-books.md) — Zoho Books
-  register definition, uncategorised-count signal, what needs an export
-- [referencias/repasses-do-paypal.md](referencias/repasses-do-paypal.md) — settlement
-  report structure for PayPal, Square, and Stripe
-- [referencias/formato-do-pacote-de-fechamento.md](referencias/formato-do-pacote-de-fechamento.md) — xlsx column
-  specs, PDF layout, file naming convention
-- [referencias/armadilhas.md](referencias/armadilhas.md) — duplicate false positives, split
-  transactions, partial-month edge cases
-- [referencias/exemplos/narrativa-do-resultado.md](referencias/exemplos/narrativa-do-resultado.md) — worked
-  P&L narrative example
+- [referencias/conciliar-quickbooks.md](referencias/conciliar-quickbooks.md) — correspondência de campos
+  do QB, paginação da API, problemas comuns de dados
+- [referencias/conciliar-xero.md](referencias/conciliar-xero.md) — definição do registro no Xero,
+  sinal de linha não conciliada, busca de duplicatas por documento, anexos
+- [referencias/conciliar-zoho-books.md](referencias/conciliar-zoho-books.md) — definição do registro no Zoho
+  Books, sinal da contagem sem categoria, o que precisa de exportação
+- [referencias/repasses-do-paypal.md](referencias/repasses-do-paypal.md) — estrutura dos relatórios de
+  liquidação do PayPal, Square e Stripe
+- [referencias/formato-do-pacote-de-fechamento.md](referencias/formato-do-pacote-de-fechamento.md) — especificações das
+  colunas do xlsx, layout do PDF, convenção de nomes de arquivos
+- [referencias/armadilhas.md](referencias/armadilhas.md) — falsos positivos de duplicatas, transações
+  divididas, casos-limite de mês parcial
+- [referencias/exemplos/narrativa-do-resultado.md](referencias/exemplos/narrativa-do-resultado.md) — exemplo
+  resolvido de narrativa do resultado
 
 ## Usar uma ferramenta que não está na lista
 

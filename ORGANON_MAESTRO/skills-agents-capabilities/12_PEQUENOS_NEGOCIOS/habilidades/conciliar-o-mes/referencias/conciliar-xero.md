@@ -1,175 +1,175 @@
-# Xero — Reconciliation Reference
+# Xero — Referência de conciliação
 
-Sibling of [conciliar-quickbooks.md](conciliar-quickbooks.md). Same close
-sequence, same packet; the reads and the "needs attention" signal differ
-because Xero's data model does.
+Irmão de [conciliar-quickbooks.md](conciliar-quickbooks.md). A mesma sequência de
+fechamento, o mesmo pacote; as leituras e o sinal de "precisa de atenção" mudam
+porque o modelo de dados do Xero muda.
 
-**Tool names below come from the Xero connector's published surface.
-Confirm each against the connected server before the first live close.**
+**Os nomes de ferramentas abaixo vêm da superfície publicada do conector do Xero.
+Confirme cada um no servidor conectado antes do primeiro fechamento real.**
 
 ---
 
-## Reports to pull
+## Relatórios a puxar
 
-### Profit & Loss
+### Resultado
 
-`get_profit_and_loss` for the target month, first to last day. Accrual basis
-unless the owner runs cash. Same downstream fields as the QuickBooks path:
-total revenue, gross profit, net income, total operating expenses.
+`get_profit_and_loss` do mês-alvo, do primeiro ao último dia. Regime de
+competência, a menos que o dono use caixa. Os mesmos campos adiante do caminho do QuickBooks:
+receita total, lucro bruto, lucro líquido, total de despesas operacionais.
 
-### The register — what "every line item" means in Xero
+### O registro — o que "toda linha" significa no Xero
 
-Xero has no single monthly transaction-register read. The register for the
-close is three things, pulled separately:
+O Xero não tem uma leitura única do registro mensal de transações. O registro do
+fechamento são três coisas, puxadas separadamente:
 
-| Part | Tool | What it holds |
+| Parte | Ferramenta | O que contém |
 |---|---|---|
-| Bills | `get_bills` with `include_line_items=true` | Supplier invoices, paid and unpaid |
-| Invoices | `get_invoices` with `include_line_items=true` | Customer invoices, paid and unpaid |
-| Bank queue | `get_bank_account_transactions` | Bank-feed lines, reconciled and unreconciled |
+| Contas | `get_bills` com `include_line_items=true` | Faturas de fornecedores, pagas e em aberto |
+| Faturas | `get_invoices` com `include_line_items=true` | Faturas de clientes, pagas e em aberto |
+| Fila bancária | `get_bank_account_transactions` | Linhas do extrato bancário, conciliadas e não conciliadas |
 
-`get_bank_account_transactions` is not the monthly register on its own; its
-own description says not to treat it that way. Bills and invoices carry the
-coded detail; the bank queue carries what has and has not been matched.
+`get_bank_account_transactions` não é o registro mensal por si só; a própria
+descrição dela diz para não tratá-la assim. Contas e faturas trazem o
+detalhe classificado; a fila bancária mostra o que foi e o que não foi associado.
 
-**State the scope in the packet.** The "Reconciled" line reads: *"Xero
-(ledger: bills, invoices, and bank transactions for the month)."* An
-accountant reading the packet needs to know the register was assembled from
-documents plus bank lines, not exported as one report.
+**Declare o escopo no pacote.** A linha "Conciliado" diz: *"Xero
+(sistema contábil: contas, faturas e transações bancárias do mês)."* Um
+contador que lê o pacote precisa saber que o registro foi montado a partir de
+documentos mais linhas bancárias, não exportado como um só relatório.
 
-Key fields:
+Campos principais:
 
-| Field | Notes |
+| Campo | Observações |
 |---|---|
-| `date` | Document or bank line date |
-| `status` | `AUTHORISED` (approved, unpaid), `PAID`, `DRAFT`, `VOIDED`. Drafts are excluded from the close |
-| `contact.name` | Supplier or customer |
-| `total` | Document total; compare to bank line amount when matching |
-| `account_code` | GL account on each line item |
-| `line_item_cardinality` | Number of lines on the document. Above 1 means a split |
-| `has_attachments` | Present only when `include_line_items=true` |
-| `is_reconciled` (bank line) | Whether the bank-feed line has been matched to a document |
+| `date` | Data do documento ou da linha bancária |
+| `status` | `AUTHORISED` (aprovado, em aberto), `PAID`, `DRAFT`, `VOIDED`. Rascunhos ficam fora do fechamento |
+| `contact.name` | Fornecedor ou cliente |
+| `total` | Total do documento; compare com o valor da linha bancária na correspondência |
+| `account_code` | Conta contábil de cada linha |
+| `line_item_cardinality` | Número de linhas do documento. Acima de 1 significa divisão |
+| `has_attachments` | Presente só com `include_line_items=true` |
+| `is_reconciled` (linha bancária) | Se a linha do extrato foi associada a um documento |
 
 ---
 
-## The "needs attention" signal: unreconciled bank lines, not uncategorized
+## O sinal de "precisa de atenção": linhas bancárias não conciliadas, não itens sem categoria
 
-Xero requires an account code when a bank line is reconciled, so the
-QuickBooks categories ("Uncategorized Expense," "Ask My Accountant") do not
-arise. The equivalent signal is **bank lines still unreconciled at month end**:
-money that moved but has not been matched to a bill, invoice, or spend/receive
-transaction.
+O Xero exige um código de conta quando uma linha bancária é conciliada, então as
+categorias do QuickBooks ("Uncategorized Expense", "Ask My Accountant") não
+surgem. O sinal equivalente são as **linhas bancárias ainda não conciliadas no fim do mês**:
+dinheiro que se moveu, mas não foi associado a uma conta, fatura ou transação de
+gasto/recebimento.
 
-Step 2 for a Xero ledger reports:
+A Etapa 2 em um sistema contábil Xero relata:
 
 ```
-Unreconciled bank lines:   14 lines, AUD 6,240 across 2 accounts
+Linhas bancárias não conciliadas:   14 linhas, AUD 6,240 em 2 contas
 ```
 
-and lists them for the owner to reconcile in Xero before the close advances.
-The Step 6 summary block's "Needs attention" row carries this count.
+e as lista para o dono conciliar no Xero antes de o fechamento avançar.
+A linha "Precisa de atenção" do bloco de resumo da Etapa 6 traz essa contagem.
 
-Do not present an unreconciled line as an error. It is work not yet done,
-and the owner may have a reason (a payout not yet split, a supplier bill not
-yet entered). Name it, count it, and let them decide.
-
----
-
-## Duplicate detection: scan documents, not bank lines
-
-A bill entered twice in Xero sits as two `AUTHORISED` documents and produces
-**no bank line until one of them is paid**. A bank-side duplicate scan cannot
-see it. For a Xero ledger, Step 4 scans bills and invoices:
-
-Flag a pair as a suspected duplicate when all four hold:
-
-- Same `contact.name`
-- Same `total` (within 0.01 in the business currency)
-- Dated within 5 calendar days of each other
-- Both unpaid (`AUTHORISED`), or one unpaid and one paid within the window
-
-Present pairs to the owner exactly as the QuickBooks path does. Recurring
-weekly bills from the same supplier are the usual false positive.
-
-**Splits are one document.** A bill with several line items is one document
-with `line_item_cardinality` above 1. The QuickBooks rule "group by `TxnID`
-before comparing" maps to "compare documents, never lines" here. Two lines on
-one bill are never a duplicate pair.
+Não apresente uma linha não conciliada como erro. É trabalho ainda não feito,
+e o dono pode ter um motivo (um repasse ainda não dividido, uma conta de fornecedor ainda
+não lançada). Cite, conte e deixe-o decidir.
 
 ---
 
-## Receipts: check the document first, then the folder
+## Detecção de duplicatas: percorra documentos, não linhas bancárias
 
-Xero stores attachments on the bill or invoice. Before scanning a receipts
-folder (Step 5), read `has_attachments` on each expense document above the
-attention threshold. It is returned only when `include_line_items=true` is
-passed to `get_bills` and `get_invoices`; without that parameter the field is
-absent and every document looks receipt-less.
+Uma conta lançada duas vezes no Xero fica como dois documentos `AUTHORISED` e produz
+**nenhuma linha bancária até que um deles seja pago**. Uma busca de duplicatas do lado bancário não
+consegue vê-la. Em um sistema contábil Xero, a Etapa 4 percorre contas e faturas:
 
-- `has_attachments = true` → "receipt on file (Xero)"
-- `false` → fall back to the folder scan, then to asking the owner
+Sinalize um par como duplicata suspeita quando os quatro valerem:
 
-Payments made straight from the bank feed with no bill behind them (a
-spend-money transaction) have no document to attach to. Treat those like a
-QuickBooks expense with no attachment.
+- O mesmo `contact.name`
+- O mesmo `total` (até 0.01 de diferença na moeda do negócio)
+- Datas com até 5 dias corridos de intervalo
+- Os dois em aberto (`AUTHORISED`), ou um em aberto e um pago dentro da janela
+
+Apresente os pares ao dono exatamente como faz o caminho do QuickBooks. Contas semanais
+recorrentes do mesmo fornecedor são o falso positivo usual.
+
+**Divisões são um só documento.** Uma conta com várias linhas é um documento
+com `line_item_cardinality` acima de 1. A regra do QuickBooks "agrupe por `TxnID`
+antes de comparar" equivale aqui a "compare documentos, nunca linhas". Duas linhas de
+uma conta nunca são um par duplicado.
 
 ---
 
-## Processor settlements: the payout is already a ledger line
+## Comprovantes: verifique primeiro o documento, depois a pasta
 
-Xero customers commonly receive Square, Stripe, and PayPal payouts through a
-bank feed. The payout is therefore already in the ledger as a bank line, and
-the reconciliation question is whether that line has been matched, not
-whether a ledger line exists.
+O Xero guarda os anexos na conta ou na fatura. Antes de percorrer uma pasta de
+comprovantes (Etapa 5), leia `has_attachments` em cada documento de despesa acima do
+limite de atenção. Ele só é devolvido quando `include_line_items=true` é
+passado a `get_bills` e `get_invoices`; sem esse parâmetro o campo não
+aparece e todo documento parece estar sem comprovante.
 
-Step 3 for a Xero ledger:
+- `has_attachments = true` → "comprovante registrado (Xero)"
+- `false` → recorra à busca na pasta e depois a perguntar ao dono
 
-1. Among the unreconciled bank transactions, find lines whose payee or
-   reference names a processor (Square, Stripe, PayPal, Shopify Payments).
-2. List them per processor as the action items: *"Stripe: 4 payouts,
-   AUD 3,180, unreconciled."*
-3. Match reconciled processor lines to the processor's settlement report
-   net-to-net as usual, for fee verification. Keep the settlement CSV path
-   for a processor with no bank feed or when the owner wants fees checked.
+Pagamentos feitos direto do extrato sem uma conta por trás (uma
+transação spend-money) não têm documento a que anexar. Trate-os como uma
+despesa do QuickBooks sem anexo.
 
-A processor payout with no bank line at all (feed not set up, or a manual
-bank) falls back to the CSV match in
+---
+
+## Repasses dos processadores: o repasse já é uma linha do sistema contábil
+
+Clientes do Xero costumam receber repasses do Square, Stripe e PayPal por um
+extrato bancário integrado. O repasse, portanto, já está no sistema contábil como linha bancária, e
+a questão da conciliação é se essa linha foi associada, não
+se existe uma linha no sistema contábil.
+
+A Etapa 3 em um sistema contábil Xero:
+
+1. Entre as transações bancárias não conciliadas, ache linhas cujo beneficiário ou
+   referência cite um processador (Square, Stripe, PayPal, Shopify Payments).
+2. Liste-as por processador como os itens de ação: *"Stripe: 4 repasses,
+   AUD 3,180, não conciliados."*
+3. Compare as linhas conciliadas de processadores com o relatório de liquidação
+   deles, líquido com líquido como sempre, para verificar as tarifas. Mantenha o caminho do CSV de liquidação
+   para um processador sem extrato integrado ou quando o dono quiser conferir as tarifas.
+
+Um repasse de processador sem nenhuma linha bancária (extrato não configurado ou um banco
+manual) recorre à correspondência por CSV de
 [repasses-do-paypal.md](repasses-do-paypal.md).
 
 ---
 
-## Country, currency, and financial year
+## País, moeda e exercício
 
-`get_organisation_info` returns the organisation's base currency and country;
-`get_organisation_financial_year` returns the year end. Read them once at
-the start of the close if the business context does not already carry them,
-and use them for:
+`get_organisation_info` devolve a moeda base e o país da organização;
+`get_organisation_financial_year` devolve o fim do exercício. Leia-os uma vez no
+início do fechamento se o contexto do negócio ainda não os trouxer
+e use-os para:
 
-- Every amount in the packet (`AUD 12,400`, never `$`)
-- The 0.50 / 0.01 / 25 thresholds, which are in the base currency
-- Whether Step 9 offers `/preparar-impostos` at all (US only)
+- Todo valor do pacote (`AUD 12,400`, nunca `$`)
+- Os limites 0.50 / 0.01 / 25, que estão na moeda base
+- Se a Etapa 9 oferece `/preparar-impostos` (só EUA)
 
-The rule is `../../../compartilhado/moeda-e-pais.md`.
+A regra é `../../../compartilhado/moeda-e-pais.md`.
 
 ---
 
-## Graceful degradation — Xero not connected or not authorised
+## Quando falta um conector — Xero não conectado ou não autorizado
 
-Take this path only when no Xero entry works. An unauthorized `pequenos-negocios:xero`
-beside the owner's own live Xero is connected — call the owner's entry instead
+Siga este caminho só quando nenhum registro do Xero funcionar. Um `pequenos-negocios:xero` não autorizado
+ao lado do Xero ativo do próprio dono está conectado: chame o registro do dono
 (`../../../compartilhado/neutralidade-de-conectores.md`, "Um conector, dois registros").
 
-Ask for **two exports** from Xero: the **Profit and Loss** report for the
-month, and the **Account Transactions** report with all accounts selected for
-the same period. One does not contain the other. The Account Transactions
-report is the register; unreconciled lines do not appear in it, so ask the
-owner for the unreconciled count from the bank reconciliation screen as a
-third item, or say in the packet that it was not available.
+Peça **duas exportações** do Xero: o relatório **Profit and Loss** do
+mês e o relatório **Account Transactions** com todas as contas selecionadas no
+mesmo período. Um não contém o outro. O relatório Account Transactions
+é o registro; linhas não conciliadas não aparecem nele, então peça ao
+dono a contagem de não conciliadas da tela de conciliação bancária como
+terceiro item, ou diga no pacote que ela não estava disponível.
 
 ---
 
-## Pagination and limits
+## Paginação e limites
 
-Each read returns a page. Request the month in one call per bank account and
-one per document type, and page until the response says there is no more.
-Do not stop at the first page and call the register complete.
+Cada leitura devolve uma página. Peça o mês em uma chamada por conta bancária e
+uma por tipo de documento, e pagine até a resposta dizer que não há mais nada.
+Não pare na primeira página dando o registro como completo.

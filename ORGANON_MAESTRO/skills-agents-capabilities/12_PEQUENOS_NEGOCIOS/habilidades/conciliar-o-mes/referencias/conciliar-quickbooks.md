@@ -1,71 +1,71 @@
-# QuickBooks — Reconciliation Reference
+# QuickBooks — Referência de conciliação
 
-## Reports to pull
+## Relatórios a puxar
 
-### Profit & Loss (P&L)
+### Resultado (Profit & Loss)
 
-Use the **Profit and Loss** report via the QuickBooks connector:
-- Date range: first day to last day of target month
-- Accounting method: **Accrual** unless the user has told you they run cash-basis
-- Include all accounts
+Use o relatório **Profit and Loss** pelo conector do QuickBooks:
+- Intervalo de datas: do primeiro ao último dia do mês-alvo
+- Regime contábil: **competência**, a menos que o usuário tenha dito que usa regime de caixa
+- Inclua todas as contas
 
-Key fields used downstream:
-| Field | Notes |
+Campos principais usados adiante:
+| Campo | Observações |
 |---|---|
-| `TotalRevenue` | Top-line revenue |
-| `GrossProfit` | Revenue minus COGS |
-| `GrossProfitMargin` | Compute as GrossProfit / TotalRevenue |
-| `NetIncome` | Bottom line |
-| `TotalExpenses` | Operating expenses subtotal |
+| `TotalRevenue` | Receita total |
+| `GrossProfit` | Receita menos CMV |
+| `GrossProfitMargin` | Calcule como GrossProfit / TotalRevenue |
+| `NetIncome` | Resultado final |
+| `TotalExpenses` | Subtotal de despesas operacionais |
 
-### Transaction Register
+### Registro de transações
 
-Pull the **Transaction List by Date** report or equivalent for the target month.
-This is the line-item detail used for uncategorized flagging and duplicate detection.
+Puxe o relatório **Transaction List by Date**, ou equivalente, do mês-alvo.
+É o detalhe por linha usado para sinalizar itens sem categoria e detectar duplicatas.
 
-Key fields:
-| Field | Notes |
+Campos principais:
+| Campo | Observações |
 |---|---|
-| `TxnDate` | Transaction date (not posting date) |
-| `TxnType` | Invoice, Payment, Expense, Deposit, etc. |
-| `Amount` | Positive = income, negative = expense in most QB exports |
-| `AccountRef.name` | The GL account category |
-| `EntityRef.name` | Vendor or customer name |
-| `Memo` | Free-text description |
-| `AttachmentCount` | > 0 means a receipt is attached in QB |
+| `TxnDate` | Data da transação (não a do lançamento) |
+| `TxnType` | Invoice, Payment, Expense, Deposit etc. |
+| `Amount` | Positivo = receita, negativo = despesa na maioria das exportações do QB |
+| `AccountRef.name` | A categoria da conta contábil |
+| `EntityRef.name` | Nome do fornecedor ou cliente |
+| `Memo` | Descrição em texto livre |
+| `AttachmentCount` | > 0 significa que há um comprovante anexado no QB |
 
-## Identifying uncategorized transactions
+## Identificar transações sem categoria
 
-Flag a transaction as uncategorized if `AccountRef.name` is any of:
+Sinalize uma transação como sem categoria se `AccountRef.name` for qualquer um destes:
 - "Uncategorized Income"
 - "Uncategorized Expense"
 - "Uncategorized Asset"
-- blank / null
-- "Ask My Accountant" (QB's built-in "I don't know" category)
+- em branco / nulo
+- "Ask My Accountant" (a categoria "não sei" embutida no QB)
 
-## Pagination
+## Paginação
 
-The QB API returns a maximum of 1,000 rows per request. For businesses with high
-transaction volumes, paginate using `startPosition` and `maxResults` parameters.
-Request in 500-row batches to stay safely under the limit.
+A API do QB devolve no máximo 1,000 linhas por requisição. Em negócios com alto
+volume de transações, pagine com os parâmetros `startPosition` e `maxResults`.
+Peça em lotes de 500 linhas para ficar com segurança abaixo do limite.
 
-## Common data issues
+## Problemas comuns de dados
 
-**Split transactions** — a single purchase split across multiple categories appears as
-multiple rows with the same date and vendor but different amounts. These are NOT
-duplicates. Before flagging duplicates, group rows by `TxnID` — rows sharing an ID
-are splits of one transaction.
+**Transações divididas** — uma única compra dividida entre várias categorias aparece como
+várias linhas com a mesma data e o mesmo fornecedor, mas valores diferentes. NÃO são
+duplicatas. Antes de sinalizar duplicatas, agrupe as linhas por `TxnID`: linhas com o mesmo ID
+são divisões de uma transação.
 
-**Bank feeds vs. manual entries** — bank-feed transactions have `PrivateNote` set to
-"bank feed" or similar. Manual entries often lack a memo. Neither is a signal of a
-problem on its own, but it helps explain why a transaction might lack a receipt.
+**Extrato bancário e lançamentos manuais** — transações do extrato têm `PrivateNote` definido como
+"bank feed" ou algo parecido. Lançamentos manuais muitas vezes não têm descrição. Nenhum dos dois é sinal de
+problema por si só, mas ajuda a explicar por que uma transação pode não ter comprovante.
 
-**PayPal transactions already in QB** — if the user has the PayPal-QB auto-sync
-enabled, PayPal transactions will already appear in the register. Don't double-count
-them during reconciliation (Step 3). Check whether the QB deposit lines have
-"PayPal" in the account or memo before matching.
+**Transações do PayPal que já estão no QB** — se o usuário tem a sincronização automática
+PayPal-QB ativada, as transações do PayPal já aparecem no registro. Não as conte em dobro
+na conciliação (Etapa 3). Verifique se as linhas de depósito do QB trazem
+"PayPal" na conta ou na descrição antes de comparar.
 
-**Retainer / deposit transactions** — a customer deposit is not revenue until the
-work is delivered. If the user is on cash-basis accounting this distinction matters
-less, but flag any large Deposit-type transactions without a matching Invoice for
-their awareness.
+**Transações de adiantamento / sinal** — o sinal de um cliente não é receita até o
+trabalho ser entregue. Se o usuário usa regime de caixa, essa distinção importa
+menos, mas sinalize para ciência dele toda transação grande do tipo Deposit sem uma Invoice
+correspondente.

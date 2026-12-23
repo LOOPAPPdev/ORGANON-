@@ -1,110 +1,110 @@
-# Payment Processor Settlements Reference
+# Referência dos repasses de processadores de pagamento
 
-## Contents
+## Conteúdo
 
 - [PayPal](#paypal)
 - [Square](#square)
 - [Stripe](#stripe)
-- [Reconciliation logic (all processors)](#reconciliation-logic-all-processors)
+- [Lógica de conciliação (todos os processadores)](#lógica-de-conciliação-todos-os-processadores)
 
 ---
 
 ## PayPal
 
-### Settlement report structure
+### Estrutura do relatório de liquidação
 
-The PayPal connector returns a **Transaction History** or **Settlement** report.
-Key fields:
+O conector do PayPal devolve um relatório **Transaction History** ou **Settlement**.
+Campos principais:
 
-| Field | Notes |
+| Campo | Observações |
 |---|---|
-| `transaction_info.transaction_id` | PayPal transaction ID |
-| `transaction_info.transaction_initiation_date` | When the transaction occurred |
-| `transaction_info.transaction_amount.value` | Gross amount (positive = money in) |
-| `transaction_info.fee_amount.value` | PayPal fee (negative) |
-| `transaction_info.transaction_status` | Use only `S` (Success) and `P` (Pending) |
-| `payer_info.email_address` | Customer email — useful for matching |
+| `transaction_info.transaction_id` | ID da transação no PayPal |
+| `transaction_info.transaction_initiation_date` | Quando a transação ocorreu |
+| `transaction_info.transaction_amount.value` | Valor bruto (positivo = dinheiro entrando) |
+| `transaction_info.fee_amount.value` | Tarifa do PayPal (negativa) |
+| `transaction_info.transaction_status` | Use só `S` (Success) e `P` (Pending) |
+| `payer_info.email_address` | E-mail do cliente; útil na correspondência |
 
-**Deposit date vs. transaction date:** PayPal batches payouts. A sale on April 28
-may not deposit until May 2. Match by **deposit date** when reconciling against QB
-bank entries, not transaction date.
+**Data do depósito e data da transação:** o PayPal agrupa os repasses. Uma venda de 28 de abril
+pode só ser depositada em 2 de maio. Compare pela **data do depósito** ao conciliar com os
+lançamentos bancários do QB, não pela data da transação.
 
-**Refunds:** Appear as negative amounts with `transaction_type` = `T1107` or
-`T1114`. They should offset the original sale — don't flag a refund as a
-discrepancy against the QB register unless there's no corresponding QB credit.
+**Reembolsos:** aparecem como valores negativos com `transaction_type` = `T1107` ou
+`T1114`. Devem abater a venda original; não sinalize um reembolso como
+diferença em relação ao registro do QB, a menos que não haja um crédito correspondente no QB.
 
-**Holds:** Transactions in status `F` (Funds on Hold) have not been deposited yet.
-Note them separately — they'll appear in next month's settlement.
+**Retenções:** transações com situação `F` (Funds on Hold) ainda não foram depositadas.
+Anote-as em separado: vão aparecer na liquidação do próximo mês.
 
 ---
 
 ## Square
 
-### Settlement report structure
+### Estrutura do relatório de liquidação
 
-Square calls these **Payouts**. Each payout covers 1–2 business days of sales.
+O Square os chama de **Payouts**. Cada repasse cobre 1–2 dias úteis de vendas.
 
-Key fields from the Square Payouts API:
+Campos principais da API Square Payouts:
 
-| Field | Notes |
+| Campo | Observações |
 |---|---|
-| `id` | Payout ID |
-| `arrived_at` | Date the funds landed in the bank account |
-| `amount_money.amount` | Net payout in cents (already minus Square fees) |
-| `status` | Use only `PAID` status for reconciliation |
+| `id` | ID do repasse |
+| `arrived_at` | Data em que o dinheiro chegou à conta bancária |
+| `amount_money.amount` | Repasse líquido em centavos (já sem as tarifas do Square) |
+| `status` | Use só a situação `PAID` na conciliação |
 
-**Fees:** Square deducts fees before the payout — so `amount_money.amount` is net.
-When matching against QB, compare to the net bank deposit, not the gross sale total.
+**Tarifas:** o Square desconta as tarifas antes do repasse, então `amount_money.amount` é líquido.
+Ao comparar com o QB, use o depósito bancário líquido, não o total bruto das vendas.
 
-**Same-day payouts:** If the user has Square Instant Transfer, funds may arrive on
-the transaction date. The default is next business day.
+**Repasses no mesmo dia:** se o usuário tem o Square Instant Transfer, o dinheiro pode chegar na
+data da transação. O padrão é o dia útil seguinte.
 
 ---
 
 ## Stripe
 
-### Settlement report structure
+### Estrutura do relatório de liquidação
 
-Stripe calls these **Payouts**. The Stripe connector returns payout objects plus
-the balance transactions within each payout.
+O Stripe os chama de **Payouts**. O conector do Stripe devolve os objetos de repasse mais
+as transações de saldo dentro de cada repasse.
 
-Key fields:
+Campos principais:
 
-| Field | Notes |
+| Campo | Observações |
 |---|---|
-| `id` | Payout ID |
-| `arrival_date` | Unix timestamp of bank arrival date |
-| `amount` | Net payout in cents (fees already deducted) |
-| `status` | Use only `paid` for reconciliation |
+| `id` | ID do repasse |
+| `arrival_date` | Timestamp Unix da data de chegada ao banco |
+| `amount` | Repasse líquido em centavos (tarifas já descontadas) |
+| `status` | Use só `paid` na conciliação |
 
-**Stripe fees:** Like Square, fees are deducted before payout. Compare net amounts.
+**Tarifas do Stripe:** como no Square, as tarifas são descontadas antes do repasse. Compare valores líquidos.
 
-**Stripe Connect / platform accounts:** If the user runs a platform on Stripe
-Connect, individual transfer payouts may look unusual. Ask the user to confirm
-their Stripe account type if payout patterns don't match expectations.
+**Stripe Connect / contas de plataforma:** se o usuário opera uma plataforma no Stripe
+Connect, os repasses de transferências individuais podem parecer incomuns. Peça ao usuário que confirme
+o tipo de conta do Stripe se os padrões de repasse não corresponderem ao esperado.
 
 ---
 
-## Reconciliation logic (all processors)
+## Lógica de conciliação (todos os processadores)
 
-Use this logic to match processor deposits against QuickBooks bank deposits:
+Use esta lógica para comparar depósitos dos processadores com depósitos bancários do QuickBooks:
 
 ```
-for each processor deposit in target month:
-    find QB deposit where:
+para cada depósito do processador no mês-alvo:
+    ache o depósito no QB em que:
         abs(QB.amount - processor.net_amount) < USD 0.50
-        AND abs(QB.date - processor.arrival_date) <= 2 days
+        AND abs(QB.date - processor.arrival_date) <= 2 dias
 
-    if match found:
-        mark as RECONCILED
-    elif abs(QB.amount - processor.net_amount) < USD 0.50 (date mismatch only):
-        flag as DATE_MISMATCH (usually a timing difference — low priority)
-    elif processor deposit not matched at all:
-        flag as MISSING_IN_QB
-    elif QB deposit not matched to any processor record:
-        flag as UNMATCHED_DEPOSIT (may be ACH, check, or other income)
+    se houver correspondência:
+        marque como RECONCILED
+    senão, se abs(QB.amount - processor.net_amount) < USD 0.50 (só a data não coincide):
+        sinalize como DATE_MISMATCH (em geral uma diferença de prazo — baixa prioridade)
+    senão, se o depósito do processador não tiver correspondência alguma:
+        sinalize como MISSING_IN_QB
+    senão, se o depósito do QB não corresponder a nenhum registro de processador:
+        sinalize como UNMATCHED_DEPOSIT (pode ser ACH, cheque ou outra receita)
 ```
 
-**Multi-processor businesses:** Run this logic independently per processor, then
-aggregate flags. A QB deposit that doesn't match PayPal may legitimately be a
-Square payout — don't flag it until you've checked all connected processors.
+**Negócios com vários processadores:** rode esta lógica de forma independente por processador e depois
+reúna os alertas. Um depósito do QB que não corresponde ao PayPal pode ser, legitimamente, um
+repasse do Square; não o sinalize até ter verificado todos os processadores conectados.

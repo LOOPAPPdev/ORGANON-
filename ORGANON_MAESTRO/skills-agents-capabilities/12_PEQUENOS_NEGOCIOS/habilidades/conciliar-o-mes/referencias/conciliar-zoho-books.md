@@ -1,168 +1,168 @@
-# Zoho Books — Reconciliation Reference
+# Zoho Books — Referência de conciliação
 
-Sibling of [conciliar-quickbooks.md](conciliar-quickbooks.md) and
-[conciliar-xero.md](conciliar-xero.md). Same close sequence, same packet;
-the reads and the "needs attention" signal differ because the connector's
-surface does.
+Irmão de [conciliar-quickbooks.md](conciliar-quickbooks.md) e de
+[conciliar-xero.md](conciliar-xero.md). A mesma sequência de fechamento, o mesmo pacote;
+as leituras e o sinal de "precisa de atenção" mudam porque a superfície do conector
+muda.
 
-Every call takes `organization_id`; get it once from
-`list_organizations` (or `get_organization`, which also returns the locale
-fields) and reuse it.
+Toda chamada leva `organization_id`; obtenha-o uma vez em
+`list_organizations` (ou `get_organization`, que também devolve os campos de
+localidade) e reutilize-o.
 
 ---
 
-## What the connector holds, and what it does not
+## O que o conector guarda e o que não guarda
 
-| Holds | Does not hold |
+| Guarda | Não guarda |
 |---|---|
-| Invoices, estimates, sales orders, customer payments | Bills, vendor payments |
-| Expenses, purchase orders | Bank transactions or a bank feed |
-| Bank and cash accounts with balances and an uncategorised count | Journals |
-| Contacts (customers and vendors, with a 1099 flag) | Any report: P&L, cash flow, aging |
-| Chart of accounts with balances (`list_chart_of_accounts` with `showbalance`) | |
-| Organisation record: country, currency, fiscal year start | |
+| Faturas, orçamentos, pedidos de venda, pagamentos de clientes | Contas, pagamentos a fornecedores |
+| Despesas, pedidos de compra | Transações bancárias ou extrato bancário |
+| Contas bancárias e de caixa com saldos e contagem de itens sem categoria | Lançamentos contábeis |
+| Contatos (clientes e fornecedores, com uma marca de 1099) | Qualquer relatório: resultado, fluxo de caixa, contas por idade |
+| Plano de contas com saldos (`list_chart_of_accounts` com `showbalance`) | |
+| Cadastro da organização: país, moeda, início do exercício | |
 
-State this in the packet: an accountant needs to know which parts came from
-the connector and which from an export.
+Declare isso no pacote: um contador precisa saber que partes vieram do
+conector e quais de uma exportação.
 
 ---
 
-## Reports to pull
+## Relatórios a puxar
 
-### Profit & Loss — from an export
+### Resultado — de uma exportação
 
-There is no P&L endpoint. Ask for the **Profit and Loss** export (Reports →
-Profit and Loss → Export, target month) before Step 2 runs, even when the
-connector is connected. Say why in one line: *"Zoho Books doesn't expose
-reports through the connector, so I need the P&L export; everything else I
-can read directly."*
+Não há endpoint de resultado. Peça a exportação **Profit and Loss** (Reports →
+Profit and Loss → Export, mês-alvo) antes de a Etapa 2 rodar, mesmo com o
+conector conectado. Diga o motivo em uma linha: *"O Zoho Books não expõe
+relatórios pelo conector, então preciso da exportação do resultado; todo o resto eu
+consigo ler direto."*
 
-A stand-in when the owner cannot export: invoiced revenue from
-`list_invoices` (`date_start`/`date_end`, `response_option=3` for the summed
-`total`) minus recorded expenses from `list_expenses` for the same range.
-Label it *"invoiced minus recorded, not a P&L"* everywhere it appears.
+Um substituto quando o dono não consegue exportar: receita faturada de
+`list_invoices` (`date_start`/`date_end`, `response_option=3` para o `total`
+somado) menos as despesas registradas de `list_expenses` no mesmo intervalo.
+Identifique como *"faturado menos registrado, não é um resultado contábil"* em todo lugar em que aparecer.
 
-### The register — three document lists
+### O registro — três listas de documentos
 
-| Part | Tool | What it holds |
+| Parte | Ferramenta | O que contém |
 |---|---|---|
-| Invoices | `list_invoices` with `date_start` / `date_end`, `per_page` up to 200 | Customer invoices, all statuses; `status` filter for `paid`, `unpaid`, `overdue`, `draft`, `void` |
-| Expenses | `list_expenses` with `date_start` / `date_end` | Money spent, coded to an `account_name`, with `vendor_name` and `status` |
-| Purchase orders | `list_purchase_orders` for the month | Open commitments to vendors |
+| Faturas | `list_invoices` com `date_start` / `date_end`, `per_page` até 200 | Faturas de clientes, todas as situações; filtro `status` para `paid`, `unpaid`, `overdue`, `draft`, `void` |
+| Despesas | `list_expenses` com `date_start` / `date_end` | Dinheiro gasto, classificado em um `account_name`, com `vendor_name` e `status` |
+| Pedidos de compra | `list_purchase_orders` do mês | Compromissos em aberto com fornecedores |
 
-Exclude `draft` and `void` documents from the close. Page until
-`page_context.has_more_page` is false; a single page is not the month.
+Exclua do fechamento os documentos `draft` e `void`. Pagine até
+`page_context.has_more_page` ser falso; uma única página não é o mês.
 
-Key fields:
+Campos principais:
 
-| Field | Notes |
+| Campo | Observações |
 |---|---|
-| `date`, `due_date` | Document dates |
-| `status`, `current_sub_status` | `overdue` carries `due_days` as text ("Overdue by 323 days") |
-| `customer_name` / `vendor_name` | Counterparty |
-| `total`, `balance` | Document total and what is still unpaid |
-| `has_attachment` | Receipt or document attached |
-| `reminders_sent`, `last_reminder_sent_date` | Invoice chase history |
-| `currency_code`, `exchange_rate` | Per document; `bcy_*` fields are base currency |
+| `date`, `due_date` | Datas do documento |
+| `status`, `current_sub_status` | `overdue` traz `due_days` como texto ("Overdue by 323 days") |
+| `customer_name` / `vendor_name` | Contraparte |
+| `total`, `balance` | Total do documento e o que ainda está em aberto |
+| `has_attachment` | Comprovante ou documento anexado |
+| `reminders_sent`, `last_reminder_sent_date` | Histórico de cobrança da fatura |
+| `currency_code`, `exchange_rate` | Por documento; os campos `bcy_*` estão na moeda base |
 
 ---
 
-## The "needs attention" signal: uncategorised transactions per account
+## O sinal de "precisa de atenção": transações sem categoria por conta
 
-`list_bank_accounts` (`filter_by=Status.Active`) returns each bank and cash
-account with `current_balance`, `bank_balance`, and
-`uncategorized_transactions`. That count is the attention signal — bank-feed
-lines the owner has not yet coded.
+`list_bank_accounts` (`filter_by=Status.Active`) devolve cada conta bancária e de caixa
+com `current_balance`, `bank_balance` e
+`uncategorized_transactions`. Essa contagem é o sinal de atenção: linhas do
+extrato que o dono ainda não classificou.
 
-Step 2 for a Zoho Books ledger reports:
+A Etapa 2 em um sistema contábil Zoho Books relata:
 
 ```
-Uncategorised bank transactions:   9 across 2 accounts (Operating 7, Savings 2)
+Transações bancárias sem categoria:   9 em 2 contas (Operating 7, Savings 2)
 ```
 
-The lines themselves cannot be listed through the connector. Tell the owner
-the count and the account, and that they are categorised in Zoho Books
-(Banking → account → Uncategorized) before the close advances. The Step 6
-summary block's "Needs attention" row carries this count.
+As linhas em si não podem ser listadas pelo conector. Diga ao dono
+a contagem e a conta, e que elas são classificadas no Zoho Books
+(Banking → conta → Uncategorized) antes de o fechamento avançar. A linha "Precisa de atenção"
+do bloco de resumo da Etapa 6 traz essa contagem.
 
-`Undeposited Funds` is a cash account in this list, not a bank. A large
-balance there at month end means customer payments received and not yet
-deposited — name it as an open item, not as cash on hand.
-
----
-
-## Duplicate detection: scan documents
-
-Same rule as Xero — a document keyed twice is two documents. Step 4 scans
-invoices and expenses separately:
-
-- Same `customer_name` (invoices) or `vendor_name` (expenses)
-- Same `total` (within 0.01 in the base currency)
-- Dated within 5 calendar days of each other
-- Both unpaid, or one paid inside the window
-
-Recurring expenses (`recurring_expense_id` set) and invoices created from a
-recurring invoice (`recurring_invoice_id` set) are the usual false positive;
-show the id so the owner sees why.
+`Undeposited Funds` é uma conta de caixa nesta lista, não um banco. Um saldo
+grande ali no fim do mês significa pagamentos de clientes recebidos e ainda não
+depositados: cite como item em aberto, não como dinheiro em caixa.
 
 ---
 
-## Receipts: check the document, then the folder
+## Detecção de duplicatas: percorra documentos
 
-`has_attachment` on invoices and expenses says whether a file is attached.
-Above the attention threshold, read it first:
+A mesma regra do Xero: um documento digitado duas vezes são dois documentos. A Etapa 4 percorre
+faturas e despesas separadamente:
 
-- `true` → "receipt on file (Zoho Books)"
-- `false` → fall back to the folder scan, then to asking the owner
+- O mesmo `customer_name` (faturas) ou `vendor_name` (despesas)
+- O mesmo `total` (até 0.01 de diferença na moeda base)
+- Datas com até 5 dias corridos de intervalo
+- Os dois em aberto, ou um pago dentro da janela
 
----
-
-## Processor settlements: no bank feed, so the CSV match runs
-
-The connector has no bank-transaction list, so a payout cannot be found as a
-ledger line. Step 3 for a Zoho Books ledger goes straight to the CSV match in
-[repasses-do-paypal.md](repasses-do-paypal.md): the processor's settlement
-report against the **bank statement** the owner uploads. Ask for the
-statement in the same breath as the P&L export.
-
-Two things the connector does supply for this leg:
-
-- `list_customer_payments` for the month — payments recorded against
-  invoices, with `payment_mode` and `reference_number`. A processor payout
-  that was recorded as a customer payment shows here.
-- Invoices carry `payment_options.payment_gateways` — which gateways (Stripe,
-  PayPal) the invoice was set up to accept. That tells you which processor's
-  settlement to expect for it.
+Despesas recorrentes (`recurring_expense_id` preenchido) e faturas criadas a partir de uma
+fatura recorrente (`recurring_invoice_id` preenchido) são o falso positivo usual;
+mostre o ID para o dono ver o motivo.
 
 ---
 
-## Country, currency, and financial year
+## Comprovantes: verifique o documento, depois a pasta
 
-`get_organization` returns `country_code`, `currency_code`, and
-`fiscal_year_start_month` as a zero-based month index (`0` = January, so the
-year end is the last day of the month before the index). Read them at the
-start of the close if the business context does not carry them, and use them
-for every amount, the thresholds, and whether Step 9 offers `/preparar-impostos`. The
-rule is `../../../compartilhado/moeda-e-pais.md`.
+`has_attachment` em faturas e despesas diz se há um arquivo anexado.
+Acima do limite de atenção, leia-o primeiro:
+
+- `true` → "comprovante registrado (Zoho Books)"
+- `false` → recorra à busca na pasta e depois a perguntar ao dono
 
 ---
 
-## Graceful degradation — Zoho Books not connected
+## Repasses dos processadores: sem extrato bancário, então roda a correspondência por CSV
 
-Take this path only when no Zoho Books entry works. An unauthorized
-`pequenos-negocios:zoho-books` beside the owner's own live Zoho Books is connected —
-call the owner's entry instead (`../../../compartilhado/neutralidade-de-conectores.md`, "Um
+O conector não tem lista de transações bancárias, então um repasse não pode ser achado como
+linha do sistema contábil. A Etapa 3 em um sistema contábil Zoho Books vai direto para a correspondência por CSV de
+[repasses-do-paypal.md](repasses-do-paypal.md): o relatório de liquidação do processador
+comparado ao **extrato bancário** que o dono envia. Peça o
+extrato junto com a exportação do resultado.
+
+Duas coisas o conector fornece para esta frente:
+
+- `list_customer_payments` do mês: pagamentos registrados em
+  faturas, com `payment_mode` e `reference_number`. Um repasse de processador
+  registrado como pagamento de cliente aparece aqui.
+- As faturas trazem `payment_options.payment_gateways`: que gateways (Stripe,
+  PayPal) a fatura foi configurada para aceitar. Isso diz de que processador
+  esperar a liquidação dela.
+
+---
+
+## País, moeda e exercício
+
+`get_organization` devolve `country_code`, `currency_code` e
+`fiscal_year_start_month` como índice de mês a partir de zero (`0` = janeiro, então o
+fim do exercício é o último dia do mês anterior ao índice). Leia-os no
+início do fechamento se o contexto do negócio não os trouxer e use-os
+em todo valor, nos limites e para decidir se a Etapa 9 oferece `/preparar-impostos`. A
+regra é `../../../compartilhado/moeda-e-pais.md`.
+
+---
+
+## Quando falta um conector — Zoho Books não conectado
+
+Siga este caminho só quando nenhum registro do Zoho Books funcionar. Um
+`pequenos-negocios:zoho-books` não autorizado ao lado do Zoho Books ativo do próprio dono está conectado:
+chame o registro do dono (`../../../compartilhado/neutralidade-de-conectores.md`, "Um
 conector, dois registros").
 
-Ask for **three exports**: the **Profit and Loss** report, the **Account
-Transactions** report (all accounts, the month), and the **bank statement**.
-The uncategorised count comes from the Banking screen; ask for it as a fourth
-item or say in the packet that it was not available.
+Peça **três exportações**: o relatório **Profit and Loss**, o relatório **Account
+Transactions** (todas as contas, o mês) e o **extrato bancário**.
+A contagem de itens sem categoria vem da tela Banking; peça-a como quarto
+item ou diga no pacote que ela não estava disponível.
 
 ---
 
-## Pagination and limits
+## Paginação e limites
 
-`per_page` goes to 200 on invoices; the default is 10. Set it, and page on
-`has_more_page`. Sums come cheaper from `response_option=3` (count and
-totals only) than from listing every document.
+`per_page` vai até 200 em faturas; o padrão é 10. Defina-o e pagine por
+`has_more_page`. Somas saem mais baratas com `response_option=3` (só contagem e
+totais) do que listando todos os documentos.

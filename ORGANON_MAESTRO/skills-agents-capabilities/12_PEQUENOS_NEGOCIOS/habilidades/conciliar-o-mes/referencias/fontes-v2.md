@@ -1,125 +1,125 @@
-# More sources
+# Mais fontes
 
-More systems reconciled. Same close sequence, same packet.
+Mais sistemas conciliados. A mesma sequência de fechamento, o mesmo pacote.
 
 ---
 
-## Ledger — whichever is connected
+## Sistema contábil — o que estiver conectado
 
-Ledgers are peers (`../../../compartilhado/neutralidade-de-conectores.md`). Whichever is connected runs the close.
+Os sistemas contábeis são equivalentes (`../../../compartilhado/neutralidade-de-conectores.md`). O que estiver conectado roda o fechamento.
 
-| Source | What it supplies |
+| Fonte | O que fornece |
 |---|---|
-| MYOB | P&L, AR and AP balances, sales totals. No bank balances: the bank side comes from a statement upload |
-| NetSuite | P&L and register via reports and SuiteQL. Common at the larger end of the segment |
-| QuickBooks | P&L and transaction list; mapped in [conciliar-quickbooks.md](conciliar-quickbooks.md) |
-| Xero | P&L, bills, invoices, bank-transaction queue; mapped in [conciliar-xero.md](conciliar-xero.md) |
-| Zoho Books | Invoices, expenses, purchase orders, customer payments, bank and cash balances with an uncategorised count per account. No bill object, no bank-transaction feed, no report endpoints: the P&L and the bank statement come as exports; mapped in [conciliar-zoho-books.md](conciliar-zoho-books.md) |
+| MYOB | Resultado, saldos a receber e a pagar, totais de vendas. Sem saldos bancários: o lado bancário vem de um extrato enviado |
+| NetSuite | Resultado e registro por relatórios e SuiteQL. Comum na ponta maior do segmento |
+| QuickBooks | Resultado e lista de transações; correspondência em [conciliar-quickbooks.md](conciliar-quickbooks.md) |
+| Xero | Resultado, contas, faturas, fila de transações bancárias; correspondência em [conciliar-xero.md](conciliar-xero.md) |
+| Zoho Books | Faturas, despesas, pedidos de compra, pagamentos de clientes, saldos bancários e de caixa com contagem de itens sem categoria por conta. Sem objeto de conta a pagar, sem extrato bancário, sem endpoints de relatórios: o resultado e o extrato vêm como exportações; correspondência em [conciliar-zoho-books.md](conciliar-zoho-books.md) |
 
-**Two ledgers connected: read both, total from one.** Ask which holds the books being closed and name it in the packet as the source of record. Read the other for anything it uniquely holds (a bank feed the first one lacks, a bill register), but every total, and the reconciliation itself, runs against the named ledger. Never reconcile against both, and never sum a figure across two — that double-counts.
-
----
-
-## Shopify settlement reconciliation
-
-A first-class leg, and a common source of unexplained gaps.
-
-The trap: an order, its payout, and its fees all land on different dates and in different amounts. Reconciling gross order value against a net payout will never tie, and the difference is not an error.
-
-Pull three things separately:
-
-- **Orders** — gross, by date
-- **Payouts** — net, by settlement date
-- **Fees and refunds** — the difference between the two
-
-Then reconcile payout to bank, and orders to revenue. Those are two different reconciliations and conflating them produces a phantom discrepancy every month.
-
-If the payout read fails (the connector's scopes exclude Shopify Payments), the orders-to-revenue leg still runs; the payout-to-bank leg takes the payout report the owner exports from Shopify, or is listed as not reconciled this month. Say which.
-
-```
-Shopify: USD 38,400 in orders, USD 36,910 paid out, USD 1,490 in fees and refunds.
-Payouts tie to the bank. Fees are coded to merchant fees.
-```
+**Dois sistemas contábeis conectados: leia os dois, totalize por um.** Pergunte qual guarda a contabilidade que está sendo fechada e cite-o no pacote como a fonte oficial. Leia o outro pelo que apenas ele guarda (um extrato que falta ao primeiro, um registro de contas), mas todo total, e a própria conciliação, roda sobre o sistema citado. Nunca concilie com os dois e nunca some um número entre eles: isso conta em dobro.
 
 ---
 
-## Ramp and Expensify
+## Conciliação de repasses do Shopify
 
-Card spend and expense detail. These close the gap between what was actually spent and what has been coded.
+Uma frente de primeira classe e uma fonte comum de diferenças sem explicação.
 
-Pull outstanding transactions and unsubmitted expenses, and flag anything uncoded as an open item in the close packet rather than letting it disappear:
+A armadilha: um pedido, o repasse e as tarifas dele entram todos em datas diferentes e em valores diferentes. Conciliar o valor bruto dos pedidos com um repasse líquido nunca vai bater, e a diferença não é um erro.
+
+Puxe três coisas separadamente:
+
+- **Pedidos** — brutos, por data
+- **Repasses** — líquidos, por data de liquidação
+- **Tarifas e reembolsos** — a diferença entre os dois
+
+Depois concilie repasse com banco e pedidos com receita. São duas conciliações diferentes, e confundi-las produz uma diferença fantasma todo mês.
+
+Se a leitura de repasses falhar (os escopos do conector excluem o Shopify Payments), a frente de pedidos com receita ainda roda; a frente de repasse com banco usa o relatório de repasses que o dono exporta do Shopify ou é listada como não conciliada neste mês. Diga qual.
 
 ```
-Open items:
-  USD 4,180 in Ramp card spend, 23 transactions, not yet coded
-  USD 610 in Expensify reports submitted but not approved
+Shopify: USD 38,400 em pedidos, USD 36,910 repassados, USD 1,490 em tarifas e reembolsos.
+Os repasses batem com o banco. As tarifas estão classificadas em tarifas de cartão.
 ```
-
-An owner who closes the month without seeing those closes on a number that is wrong.
-
-Two things to hold on to while pulling them:
-
-- **Expensify is read-only search.** It reports expenses, reports, receipts, and approval states; it changes nothing. The has-receipt filter is what surfaces the substantiation gap — "USD 2,140 across 17 expenses with no receipt attached" is a close-packet line an accountant will actually use.
-- **Ramp can write, and the close is not where it writes.** Approving a bill or marking it ready to sync belongs to `processar-contas-a-pagar` behind its own payment gate. Here, Ramp is read only: card spend, bill status, and account balances. Reimbursements overlap Expensify — count them once.
 
 ---
 
-## Payroll — whichever is connected
+## Ramp e Expensify
 
-Gusto and QuickBooks Payroll are peers. Step 5a reads the month's totals from
-whichever is connected and checks them against the ledger's payroll expense.
+Gastos de cartão e detalhe de despesas. Fecham a lacuna entre o que de fato foi gasto e o que foi classificado.
 
-**Gusto.** Two reads:
+Puxe as transações pendentes e as despesas não enviadas, e sinalize tudo que não estiver classificado como item em aberto no pacote de fechamento em vez de deixar sumir:
 
-| Read | Parameters | Fields used |
+```
+Itens em aberto:
+  USD 4,180 em gastos de cartão no Ramp, 23 transações, ainda não classificadas
+  USD 610 em relatórios do Expensify enviados, mas não aprovados
+```
+
+Um dono que fecha o mês sem ver isso fecha sobre um número errado.
+
+Duas coisas a manter em mente ao puxá-los:
+
+- **O Expensify é busca só de leitura.** Ele informa despesas, relatórios, comprovantes e estados de aprovação; não muda nada. O filtro de comprovante é o que revela a lacuna de comprovação: "USD 2,140 em 17 despesas sem comprovante anexado" é uma linha do pacote de fechamento que um contador vai mesmo usar.
+- **O Ramp consegue gravar, e o fechamento não é onde ele grava.** Aprovar uma conta ou marcá-la como pronta para sincronizar pertence a `processar-contas-a-pagar`, por trás do ponto de aprovação de pagamento dela. Aqui, o Ramp é só leitura: gastos de cartão, situação das contas e saldos. Os reembolsos se sobrepõem aos do Expensify: conte-os uma vez.
+
+---
+
+## Folha — o que estiver conectado
+
+Gusto e QuickBooks Payroll são equivalentes. A Etapa 5a lê os totais do mês no
+que estiver conectado e os confere com a despesa de folha do sistema contábil.
+
+**Gusto.** Duas leituras:
+
+| Leitura | Parâmetros | Campos usados |
 |---|---|---|
-| `list_payrolls` | `include=totals`; filter on `check_date` within the month (the list may also carry `pay_period.start_date` / `end_date`) | `totals.gross_pay`, `totals.employer_taxes`, `totals.employee_taxes`, `totals.net_pay`, `check_date` |
-| `list_contractor_payments` | `start_date`, `end_date` = first and last day of the month; `group_by_date=true` | `total.wages`, `total.reimbursements` |
+| `list_payrolls` | `include=totals`; filtre por `check_date` dentro do mês (a lista também pode trazer `pay_period.start_date` / `end_date`) | `totals.gross_pay`, `totals.employer_taxes`, `totals.employee_taxes`, `totals.net_pay`, `check_date` |
+| `list_contractor_payments` | `start_date`, `end_date` = primeiro e último dia do mês; `group_by_date=true` | `total.wages`, `total.reimbursements` |
 
-Keep only processed payrolls; an unprocessed run in the list is a plan, not a
-payment, and belongs to `preparar-folha`. Contractor payments cover US
-contractors only — say so in the footnote when the row is non-zero, and say it
-is absent when the business pays international contractors.
+Mantenha só folhas processadas; uma execução não processada na lista é um plano, não um
+pagamento, e pertence a `preparar-folha`. Os pagamentos a prestadores cobrem só
+prestadores dos EUA: diga isso na nota de rodapé quando a linha não for zero, e diga que ela
+não existe quando o negócio paga prestadores internacionais.
 
-**QuickBooks Payroll.** `qbo_payroll_get_company_last_payroll_run` returns the
-most recent run with its totals; runs earlier in the month are in the payroll
-summary export. Confirm the field names before the first close.
+**QuickBooks Payroll.** `qbo_payroll_get_company_last_payroll_run` devolve a
+execução mais recente com os totais; as execuções anteriores do mês estão na exportação do
+resumo da folha. Confirme os nomes dos campos antes do primeiro fechamento.
 
-**The cross-check.** Net pay + employer taxes + contractor wages, compared to
-the ledger's payroll expense lines for the month:
+**A conferência cruzada.** Pagamento líquido + impostos do empregador + salários de prestadores, comparados às
+linhas de despesa de folha do sistema contábil no mês:
 
 ```
-Payroll (Gusto): 2 runs, GBP 18,420 gross, GBP 1,660 employer taxes,
-GBP 14,210 net. Contractors: GBP 2,400.
-Ledger payroll expense: GBP 18,270. Delta GBP 150 — the 28 Mar run posted to April.
+Folha (Gusto): 2 execuções, GBP 18,420 brutos, GBP 1,660 de impostos do empregador,
+GBP 14,210 líquidos. Prestadores: GBP 2,400.
+Despesa de folha no sistema contábil: GBP 18,270. Diferença GBP 150 — a execução de 28 de mar foi lançada em abril.
 ```
 
-**What never enters the packet:** employee names, rates, hours, deductions,
-home addresses, or any per-person amount. The connector returns them; the
-close does not need them and does not reproduce them.
+**O que nunca entra no pacote:** nomes de funcionários, taxas, horas, descontos,
+endereços residenciais ou qualquer valor por pessoa. O conector os devolve; o
+fechamento não precisa deles e não os reproduz.
 
 ---
 
-## What doesn't change
+## O que não muda
 
-- The reconcile sequence, the P&L narrative, and the close packet format
-- Duplicate detection and split-transaction handling
-- The CSV and statement-upload path, which still produces a full close
-- Never invent a number. An unavailable source is named as unavailable, and the packet says so
+- A sequência da conciliação, a narrativa do resultado e o formato do pacote de fechamento
+- A detecção de duplicatas e o tratamento de transações divididas
+- O caminho de envio de CSV e de extrato, que ainda produz um fechamento completo
+- Nunca invente um número. Uma fonte indisponível é citada como indisponível, e o pacote diz isso
 
 ---
 
-## Naming the sources in the packet
+## Citar as fontes no pacote
 
-The close packet gets forwarded to accountants and lenders. It has to say what it was built from and what wasn't available:
+O pacote de fechamento é encaminhado a contadores e credores. Precisa dizer com que foi montado e o que não estava disponível:
 
 ```
-Reconciled: Xero (ledger: bills, invoices, and bank transactions), Shopify
-(settlements), PayPal, Ramp (cards).
-Not available: Stripe — auth expired Jul 24. Stripe activity is not included
-in this close.
+Conciliado: Xero (sistema contábil: contas, faturas e transações bancárias), Shopify
+(repasses), PayPal, Ramp (cartões).
+Não disponível: Stripe — a autorização expirou em 24 de jul. A atividade do Stripe não está incluída
+neste fechamento.
 ```
 
-Name the ledger and, where its register was assembled from parts, say which parts.
+Cite o sistema contábil e, quando o registro dele foi montado em partes, diga quais partes.
 
-The second line protects the owner. A close packet that silently omits a processor is worse than one that says it did.
+A segunda linha protege o dono. Um pacote de fechamento que omite um processador em silêncio é pior do que um que diz que o omitiu.

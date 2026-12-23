@@ -1,113 +1,113 @@
-# Gotchas
+# Armadilhas
 
-Common mistakes and edge cases in month-end close. Each entry has the pattern,
-the reason it matters, and a Bad / Good example.
-
----
-
-## Gotcha: Flagging split transactions as duplicates
-
-**Why it matters:** A single purchase split across multiple GL categories appears
-as multiple rows in a QuickBooks export — same vendor, same date, different amounts.
-Flagging these as duplicates sends the owner on a wild goose chase.
-
-### ✗ Bad
-
-> Flagged as duplicate: Office Depot USD 47.50 on March 12 and Office Depot USD 62.50
-> on March 12 — same vendor, same date.
-
-Both rows share the same `TxnID` — they're splits of a USD 110 purchase across
-"Office Supplies" and "Equipment."
-
-### ✓ Good
-
-Before flagging duplicates, group rows by the ledger's transaction id (`TxnID` in
-QuickBooks). Only compare transactions with distinct IDs. Splits of the same
-transaction are never duplicates. In Xero a split is one document whose
-`line_item_cardinality` is above 1: compare documents, never lines.
+Erros comuns e casos-limite do fechamento do mês. Cada entrada traz o padrão,
+o motivo de importar e um exemplo Errado / Certo.
 
 ---
 
-## Gotcha: Scanning bank lines for duplicates in a Xero ledger
+## Armadilha: sinalizar transações divididas como duplicatas
 
-**Why it matters:** A bill entered twice in Xero sits as two unpaid documents and
-produces no bank line until one is paid. A bank-side scan reports the ledger clean
-while the duplicate waits to be paid twice.
+**Por que importa:** uma única compra dividida entre várias categorias contábeis aparece
+como várias linhas em uma exportação do QuickBooks: mesmo fornecedor, mesma data, valores diferentes.
+Sinalizá-las como duplicatas manda o dono procurar o que não existe.
 
-### ✗ Bad
+### ✗ Errado
 
-> Scanned 212 bank transactions for the month. No duplicate pairs found.
+> Sinalizadas como duplicata: Office Depot USD 47.50 em 12 de março e Office Depot USD 62.50
+> em 12 de março — mesmo fornecedor, mesma data.
 
-The duplicate is in the bills list, not the bank feed.
+As duas linhas têm o mesmo `TxnID`: são divisões de uma compra de USD 110 entre
+"Office Supplies" e "Equipment".
 
-### ✓ Good
+### ✓ Certo
 
-For a Xero ledger, scan bills and invoices: same contact, same total, within 5
-days, both unpaid or one already paid inside the window (the paid-once-about-to-be-
-paid-twice case is the costly one). Say what was scanned ("bills and invoices, not bank lines") so
-the owner knows what the clean result covers. Mapping in
+Antes de sinalizar duplicatas, agrupe as linhas pelo ID de transação do sistema contábil (`TxnID` no
+QuickBooks). Compare só transações com IDs distintos. Divisões da mesma
+transação nunca são duplicatas. No Xero, uma divisão é um documento cujo
+`line_item_cardinality` é maior que 1: compare documentos, nunca linhas.
+
+---
+
+## Armadilha: procurar duplicatas nas linhas bancárias em um sistema contábil Xero
+
+**Por que importa:** uma conta lançada duas vezes no Xero fica como dois documentos em aberto e
+não produz linha bancária até que uma seja paga. Uma busca do lado bancário informa que está tudo
+limpo enquanto a duplicata espera para ser paga em dobro.
+
+### ✗ Errado
+
+> Percorri 212 transações bancárias do mês. Nenhum par duplicado encontrado.
+
+A duplicata está na lista de contas, não no extrato bancário.
+
+### ✓ Certo
+
+Em um sistema contábil Xero, percorra contas e faturas: mesmo contato, mesmo total, em até 5
+dias, as duas em aberto ou uma já paga dentro da janela (o caso de paga uma vez e prestes a ser
+paga de novo é o que custa caro). Diga o que foi percorrido ("contas e faturas, não linhas bancárias") para
+que o dono saiba o que o resultado limpo cobre. Correspondência em
 [conciliar-xero.md](conciliar-xero.md).
 
 ---
 
-## Gotcha: Treating a refund as a missing settlement
+## Armadilha: tratar um reembolso como liquidação ausente
 
-**Why it matters:** A PayPal refund appears as a negative transaction in the
-settlement report. If you treat it as an unmatched outflow, you'll flag a
-legitimate refund as a problem.
+**Por que importa:** um reembolso do PayPal aparece como transação negativa no
+relatório de liquidação. Se você o tratar como saída sem correspondência, vai sinalizar um
+reembolso legítimo como problema.
 
-### ✗ Bad
+### ✗ Errado
 
-> Flagged: PayPal outflow of –USD 89.00 on March 18 has no matching QB deposit.
-> Possible missing transaction.
+> Sinalizado: saída do PayPal de –USD 89.00 em 18 de março não tem depósito correspondente no QB.
+> Possível transação ausente.
 
-The –USD 89.00 is a refund to a customer. It should match a QB credit memo, not
-a deposit.
+Os –USD 89.00 são um reembolso a um cliente. Devem corresponder a uma nota de crédito do QB, não
+a um depósito.
 
-### ✓ Good
+### ✓ Certo
 
-Separate inflows (positive) from outflows (negative) before reconciling. Match
-negative processor amounts against QB credit memos or refund transactions, not
-deposits. Only flag an unmatched negative if no credit memo exists in QB.
-
----
-
-## Gotcha: Comparing gross PayPal amount to net QB deposit
-
-**Why it matters:** QuickBooks often records the net bank deposit (after PayPal
-fees), but PayPal's transaction report shows the gross sale amount. Comparing
-gross to net will always show a discrepancy equal to the fee.
-
-### ✗ Bad
-
-> Discrepancy: PayPal settlement USD 500.00, QB deposit USD 484.80 — delta USD 15.20.
-> Flagged as reconciliation error.
-
-The USD 15.20 is PayPal's 3.04% processing fee. This is expected and correct.
-
-### ✓ Good
-
-Use the **net payout** field from the PayPal settlement report
-(`transaction_info.transaction_amount.value` minus
-`transaction_info.fee_amount.value`) when comparing to the QB bank deposit.
-If the delta is < USD 0.50 after fee adjustment, mark as RECONCILED.
+Separe entradas (positivas) de saídas (negativas) antes de conciliar. Compare
+valores negativos do processador com notas de crédito ou transações de reembolso do QB, não com
+depósitos. Só sinalize um negativo sem correspondência se não existir nota de crédito no QB.
 
 ---
 
-## Gotcha: Advancing past Step 6 when there are unresolved flags
+## Armadilha: comparar o valor bruto do PayPal com o depósito líquido no QB
 
-**Why it matters:** The close packet is the final artifact the owner files or
-shares with their accountant. Exporting it with open flags bakes errors into
-the record.
+**Por que importa:** o QuickBooks muitas vezes registra o depósito bancário líquido (depois das tarifas
+do PayPal), mas o relatório de transações do PayPal mostra o valor bruto da venda. Comparar
+bruto com líquido sempre mostra uma diferença igual à tarifa.
 
-### ✗ Bad
+### ✗ Errado
 
-> Owner hasn't responded about the 3 uncategorized transactions. Generating
-> the close packet now so they have something to look at.
+> Diferença: liquidação do PayPal USD 500.00, depósito no QB USD 484.80 — diferença de USD 15.20.
+> Sinalizada como erro de conciliação.
 
-### ✓ Good
+Os USD 15.20 são a tarifa de processamento de 3.04% do PayPal. É esperado e correto.
 
-Hold at the Step 6 gate until the owner acknowledges every flag — either
-resolving it ("categorize this as office supplies") or explicitly deferring it
-("mark that as 'to review later'"). Only then export. Open items that the owner
-deferred should appear in the Action Items sheet, not be silently dropped.
+### ✓ Certo
+
+Use o campo de **repasse líquido** do relatório de liquidação do PayPal
+(`transaction_info.transaction_amount.value` menos
+`transaction_info.fee_amount.value`) ao comparar com o depósito bancário do QB.
+Se a diferença for < USD 0.50 depois do ajuste da tarifa, marque como RECONCILED.
+
+---
+
+## Armadilha: passar da Etapa 6 com alertas não resolvidos
+
+**Por que importa:** o pacote de fechamento é o artefato final que o dono arquiva ou
+entrega ao contador. Exportá-lo com alertas em aberto grava erros no
+registro.
+
+### ✗ Errado
+
+> O dono não respondeu sobre as 3 transações sem categoria. Gerando
+> o pacote de fechamento agora para que ele tenha algo para ver.
+
+### ✓ Certo
+
+Espere no ponto de aprovação da Etapa 6 até o dono reconhecer todo alerta, seja
+resolvendo ("classifique isto como material de escritório"), seja adiando explicitamente
+("marque esse como 'revisar depois'"). Só então exporte. Os itens em aberto que o dono
+adiou devem aparecer na aba Itens de ação, não ser descartados em silêncio.
