@@ -1,0 +1,9 @@
+/* Same stylesheet as the app: tokens, theme and @organon/ui sources come from apps/web/app/app.css. */
+@import '../../web/app/app.css';
+@source '../../web/app';
+@source '../src';
+@source '../stories';
+
+/* Tailwind's reset removes list markers; the docs prose needs them. */
+.sbdocs-ol { list-style: decimal; }
+.sbdocs-ul { list-style: disc; }

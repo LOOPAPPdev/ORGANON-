@@ -1,0 +1,15 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { TokenTable, DoDont } from '../../src/kit/blocks';
+import { Button } from '@organon/ui';
+
+<Meta title="02 Foundations/Cores" />
+
+# Cores
+
+O azul de ação é escasso: ação primária, seleção e foco. O resto é neutro.
+
+<TokenTable of={['color', 'surface', 'role', 'gradient', 'viz']} caption="Cores" />
+
+## Uso
+
+<DoDont good={<><Button>Salvar</Button><Button variant="ghost">Cancelar</Button></>} why="Uma ação em azul. A pessoa sabe onde clicar." bad={<><Button>Salvar</Button><Button>Cancelar</Button></>} whyNot="Duas ações em azul competem." />

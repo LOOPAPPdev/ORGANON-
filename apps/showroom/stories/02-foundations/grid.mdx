@@ -1,0 +1,23 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { TokenTable } from '../../src/kit/blocks';
+import { Card, Col, Grid } from '@organon/ui';
+
+<Meta title="02 Foundations/Grid e densidade" />
+
+# Grid e densidade
+
+O canvas tem 12 colunas a partir de 1024, 8 a partir de 768 e 4 abaixo disso.
+
+<TokenTable of={['grid', 'density']} caption="Grid e densidade" />
+
+## Vãos
+
+| Vão | Conteúdo |
+|---|---|
+| 3 | Indicador |
+| 4 | Card de resumo |
+| 6 | Painel |
+| 8 | Gráfico ou texto principal |
+| 12 | Tabela |
+
+<div className="sb-unstyled"><Grid>{[3, 3, 3, 3, 8, 4, 12].map((s, i) => <Col key={i} span={s}><Card tone="soft" pad="density">{s}</Card></Col>)}</Grid></div>

@@ -20,6 +20,20 @@
         "CLOUDFLARE_ENV"
       ]
     },
+    "@organon/showroom#build": {
+      "dependsOn": [
+        "^build"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/apps/web/app/**",
+        "$TURBO_ROOT$/packages/ui/test/fixtures/**",
+        "$TURBO_ROOT$/docs/design-system/showroom/{CHANGELOG,MAINTENANCE}.md"
+      ],
+      "outputs": [
+        "dist/**"
+      ]
+    },
     "lint": {
       "dependsOn": [
         "^lint"
@@ -29,6 +43,18 @@
       "dependsOn": [
         "^build",
         "^check-types"
+      ]
+    },
+    "@organon/showroom#check-types": {
+      "dependsOn": [
+        "^build",
+        "^check-types"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/apps/web/app/**",
+        "$TURBO_ROOT$/packages/ui/test/fixtures/**",
+        "$TURBO_ROOT$/docs/design-system/showroom/{CHANGELOG,MAINTENANCE}.md"
       ]
     },
     "dev": {

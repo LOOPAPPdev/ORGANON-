@@ -1,0 +1,28 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Diagram } from '@organon/ui';
+
+<Meta title="01 Overview/Arquitetura" />
+
+# Arquitetura
+
+O Storybook documenta e executa componentes. O Page Storyboard documenta a composição das páginas. Os dois usam a mesma cadeia.
+
+<div className="sb-unstyled">
+<Diagram title="Da rota ao token" layers={[
+  { id: 'rota', kind: 'root', nodes: [{ title: 'Rota (apps/web)' }] },
+  { id: 'comp', kind: 'modules', nodes: [{ title: 'Page template' }, { title: 'Pattern' }, { title: 'Componente' }] },
+  { id: 'ui', kind: 'band', nodes: [{ title: '@organon/ui' }] },
+  { id: 'ds', kind: 'core', nodes: [{ title: 'Tokens · @organon/design-system' }] },
+]} />
+</div>
+
+## Como a ligação se mantém
+
+1. O script `apps/showroom/scripts/catalog.mjs` lê os exports, os imports e as rotas.
+2. Ele gera o catálogo, o inventário e a matriz.
+3. `pnpm showroom:check` falha se um componente não tem story ou se uma rota não tem registro.
+
+## Limites
+
+- As telas do storyboard são os módulos reais de `apps/web`, com dados fictícios. Loaders e actions do servidor não executam aqui.
+- `apps/mobile` e `/apresentacao/*` não fazem parte deste showroom.

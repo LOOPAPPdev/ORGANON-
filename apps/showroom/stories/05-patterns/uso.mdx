@@ -1,0 +1,23 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { DoDont } from '../../src/kit/blocks';
+import { Button, EmptyState, EvidenceTag, StatusPill, Text } from '@organon/ui';
+
+<Meta title="05 Patterns/Uso correto e incorreto" />
+
+# Uso correto e incorreto
+
+## Ação principal
+
+<DoDont good={<Button>Criar projeto</Button>} why="O verbo diz o que vai acontecer." bad={<Button>OK</Button>} whyNot="O rótulo não informa a ação." />
+
+## Estado
+
+<DoDont good={<StatusPill state="bloqueada" label="Bloqueada" />} why="Forma, ícone e texto." bad={<span role="img" aria-label="Estado sem texto" className="size-4 rounded-pill bg-danger" />} whyNot="Só a cor informa o estado." />
+
+## Lista vazia
+
+<DoDont good={<EmptyState title="Nenhum projeto ainda" action={<Button size="sm">Criar projeto</Button>} />} why="Explica e oferece um caminho." bad={<Text>Sem dados.</Text>} whyNot="A pessoa não sabe o motivo nem o próximo passo." />
+
+## Saída de agente
+
+<DoDont good={<><Text tone="default">Pico às 18h</Text><EvidenceTag kind="inferido" /></>} why="A origem está ao lado do dado." bad={<Text tone="default">Pico às 18h</Text>} whyNot="Parece um fato confirmado." />

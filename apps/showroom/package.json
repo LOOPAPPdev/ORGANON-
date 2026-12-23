@@ -1,0 +1,36 @@
+{
+  "name": "@organon/showroom",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Design System Showroom (Storybook): catálogo executável de tokens, componentes, padrões, templates e páginas reais do ORGANON.",
+  "scripts": {
+    "dev": "storybook dev -p 6006 --no-open",
+    "build": "storybook build -o dist --quiet",
+    "preview": "vite preview --outDir dist --port 6007 --strictPort --host 127.0.0.1",
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@organon/design-system": "workspace:*",
+    "@organon/ui": "workspace:*",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^7.18.8"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "^11.0.7",
+    "@storybook/addon-docs": "^11.0.7",
+    "@storybook/react-vite": "^11.0.7",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.20.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "remark-gfm": "^4.0.1",
+    "storybook": "^11.0.7",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "vite": "~8.4.4"
+  }
+}

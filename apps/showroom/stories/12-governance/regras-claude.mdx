@@ -1,0 +1,18 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+
+<Meta title="12 Governance/Regras do Claude Code" />
+
+# Regras do Claude Code
+
+| Camada | Arquivo | Papel |
+|---|---|---|
+| Regra global | `CLAUDE.md` | O que é obrigatório em todo o repositório |
+| Regra por pasta | `.claude/rules/*.md` | Detalhe carregado só quando a pasta é usada |
+| Skill | `.claude/skills/ds-audit` | Auditar o design system |
+| Skill | `.claude/skills/new-route` | Criar rota ou página |
+| Skill | `.claude/skills/compose-page` | Montar o mapa de composição |
+| Skill | `.claude/skills/validate-ui` | Validar antes de entregar |
+| Hook | `.claude/settings.json` | Avisa sobre valor visual fora de token, logo após a edição |
+
+O hook existe porque a verificação é determinística e rápida. O resto depende de julgamento e fica em regra ou skill.

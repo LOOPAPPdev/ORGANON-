@@ -1,0 +1,27 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+
+<Meta title="03 Design Tokens/Nomenclatura" />
+
+# Nomenclatura
+
+O nome vai do geral ao específico: `categoria.papel.variação`.
+
+| Camada | Exemplo | Quem usa |
+|---|---|---|
+| Primitivo | `color.palette.blue` | Só o design system. Não gera variável CSS. |
+| Semântico | `color.action` | Componentes |
+| Papel | `role.accent` | Integrações e documentação |
+| Específico | `shell.sidebar.w` | Um componente |
+
+## No código
+
+| Forma | Exemplo |
+|---|---|
+| Utilitária | `bg-action`, `text-muted`, `rounded-panel` |
+| Variável | `var(--space-4)` |
+| TypeScript | `import { dur } from '@organon/design-system/tokens'` |
+
+## Token novo
+
+Um token novo MUST nascer em `packages/design-system/tokens`, com `level`, `source` e `decision`. O app MUST NOT definir variáveis CSS.

@@ -10,8 +10,8 @@ export const KIND_CLASS: Record<EvidenceKind | 'neutro', string> = {
   neutro: 'bg-viz-2',
 };
 
-/** Rampa azul para magnitude 0–3 (célula de matriz). Texto com contraste AA em cada nível. */
-export const RAMP_CLASS = ['bg-field text-muted', 'bg-viz-4 text-text', 'bg-viz-3 text-text', 'bg-viz-1 text-on-action'] as const;
+/** Rampa azul para magnitude 0–3 (célula de matriz). A rampa não muda com o tema: o texto sobre ela também não (`brand-*`), para manter AA no escuro. */
+export const RAMP_CLASS = ['bg-field text-muted', 'bg-viz-4 text-brand-black', 'bg-viz-3 text-brand-black', 'bg-viz-1 text-brand-canvas'] as const;
 
 /** Traço por série: cor + padrão de tracejado (redundante para daltonismo). */
 export const SERIES_STYLE = {

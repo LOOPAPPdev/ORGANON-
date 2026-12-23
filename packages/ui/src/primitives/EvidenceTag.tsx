@@ -6,7 +6,7 @@ export type EvidenceKind = 'extraido' | 'inferido' | 'simulado' | 'validado';
 
 /** CLAUDE.md §4.3: tipo de evidência = marca + borda + ícone + texto (nunca só cor). */
 const STYLE: Record<EvidenceKind, string> = {
-  extraido: 'border border-viz-1 bg-viz-1 text-on-action',
+  extraido: 'border border-viz-1 bg-viz-1 text-brand-canvas',
   inferido: 'border border-dashed border-viz-2 text-action bg-transparent',
   simulado: 'border border-viz-2 text-text hatch-dots',
   validado: 'border border-ink bg-ink text-bg',

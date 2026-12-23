@@ -1,159 +1,81 @@
-# Turborepo starter
+# ÓRGANON
 
-This Turborepo starter is maintained by the Turborepo core team.
+Plataforma única do ÓRGANON em um monorepo (pnpm + Turborepo). Subprodutos: POLIS, ABAP e EOP.
 
-## Using this example
+## Árvore
 
-Run the following command:
-
-```sh
-npx create-turbo@latest
+```text
+.
+├── apps/
+│   ├── web/                    App única (React Router 7 + Hono, Cloudflare Workers)
+│   ├── showroom/               Storybook do design system e Page Storyboard
+│   └── mobile/                 Expo (apresentação mobile)
+├── packages/
+│   ├── design-system/          Tokens, temas e fundamentos (única fonte visual)
+│   ├── ui/                     Componentes e padrões (única fonte de componentes)
+│   ├── abap-core/              Domínio ABAP: governança, modelos e diagramas
+│   ├── auth/                   Autenticação
+│   ├── permissions/            Permissões
+│   ├── database/               Acesso a dados
+│   ├── workflows/              Engine de workflow do POLIS
+│   ├── types/                  Tipos compartilhados
+│   └── cleansea-presentation/  Protótipo com DS próprio, em /apresentacao/*
+├── odoo-eop/                   Módulos eop_* sobre Odoo Community
+├── docs/
+│   ├── decisions/              ADRs
+│   ├── design-system/          Guias, auditorias e showroom
+│   ├── contracts/              Contratos
+│   ├── unification/            Matriz de migração
+│   └── BUILD-PLAN.md           Ondas, tarefas e gates
+├── tests/
+│   ├── e2e/                    Ponta a ponta do app
+│   ├── showroom/               Stories: interação, axe, larguras e visual
+│   ├── ds-audit/               Teste da auditoria de tokens
+│   └── propagation/            Teste de propagação de tokens
+├── scripts/                    guard, ds-audit e propagação
+├── legacy/                     Fontes históricas, só leitura
+│   ├── admin-polis/
+│   └── abap/
+└── .claude/                    Agentes, regras, skills e hook
 ```
 
-## What's inside?
+## Começar
 
-This Turborepo includes the following packages/apps:
+Requisitos: Node 24 e pnpm 11.
 
-### Apps and Packages
-
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `@next/eslint-plugin-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
-
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
-
-### Utilities
-
-This Turborepo has some additional tools already setup for you:
-
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
-
-### Build
-
-To build all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo build
+```bash
+pnpm install
 ```
 
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo build
-yarn exec turbo build
-pnpm exec turbo build
+```bash
+pnpm dev
 ```
 
-You can build a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo build --filter=docs
+```bash
+pnpm showroom
 ```
 
-Without global `turbo`:
+## Verificar
 
-```sh
-npx turbo build --filter=docs
-yarn exec turbo build --filter=docs
-pnpm exec turbo build --filter=docs
-```
+| Comando | O que confere |
+|---|---|
+| `pnpm build` | Compila tudo |
+| `pnpm check-types` | Tipos |
+| `pnpm test` | Testes unitários |
+| `pnpm e2e` | App no navegador |
+| `pnpm guard` | Nenhuma importação de `legacy/**` |
+| `pnpm ds:gate` | Nenhum valor visual fora de token |
+| `pnpm showroom:check` | Componente com story, rota com template |
+| `pnpm showroom:test` | Stories (antes: `pnpm --filter @organon/showroom build`) |
 
-### Develop
+## Criar interface
 
-To develop all apps and packages, run the following command:
+Rota nova segue esta ordem: catálogo → template → mapa de composição → código → validação.
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo dev
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo dev
-yarn exec turbo dev
-pnpm exec turbo dev
-```
-
-You can develop a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo dev --filter=web
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo dev --filter=web
-yarn exec turbo dev --filter=web
-pnpm exec turbo dev --filter=web
-```
-
-### Remote Caching
-
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
-
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
-
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo login
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo login
-yarn exec turbo login
-pnpm exec turbo login
-```
-
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
-
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo link
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo link
-yarn exec turbo link
-pnpm exec turbo link
-```
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+| Onde | O que há |
+|---|---|
+| [CLAUDE.md](CLAUDE.md) | Regras obrigatórias |
+| [Inventário](docs/design-system/showroom/INVENTORY.md) | Componentes existentes |
+| [Matriz de rotas](docs/design-system/showroom/ROUTE-MATRIX.md) | Rota → template → componente |
+| [Índice visual](docs/design-system/showroom/VISUAL-INDEX.md) | Imagem de cada tela |
+| [Auditoria](docs/design-system/showroom/AUDIT.md) | Achados e propostas |

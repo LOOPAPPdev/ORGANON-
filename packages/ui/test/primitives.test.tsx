@@ -28,6 +28,15 @@ describe('primitives', () => {
     fireEvent.keyDown(screen.getByRole('tablist'), { key: 'ArrowRight' });
     expect(onChange).toHaveBeenCalledWith('b');
   });
+  it('SegmentedControl choice: grupo de rádio, sem painel', () => {
+    const onChange = vi.fn();
+    render(<SegmentedControl kind="choice" items={[{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }]} value="a" onChange={onChange} label="t" />);
+    const a = screen.getByRole('radio', { name: 'A' });
+    expect(a).toHaveAttribute('aria-checked', 'true');
+    expect(a).not.toHaveAttribute('aria-controls');
+    fireEvent.keyDown(screen.getByRole('radiogroup', { name: 't' }), { key: 'ArrowDown' });
+    expect(onChange).toHaveBeenCalledWith('b');
+  });
   it('StatusPill: estado tem texto (nunca só cor)', () => {
     render(<StatusPill state="erro" label="Falhou" />);
     expect(screen.getByText('Falhou')).toBeInTheDocument();

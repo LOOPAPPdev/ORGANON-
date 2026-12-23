@@ -15,6 +15,12 @@
     "propagation": "node scripts/propagation-check.mjs",
     "test:infra": "node --test 'tests/ds-audit/*.test.mjs' 'tests/propagation/*.test.mjs'",
     "e2e": "playwright test -c tests/e2e/playwright.config.ts --trace off",
+    "showroom": "pnpm --filter @organon/showroom dev",
+    "showroom:catalog": "node apps/showroom/scripts/catalog.mjs",
+    "showroom:check": "node apps/showroom/scripts/catalog.mjs --check",
+    "showroom:test": "playwright test -c tests/showroom/playwright.config.ts --trace off showroom.spec",
+    "showroom:index": "node apps/showroom/scripts/visual-index.mjs",
+    "showroom:visual": "playwright test -c tests/showroom/playwright.config.ts --trace off visual.spec",
     "deploy": "pnpm --filter web run deploy"
   },
   "devDependencies": {

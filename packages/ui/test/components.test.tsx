@@ -28,6 +28,17 @@ describe('Table', () => {
     expect(screen.getAllByRole('rowheader')[0]).toHaveTextContent('Gama');
     expect(await axeViolations()).toEqual([]);
   });
+  it('só recebe foco e nome quando rola para o lado', async () => {
+    const { unmount } = render(<Table caption="Larga" columns={cols} rows={rows} rowKey={(r) => r.id} />);
+    expect(screen.queryByRole('region')).toBeNull();
+    unmount();
+    const wide = vi.spyOn(HTMLElement.prototype, 'scrollWidth', 'get').mockReturnValue(900);
+    try {
+      render(<Table caption="Larga" columns={cols} rows={rows} rowKey={(r) => r.id} />);
+      expect(screen.getByRole('region', { name: 'Larga' })).toHaveAttribute('tabindex', '0');
+      expect(await axeViolations()).toEqual([]);
+    } finally { wide.mockRestore(); }
+  });
   it('numérico, vazio e loading', () => {
     const { rerender } = render(<Table caption="t" columns={cols} rows={rows} rowKey={(r) => r.id} defaultSort={{ id: 'n', dir: 'desc' }} />);
     expect(screen.getAllByRole('rowheader')[0]).toHaveTextContent('Alfa');

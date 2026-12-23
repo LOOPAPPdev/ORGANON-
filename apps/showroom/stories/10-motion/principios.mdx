@@ -1,0 +1,30 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { TokenTable } from '../../src/kit/blocks';
+
+<Meta title="10 Interaction & Motion/Princípios" />
+
+# Princípios
+
+O movimento mostra de onde algo veio e para onde foi. Ele não decora tela de trabalho.
+
+| Uso | Duração | Curva |
+|---|---|---|
+| Hover e foco | `--dur-fast` | `--ease-standard` |
+| Abrir ou recolher painel | `--dur-panel` | `--ease-panel` |
+| Gaveta e modal | `--dur-overlay` | `--ease-overlay` |
+| Accordion | `--dur-disclosure` | `--ease-disclosure` |
+| Segmentos | `--dur-segmented` | `--ease-segmented` |
+
+<TokenTable of={['motion']} caption="Tokens de movimento" />
+
+## Estados de interação
+
+| Estado | Sinal |
+|---|---|
+| Hover | Tom um passo mais forte |
+| Foco | Contorno de foco do sistema |
+| Pressionado | Tom dois passos mais forte |
+| Carregando | Indicador, mesma largura, `aria-busy` |
+| Desabilitado | Sem ação; explique o motivo por perto |
+
+Com `prefers-reduced-motion`, o deslize vira fade curto e a faixa contínua para.

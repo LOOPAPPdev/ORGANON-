@@ -1,0 +1,17 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { ThemeCompare } from '../../src/kit/blocks';
+
+<Meta title="03 Design Tokens/Temas e modos" />
+
+# Temas e modos
+
+O tema escuro só sobrescreve o que precisa mudar. O resto vem do claro.
+
+<ThemeCompare />
+
+| Modo | Atributo | Valores |
+|---|---|---|
+| Tema | `data-theme` | `light`, `dark` |
+| Densidade | `data-density` | `comfortable`, `compact` |
+| Toque | `pointer: coarse` | Alvos de 44 e texto de 16 |
+| Movimento | `prefers-reduced-motion` | Durações curtas e fade |
