@@ -5,10 +5,10 @@
 | `small-business` → `pequenos-negocios` | Total |
 |---|---|
 | Arquivos com identificadores migrados | 214 de 214 |
-| Arquivos traduzidos por completo | 182 |
-| Skills com descrição traduzida e corpo pendente | 4 |
-| Arquivos com todo o texto pendente | 27 |
-| Palavras traduzidas | 181046 de 214238 (84.5%) |
+| Arquivos traduzidos por completo | 194 |
+| Skills com descrição traduzida e corpo pendente | 2 |
+| Arquivos com todo o texto pendente | 17 |
+| Palavras traduzidas | 197061 de 214238 (92.0%) |
 
 ## Regra de nomes
 
@@ -130,11 +130,11 @@
 | `skills/build-connector/reference/paths.md` | `habilidades/criar-conector/referencias/caminhos-de-conexao.md` | Traduzido | — | paridade estrutural |
 | `skills/build-connector/reference/discovery.md` | `habilidades/criar-conector/referencias/descobrir-ferramenta.md` | Traduzido | — | paridade estrutural |
 | `skills/build-connector/reference/use-zapier.md` | `habilidades/criar-conector/referencias/usar-zapier.md` | Traduzido | — | paridade estrutural |
-| `skills/canva-creator/SKILL.md` | `habilidades/criar-pecas-no-canva/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
-| `skills/canva-creator/reference/canva-api.md` | `habilidades/criar-pecas-no-canva/referencias/api-do-canva.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/canva-creator/reference/gotchas.md` | `habilidades/criar-pecas-no-canva/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/canva-creator/reference/examples/boutique-brief-campaign.md` | `habilidades/criar-pecas-no-canva/referencias/exemplos/campanha-boutique.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/canva-creator/reference/hubspot-staging.md` | `habilidades/criar-pecas-no-canva/referencias/preparar-no-hubspot.md` | Pendente | só identificadores e caminhos migrados | links |
+| `skills/canva-creator/SKILL.md` | `habilidades/criar-pecas-no-canva/SKILL.md` | Traduzido | — | paridade estrutural |
+| `skills/canva-creator/reference/canva-api.md` | `habilidades/criar-pecas-no-canva/referencias/api-do-canva.md` | Traduzido | — | paridade estrutural |
+| `skills/canva-creator/reference/gotchas.md` | `habilidades/criar-pecas-no-canva/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
+| `skills/canva-creator/reference/examples/boutique-brief-campaign.md` | `habilidades/criar-pecas-no-canva/referencias/exemplos/campanha-boutique.md` | Traduzido | — | paridade estrutural |
+| `skills/canva-creator/reference/hubspot-staging.md` | `habilidades/criar-pecas-no-canva/referencias/preparar-no-hubspot.md` | Traduzido | — | paridade estrutural |
 | `skills/proposal-builder/SKILL.md` | `habilidades/criar-proposta/SKILL.md` | Traduzido | — | paridade estrutural |
 | `skills/proposal-builder/reference/gotchas.md` | `habilidades/criar-proposta/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
 | `skills/proposal-builder/reference/proposal_structure.md` | `habilidades/criar-proposta/referencias/estrutura-da-proposta.md` | Traduzido | — | paridade estrutural |
@@ -245,13 +245,13 @@
 | `skills/ap-processor/reference/intake_and_extraction.md` | `habilidades/processar-contas-a-pagar/referencias/entrada-e-extracao.md` | Traduzido | — | paridade estrutural |
 | `skills/ap-processor/reference/payment_run.md` | `habilidades/processar-contas-a-pagar/referencias/lote-de-pagamento.md` | Traduzido | — | paridade estrutural |
 | `skills/ap-processor/reference/coding_rules.md` | `habilidades/processar-contas-a-pagar/referencias/regras-de-classificacao.md` | Traduzido | — | paridade estrutural |
-| `skills/social-content-engine/SKILL.md` | `habilidades/produzir-conteudo-social/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
-| `skills/social-content-engine/reference/canva-api.md` | `habilidades/produzir-conteudo-social/referencias/api-do-canva.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/social-content-engine/reference/gotchas.md` | `habilidades/produzir-conteudo-social/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/social-content-engine/reference/calendar.md` | `habilidades/produzir-conteudo-social/referencias/calendario.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/social-content-engine/reference/examples/okonkwo-campaign.md` | `habilidades/produzir-conteudo-social/referencias/exemplos/campanha-okonkwo.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/social-content-engine/reference/shopify-assets.md` | `habilidades/produzir-conteudo-social/referencias/materiais-do-shopify.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/social-content-engine/reference/publishing.md` | `habilidades/produzir-conteudo-social/referencias/publicacao.md` | Pendente | só identificadores e caminhos migrados | links |
+| `skills/social-content-engine/SKILL.md` | `habilidades/produzir-conteudo-social/SKILL.md` | Traduzido | — | paridade estrutural |
+| `skills/social-content-engine/reference/canva-api.md` | `habilidades/produzir-conteudo-social/referencias/api-do-canva.md` | Traduzido | — | paridade estrutural |
+| `skills/social-content-engine/reference/gotchas.md` | `habilidades/produzir-conteudo-social/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
+| `skills/social-content-engine/reference/calendar.md` | `habilidades/produzir-conteudo-social/referencias/calendario.md` | Traduzido | — | paridade estrutural |
+| `skills/social-content-engine/reference/examples/okonkwo-campaign.md` | `habilidades/produzir-conteudo-social/referencias/exemplos/campanha-okonkwo.md` | Traduzido | — | paridade estrutural |
+| `skills/social-content-engine/reference/shopify-assets.md` | `habilidades/produzir-conteudo-social/referencias/materiais-do-shopify.md` | Traduzido | — | paridade estrutural |
+| `skills/social-content-engine/reference/publishing.md` | `habilidades/produzir-conteudo-social/referencias/publicacao.md` | Traduzido | — | paridade estrutural |
 | `skills/reactivate/SKILL.md` | `habilidades/reativar-clientes/SKILL.md` | Traduzido | — | paridade estrutural |
 | `skills/restock/SKILL.md` | `habilidades/repor-estoque/SKILL.md` | Traduzido | — | paridade estrutural |
 | `skills/ticket-deflector/SKILL.md` | `habilidades/responder-chamados/SKILL.md` | Traduzido | — | paridade estrutural |

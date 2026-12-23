@@ -14,432 +14,432 @@ description: >
   produzir-conteudo-social, que cuida do calendário permanente.
 ---
 
-# Canva Creator
+# Criador de peças no Canva
 
-## Scope
+## Escopo
 
-This skill handles a campaign in five sequential stages, each gated by owner
-approval:
+Esta habilidade conduz uma campanha em cinco fases em sequência, cada uma condicionada à aprovação
+do dono:
 
 ```
-brief → calendar → asset inventory → Canva designs → copy → HubSpot staging
+briefing → calendário → inventário de materiais → designs no Canva → textos → preparação no HubSpot
 ```
 
-| Path | Channels | What this skill produces |
+| Caminho | Canais | O que esta habilidade produz |
 |------|----------|--------------------------|
-| Canva (social) | Instagram, Facebook, X/Twitter, LinkedIn | Canva design + caption + scheduled HubSpot post |
-| Text-only | Email (newsletter, marketing, drip) | Subject + preheader + body, surfaced inline for the owner to send |
+| Canva (social) | Instagram, Facebook, X/Twitter, LinkedIn | Design do Canva + legenda + post agendado no HubSpot |
+| Só texto | E-mail (boletim, marketing, sequência) | Assunto + pré-cabeçalho + corpo, mostrados na conversa para o dono enviar |
 
-**Canva is not used for email rows under any circumstance** — no templates,
-no autofill, no design copies, no asset uploads, no exports. Email
-graphics are out of scope for this skill because email-template
-autofill produces placeholder graphics when image slots exceed available
-photos, and variation thumbnails fail to render in chat previews. If the
-owner asks for a Canva email design, see `referencias/armadilhas.md` for the
-redirect language.
+**O Canva não é usado em linhas de e-mail em nenhuma circunstância**: sem modelos,
+sem preenchimento automático, sem cópias de design, sem envio de arquivos, sem exportações. Gráficos
+de e-mail estão fora do escopo desta habilidade porque o preenchimento automático de modelos de e-mail
+produz gráficos genéricos quando há mais espaços de imagem do que fotos
+disponíveis, e as miniaturas das variações não aparecem nas prévias da conversa. Se o
+dono pedir um design de e-mail no Canva, veja em `referencias/armadilhas.md` as
+palavras para redirecionar.
 
 ---
 
-## Pre-flight
+## Antes de começar
 
-Before Stage 1, confirm:
+Antes da Fase 1, confirme:
 
-1. **Brief.** The user has referenced or pasted an approved brief. If not:
-   "I'll need the content brief before I can build the campaign. Do you
-   have one from the planejar-conteudo skill, or would you like to write
-   one now?"
+1. **Briefing.** O usuário citou ou colou um briefing aprovado. Se não:
+   "Preciso do briefing de conteúdo antes de montar a campanha. Você
+   tem um da habilidade planejar-conteudo ou quer escrever
+   um agora?"
 
-2. **Canva tier.** Pro/Teams require manual template selection from the
-   user's library (no autofill API). Enterprise can autofill from brand
-   templates.
+2. **Plano do Canva.** Pro/Teams exigem que o usuário escolha o modelo manualmente na
+   própria biblioteca (sem API de preenchimento automático). Enterprise pode preencher a partir de modelos
+   de marca.
 
-3. **HubSpot tier.** Social staging requires Marketing Hub Professional.
-   Starter or Free → skip Stage 5 and export a CSV instead
-   (see [referencias/preparar-no-hubspot.md](referencias/preparar-no-hubspot.md)).
+3. **Plano do HubSpot.** A preparação de posts sociais exige o Marketing Hub Professional.
+   Starter ou Free → pule a Fase 5 e exporte um CSV no lugar
+   (veja [referencias/preparar-no-hubspot.md](referencias/preparar-no-hubspot.md)).
 
-4. **Brand assets.** If a storefront is connected (Shopify or Square —
-   peers, `../../compartilhado/neutralidade-de-conectores.md`), read the product list
-   first: titles, image URLs, and prices for every product the brief names.
-   Read only — nothing is uploaded to Canva until Stage 2 step 5, and then
-   only the images the approved calendar's slots need. That list is the
-   starting photo inventory; ask only about products the store has no
-   image for. The pull rules — which fields, the price-claim rule — are in
+4. **Materiais da marca.** Se houver uma loja conectada (Shopify ou Square,
+   equivalentes, `../../compartilhado/neutralidade-de-conectores.md`), leia primeiro a lista
+   de produtos: títulos, URLs de imagens e preços de todo produto citado no briefing.
+   Só leitura: nada é enviado ao Canva até a etapa 5 da Fase 2, e então
+   só as imagens de que os espaços do calendário aprovado precisam. Essa lista é o
+   inventário inicial de fotos; pergunte só sobre produtos para os quais a loja não tem
+   imagem. As regras de coleta (que campos, a regra de alegação de preço) estão em
    [../produzir-conteudo-social/referencias/materiais-do-shopify.md](../produzir-conteudo-social/referencias/materiais-do-shopify.md)
-   (written for Shopify; Square's catalog images follow the same steps
-   from the tool inventory). With no storefront,
-   confirm the path to product photos on disk or that the brand kit is
-   live in Canva.
+   (escrito para o Shopify; as imagens do catálogo do Square seguem as mesmas etapas
+   a partir do inventário de ferramentas). Sem loja,
+   confirme o caminho das fotos de produto no disco ou que o kit de marca está
+   ativo no Canva.
 
-5. **Generation budget.** Estimate the campaign's Canva volume and surface
-   it before Stage 1 begins. Default is 3 candidates per Canva-bound row;
-   each design costs ~5 API calls (autofill + export + polling).
+5. **Orçamento de geração.** Estime o volume da campanha no Canva e mostre-o
+   antes de a Fase 1 começar. O padrão são 3 candidatos por linha destinada ao Canva;
+   cada design custa ~5 chamadas de API (preenchimento + exportação + consultas).
 
    ```
-   Generation budget for this campaign:
-     Canva (social) rows: 8
-     Candidates per row:  3   (default — say "single candidate" to use 1)
-     Total designs:       24
-     API calls (approx):  ~120  (autofill + export + polling)
+   Orçamento de geração desta campanha:
+     Linhas do Canva (social): 8
+     Candidatos por linha:  3   (padrão — diga "um candidato só" para usar 1)
+     Total de designs:      24
+     Chamadas de API (aprox.): ~120  (preenchimento + exportação + consultas)
 
-   Canva limit: 100 requests/minute. This will take ~2-3 minutes of
-   generation, well within your tier limits. Proceed?
+   Limite do Canva: 100 requisições/minuto. Isto leva ~2-3 minutos de
+   geração, bem dentro dos limites do seu plano. Prossigo?
    ```
 
-   If the projected total designs exceeds 30, recommend single-candidate
-   mode upfront — large campaigns run out of headroom fast. The owner can
-   override the default to 1, 2, or 3 candidates per row before Stage 1
-   starts. Lock the chosen value for the entire session.
+   Se o total previsto de designs passar de 30, recomende logo o modo de um candidato
+   só: campanhas grandes ficam sem folga depressa. O dono pode
+   trocar o padrão para 1, 2 ou 3 candidatos por linha antes de a Fase 1
+   começar. Fixe o valor escolhido para a sessão inteira.
 
 ---
 
-## Workflow
+## Fluxo de trabalho
 
-### Stage 1 — Posting calendar
+### Fase 1 — Calendário de publicação
 
-Pull from the brief: content themes, channels, cadence, hard dates
-(launches, sales, holidays).
+Tire do briefing: temas de conteúdo, canais, cadência, datas fixas
+(lançamentos, promoções, feriados).
 
-Build a calendar table with a `Path` column that routes every row to either
-Canva or text-only drafting:
+Monte uma tabela de calendário com uma coluna `Caminho` que encaminhe toda linha ao
+Canva ou à redação só de texto:
 
-| Date | Channel | Path | Theme | Asset type | Caption/Subject angle |
+| Data | Canal | Caminho | Tema | Tipo de peça | Ângulo da legenda/do assunto |
 |------|---------|------|-------|------------|-----------------------|
-| Jun 2 | Instagram feed | Canva (social) | Linen launch | Square post | "finally, a dress…" |
-| Jun 5 | Email | Text-only | Linen launch | Email body | "Linen that actually breathes" |
+| 2 de jun | Feed do Instagram | Canva (social) | Lançamento do linho | Post quadrado | "finalmente, um vestido…" |
+| 5 de jun | E-mail | Só texto | Lançamento do linho | Corpo de e-mail | "Linho que respira de verdade" |
 
-Tag every email-channel row as `Text-only` before presenting. Cap at 30
-days unless the brief specifies otherwise. Flag scheduling conflicts (two
-posts same day for the same product) up front.
+Marque toda linha de e-mail como `Só texto` antes de apresentar. Limite a 30
+dias, a menos que o briefing diga outra coisa. Aponte logo os conflitos de agenda (dois
+posts no mesmo dia sobre o mesmo produto).
 
-**Checkpoint 1.** Present the calendar. Ask: "Does this match the plan?
-Any dates to shift, channels to add, or themes to swap?" Iterate until
-approved, then restate the split out loud — "N rows go through Canva, M
-rows go through text-only drafting" — before moving on. Catching a
-miscategorization here is free; catching it after generating designs
-isn't.
+**Ponto de controle 1.** Apresente o calendário. Pergunte: "Isto corresponde ao plano?
+Alguma data a mudar, canal a acrescentar ou tema a trocar?" Repita até a
+aprovação e depois reafirme a divisão em voz alta ("N linhas passam pelo Canva, M
+linhas passam pela redação só de texto") antes de seguir. Pegar um
+erro de classificação aqui é grátis; pegá-lo depois de gerar designs
+não é.
 
 ---
 
-### Stage 2 — Asset inventory (Canva rows only)
+### Fase 2 — Inventário de materiais (só linhas do Canva)
 
-Email rows skip this stage entirely. For each `Canva (social)` row, build
-a manifest of what the template needs and what's already available.
+Linhas de e-mail pulam esta fase por inteiro. Para cada linha `Canva (social)`, monte
+um manifesto do que o modelo precisa e do que já está disponível.
 
-1. **Enumerate every image slot by name.** Square Instagram posts usually
-   have 1-2 image slots; carousels and product grids can have 5+. List
-   them individually (`Header_Image`, `Product1_Image`, `Product2_Image`,
-   …) — never roll them up as "product images."
-   - Enterprise: read field names from `dataset[].label` on the brand
-     template (`GET /v1/brand-templates/{id}`).
-   - Pro/Teams: count every distinct image rectangle in the template.
+1. **Liste todo espaço de imagem pelo nome.** Posts quadrados do Instagram costumam
+   ter de 1 a 2 espaços de imagem; carrosséis e grades de produtos podem ter 5 ou mais. Liste-os
+   um a um (`Header_Image`, `Product1_Image`, `Product2_Image`,
+   …), nunca agrupados como "imagens de produto".
+   - Enterprise: leia os nomes dos campos em `dataset[].label` no modelo de
+     marca (`GET /v1/brand-templates/{id}`).
+   - Pro/Teams: conte cada retângulo de imagem distinto do modelo.
 
-2. **Inventory available assets.** Text content from the brief (product
-   names, offer copy, taglines, pricing), product image URLs read from the
-   connected storefront at pre-flight (uploaded in step 5, only for the
-   slots the gap table needs, and recorded by `asset.id` then), product
-   photos already uploaded to Canva (`GET /v1/assets`) or on the owner's
-   disk, brand kit colors and fonts (Enterprise). A price in a caption
-   comes from the storefront's returned value or the brief, never from
-   memory.
+2. **Inventarie os materiais disponíveis.** Conteúdo de texto do briefing (nomes de
+   produtos, texto da oferta, slogans, preços), URLs de imagens de produto lidas da
+   loja conectada antes de começar (enviadas na etapa 5, só para os
+   espaços de que a tabela de lacunas precisa, e registradas então por `asset.id`), fotos de
+   produto já enviadas ao Canva (`GET /v1/assets`) ou no disco do dono,
+   cores e fontes do kit de marca (Enterprise). Um preço em uma legenda
+   vem do valor devolvido pela loja ou do briefing, nunca da
+   memória.
 
-3. **Build the slot-by-slot gap table.** One row per slot per design — not
-   per design.
+3. **Monte a tabela de lacunas espaço a espaço.** Uma linha por espaço por design, não
+   por design.
 
-   | Date | Slot name | Slot kind | Available asset | Status |
+   | Data | Nome do espaço | Tipo do espaço | Material disponível | Situação |
    |------|-----------|-----------|-----------------|--------|
-   | Jun 2 | Hero_Image | image | bloom_summer.jpg → asset_id pending | upload |
-   | Jun 2 | Headline | text | "Summer linen, finally" | ready |
-   | Jun 9 | Product1_Image | image | — | **MISSING** |
+   | 2 de jun | Hero_Image | imagem | bloom_summer.jpg → asset_id pendente | enviar |
+   | 2 de jun | Headline | texto | "Linho de verão, finalmente" | pronto |
+   | 9 de jun | Product1_Image | imagem | — | **FALTA** |
 
-4. **Resolve slot/asset mismatches with the owner.** If the template has
-   more image slots than the brief provides photos, pause and ask:
+4. **Resolva com o dono as diferenças entre espaços e materiais.** Se o modelo tiver
+   mais espaços de imagem do que as fotos que o briefing fornece, pare e pergunte:
 
    ```
-   The "Summer Carousel" template has 5 image slots. The brief gave me 1
-   photo (bloom_summer.jpg). How should I fill the other 4?
+   O modelo "Summer Carousel" tem 5 espaços de imagem. O briefing me deu 1
+   foto (bloom_summer.jpg). Como devo preencher os outros 4?
 
-     1. Reuse the same photo across all 5 slots
-     2. You send me 4 more photos (file paths)
-     3. Pick a simpler template with fewer slots
+     1. Reutilizar a mesma foto nos 5 espaços
+     2. Você me envia mais 4 fotos (caminhos dos arquivos)
+     3. Escolher um modelo mais simples, com menos espaços
    ```
 
-   No generation calls until the owner picks. Generating with empty slots
-   produces designs full of Canva's default landscape placeholders.
+   Nenhuma chamada de geração até o dono escolher. Gerar com espaços vazios
+   produz designs cheios das paisagens genéricas padrão do Canva.
 
-5. **Upload missing photos and capture verified asset IDs.** Upload via
-   `POST /v1/asset-uploads`, then poll `GET /v1/asset-uploads/{job_id}`
-   until `status == "success"`. Record `asset.id` from the response — this
-   is the only value that works in an autofill image field. Passing an
-   empty string, a URL, a file path, or a stale ID silently renders
-   Canva's stock landscape graphic instead of the photo.
+5. **Envie as fotos que faltam e registre IDs de material verificados.** Envie por
+   `POST /v1/asset-uploads` e consulte `GET /v1/asset-uploads/{job_id}`
+   até `status == "success"`. Registre o `asset.id` da resposta: é
+   o único valor que funciona em um campo de imagem de preenchimento automático. Passar uma
+   string vazia, uma URL, um caminho de arquivo ou um ID vencido mostra em silêncio
+   a paisagem de banco de imagens do Canva no lugar da foto.
 
-6. **Confirm the manifest.** Show the owner the completed slot-by-slot
-   table with every slot resolved and every image `asset.id` confirmed.
-   This is the last stop before Canva API calls.
+6. **Confirme o manifesto.** Mostre ao dono a tabela completa espaço a
+   espaço, com todo espaço resolvido e todo `asset.id` de imagem confirmado.
+   É a última parada antes das chamadas à API do Canva.
 
 ---
 
-### Stage 3 — Canva design generation
+### Fase 3 — Geração de designs no Canva
 
-Before any Canva API call, re-read the calendar and drop any row whose
-`Path` is not `Canva (social)`. Email rows do not pass through this
-stage.
+Antes de qualquer chamada à API do Canva, releia o calendário e descarte toda linha cujo
+`Caminho` não seja `Canva (social)`. Linhas de e-mail não passam por esta
+fase.
 
-Generate designs **one calendar row at a time**, with 3 candidates per row
-(or the value chosen at pre-flight). Each row follows the same loop:
-generate candidates → verify → export → visually check → retry failures
-→ present → wait for owner pick → next row. Pause 30 seconds between
-rows. This caps the burst at 3 generations + 3 exports per ~30s — well
-under Canva's 100 req/min rate limit. Do not parallelize multiple rows;
-one row at a time is the protection that keeps the owner from hitting
-quota mid-campaign.
+Gere os designs **uma linha do calendário por vez**, com 3 candidatos por linha
+(ou o valor escolhido antes de começar). Cada linha segue o mesmo ciclo:
+gerar candidatos → verificar → exportar → conferir visualmente → repetir as falhas
+→ apresentar → esperar a escolha do dono → próxima linha. Pause 30 segundos entre
+linhas. Isso limita a rajada a 3 gerações + 3 exportações a cada ~30s, bem
+abaixo do limite de 100 req/min do Canva. Não rode várias linhas em paralelo;
+uma linha por vez é a proteção que impede o dono de bater na
+cota no meio da campanha.
 
-**Polling cadence.** Poll job status every 3-5 seconds, not faster.
-Tighter intervals burn quota without speeding up completion.
+**Cadência das consultas.** Consulte a situação do job a cada 3-5 segundos, não mais rápido.
+Intervalos menores gastam cota sem acelerar a conclusão.
 
-**Preview URLs — only one type is safe to embed.** Autofill responses
-return `design.canva.ai` thumbnails that expire within minutes; embedding
-them as markdown images produces broken "Show Image" placeholders.
-Permanent export URLs (`export-download.canva.com` or the `export-design`
-MCP tool) do not expire. Native Cowork carousels render the autofill
-result directly using the connector's authenticated session — let them
-render on their own, don't re-embed.
+**URLs de prévia — só um tipo é seguro para incorporar.** As respostas do preenchimento automático
+devolvem miniaturas de `design.canva.ai` que expiram em minutos; incorporá-las
+como imagens de markdown produz espaços quebrados com "Show Image".
+As URLs permanentes de exportação (`export-download.canva.com` ou a ferramenta MCP
+`export-design`) não expiram. Os carrosséis nativos do Cowork mostram o resultado do
+preenchimento direto, usando a sessão autenticada do conector: deixe
+que apareçam sozinhos, não os incorpore de novo.
 
-#### Row loop
+#### Ciclo da linha
 
-1. **Resolve template.** (Once per session — same template across rows
-   unless the calendar mixes asset types.)
-   - Enterprise: `GET /v1/brand-templates` filtered by asset type.
+1. **Defina o modelo.** (Uma vez por sessão: o mesmo modelo em todas as linhas,
+   a menos que o calendário misture tipos de peça.)
+   - Enterprise: `GET /v1/brand-templates` filtrado por tipo de peça.
    - Pro/Teams: `GET /v1/designs?ownership=any&query={template name}`,
-     surface top 3 to the owner, confirm one before generating.
+     mostre os 3 primeiros ao dono e confirme um antes de gerar.
 
-2. **Generate the row's candidates in parallel.** Fire the row's 3
-   candidates simultaneously (or N from pre-flight).
-   - Enterprise: `POST /v1/autofills` per candidate with the template ID
-     and field values. Poll all jobs concurrently.
-   - Pro/Teams: `POST /v1/designs` to create copies. Describe the text and
-     image edits the owner applies in Canva; collect design IDs back.
+2. **Gere os candidatos da linha em paralelo.** Dispare os 3
+   candidatos da linha ao mesmo tempo (ou N, conforme o combinado antes de começar).
+   - Enterprise: `POST /v1/autofills` por candidato, com o ID do modelo
+     e os valores dos campos. Consulte todos os jobs ao mesmo tempo.
+   - Pro/Teams: `POST /v1/designs` para criar cópias. Descreva as edições de texto e
+     de imagem que o dono aplica no Canva; recolha os IDs dos designs.
 
-3. **Verify job status.** For each candidate, confirm
-   `GET /autofills/{job_id}` returned `status == "success"` and
-   `result.design.id` is present. Handle errors per-design:
-   - `JOB_FAILED` → read `job.error.message`, fix the field values or
-     asset IDs, retry once.
-   - `RATE_LIMIT_EXCEEDED` (first hit this session) → wait 60s, retry
-     that one candidate once. This handles transient spikes.
-   - `RATE_LIMIT_EXCEEDED` (second hit this session) **or** any
-     `quota_exceeded` / daily-cap error → stop generation immediately.
-     Do not retry. Surface progress and ask:
+3. **Verifique a situação do job.** Para cada candidato, confirme que
+   `GET /autofills/{job_id}` devolveu `status == "success"` e que
+   `result.design.id` está presente. Trate os erros por design:
+   - `JOB_FAILED` → leia `job.error.message`, corrija os valores dos campos ou
+     os IDs de material e tente mais uma vez.
+   - `RATE_LIMIT_EXCEEDED` (primeira vez nesta sessão) → espere 60s e repita
+     só aquele candidato uma vez. Isso resolve picos passageiros.
+   - `RATE_LIMIT_EXCEEDED` (segunda vez nesta sessão) **ou** qualquer erro
+     `quota_exceeded` / de limite diário → pare a geração na hora.
+     Não repita. Mostre o progresso e pergunte:
 
      ```
-     Canva is rate-limiting the campaign. Status so far:
-       ✓ Generated:  Posts 1-4 (12 designs)
-       ⏸ Remaining:  Posts 5-8 (12 designs not yet generated)
+     O Canva está limitando a campanha. Situação até agora:
+       ✓ Gerados:    Posts 1-4 (12 designs)
+       ⏸ Faltam:     Posts 5-8 (12 designs ainda não gerados)
 
-     How should I proceed?
-       1. Switch to 1 candidate per remaining row (4 designs total) — finishes now
-       2. Pause campaign — resume in 60 minutes when quota refills
-       3. Stop generation — work with what we have, move to captions
+     Como devo prosseguir?
+       1. Passar a 1 candidato por linha restante (4 designs no total) — termina agora
+       2. Pausar a campanha — retomar em 60 minutos, quando a cota se renovar
+       3. Parar a geração — trabalhar com o que temos e passar às legendas
      ```
 
-     Wait for the owner's choice. Do not loop on retry.
+     Espere a escolha do dono. Não fique repetindo em ciclo.
 
-4. **Export each successful candidate to a permanent PNG.** Fire the
-   row's exports in parallel.
-   - REST: `POST /v1/exports` with `format.type: "png"`, poll
-     `GET /v1/exports/{job_id}` until success, capture `urls[0]`.
-   - Canva MCP: `export-design` with the design ID.
+4. **Exporte cada candidato bem-sucedido para um PNG permanente.** Dispare as
+   exportações da linha em paralelo.
+   - REST: `POST /v1/exports` com `format.type: "png"`, consulte
+     `GET /v1/exports/{job_id}` até o sucesso e registre `urls[0]`.
+   - MCP do Canva: `export-design` com o ID do design.
 
-   These permanent URLs are what get embedded in previews and attached to
-   the HubSpot post later. The autofill response thumbnail is never used
-   downstream.
+   Essas URLs permanentes são as que entram nas prévias e são anexadas
+   ao post do HubSpot depois. A miniatura da resposta do preenchimento nunca é usada
+   dali em diante.
 
-5. **Visually verify each export.** Look at the image and reject any of
-   these — they all indicate an unfilled slot or wrong asset:
-   - Generic landscape with clouds and green hills (Canva's default
-     placeholder)
-   - Solid gray rectangles where a photo should be
-   - Lorem-ipsum or template-default text
-   - Subject that doesn't match the brief (wrong product, wrong brand)
+5. **Verifique visualmente cada exportação.** Olhe a imagem e rejeite qualquer um
+   destes casos: todos indicam um espaço não preenchido ou o material errado:
+   - Paisagem genérica com nuvens e colinas verdes (o espaço reservado padrão
+     do Canva)
+   - Retângulos de cinza sólido onde deveria haver uma foto
+   - Texto lorem ipsum ou padrão do modelo
+   - Assunto que não corresponde ao briefing (produto errado, marca errada)
 
-   If a candidate fails verification: re-check the manifest for the
-   affected slot, fix the `asset.id`, regenerate that single candidate,
-   re-export, re-verify.
+   Se um candidato não passar na verificação: confira de novo o manifesto do
+   espaço afetado, corrija o `asset.id`, gere de novo só aquele candidato,
+   exporte e verifique outra vez.
 
-6. **Retry per-candidate on partial failure.** If 1 of N candidates in
-   the row failed at Step 3 or 5, regenerate just that one — don't redo
-   the whole row and don't present a partial broken carousel. If the
-   second attempt also fails:
-
-   ```
-   The third candidate for the Jun 9 post keeps failing — Canva returned
-   [error / rendered placeholder]. How should I proceed?
-
-     1. Skip it — present the other 2 and move on
-     2. Swap to a simpler template for just this candidate
-     3. Try once more with a different photo
-   ```
-
-7. **Present the row's candidates.** Let the native Cowork carousel
-   render the autofill tool result. Below it, add a text prompt:
+6. **Repita por candidato em falhas parciais.** Se 1 de N candidatos da
+   linha falhou na Etapa 3 ou 5, gere de novo só aquele: não refaça
+   a linha inteira e não apresente um carrossel parcial quebrado. Se a
+   segunda tentativa também falhar:
 
    ```
-   Jun 9 candidates are ready — scroll through the carousel above.
-   Which one should I use for the Jun 9 post?
+   O terceiro candidato do post de 9 de jun continua falhando — o Canva devolveu
+   [erro / espaço reservado]. Como devo prosseguir?
+
+     1. Pular — apresentar os outros 2 e seguir
+     2. Trocar por um modelo mais simples só neste candidato
+     3. Tentar mais uma vez com outra foto
    ```
 
-   If the carousel doesn't render or one position is broken, embed the
-   permanent export PNG URLs from Step 4 instead. Final fallback: link to
-   the design's Canva edit URL (`https://www.canva.com/d/{design_id}`).
-   Never re-embed `design.canva.ai` URLs.
+7. **Apresente os candidatos da linha.** Deixe o carrossel nativo do Cowork
+   mostrar o resultado da ferramenta de preenchimento. Abaixo dele, acrescente uma pergunta em texto:
 
-8. **Pause 30 seconds, then move to the next row.**
+   ```
+   Os candidatos de 9 de jun estão prontos — percorra o carrossel acima.
+   Qual devo usar no post de 9 de jun?
+   ```
 
-**Checkpoint 2.** Satisfied once the owner has picked one design per
-calendar row. If they want a regenerate, regenerate only that one
-candidate.
+   Se o carrossel não aparecer ou uma posição estiver quebrada, incorpore no lugar as
+   URLs permanentes dos PNGs exportados na Etapa 4. Alternativa final: um link para
+   a URL de edição do design no Canva (`https://www.canva.com/d/{design_id}`).
+   Nunca incorpore de novo URLs de `design.canva.ai`.
+
+8. **Pause 30 segundos e passe à próxima linha.**
+
+**Ponto de controle 2.** Cumprido quando o dono escolheu um design por
+linha do calendário. Se ele quiser gerar de novo, gere de novo só aquele
+candidato.
 
 ---
 
-### Stage 4 — Copy drafting
+### Fase 4 — Redação dos textos
 
-For each calendar row, draft the copy. Social rows get a caption; email
-rows get a full email.
+Para cada linha do calendário, redija o texto. Linhas sociais recebem uma legenda; linhas de
+e-mail recebem um e-mail completo.
 
-**Social captions** — Instagram, Facebook, X, LinkedIn:
+**Legendas sociais** — Instagram, Facebook, X, LinkedIn:
 
-- Length: channel-appropriate (Instagram ≤ 2,200 chars; Facebook ≤ 500
-  recommended; X ≤ 280).
-- Structure: hook → one product benefit → CTA → 3-5 hashtags (not 30).
-- Voice: match the brief's tone markers. If the brief says "casual and
-  friendly," don't write corporate copy.
-- No filler. No "Exciting news!" or "We're thrilled to announce." Open
-  with the value.
+- Tamanho: adequado ao canal (Instagram ≤ 2,200 caracteres; Facebook ≤ 500
+  recomendado; X ≤ 280).
+- Estrutura: gancho → um benefício do produto → chamada para ação → 3-5 hashtags (não 30).
+- Voz: siga os marcadores de tom do briefing. Se o briefing diz "casual e
+  simpático", não escreva texto corporativo.
+- Sem enchimento. Nada de "Temos novidades!" nem "É com enorme alegria que anunciamos." Abra
+  com o valor.
 
-**Email content** — Claude writes the entire email; no Canva:
+**Conteúdo de e-mail** — Claude escreve o e-mail inteiro; sem Canva:
 
-- Subject: ≤ 50 chars, specific, no clickbait. "Spring projects are
-  booking up" beats "Don't miss out!"
-- Preheader: ≤ 90 chars, complements the subject without repeating it.
-- Body: plain prose, 100-250 words. Opening line that earns the read →
-  1-2 paragraphs of substance → single clear CTA → sign-off.
-- Voice: same tone markers as social. Owners want their emails to sound
-  like them, not like a templated newsletter.
-- No image references. Don't write "see image above." If the owner wants
-  visuals, they add them in their email tool.
-- One CTA per email. Pick the most important action and lead with it.
+- Assunto: ≤ 50 caracteres, específico, sem isca de clique. "Os projetos de primavera estão
+  se esgotando" vence "Não perca!"
+- Pré-cabeçalho: ≤ 90 caracteres, complementa o assunto sem repeti-lo.
+- Corpo: prosa simples, 100-250 palavras. Uma linha de abertura que mereça a leitura →
+  1-2 parágrafos de conteúdo → uma única chamada para ação clara → despedida.
+- Voz: os mesmos marcadores de tom das redes sociais. Os donos querem que os e-mails soem
+  como eles, não como um boletim de modelo pronto.
+- Sem referência a imagens. Não escreva "veja a imagem acima". Se o dono quiser
+  recursos visuais, ele os acrescenta na ferramenta de e-mail.
+- Uma chamada para ação por e-mail. Escolha a ação mais importante e comece por ela.
 
-Present captions inline below each social row. Present full emails
-inline below each email row:
+Apresente as legendas na conversa abaixo de cada linha social. Apresente os e-mails completos
+na conversa abaixo de cada linha de e-mail:
 
 ```
-Subject: <subject line>
-Preheader: <preheader text>
+Assunto: <linha de assunto>
+Pré-cabeçalho: <texto do pré-cabeçalho>
 
-<body text>
+<texto do corpo>
 ```
 
-For worked examples, see
+Para exemplos resolvidos, veja
 [referencias/exemplos/campanha-boutique.md](referencias/exemplos/campanha-boutique.md).
 
-**Checkpoint 3.** "Any captions or emails to rewrite? Flag the date and
-what to change." Iterate until approved.
+**Ponto de controle 3.** "Alguma legenda ou e-mail a reescrever? Aponte a data e
+o que mudar." Repita até a aprovação.
 
 ---
 
-### Stage 5 — HubSpot staging + email handoff
+### Fase 5 — Preparação no HubSpot + entrega dos e-mails
 
-Stage social posts in HubSpot. Email content is not staged — it's
-surfaced inline for the owner to copy into their email tool. For API
-field reference, see
+Prepare os posts sociais no HubSpot. O conteúdo de e-mail não é preparado lá: é
+mostrado na conversa para o dono copiar para a ferramenta de e-mail. Para a referência dos campos da
+API, veja
 [referencias/preparar-no-hubspot.md](referencias/preparar-no-hubspot.md).
 
-1. **Create the campaign.** `POST /marketing/v3/campaigns` with the
-   campaign name and start/end dates from the calendar.
+1. **Crie a campanha.** `POST /marketing/v3/campaigns` com o
+   nome da campanha e as datas de início/fim do calendário.
 
-2. **Stage each social post.** `POST` to the HubSpot Social API per
-   `Canva (social)` row:
-   - `channel`: map calendar channel to HubSpot account ID
-   - `scheduledAt`: ISO 8601 datetime — confirm it's in the future before
-     calling
-   - `content.body`: approved caption
-   - `attachments`: permanent Canva export PNG URL from Stage 3
-   - `status`: `SCHEDULED` (never `PUBLISHED`)
+2. **Prepare cada post social.** `POST` na API Social do HubSpot por
+   linha `Canva (social)`:
+   - `channel`: associe o canal do calendário ao ID da conta do HubSpot
+   - `scheduledAt`: data e hora em ISO 8601; confirme que está no futuro antes de
+     chamar
+   - `content.body`: legenda aprovada
+   - `attachments`: URL permanente do PNG exportado do Canva na Fase 3
+   - `status`: `SCHEDULED` (nunca `PUBLISHED`)
 
-3. **Confirm the queue.** Call
-   `GET /marketing/v3/social/posts?status=SCHEDULED`, surface the list,
-   provide a direct link to the HubSpot campaign view.
+3. **Confirme a fila.** Chame
+   `GET /marketing/v3/social/posts?status=SCHEDULED`, mostre a lista e
+   dê um link direto para a tela da campanha no HubSpot.
 
-4. **Surface email content for handoff.** For each email row, present the
-   approved subject + preheader + body inline, grouped by send date. The
-   owner copies these into their email tool (HubSpot Marketing Email,
-   Mailchimp, Gmail or M365).
+4. **Mostre o conteúdo dos e-mails para a entrega.** Para cada linha de e-mail, apresente
+   na conversa o assunto + pré-cabeçalho + corpo aprovados, agrupados por data de envio. O
+   dono copia isso para a ferramenta de e-mail (HubSpot Marketing Email,
+   Mailchimp, Gmail ou M365).
 
-**Final checkpoint.**
+**Ponto de controle final.**
 
 ```
-Your social posts are scheduled in HubSpot: [link]
-They'll go out as scheduled — you can cancel or edit any post in HubSpot.
+Seus posts sociais estão agendados no HubSpot: [link]
+Eles saem conforme o agendamento — você pode cancelar ou editar qualquer post no HubSpot.
 
-Email content is drafted below — copy each into your email tool when
-you're ready to send:
+O conteúdo dos e-mails está redigido abaixo — copie cada um para sua ferramenta de e-mail quando
+estiver pronto para enviar:
 
-  Jun 5 — "Spring projects are booking up"
-  Jul 15 — "Summer maintenance windows are filling"
+  5 de jun — "Os projetos de primavera estão se esgotando"
+  15 de jul — "As janelas de manutenção de verão estão se enchendo"
 
-Anything to change before we're done?
+Algo a mudar antes de terminarmos?
 ```
 
-Alongside that summary — never replacing it — render the campaign as an
-HTML artifact per the house style (`../../compartilhado/estilo-do-artefato.md`): the
-posting calendar as a table, a per-channel status pill on each row
-(scheduled / drafted / handoff), and a staged-post panel per row with the
-approved caption or email copy and its export PNG link.
+Ao lado desse resumo, nunca no lugar dele, apresente a campanha como
+artefato HTML no estilo da casa (`../../compartilhado/estilo-do-artefato.md`): o
+calendário de publicação como tabela, uma etiqueta de situação por canal em cada linha
+(agendado / redigido / entrega) e um painel por linha de post preparado com a
+legenda ou o texto de e-mail aprovado e o link do PNG exportado.
 
-**Closing offer.** One line on what the campaign now contains, then the
-single most relevant next step with its trigger phrase — usually "is my
-marketing working?" (`ver-pulso-do-crescimento`) once posts start going out. Up to
-two others: "make the content" (`produzir-conteudo-social`) for the standing
-calendar, or "my ads" (`gerenciar-anuncios`). Max three; never re-offer something
-the owner declined this session.
+**Oferta de encerramento.** Uma linha sobre o que a campanha agora contém e depois o
+próximo passo mais relevante com a frase-gatilho, em geral "meu marketing
+funciona?" (`ver-pulso-do-crescimento`), quando os posts começarem a sair. Até
+outros dois: "faça o conteúdo" (`produzir-conteudo-social`), para o calendário
+permanente, ou "meus anúncios" (`gerenciar-anuncios`). No máximo três; nunca repita uma oferta que
+o dono recusou nesta sessão.
 
 ---
 
-## Approval gates
+## Pontos de aprovação
 
-- **No Canva calls for email rows.** Re-check the `Path` column before
-  every API call.
-- **No publishing.** Every HubSpot post is staged as `SCHEDULED`; the
-  owner controls go-live.
-- **Always surface the generation budget at pre-flight.** Owner sees the
-  total design count and approves before Stage 1 begins.
-- **One row at a time in Stage 3.** Candidates within a row fire in
-  parallel, but rows are sequential with a 30s gap — this is the quota
-  protection.
-- **On the second quota error, pause and ask.** Never loop on retry.
-- **Always export to a permanent PNG before presenting.** Job success
-  doesn't mean the design rendered correctly.
-- **Never embed `design.canva.ai` URLs in messages.** They expire.
-- **Never regenerate the whole row when one candidate fails.**
-  Per-candidate retry only.
-- **Never auto-select a template for Pro/Teams users.** Always confirm.
-- **Never skip slot-by-slot inventory.** Multi-slot templates render
-  placeholder landscapes when any slot is empty.
-- **Never skip Checkpoint 1.** Generating before the calendar is approved
-  is the largest source of wasted work in this skill.
+- **Nenhuma chamada ao Canva para linhas de e-mail.** Confira de novo a coluna `Caminho` antes de
+  toda chamada à API.
+- **Nada de publicar.** Todo post do HubSpot é preparado como `SCHEDULED`; o
+  dono controla a entrada no ar.
+- **Sempre mostre o orçamento de geração antes de começar.** O dono vê a
+  contagem total de designs e aprova antes de a Fase 1 começar.
+- **Uma linha por vez na Fase 3.** Os candidatos de uma linha disparam em
+  paralelo, mas as linhas seguem em sequência com intervalo de 30s: é a proteção
+  da cota.
+- **No segundo erro de cota, pare e pergunte.** Nunca fique repetindo em ciclo.
+- **Sempre exporte para um PNG permanente antes de apresentar.** O sucesso do job
+  não significa que o design saiu correto.
+- **Nunca incorpore URLs de `design.canva.ai` em mensagens.** Elas expiram.
+- **Nunca gere de novo a linha inteira quando um candidato falhar.**
+  Só repetição por candidato.
+- **Nunca escolha automaticamente um modelo para usuários Pro/Teams.** Sempre confirme.
+- **Nunca pule o inventário espaço a espaço.** Modelos com vários espaços mostram
+  paisagens genéricas quando algum espaço está vazio.
+- **Nunca pule o Ponto de controle 1.** Gerar antes de o calendário ser aprovado
+  é a maior fonte de trabalho perdido nesta habilidade.
 
 ---
 
-## Reference
+## Referência
 
-- [referencias/api-do-canva.md](referencias/api-do-canva.md) — Canva Connect API
-  endpoints, asset upload, export formats, MCP equivalents
-- [referencias/preparar-no-hubspot.md](referencias/preparar-no-hubspot.md) — HubSpot
-  Social API and CSV fallback for non-Pro tiers
-- [referencias/armadilhas.md](referencias/armadilhas.md) — Good / Bad patterns for
-  common failure modes
+- [referencias/api-do-canva.md](referencias/api-do-canva.md) — endpoints da API Canva
+  Connect, envio de arquivos, formatos de exportação, equivalentes em MCP
+- [referencias/preparar-no-hubspot.md](referencias/preparar-no-hubspot.md) — API Social do
+  HubSpot e alternativa em CSV para planos abaixo do Pro
+- [referencias/armadilhas.md](referencias/armadilhas.md) — padrões Certo / Errado para
+  modos de falha comuns
 - [referencias/exemplos/campanha-boutique.md](referencias/exemplos/campanha-boutique.md)
-  — full worked examples (single-slot social, multi-slot template)
+  — exemplos resolvidos completos (social de um só espaço, modelo com vários espaços)
 
 ## Usar uma ferramenta que não está na lista
 

@@ -1,447 +1,447 @@
-# Gotchas
+# Armadilhas
 
-Common failure modes for the produzir-conteudo-social skill.
-
----
-
-## Gotcha: Rebuilding the calendar instead of extending it
-
-**Why it matters:** The calendar is the durable artifact — it is the reason
-this is a content operation and not a campaign generator. When each run starts
-from a blank calendar, the owner re-approves dates they already approved, and
-posts that were scheduled last month quietly get duplicated or dropped.
-
-### ✗ Bad
-
-```
-Owner: "Give me another month of posts."
-→ Build a fresh 30-day calendar from scratch.
-→ Two rows collide with posts already scheduled in HubSpot.
-```
-
-### ✓ Good
-
-```
-Open the existing calendar first, then report:
-  Published since last run: 6 posts (Jun 2 – Jun 24)
-  Still scheduled:          4 posts (through Jul 6)
-  Gap starting:             Jul 7
-
-"I'll extend from Jul 7. Same cadence, three a week?"
-```
+Modos de falha comuns da habilidade produzir-conteudo-social.
 
 ---
 
-## Gotcha: Writing a caption before reading the voice profile
+## Armadilha: refazer o calendário em vez de estendê-lo
 
-**Why it matters:** Voice fidelity is the stated adoption barrier for this
-skill. Owners do not abandon it because the graphics are wrong; they abandon
-it because the caption sounds like a brand account and not like them. The
-shared profile exists so a correction made once holds across every skill.
+**Por que importa:** o calendário é o artefato durável: é a razão de
+isto ser uma operação de conteúdo e não um gerador de campanhas. Quando cada execução começa
+de um calendário em branco, o dono aprova de novo datas que já aprovou, e
+posts agendados no mês passado são duplicados ou descartados sem aviso.
 
-### ✗ Bad
-
-Draft 12 captions in the owner's general industry register, present them, and
-rewrite all 12 after the owner says "this doesn't sound like me."
-
-### ✓ Good
-
-Read `../../../compartilhado/perfil-de-voz.md` first. Anchor on the never-dos before
-each caption, not just the first. If no profile exists, build one from their
-own posts and confirm it before drafting at volume.
-
----
-
-## Gotcha: Restating a Shopify price from memory
-
-**Why it matters:** A wrong price in a public post cannot be quietly fixed
-after a hundred people have seen it. Prices change between sessions, and the
-calendar is long-lived, so a number carried over from an earlier run is
-routinely stale.
-
-### ✗ Bad
-
-"The mini-split was USD 2,400 last time we posted — I'll use that again."
-
-### ✓ Good
-
-Read `variants[].price` fresh for every post that names a number. If the
-connector did not return one, say the price is unavailable and ask. Only claim
-"was X, now Y" when `compare_at_price` exists and is genuinely higher.
-
----
-
-## Gotcha: Generating ANY Canva design for an email row
-
-**Why it matters:** Canva is out of scope for the email path entirely.
-Canva email-template autofill produces placeholder graphics (stock
-landscapes, blank rectangles) in service-grid tiles, and variation
-thumbnails fail to render in chat. Emails are text-only
-from this skill, period. Generating a Canva email design — even one —
-breaks that rule.
-
-### ✗ Bad
+### ✗ Errado
 
 ```
-Calendar has 6 social rows + 2 email rows.
-→ Step 6 generates 6 social designs + 2 email designs.
-→ Email designs ship with placeholder service tiles.
+Dono: "Me dê mais um mês de posts."
+→ Montar um calendário novo de 30 dias do zero.
+→ Duas linhas colidem com posts já agendados no HubSpot.
 ```
 
-Or any variation: "I'll generate the email template just to give you a
-visual reference," "I found an email template that might work, want to
-preview it?", "Here's a Canva design for the Jun 5 email…" — all
-forbidden.
-
-### ✓ Good
+### ✓ Certo
 
 ```
-Step 2: Calendar built with Path column.
-  - 6 rows tagged Canva (social)
-  - 2 rows tagged Text-only (no Canva)
-Step 6: Generates exactly 6 Canva designs. Email rows are not passed
-        to any Canva endpoint.
-Step 8: Drafts 6 social captions + 2 full emails (subject + preheader +
-        body) as plain text.
-Step 9: Stages 6 social posts. Surfaces 2 emails inline for the owner
-        to copy into their email tool.
-```
+Abra primeiro o calendário existente e relate:
+  Publicados desde a última execução: 6 posts (2 de jun – 24 de jun)
+  Ainda agendados:                    4 posts (até 6 de jul)
+  Lacuna começa em:                   7 de jul
 
-If the owner explicitly asks for a Canva email design ("can you make me
-a Canva version of the Jun 5 email?"), redirect: "This skill keeps emails
-as text-only because the Canva email path produces placeholder graphics.
-If you want a Canva-designed email, build it directly in Canva and I can
-help you write the copy here."
-
----
-
-## Gotcha: Generating without a budget plan
-
-**Why it matters:** Canva caps API usage at 100 requests/minute per token,
-and each design costs ~5 calls (autofill + export + polling). A 10-row
-campaign with 4 candidates per row generates 40 designs and ~200 API
-calls — and the math gets worse with parallelism. Without a pre-flight
-budget, the owner hits quota mid-campaign with no clear recovery path
-and four already-generated posts sitting unused.
-
-### ✗ Bad
-
-```
-Calendar approved → immediately fire 4 candidates × 8 rows in parallel
-→ ~160 API calls in 90 seconds → RATE_LIMIT_EXCEEDED on post 5 → loop
-on retry → owner blocked.
-```
-
-### ✓ Good
-
-```
-Step 4: "8 Canva rows × 3 candidates = 24 designs, ~120 API calls.
-Proceed at default 3 candidates per row?"
-
-Step 6: row 1's 3 candidates fire in parallel → 30s pause → row 2 →
-30s pause → row 3 → … finishes at ~12 designs/minute, well under the
-quota.
-
-If quota does hit anyway: stop, surface progress, ask the owner
-whether to drop to single candidates, pause an hour, or move to
-captions with what's done.
+"Vou estender a partir de 7 de jul. A mesma cadência, três por semana?"
 ```
 
 ---
 
-## Gotcha: Skipping Checkpoint 1 (calendar approval) before generating assets
+## Armadilha: escrever uma legenda antes de ler o perfil de voz
 
-**Why it matters:** Generating 10+ Canva designs takes API calls, time, and
-user attention. If the calendar has the wrong dates, wrong channels, or the
-owner changes their mind about a theme, all that work is discarded. The
-calendar checkpoint is the cheapest place to catch misalignment.
+**Por que importa:** a fidelidade da voz é a barreira de adoção declarada desta
+habilidade. Os donos não a abandonam porque os gráficos estão errados; abandonam
+porque a legenda soa como uma conta de marca e não como eles. O
+perfil compartilhado existe para que uma correção feita uma vez valha em toda habilidade.
 
-### ✗ Bad
+### ✗ Errado
 
-Receive the brief → immediately start calling `POST /autofills` for all 12
-posts → present designs before the owner has agreed on the schedule.
+Redigir 12 legendas no registro geral do setor do dono, apresentá-las e
+reescrever as 12 depois que o dono diz "isto não soa como eu."
 
-Owner: "Oh wait, I didn't want any posts the week of the 15th, I'm traveling."
+### ✓ Certo
 
-### ✓ Good
-
-Present the calendar table first. Wait for explicit "looks good" before opening
-a single Canva API call.
-
----
-
-## Gotcha: Template has more image slots than the brief provides photos for
-
-**Why it matters:** Multi-image social templates (Instagram carousels,
-product grids) can have 3+ image slots. When the brief gives you 1 photo
-and the template demands 3, the unfilled slots silently render Canva's
-stock landscape graphic — generic clouds and green hills where product
-photos should be. The design looks "complete" until the owner opens it.
-
-(Note: email rows skip Canva entirely in this skill — see SKILL.md Step 2.
-This gotcha applies only to social templates with multiple image slots.)
-
-### ✗ Bad
-
-Build manifest with one row per design ("Carousel — needs Hero_Image").
-Upload the one photo. Generate. Carousel ships with slide 1 populated
-and slides 2-3 both showing identical generic landscapes.
-
-### ✓ Good
-
-Build manifest slot-by-slot. Surface the gap explicitly:
-
-```
-The "3-product carousel" template has 3 image slots. The brief gave me
-1 photo. How should I fill the other 2?
-
-1. Reuse the same photo across all 3 slots
-2. I'll send you 2 more photos
-3. Pick a single-image template
-```
-
-Wait for the owner's choice before generating. Don't let placeholder
-graphics ship.
+Leia `../../../compartilhado/perfil-de-voz.md` primeiro. Ancore-se no que ele nunca faz antes de
+cada legenda, não só da primeira. Se não houver perfil, construa um a partir dos
+próprios posts dele e confirme-o antes de redigir em volume.
 
 ---
 
-## Gotcha: Trusting `status: success` without exporting and visually verifying
+## Armadilha: repetir de memória um preço do Shopify
 
-**Why it matters:** A successful autofill job means Canva accepted the
-request and produced a design — not that the design contains the right
-images. If an `asset_id` was empty, stale, or wrong-typed, the job still
-returns `status: success` and the design renders with default placeholder
-graphics. The only way to know is to look at the rendered output.
+**Por que importa:** um preço errado em um post público não pode ser corrigido discretamente
+depois que cem pessoas o viram. Preços mudam entre sessões, e o
+calendário tem vida longa, então um número trazido de uma execução anterior está
+quase sempre vencido.
 
-### ✗ Bad
+### ✗ Errado
+
+"O mini-split custava USD 2,400 da última vez que postamos — vou usar isso de novo."
+
+### ✓ Certo
+
+Leia `variants[].price` de novo em todo post que cite um número. Se o
+conector não devolver um, diga que o preço não está disponível e pergunte. Só afirme
+"de X por Y" quando `compare_at_price` existir e for mesmo maior.
+
+---
+
+## Armadilha: gerar QUALQUER design no Canva para uma linha de e-mail
+
+**Por que importa:** o Canva está totalmente fora do escopo no caminho do e-mail.
+O preenchimento automático de modelos de e-mail do Canva produz gráficos genéricos (paisagens de
+banco de imagens, retângulos vazios) nos blocos da grade de serviços, e as miniaturas das variações
+não aparecem na conversa. Os e-mails desta habilidade são
+só texto, ponto final. Gerar um design de e-mail no Canva, mesmo um só,
+quebra essa regra.
+
+### ✗ Errado
 
 ```
-Job status: success ✓
-result.design.id: present ✓
-→ Present to owner
+O calendário tem 6 linhas sociais + 2 linhas de e-mail.
+→ A Etapa 6 gera 6 designs sociais + 2 designs de e-mail.
+→ Os designs de e-mail saem com blocos de serviço genéricos.
 ```
 
-Result: owner opens the carousel and sees stock landscape graphics in 3 of
+Ou qualquer variação: "Vou gerar o modelo de e-mail só para você ter uma
+referência visual", "Achei um modelo de e-mail que pode servir, quer
+ver a prévia?", "Aqui está um design do Canva para o e-mail de 5 de jun…": todas
+proibidas.
+
+### ✓ Certo
+
+```
+Etapa 2: calendário montado com a coluna Caminho.
+  - 6 linhas marcadas como Canva (social)
+  - 2 linhas marcadas como Só texto (sem Canva)
+Etapa 6: gera exatamente 6 designs no Canva. As linhas de e-mail não são passadas
+         a nenhum endpoint do Canva.
+Etapa 8: redige 6 legendas sociais + 2 e-mails completos (assunto + pré-cabeçalho +
+         corpo) em texto simples.
+Etapa 9: prepara 6 posts sociais. Mostra 2 e-mails na conversa para o dono
+         copiar para a ferramenta de e-mail.
+```
+
+Se o dono pedir explicitamente um design de e-mail no Canva ("você consegue fazer
+uma versão no Canva do e-mail de 5 de jun?"), redirecione: "Esta habilidade mantém os e-mails
+só em texto porque o caminho de e-mail do Canva produz gráficos genéricos.
+Se você quer um e-mail desenhado no Canva, monte-o direto no Canva e eu
+ajudo a escrever o texto aqui."
+
+---
+
+## Armadilha: gerar sem um plano de orçamento
+
+**Por que importa:** o Canva limita o uso da API a 100 requisições/minuto por token,
+e cada design custa ~5 chamadas (preenchimento + exportação + consultas). Uma campanha de 10
+linhas com 4 candidatos por linha gera 40 designs e ~200 chamadas de
+API, e a conta piora com o paralelismo. Sem um orçamento
+prévio, o dono bate na cota no meio da campanha sem um caminho claro de recuperação
+e com quatro posts já gerados parados sem uso.
+
+### ✗ Errado
+
+```
+Calendário aprovado → disparar na hora 4 candidatos × 8 linhas em paralelo
+→ ~160 chamadas de API em 90 segundos → RATE_LIMIT_EXCEEDED no post 5 → repetir
+em ciclo → dono bloqueado.
+```
+
+### ✓ Certo
+
+```
+Etapa 4: "8 linhas do Canva × 3 candidatos = 24 designs, ~120 chamadas de API.
+Prossigo com o padrão de 3 candidatos por linha?"
+
+Etapa 6: os 3 candidatos da linha 1 disparam em paralelo → pausa de 30s → linha 2 →
+pausa de 30s → linha 3 → … termina a ~12 designs/minuto, bem abaixo da
+cota.
+
+Se mesmo assim bater na cota: pare, mostre o progresso, pergunte ao dono
+se prefere passar a um candidato só, pausar uma hora ou seguir para as
+legendas com o que está pronto.
+```
+
+---
+
+## Armadilha: pular o Ponto de controle 1 (aprovação do calendário) antes de gerar peças
+
+**Por que importa:** gerar 10 ou mais designs no Canva consome chamadas de API, tempo e
+atenção do usuário. Se o calendário tiver datas erradas, canais errados ou se o
+dono mudar de ideia sobre um tema, todo esse trabalho é descartado. O
+ponto de controle do calendário é o lugar mais barato para pegar um desalinhamento.
+
+### ✗ Errado
+
+Receber o briefing → começar na hora a chamar `POST /autofills` para os 12
+posts → apresentar os designs antes de o dono concordar com o cronograma.
+
+Dono: "Ah, espera, eu não queria nenhum post na semana do dia 15, vou estar viajando."
+
+### ✓ Certo
+
+Apresente primeiro a tabela do calendário. Espere um "pode seguir" explícito antes de abrir
+uma única chamada à API do Canva.
+
+---
+
+## Armadilha: o modelo tem mais espaços de imagem do que as fotos que o briefing fornece
+
+**Por que importa:** modelos sociais com várias imagens (carrosséis do Instagram,
+grades de produtos) podem ter 3 ou mais espaços de imagem. Quando o briefing traz 1 foto
+e o modelo exige 3, os espaços não preenchidos mostram em silêncio a paisagem de banco de
+imagens do Canva: nuvens genéricas e colinas verdes onde deveriam estar as fotos
+do produto. O design parece "completo" até o dono abri-lo.
+
+(Nota: linhas de e-mail pulam o Canva por inteiro nesta habilidade; veja a Etapa 2 do SKILL.md.
+Esta armadilha vale só para modelos sociais com vários espaços de imagem.)
+
+### ✗ Errado
+
+Montar o manifesto com uma linha por design ("Carrossel — precisa de Hero_Image").
+Enviar a única foto. Gerar. O carrossel sai com o slide 1 preenchido
+e os slides 2-3 mostrando paisagens genéricas idênticas.
+
+### ✓ Certo
+
+Monte o manifesto espaço a espaço. Mostre a lacuna de forma explícita:
+
+```
+O modelo "3-product carousel" tem 3 espaços de imagem. O briefing me deu
+1 foto. Como devo preencher os outros 2?
+
+1. Reutilizar a mesma foto nos 3 espaços
+2. Eu envio mais 2 fotos
+3. Escolher um modelo de uma imagem só
+```
+
+Espere a escolha do dono antes de gerar. Não deixe sair gráficos
+genéricos.
+
+---
+
+## Armadilha: confiar em `status: success` sem exportar e verificar visualmente
+
+**Por que importa:** um job de preenchimento bem-sucedido significa que o Canva aceitou a
+requisição e produziu um design, não que o design contém as imagens
+certas. Se um `asset_id` estava vazio, vencido ou com o tipo errado, o job ainda
+devolve `status: success` e o design sai com gráficos genéricos
+padrão. O único jeito de saber é olhar o resultado.
+
+### ✗ Errado
+
+```
+Situação do job: success ✓
+result.design.id: presente ✓
+→ Apresentar ao dono
+```
+
+Resultado: o dono abre o carrossel e vê paisagens de banco de imagens em 3 de
 4 designs.
 
-### ✓ Good
+### ✓ Certo
 
-After the job succeeds, export each design to a permanent PNG via
-`POST /exports` (or `export-design` MCP). Look at each PNG and confirm it
-contains real assets — not Canva's default landscape, not gray rectangles,
-not lorem-ipsum text. Only present to the owner after visual verification
-passes.
+Depois que o job tiver sucesso, exporte cada design para um PNG permanente por
+`POST /exports` (ou `export-design` no MCP). Olhe cada PNG e confirme que ele
+contém materiais reais: não a paisagem padrão do Canva, não retângulos cinza,
+não texto lorem ipsum. Só apresente ao dono depois que a verificação visual
+passar.
 
 ---
 
-## Gotcha: One design in a batch fails to render
+## Armadilha: um design de um lote não aparece
 
-**Why it matters:** When 1 of 4 designs in a batch fails (job error, expired
-preview URL, placeholder rendered) and you present the partial carousel
-anyway, the owner sees three real designs and one "Show Image" gray
-rectangle. They lose trust in the rest of the carousel even though it's
-fine.
+**Por que importa:** quando 1 de 4 designs de um lote falha (erro no job, URL de prévia
+expirada, espaço genérico) e você apresenta o carrossel parcial
+mesmo assim, o dono vê três designs reais e um retângulo cinza com "Show
+Image". Ele perde a confiança no resto do carrossel, embora esteja tudo
+certo.
 
-### ✗ Bad
+### ✗ Errado
 
 ```
-Week 1 designs are ready:
-[Option A — real preview]
-[Option B — real preview]
-[Option C — real preview]
-[Option D — Show Image placeholder]
-Which one should I use?
+Os designs da semana 1 estão prontos:
+[Opção A — prévia real]
+[Opção B — prévia real]
+[Opção C — prévia real]
+[Opção D — espaço com "Show Image"]
+Qual devo usar?
 ```
 
-### ✓ Good
+### ✓ Certo
 
-When you detect the broken design during Step 6 verification, regenerate just
-that one design with the correct asset_id. Re-export, re-verify. Only
-present once all four designs in the batch have permanent, verified
-previews. If the second attempt also fails, ask the owner whether to skip,
-swap template, or try a different photo.
-
----
-
-## Gotcha: Generating assets without confirming all autofill fields have values
-
-**Why it matters:** Canva autofill silently renders empty placeholders when a
-field value is missing or the referenced `asset_id` doesn't exist. The result
-is a professional-looking template with blank white rectangles where the
-product photo and headline should be.
-
-### ✗ Bad
-
-Build calendar → immediately fire all `POST /autofills` in parallel → half
-the designs come back with empty image placeholders because product photos
-weren't uploaded first.
-
-### ✓ Good
-
-Build calendar → inventory every autofill field slot-by-slot → upload missing
-product images → confirm all field values with owner → then generate designs
-in parallel, with every field pre-populated.
+Quando detectar o design quebrado na verificação da Etapa 6, gere de novo só
+aquele design com o asset_id correto. Exporte e verifique outra vez. Só
+apresente quando os quatro designs do lote tiverem prévias permanentes e
+verificadas. Se a segunda tentativa também falhar, pergunte ao dono se quer pular,
+trocar o modelo ou tentar outra foto.
 
 ---
 
-## Gotcha: Passing invalid values to image autofill fields
+## Armadilha: gerar peças sem confirmar que todos os campos de preenchimento têm valor
 
-**Why it matters:** When an autofill image field receives an empty string, a
-file path, a URL, or a stale/invalid `asset_id`, Canva does not error — it
-silently renders the template's default placeholder graphic (e.g., a generic
-landscape with clouds and hills). The design looks "finished" but the hero
-image is stock art, not the owner's product photo.
+**Por que importa:** o preenchimento automático do Canva mostra em silêncio espaços vazios quando falta o
+valor de um campo ou o `asset_id` citado não existe. O resultado
+é um modelo de aparência profissional com retângulos brancos vazios onde deveriam estar a
+foto do produto e o título.
 
-### ✗ Bad
+### ✗ Errado
 
-Upload product photo → don't wait for the upload job to complete → pass the
-`job_id` (not the `asset.id`) into the autofill data → design renders with
-a placeholder landscape instead of the product photo.
+Montar o calendário → disparar na hora todos os `POST /autofills` em paralelo → metade
+dos designs volta com espaços de imagem vazios porque as fotos do produto
+não foram enviadas antes.
 
-### ✓ Good
+### ✓ Certo
 
-Upload product photo via `POST /v1/asset-uploads` → poll
-`GET /v1/asset-uploads/{job_id}` until `status == "success"` → extract
-`asset.id` from the response → pass that exact ID into the autofill image
-field. Verify every image field has a confirmed `asset.id` before calling
+Monte o calendário → inventarie todo campo de preenchimento, espaço a espaço → envie as imagens de
+produto que faltam → confirme com o dono os valores de todos os campos → só então gere os designs
+em paralelo, com todo campo já preenchido.
+
+---
+
+## Armadilha: passar valores inválidos a campos de imagem do preenchimento automático
+
+**Por que importa:** quando um campo de imagem recebe uma string vazia, um
+caminho de arquivo, uma URL ou um `asset_id` vencido/inválido, o Canva não dá erro: ele
+mostra em silêncio o gráfico genérico padrão do modelo (por exemplo, uma paisagem
+genérica com nuvens e colinas). O design parece "pronto", mas a imagem
+principal é de banco de imagens, não a foto do produto do dono.
+
+### ✗ Errado
+
+Enviar a foto do produto → não esperar o job de envio terminar → passar o
+`job_id` (não o `asset.id`) nos dados do preenchimento → o design sai com
+uma paisagem genérica no lugar da foto do produto.
+
+### ✓ Certo
+
+Envie a foto do produto por `POST /v1/asset-uploads` → consulte
+`GET /v1/asset-uploads/{job_id}` até `status == "success"` → extraia
+`asset.id` da resposta → passe esse ID exato no campo de imagem do
+preenchimento. Verifique que todo campo de imagem tem um `asset.id` confirmado antes de chamar
 `POST /autofills`.
 
 ---
 
-## Gotcha: Embedding Canva CDN thumbnail URLs in markdown
+## Armadilha: incorporar em markdown as URLs de miniatura da CDN do Canva
 
-**Why it matters:** Canva's autofill response returns short-lived,
-authenticated CDN URLs from `design.canva.ai`. These expire within minutes.
-If Claude embeds them as markdown images (`![](design.canva.ai/...)`), they
-render as broken "Show Image" placeholders by the time the message is shown.
+**Por que importa:** a resposta do preenchimento do Canva devolve URLs de CDN autenticadas e de vida
+curta, em `design.canva.ai`. Elas expiram em minutos.
+Se Claude as incorporar como imagens de markdown (`![](design.canva.ai/...)`), elas
+aparecem como espaços quebrados com "Show Image" quando a mensagem é exibida.
 
-### ✗ Bad
+### ✗ Errado
 
-Generate 8 designs → manually embed each CDN thumbnail URL in the response
-as `![Hero 1](https://design.canva.ai/xxx)` → all images show as broken
-gray placeholders because the URLs expired before render.
+Gerar 8 designs → incorporar à mão cada URL de miniatura da CDN na resposta
+como `![Hero 1](https://design.canva.ai/xxx)` → todas as imagens aparecem como espaços
+cinza quebrados porque as URLs expiraram antes da exibição.
 
-### ✓ Good
+### ✓ Certo
 
-Either let the native Cowork carousel render the tool result automatically,
-or export each design via `POST /exports` and embed the **permanent** export
-URL. As a final fallback, link to the design's permanent edit URL
-(`https://www.canva.com/d/{design_id}`). Never re-embed `design.canva.ai`
-URLs.
+Ou deixe o carrossel nativo do Cowork mostrar o resultado da ferramenta automaticamente,
+ou exporte cada design por `POST /exports` e incorpore a URL de exportação
+**permanente**. Como alternativa final, use um link para a URL permanente de edição do design
+(`https://www.canva.com/d/{design_id}`). Nunca incorpore de novo URLs de
+`design.canva.ai`.
 
 ---
 
-## Gotcha: Listing designs one-by-one as individual image blocks
+## Armadilha: listar os designs um a um, como blocos de imagem separados
 
-**Why it matters:** When Claude lists each design as a separate block
-("Hero 1 / [image] / Hero 2 / [image]"), the images render as broken
-gray "Show Image" placeholders. Presenting all designs together in a
-single grouped batch triggers Cowork's side-by-side carousel, which
-renders correctly.
+**Por que importa:** quando Claude lista cada design como um bloco separado
+("Destaque 1 / [imagem] / Destaque 2 / [imagem]"), as imagens aparecem como espaços
+cinza quebrados com "Show Image". Apresentar todos os designs juntos em um
+único lote agrupado aciona o carrossel lado a lado do Cowork, que
+aparece corretamente.
 
-### ✗ Bad
+### ✗ Errado
 
 ```
-Hero 1 — Multi-property portfolio
+Destaque 1 — Portfólio de vários imóveis
 [Show Image]
-View in Canva: https://canva.com/d/xxx
+Ver no Canva: https://canva.com/d/xxx
 
-Hero 2 — Coastal market case study
+Destaque 2 — Estudo de caso do mercado litorâneo
 [Show Image]
-View in Canva: https://canva.com/d/yyy
+Ver no Canva: https://canva.com/d/yyy
 ```
 
-### ✓ Good
+### ✓ Certo
 
-Present all designs in one grouped response so they render as a
-side-by-side carousel. Below the carousel, add a single prompt:
-
-```
-Here are 4 hero designs for Week 1. Scroll through the carousel
-above and let me know which one to keep.
-```
-
----
-
-## Gotcha: Generating designs sequentially instead of in parallel
-
-**Why it matters:** Generating designs one at a time means the owner waits
-through N round trips instead of one. Fire all generation requests within a
-batch at once and present selection after all jobs complete.
-
-### ✗ Bad
-
-Generate design 1 → wait → show it → generate design 2 → wait → show it →
-… × 8 designs. Owner watches a slow drip for 10 minutes.
-
-### ✓ Good
-
-Fire all designs in the current batch at once → poll all jobs concurrently →
-once all complete, export each → verify visually → then present.
-
----
-
-## Gotcha: Auto-selecting a brand template for Pro/Teams users
-
-**Why it matters:** Pro/Teams users have no brand-template API access. If
-Claude guesses a template by name and generates with the wrong one, the owner
-gets designs in the wrong colors/fonts and has to redo the work in Canva
-manually.
-
-### ✗ Bad
+Apresente todos os designs em uma só resposta agrupada, para que apareçam como um
+carrossel lado a lado. Abaixo do carrossel, acrescente uma única pergunta:
 
 ```
-Found template "Square Post - Blue". Using this for all feed posts.
-```
-…followed by 8 designs in blue when the brand is green.
-
-### ✓ Good
-
-```
-I found 3 templates in your Canva library that could work for feed posts:
-1. Square Post - Blue  (last edited March 2026)
-2. Summer Promo - Green  (last edited April 2026)
-3. Product Feature Card  (last edited Jan 2026)
-
-Which one should I use?
+Aqui estão 4 designs de destaque para a semana 1. Percorra o carrossel
+acima e me diga qual manter.
 ```
 
 ---
 
-## Gotcha: Caption voice drift across a long calendar
+## Armadilha: gerar designs em sequência em vez de em paralelo
 
-**Why it matters:** When drafting 12–20 captions in one pass, the tone tends
-to drift — early captions follow the brief's voice markers, later ones slip
-into generic marketing copy. Owners notice immediately.
+**Por que importa:** gerar um design por vez faz o dono esperar
+N idas e voltas em vez de uma. Dispare de uma vez todas as requisições de geração de um
+lote e apresente a escolha depois que todos os jobs terminarem.
 
-### ✗ Bad
+### ✗ Errado
 
-Post 1: "Our handmade candles are the perfect summer gift 🌿" (matches brief: "warm, conversational")  
-Post 10: "Elevate your ambiance with our artisanal fragrance collection." (corporate drift)
+Gerar o design 1 → esperar → mostrar → gerar o design 2 → esperar → mostrar →
+… × 8 designs. O dono assiste a um conta-gotas por 10 minutos.
 
-### ✓ Good
+### ✓ Certo
 
-Before drafting, anchor on 2–3 voice markers from the brief (e.g., "casual,
-friendly, uses light humor"). Re-read the first draft caption before writing
-each new one. If the owner flags a voice mismatch on any caption, re-read that
-caption and flag it as the recalibration point for the remaining drafts.
+Dispare de uma vez todos os designs do lote atual → consulte todos os jobs ao mesmo tempo →
+quando todos terminarem, exporte cada um → verifique visualmente → só então apresente.
 
 ---
 
-## Gotcha: Staging HubSpot posts without verifying `scheduledAt` is in the future
+## Armadilha: escolher automaticamente um modelo de marca para usuários Pro/Teams
 
-**Why it matters:** HubSpot rejects posts with `scheduledAt` in the past with
-a validation error. If the calendar was built on an earlier date and the
-owner is only now staging, some dates may have passed.
+**Por que importa:** usuários Pro/Teams não têm acesso à API de modelos de marca. Se
+Claude adivinhar um modelo pelo nome e gerar com o errado, o dono
+recebe designs com cores/fontes erradas e precisa refazer o trabalho no Canva
+à mão.
 
-### ✗ Bad
+### ✗ Errado
 
-Build calendar on April 1st for June posts → owner approves May 15th → try to
-stage without checking → post for "April 30th 10:00 AM" returns 400.
+```
+Achei o modelo "Square Post - Blue". Vou usá-lo em todos os posts do feed.
+```
+…seguido de 8 designs em azul quando a marca é verde.
 
-### ✓ Good
+### ✓ Certo
 
-Before calling `POST /social/posts`, compare each `scheduledAt` against the
-current UTC time. If any post date has passed, surface it: "The post scheduled
-for April 30th has already passed. Should I skip it, or reschedule it to next
-week?"
+```
+Achei 3 modelos na sua biblioteca do Canva que podem servir para posts do feed:
+1. Square Post - Blue  (última edição em março de 2026)
+2. Summer Promo - Green  (última edição em abril de 2026)
+3. Product Feature Card  (última edição em jan de 2026)
+
+Qual devo usar?
+```
+
+---
+
+## Armadilha: a voz da legenda se desvia ao longo de um calendário longo
+
+**Por que importa:** ao redigir 12–20 legendas de uma vez, o tom tende
+a se desviar: as primeiras legendas seguem os marcadores de voz do briefing, as últimas escorregam
+para texto genérico de marketing. Os donos percebem na hora.
+
+### ✗ Errado
+
+Post 1: "Nossas velas feitas à mão são o presente perfeito de verão 🌿" (corresponde ao briefing: "caloroso, em tom de conversa")  
+Post 10: "Eleve o seu ambiente com nossa coleção de fragrâncias artesanais." (desvio corporativo)
+
+### ✓ Certo
+
+Antes de redigir, ancore-se em 2–3 marcadores de voz do briefing (por exemplo, "casual,
+simpático, usa humor leve"). Releia a primeira legenda redigida antes de escrever
+cada nova. Se o dono apontar uma diferença de voz em alguma legenda, releia essa
+legenda e marque-a como ponto de recalibração para os rascunhos restantes.
+
+---
+
+## Armadilha: preparar posts no HubSpot sem verificar se `scheduledAt` está no futuro
+
+**Por que importa:** o HubSpot rejeita posts com `scheduledAt` no passado com
+um erro de validação. Se o calendário foi montado em uma data anterior e o
+dono só está preparando agora, algumas datas podem ter passado.
+
+### ✗ Errado
+
+Montar o calendário em 1º de abril para posts de junho → o dono aprova em 15 de maio → tentar
+preparar sem verificar → o post de "30 de abril 10:00 AM" devolve 400.
+
+### ✓ Certo
+
+Antes de chamar `POST /social/posts`, compare cada `scheduledAt` com o
+horário UTC atual. Se a data de algum post já passou, mostre: "O post agendado
+para 30 de abril já passou. Devo pular ou reagendar para a próxima
+semana?"

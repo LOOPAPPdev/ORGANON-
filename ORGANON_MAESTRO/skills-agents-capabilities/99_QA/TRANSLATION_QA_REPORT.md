@@ -1,6 +1,6 @@
 # Relatório de qualidade da tradução (Fase 2, parcial)
 
-Plugin avaliado: `pequenos-negocios`. Palavras traduzidas: 84.5%.
+Plugin avaliado: `pequenos-negocios`. Palavras traduzidas: 92.0%.
 
 | Verificação | Resultado |
 |---|---|
@@ -11,12 +11,12 @@ Plugin avaliado: `pequenos-negocios`. Palavras traduzidas: 84.5%.
 | Nomes antigos de skills | 0. "restock" ainda aparece como verbo em textos em inglês |
 | `claude plugin validate` | plugin e marketplace aprovados |
 | Instalação pelo marketplace, em configuração isolada | ok |
-| Paridade com a origem nos 180 Markdown completos | títulos, tabelas, listas, códigos e números iguais |
+| Paridade com a origem nos 192 Markdown completos | títulos, tabelas, listas, códigos e números iguais |
 | Descrições de ativação | 44 traduzidas, todas com até 1.024 caracteres |
 
 ## Pendências
 
-1. Traduzir o corpo de 4 skills e 27 arquivos de apoio. A lista está em `00_GOVERNANCE/TRANSLATION_MANIFEST.md`.
+1. Traduzir o corpo de 2 skills e 17 arquivos de apoio. A lista está em `00_GOVERNANCE/TRANSLATION_MANIFEST.md`.
 2. Trocar o título `## Business context` e seus campos em todos os arquivos de uma só vez. É um contrato lido por várias skills; mudar só uma parte quebraria a leitura.
 3. Testar com um modelo se as frases em português ativam a skill certa. Só a descoberta foi testada.
 4. Traduzir os outros 21 plugins.

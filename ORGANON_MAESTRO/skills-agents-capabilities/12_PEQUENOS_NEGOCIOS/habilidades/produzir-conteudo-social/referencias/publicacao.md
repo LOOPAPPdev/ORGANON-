@@ -1,59 +1,59 @@
-# Publishing and staging
+# Publicação e preparação
 
-Two paths, in order of preference. Whichever one runs, the post is **staged,
-never published** — the owner controls go-live and can still cancel or edit.
+Dois caminhos, em ordem de preferência. Seja qual for o usado, o post é **preparado,
+nunca publicado**: o dono controla a entrada no ar e ainda pode cancelar ou editar.
 
-| Path | When | What the owner gets |
+| Caminho | Quando | O que o dono recebe |
 |---|---|---|
-| HubSpot social | Marketing Hub Professional or higher | A scheduled post in the HubSpot campaign queue |
-| Scheduling CSV | No HubSpot, or a non-Professional HubSpot plan | A CSV to import into Buffer, Later, or their tool |
+| Social do HubSpot | Marketing Hub Professional ou superior | Um post agendado na fila de campanhas do HubSpot |
+| CSV de agendamento | Sem HubSpot, ou plano do HubSpot que não é o Professional | Um CSV para importar no Buffer, no Later ou na ferramenta dele |
 
 ---
 
-## Before staging anything
+## Antes de preparar qualquer coisa
 
-1. **Every scheduled time must be in the future.** Calendars built weeks ago
-   go stale quietly. Compare each time against now and surface any that have
-   passed: "The Jul 8 post date has already passed. Skip it or move it?"
-2. **Every asset URL must be a permanent export URL,** not an autofill
-   response thumbnail. Those expire in minutes and attach as broken images.
-3. **The caption must be the approved one,** not a later edit that skipped
-   Checkpoint 3.
-
----
-
-## HubSpot social staging
-
-Requires: **HubSpot Marketing Hub Professional** (or higher).  
-Base URL: `https://api.hubapi.com`  
-Auth: Bearer token (OAuth 2.0 or private app token).
+1. **Todo horário agendado precisa estar no futuro.** Calendários montados há semanas
+   vencem sem aviso. Compare cada horário com o de agora e mostre os que já
+   passaram: "A data do post de 8 de jul já passou. Pulo ou mudo?"
+2. **Toda URL de material precisa ser uma URL permanente de exportação,** não uma miniatura da
+   resposta do preenchimento. Essas expiram em minutos e são anexadas como imagens quebradas.
+3. **A legenda precisa ser a aprovada,** não uma edição posterior que pulou o
+   Ponto de controle 3.
 
 ---
 
-## Tier check
+## Preparação social no HubSpot
 
-If you're unsure whether the user has Marketing Hub Professional:
+Exige: **HubSpot Marketing Hub Professional** (ou superior).  
+URL base: `https://api.hubapi.com`  
+Autenticação: token Bearer (OAuth 2.0 ou token de aplicativo privado).
+
+---
+
+## Verificação do plano
+
+Se não tiver certeza de que o usuário tem o Marketing Hub Professional:
 
 ```
 GET /crm/v3/objects/companies?limit=1
 ```
 
-Check the `subscriptionType` on the account. If the API returns a 403 on
-social endpoints, tell the user: "HubSpot campaign staging requires Marketing
-Hub Professional. Your current plan doesn't include it. I can export a
-scheduling CSV instead — would that work?"
+Verifique o `subscriptionType` da conta. Se a API devolver 403 nos
+endpoints sociais, diga ao usuário: "A preparação de campanhas no HubSpot exige o Marketing
+Hub Professional. Seu plano atual não inclui isso. Posso exportar um
+CSV de agendamento no lugar — serve?"
 
 ---
 
-## Create a campaign
+## Criar uma campanha
 
 ```
 POST /marketing/v3/campaigns
 {
-  "name": "Summer Sale 2026 — Social",
+  "name": "Liquidação de verão 2026 — Social",
   "startDate": "2026-06-01",
   "endDate":   "2026-06-30",
-  "currencyCode": "<Currency from the Business context block, e.g. AUD>",
+  "currencyCode": "<Currency do bloco Business context, por exemplo AUD>",
   "utm": {
     "source": "social",
     "medium": "owned",
@@ -62,13 +62,13 @@ POST /marketing/v3/campaigns
 }
 ```
 
-Response: `{ "id": "<campaign_id>", ... }` — save this for social post association.
+Resposta: `{ "id": "<campaign_id>", ... }`. Guarde-o para associar os posts sociais.
 
 ---
 
-## Create a social post
+## Criar um post social
 
-One call per calendar row. Stage as `SCHEDULED`, never `PUBLISHED`.
+Uma chamada por linha do calendário. Prepare como `SCHEDULED`, nunca `PUBLISHED`.
 
 ```
 POST /marketing/v3/social/posts
@@ -76,7 +76,7 @@ POST /marketing/v3/social/posts
   "campaignId": "<campaign_id>",
   "channelId":  "<hubspot_channel_id>",
   "content": {
-    "body": "<approved caption text>"
+    "body": "<texto da legenda aprovada>"
   },
   "scheduledAt": "2026-06-03T10:00:00Z",
   "attachments": [
@@ -88,79 +88,79 @@ POST /marketing/v3/social/posts
 }
 ```
 
-**`channelId`** — the HubSpot Social account ID (not the platform name).
-Retrieve connected accounts:
+**`channelId`** — o ID da conta social no HubSpot (não o nome da plataforma).
+Obtenha as contas conectadas:
 ```
 GET /marketing/v3/social/channels
 ```
-Match by `type` (`INSTAGRAM`, `FACEBOOK`, `TWITTER`, `LINKEDIN`) and use the `id` field.
+Associe pelo `type` (`INSTAGRAM`, `FACEBOOK`, `TWITTER`, `LINKEDIN`) e use o campo `id`.
 
-**`scheduledAt`** — must be in the future (relative to the time of the API
-call). Use noon local time for the owner's timezone unless they specify
-otherwise.
+**`scheduledAt`** — precisa estar no futuro (em relação ao momento da chamada
+à API). Use o meio-dia local no fuso do dono, a menos que ele diga
+outra coisa.
 
 ---
 
-## Verify the scheduled queue
+## Verificar a fila agendada
 
-After staging all posts:
+Depois de preparar todos os posts:
 
 ```
 GET /marketing/v3/social/posts?status=SCHEDULED&campaignId=<campaign_id>
 ```
 
-Surface results in a table: date, channel, first 60 chars of caption, status.
-Provide the direct HubSpot campaign URL:
+Mostre os resultados em uma tabela: data, canal, primeiros 60 caracteres da legenda, situação.
+Dê a URL direta da campanha no HubSpot:
 `https://app.hubspot.com/content/{portalId}/social/campaigns/{campaign_id}`
 
-Tell the user: "Posts are scheduled and will publish automatically. You can
-cancel or edit any post in HubSpot before the send time."
+Diga ao usuário: "Os posts estão agendados e serão publicados automaticamente. Você pode
+cancelar ou editar qualquer post no HubSpot antes do horário de envio."
 
 ---
 
-## CSV fallback (non-Professional users)
+## Alternativa em CSV (usuários sem o Professional)
 
-When HubSpot staging is not available, export a CSV the user can import into
-Buffer, Later, or their scheduler of choice.
+Quando a preparação no HubSpot não estiver disponível, exporte um CSV que o usuário possa importar no
+Buffer, no Later ou no agendador que preferir.
 
-Column headers:
+Cabeçalhos das colunas:
 ```
 Date,Time,Channel,Caption,ImageURL,Status
 ```
 
-Example row:
+Linha de exemplo:
 ```
-2026-06-03,10:00 AM CDT,Instagram,"Summer Sale: 30% off candles ☀️ ...",https://canva.com/export/...,Scheduled
+2026-06-03,10:00 AM CDT,Instagram,"Liquidação de verão: 30% de desconto em velas ☀️ ...",https://canva.com/export/...,Scheduled
 ```
 
-Tell the user: "I've prepared a scheduling CSV since your HubSpot plan doesn't
-include social staging. You can import this into Buffer or Later. [file path]"
+Diga ao usuário: "Preparei um CSV de agendamento, já que seu plano do HubSpot não
+inclui a preparação de posts sociais. Você pode importá-lo no Buffer ou no Later. [caminho do arquivo]"
 
 ---
 
-## Field reference
+## Referência dos campos
 
-| Field | Type | Notes |
+| Campo | Tipo | Observações |
 |-------|------|-------|
-| `campaignId` | string | UUID from campaign creation |
-| `channelId` | string | From `GET /social/channels` |
-| `content.body` | string | Caption text; max 2,000 chars |
-| `scheduledAt` | ISO 8601 | Must be future time; include timezone offset |
-| `attachments[].url` | string | Public URL (Canva export URL works) |
-| `status` | enum | Always `"SCHEDULED"` — never `"PUBLISHED"` |
+| `campaignId` | string | UUID da criação da campanha |
+| `channelId` | string | De `GET /social/channels` |
+| `content.body` | string | Texto da legenda; máximo de 2,000 caracteres |
+| `scheduledAt` | ISO 8601 | Precisa ser um horário futuro; inclua o deslocamento do fuso |
+| `attachments[].url` | string | URL pública (a URL de exportação do Canva funciona) |
+| `status` | enum | Sempre `"SCHEDULED"` — nunca `"PUBLISHED"` |
 
 ---
 
-## Email handoff
+## Entrega dos e-mails
 
-Email copy is never staged by this skill, on any path. Present the approved
-subject, preheader, and body inline, grouped by send date, for the owner to
-paste into whatever they send from:
+O texto de e-mail nunca é preparado em outra ferramenta por esta habilidade, em nenhum caminho. Apresente na conversa
+o assunto, o pré-cabeçalho e o corpo aprovados, agrupados por data de envio, para o dono
+colar na ferramenta que usa para enviar:
 
 ```
-Jul 11 — "Your service plan renews Aug 1"
-Aug 5  — "Two tune-up slots left this month"
+11 de jul — "Seu plano de serviço renova em 1º de ago"
+5 de ago  — "Restam duas vagas de revisão neste mês"
 ```
 
-That is the whole handoff. Do not offer to send it, and do not build a Canva
-design for it.
+Essa é a entrega inteira. Não ofereça enviar e não monte um design no Canva
+para isso.

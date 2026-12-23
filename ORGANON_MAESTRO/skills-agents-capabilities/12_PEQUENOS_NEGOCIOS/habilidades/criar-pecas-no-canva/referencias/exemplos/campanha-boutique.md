@@ -1,181 +1,181 @@
-# Worked Example: Retail Boutique Brief → Campaign
+# Exemplo resolvido: Briefing de boutique de varejo → Campanha
 
-**Business:** Bloom & Thread — women's clothing boutique, Charleston SC  
-**Canva tier:** Teams (no Enterprise)  
-**HubSpot tier:** Marketing Hub Professional  
-**Brief source:** planejar-conteudo skill output (approved by owner)
-
----
-
-## Input: Approved brief (summary)
-
-```
-Push hard: Linen summer dresses (top seller, trending +22% MoM)
-Hold steady: Accessories
-Seasonal opportunity: Back-to-school transition (Aug 15 pivot)
-Offer: Buy 2 dresses, get 1 accessory free (runs June 1–July 31)
-Channels: Instagram feed, Instagram story, Facebook feed
-Cadence: 3× per week, Mon/Wed/Fri, 10 AM ET
-Voice: Warm, conversational, light humor. No corporate copy.
-```
+**Negócio:** Bloom & Thread — boutique de roupas femininas, Charleston SC  
+**Plano do Canva:** Teams (sem Enterprise)  
+**Plano do HubSpot:** Marketing Hub Professional  
+**Fonte do briefing:** saída da habilidade planejar-conteudo (aprovada pelo dono)
 
 ---
 
-## Stage 1: Posting calendar (presented for approval)
+## Entrada: Briefing aprovado (resumo)
 
-| Date | Channel | Theme | Asset type | Caption angle |
+```
+Impulsionar: vestidos de verão de linho (mais vendidos, em alta de +22% sobre o mês anterior)
+Manter: acessórios
+Oportunidade sazonal: transição para a volta às aulas (virada em 15 de ago)
+Oferta: compre 2 vestidos, ganhe 1 acessório (de 1º de junho a 31 de julho)
+Canais: feed do Instagram, story do Instagram, feed do Facebook
+Cadência: 3× por semana, seg/qua/sex, 10 AM ET
+Voz: calorosa, em tom de conversa, humor leve. Sem texto corporativo.
+```
+
+---
+
+## Fase 1: Calendário de publicação (apresentado para aprovação)
+
+| Data | Canal | Tema | Tipo de peça | Ângulo da legenda |
 |------|---------|-------|------------|---------------|
-| Jun 2 | Instagram feed | Linen dresses launch | Square post | Product intro — "finally, a dress you can wear to both places" |
-| Jun 4 | Facebook feed | Linen dresses | Landscape post | Social proof — "our most-reached-for item this spring" |
-| Jun 6 | Instagram story | Buy 2 get 1 offer | Story (16:9) | Offer urgency — swipe up |
-| Jun 9 | Instagram feed | Linen styling tip | Square post | Education — "3 ways to style the linen midi" |
-| Jun 11 | Facebook feed | Behind the scenes | Landscape post | Brand story — how they're made |
-| Jun 13 | Instagram story | Weekend outfit inspo | Story (16:9) | Lifestyle — "your Saturday, sorted" |
+| 2 de jun | Feed do Instagram | Lançamento dos vestidos de linho | Post quadrado | Apresentação do produto — "finalmente, um vestido que dá para usar nos dois lugares" |
+| 4 de jun | Feed do Facebook | Vestidos de linho | Post horizontal | Prova social — "nossa peça mais procurada nesta primavera" |
+| 6 de jun | Story do Instagram | Oferta compre 2, ganhe 1 | Story (16:9) | Urgência da oferta — arraste para cima |
+| 9 de jun | Feed do Instagram | Dica de estilo com linho | Post quadrado | Educação — "3 jeitos de usar o midi de linho" |
+| 11 de jun | Feed do Facebook | Bastidores | Post horizontal | História da marca — como são feitos |
+| 13 de jun | Story do Instagram | Inspiração de look de fim de semana | Story (16:9) | Estilo de vida — "seu sábado, resolvido" |
 | … | … | … | … | … |
 
-*Owner approved — "move Jun 11 to Jun 12, I'm posting about the sale that day. Otherwise great."*  
-*(Calendar updated; proceeding to Stage 2.)*
+*O dono aprovou — "passe 11 de jun para 12 de jun, vou postar sobre a promoção nesse dia. De resto, ótimo."*  
+*(Calendário atualizado; seguindo para a Fase 2.)*
 
 ---
 
-## Stage 2: Canva asset generation (Pro/Teams path)
+## Fase 2: Geração de peças no Canva (caminho Pro/Teams)
 
-**Template selection exchange:**
+**Conversa sobre a escolha do modelo:**
 
 ```
-Claude: I found 3 square-post templates in your Canva library:
-  1. Boutique Square - Cream  (last edited Apr 2026)
-  2. Summer Promo - Sand      (last edited Mar 2026)
-  3. Product Feature Bold     (last edited Feb 2026)
-  Which should I use for the feed posts?
+Claude: Achei 3 modelos de post quadrado na sua biblioteca do Canva:
+  1. Boutique Square - Cream  (última edição em abr de 2026)
+  2. Summer Promo - Sand      (última edição em mar de 2026)
+  3. Product Feature Bold     (última edição em fev de 2026)
+  Qual devo usar nos posts do feed?
 
-Owner: The cream one, #1.
+Dono: O creme, #1.
 
-Claude: Got it. I'll use "Boutique Square - Cream" for all feed posts.
-        Creating design shells now — I'll give you the links to fill in
-        the product photos and text in Canva, then come back so I can export.
+Claude: Entendido. Vou usar "Boutique Square - Cream" em todos os posts do feed.
+        Criando as bases dos designs agora — dou os links para você preencher
+        as fotos de produto e os textos no Canva; depois volte para eu exportar.
 ```
 
-*[Designs created; owner fills in Canva; returns design IDs]*
+*[Designs criados; o dono preenche no Canva; devolve os IDs dos designs]*
 
-**Export output:**
+**Saída da exportação:**
 ```
-Exporting previews...
-✓ Jun 2 feed post    → https://canva.com/export/abc123.png
-✓ Jun 4 Facebook     → https://canva.com/export/def456.png
-✓ Jun 6 story        → https://canva.com/export/ghi789.png
+Exportando prévias...
+✓ Post do feed de 2 de jun   → https://canva.com/export/abc123.png
+✓ Facebook de 4 de jun       → https://canva.com/export/def456.png
+✓ Story de 6 de jun          → https://canva.com/export/ghi789.png
 […]
 ```
 
-*Owner: "These look great. Go ahead."*
+*Dono: "Ficaram ótimos. Pode seguir."*
 
 ---
 
-## Stage 3: Caption drafts
+## Fase 3: Rascunhos de legendas
 
-**Jun 2 — Instagram feed (linen dresses launch)**
+**2 de jun — Feed do Instagram (lançamento dos vestidos de linho)**
 ```
-Finally, a dress you can wear to the farmer's market *and* to dinner. 🌿
+Finalmente, um vestido que dá para usar na feira *e* no jantar. 🌿
 
-Our linen midi just landed and it's already our most-requested piece this
-summer. Breathable, effortless, and yes — it has pockets.
+Nosso midi de linho acabou de chegar e já é a peça mais pedida deste
+verão. Respira, não dá trabalho e — sim — tem bolsos.
 
-Grab yours before the sizes go → link in bio.
+Garanta o seu antes que os tamanhos acabem → link na bio.
 
 #LinenDress #CharlestonStyle #SummerFashion #BloomAndThread
 ```
 
-**Jun 4 — Facebook feed (social proof)**
+**4 de jun — Feed do Facebook (prova social)**
 ```
-"I've worn it four times this week and I'm not even sorry."
+"Usei quatro vezes esta semana e nem me arrependo."
 
-That's a real review from a real customer about our linen midi. Between
-you and us, we're not surprised. Shop the collection at the link below.
-```
-
-**Jun 6 — Instagram story (offer)**
-```
-👗 Buy 2 dresses → get 1 accessory FREE
-
-Offer runs June 1–July 31. Don't sleep on it.
-
-Swipe up to shop →
+É uma avaliação real de uma cliente real sobre o nosso midi de linho. Cá
+entre nós, não ficamos surpresos. Veja a coleção no link abaixo.
 ```
 
-*Owner approved with one change: "Jun 4 caption — add the price at the end. 'USD 88, link below.'"*  
-*Caption updated.*
+**6 de jun — Story do Instagram (oferta)**
+```
+👗 Compre 2 vestidos → ganhe 1 acessório GRÁTIS
+
+Oferta de 1º de junho a 31 de julho. Não durma no ponto.
+
+Arraste para cima e compre →
+```
+
+*O dono aprovou com uma mudança: "Legenda de 4 de jun — ponha o preço no fim. 'USD 88, link abaixo.'"*  
+*Legenda atualizada.*
 
 ---
 
-## Stage 4: HubSpot staging
+## Fase 4: Preparação no HubSpot
 
-**Campaign created:**
+**Campanha criada:**
 ```
-Campaign: "Bloom & Thread — Summer Linen 2026"
-Start: Jun 2, 2026 | End: Jul 31, 2026
-Campaign ID: 8a72c1f4...
+Campanha: "Bloom & Thread — Linho de verão 2026"
+Início: 2 de jun de 2026 | Fim: 31 de jul de 2026
+ID da campanha: 8a72c1f4...
 ```
 
-**Scheduled queue (first 3):**
+**Fila agendada (primeiros 3):**
 
-| Scheduled | Channel | Caption preview | Status |
+| Agendado | Canal | Prévia da legenda | Situação |
 |-----------|---------|-----------------|--------|
-| Jun 2, 10:00 AM ET | Instagram | "Finally, a dress you can wear…" | SCHEDULED |
-| Jun 4, 10:00 AM ET | Facebook | '"I've worn it four times…"' | SCHEDULED |
-| Jun 6, 10:00 AM ET | Instagram Story | "Buy 2 dresses → get 1 accessory FREE…" | SCHEDULED |
+| 2 de jun, 10:00 AM ET | Instagram | "Finalmente, um vestido que dá para usar…" | SCHEDULED |
+| 4 de jun, 10:00 AM ET | Facebook | '"Usei quatro vezes…"' | SCHEDULED |
+| 6 de jun, 10:00 AM ET | Story do Instagram | "Compre 2 vestidos → ganhe 1 acessório GRÁTIS…" | SCHEDULED |
 
-**Final message to owner:**
+**Mensagem final ao dono:**
 ```
-Your campaign is staged in HubSpot:
+Sua campanha está preparada no HubSpot:
 https://app.hubspot.com/content/12345/social/campaigns/8a72c1f4
 
-Posts will publish automatically on schedule. You can cancel or edit
-any post in HubSpot before it goes out. Anything to change before we're done?
+Os posts serão publicados automaticamente no horário. Você pode cancelar ou editar
+qualquer post no HubSpot antes de sair. Algo a mudar antes de terminarmos?
 ```
 
 ---
 
-## Email content example (text-only — no Canva)
+## Exemplo de conteúdo de e-mail (só texto — sem Canva)
 
-Email rows skip Canva entirely. Claude writes the email subject, preheader,
-and body as plain prose in Stage 3, and the owner copies the content into
-their email tool when they're ready to send.
+Linhas de e-mail pulam o Canva por inteiro. Claude escreve o assunto, o pré-cabeçalho
+e o corpo do e-mail em prosa simples na Fase 3, e o dono copia o conteúdo para
+a ferramenta de e-mail quando estiver pronto para enviar.
 
-**Calendar row:**
+**Linha do calendário:**
 
-| Date | Channel | Theme | Asset type | Angle |
+| Data | Canal | Tema | Tipo de peça | Ângulo |
 |------|---------|-------|------------|-------|
-| Jun 5 | Email | Summer linen launch | Email (text) | Hero customer benefit + offer |
+| 5 de jun | E-mail | Lançamento do linho de verão | E-mail (texto) | Principal benefício ao cliente + oferta |
 
-**Stage 3 output (inline, no Canva involved):**
+**Saída da Fase 3 (na conversa, sem nenhum Canva):**
 
 ```
-Subject: Linen that actually breathes
-Preheader: New summer styles in — plus a small gift if you grab two.
+Assunto: Linho que respira de verdade
+Pré-cabeçalho: Novos modelos de verão — e um presentinho para quem levar dois.
 
-The first batch of linen midis just hit the floor. They're the kind of
-dress you can wear to brunch, to a wedding, or to the school pickup line
-without feeling like you've made a wardrobe decision.
+O primeiro lote de midis de linho acabou de chegar à loja. São o tipo de
+vestido que dá para usar em um brunch, em um casamento ou na fila da escola
+sem sentir que você tomou uma decisão de guarda-roupa.
 
-A few things worth knowing:
-  • Sizes XS–XL, four colorways
-  • Pockets (real ones)
-  • Buy 2 dresses through July 31 and we'll throw in a free accessory
+Algumas coisas que vale saber:
+  • Tamanhos XS–XL, quatro cores
+  • Bolsos (de verdade)
+  • Compre 2 vestidos até 31 de julho e o acessório é por nossa conta
 
-Stop by 412 King Street this weekend, or shop online below.
+Passe na 412 King Street neste fim de semana ou compre online abaixo.
 
-Shop the linen collection →
+Veja a coleção de linho →
 
 — Maya
 Bloom & Thread
 ```
 
-**Stage 4 handoff:**
+**Entrega da Fase 4:**
 
 ```
-Your social posts are scheduled in HubSpot: [link]
+Seus posts sociais estão agendados no HubSpot: [link]
 
-Email content for June 5 is drafted above — copy it into your email tool
-when you're ready to send. We don't stage emails directly; that lets you
-preview the formatting in your sending platform first.
+O conteúdo do e-mail de 5 de junho está redigido acima — copie-o para sua ferramenta de e-mail
+quando estiver pronto para enviar. Não preparamos e-mails diretamente; assim você
+confere antes a formatação na sua plataforma de envio.
 ```

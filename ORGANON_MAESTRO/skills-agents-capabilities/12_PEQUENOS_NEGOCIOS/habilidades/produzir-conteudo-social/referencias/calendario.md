@@ -1,116 +1,116 @@
-# The standing calendar
+# O calendário permanente
 
-The calendar is what makes this a content operation rather than a one-off
-campaign. It survives between sessions. Extend it; do not rebuild it.
-
----
-
-## Where it lives
-
-Keep the working record as `calendario-de-conteudo.md` in the working folder, and
-put a `Home:` line at the top of that file recording where the owner views
-the calendar: `artifact` (default), `notion: <page name or link>`, or
-`trello: <board name>`. That line is how the choice survives between
-sessions — on every run, read it first and update that home, never a second
-one. If the file has no `Home:` line, the home is the artifact.
-
-If the `Home:` line names Notion or Trello but the connector is not
-available this run, keep the file current, deliver the artifact view, and
-say the named home was skipped and why — do not clear the line.
-
-If HubSpot is connected, the staged queue is the system of record for
-anything already scheduled, and the calendar covers everything still in
-draft.
-
-On every run, open the existing calendar first and show three things before
-proposing anything new:
-
-```
-Published since last run:   6 posts (Jun 2 – Jun 24)
-Still scheduled:            4 posts (through Jul 6)
-Gap starting:               Jul 7 — nothing drafted
-```
-
-Owners judge this skill on whether the gap is shrinking.
+O calendário é o que faz disto uma operação de conteúdo em vez de uma campanha
+avulsa. Ele sobrevive entre sessões. Estenda-o; não o refaça.
 
 ---
 
-## Row format
+## Onde ele fica
 
-One row per post. The `Path` column is load-bearing — it decides whether the
-row ever touches Canva.
+Mantenha o registro de trabalho como `calendario-de-conteudo.md` na pasta de trabalho e
+ponha no topo desse arquivo uma linha `Casa:` que registre onde o dono vê
+o calendário: `artefato` (padrão), `notion: <nome ou link da página>` ou
+`trello: <nome do quadro>`. É por essa linha que a escolha sobrevive entre
+sessões: em toda execução, leia-a primeiro e atualize essa casa, nunca uma
+segunda. Se o arquivo não tiver a linha `Casa:`, a casa é o artefato.
 
-| Date | Channel | Path | Theme | Asset type | Angle | Status |
+Se a linha `Casa:` citar o Notion ou o Trello, mas o conector não estiver
+disponível nesta execução, mantenha o arquivo em dia, entregue a visão em artefato e
+diga que a casa citada foi pulada e por quê; não apague a linha.
+
+Se o HubSpot estiver conectado, a fila preparada é a fonte oficial de
+tudo que já está agendado, e o calendário cobre tudo que ainda está em
+rascunho.
+
+Em toda execução, abra primeiro o calendário existente e mostre três coisas antes de
+propor algo novo:
+
+```
+Publicados desde a última execução:   6 posts (2 de jun – 24 de jun)
+Ainda agendados:                      4 posts (até 6 de jul)
+Lacuna começa em:                     7 de jul — nada redigido
+```
+
+Os donos julgam esta habilidade pela lacuna estar ou não diminuindo.
+
+---
+
+## Formato da linha
+
+Uma linha por post. A coluna `Caminho` é estrutural: ela decide se a
+linha chega a tocar no Canva.
+
+| Data | Canal | Caminho | Tema | Tipo de peça | Ângulo | Situação |
 |---|---|---|---|---|---|---|
-| Jul 8 | Instagram feed | Canva (social) | Summer tune-ups | Square post | "before the first 95-degree day" | draft |
-| Jul 8 | Facebook | Repurpose of Jul 8 IG | 1200×630 crop | same | reuse | draft |
-| Jul 11 | Email | Text-only | Service plan renewal | Email body | "your plan renews Aug 1" | draft |
-| Jul 15 | LinkedIn | Canva (social) | Commercial work | Square post | "six buildings, one plan" | scheduled |
+| 8 de jul | Feed do Instagram | Canva (social) | Revisões de verão | Post quadrado | "antes do primeiro dia de 95 graus" | rascunho |
+| 8 de jul | Facebook | Reaproveita o IG de 8 de jul | recorte 1200×630 | o mesmo | reuso | rascunho |
+| 11 de jul | E-mail | Só texto | Renovação do plano de serviço | Corpo de e-mail | "seu plano renova em 1º de ago" | rascunho |
+| 15 de jul | LinkedIn | Canva (social) | Trabalho comercial | Post quadrado | "seis prédios, um plano" | agendado |
 
-Tag every email row `Text-only` before presenting. Tag repurposed rows against
-the asset they come from so nobody regenerates a design that already exists.
+Marque toda linha de e-mail como `Só texto` antes de apresentar. Associe as linhas reaproveitadas
+à peça de que vêm, para que ninguém gere de novo um design que já existe.
 
 ---
 
-## Cadence
+## Cadência
 
-Pick a cadence the owner can actually sustain and hold it. Three good posts a
-week beats fourteen mediocre ones followed by a three-month silence, which is
-the pattern almost every owner arrives with.
+Escolha uma cadência que o dono consiga mesmo sustentar e mantenha-a. Três bons posts por
+semana vencem catorze medíocres seguidos de três meses de silêncio, que é
+o padrão com que quase todo dono chega.
 
-| Business shape | Workable starting cadence |
+| Formato do negócio | Cadência inicial viável |
 |---|---|
-| Solo owner, no marketing help | 2 posts a week, 1 email a month |
-| Owner plus an office manager | 3–4 posts a week, 1 email every two weeks |
-| Has someone on marketing | 5 posts a week, weekly email |
+| Dono sozinho, sem ajuda de marketing | 2 posts por semana, 1 e-mail por mês |
+| Dono mais um gerente administrativo | 3–4 posts por semana, 1 e-mail a cada duas semanas |
+| Tem alguém no marketing | 5 posts por semana, e-mail semanal |
 
-Default the horizon to 30 days. Extend to 60 or 90 only when the owner has a
-dated reason — a seasonal push, a launch, a trade show.
+Use 30 dias como horizonte padrão. Estenda para 60 ou 90 só quando o dono tiver um
+motivo com data: uma campanha sazonal, um lançamento, uma feira do setor.
 
-Flag conflicts before presenting: two posts the same day for the same product,
-a promotional post landing on a holiday, a sale post after the sale ends.
+Aponte os conflitos antes de apresentar: dois posts no mesmo dia sobre o mesmo produto,
+um post promocional caindo em um feriado, um post de promoção depois que ela acabou.
 
 ---
 
-## Theme mix
+## Mistura de temas
 
-A calendar that is all promotion stops working. Aim roughly for:
+Um calendário só de promoção para de funcionar. Mire mais ou menos em:
 
-| Share | Type | Example for an HVAC business |
+| Parcela | Tipo | Exemplo para um negócio de climatização |
 |---|---|---|
-| 40% | Useful — teaches something | "What that rattling noise usually means" |
-| 30% | Proof — real work, real customers | Finished install, before and after |
-| 20% | Offer — the actual ask | "Tune-up slots for July are open" |
-| 10% | People — who the owner is | New tech joining the crew |
+| 40% | Útil — ensina algo | "O que aquele barulho costuma significar" |
+| 30% | Prova — trabalho real, clientes reais | Instalação concluída, antes e depois |
+| 20% | Oferta — o pedido de fato | "As vagas de revisão de julho estão abertas" |
+| 10% | Pessoas — quem é o dono | Novo técnico entrando na equipe |
 
-The proof rows are the ones owners underuse and the ones that perform. Ask for
-job photos.
+As linhas de prova são as que os donos menos usam e as que dão resultado. Peça
+fotos dos trabalhos.
 
 ---
 
-## Repurposing matrix
+## Matriz de reaproveitamento
 
-One approved design feeds several placements. Resize the approved asset rather
-than generating a new one — it costs a fraction of the quota and keeps the
-campaign visually consistent.
+Um design aprovado alimenta vários lugares. Redimensione a peça aprovada em vez
+de gerar uma nova: custa uma fração da cota e mantém a
+campanha visualmente consistente.
 
-| Source asset | Repurposes into | Size | Caption change |
+| Peça de origem | Reaproveita em | Tamanho | Mudança na legenda |
 |---|---|---|---|
-| Square feed post 1080×1080 | Story / Reels cover | 1080×1920 | Shorter, one line, add a sticker prompt |
-| Square feed post | Facebook feed | 1200×630 | Same message, drop hashtags to 2 |
-| Square feed post | LinkedIn | 1200×627 | Reframe to the business outcome, no hashtags |
-| Square feed post | Newsletter block | 600×400 | Becomes a section header, no CTA of its own |
-| Carousel slide 1 | Standalone feed post | 1080×1080 | Self-contained; cannot assume slides 2+ |
+| Post quadrado do feed 1080×1080 | Story / capa de Reels | 1080×1920 | Mais curta, uma linha, acrescente uma chamada em figurinha |
+| Post quadrado do feed | Feed do Facebook | 1200×630 | A mesma mensagem, reduza as hashtags para 2 |
+| Post quadrado do feed | LinkedIn | 1200×627 | Reenquadre para o resultado do negócio, sem hashtags |
+| Post quadrado do feed | Bloco de boletim | 600×400 | Vira um título de seção, sem chamada para ação própria |
+| Slide 1 do carrossel | Post avulso no feed | 1080×1080 | Independente; não pode contar com os slides 2 em diante |
 
-What travels: the photo, the brand treatment, the core claim. What does not:
-caption length, hashtag count, and the register. LinkedIn copy that reads like
-an Instagram caption is the tell that a post was pasted across channels.
+O que viaja: a foto, o tratamento da marca, a mensagem central. O que não viaja:
+o tamanho da legenda, a quantidade de hashtags e o registro. Texto de LinkedIn que parece
+legenda de Instagram é o sinal de que um post foi colado de um canal em outro.
 
 ---
 
-## Extending the horizon
+## Estender o horizonte
 
-When the owner asks for "more," extend from the existing themes rather than
-inventing a new content strategy. Look at what performed, keep the shape of
-it, and change the subject. If the analytics are not connected, ask which
-posts they liked; that is a real signal and costs one question.
+Quando o dono pedir "mais", estenda a partir dos temas existentes em vez de
+inventar uma nova estratégia de conteúdo. Veja o que deu resultado, mantenha o formato
+e mude o assunto. Se as análises não estiverem conectadas, pergunte de
+quais posts ele gostou; é um sinal real e custa uma pergunta.

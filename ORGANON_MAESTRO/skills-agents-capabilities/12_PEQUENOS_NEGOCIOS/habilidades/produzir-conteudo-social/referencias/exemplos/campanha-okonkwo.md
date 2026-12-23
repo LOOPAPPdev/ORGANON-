@@ -1,190 +1,190 @@
-# Worked example — Okonkwo Mechanical, July
+# Exemplo resolvido — Okonkwo Mechanical, julho
 
-Ray Okonkwo runs Okonkwo Mechanical, an HVAC company with four techs. Canva
-Pro is connected. No Shopify (he is a service business, not retail). HubSpot
-is on Starter, so social staging is not available and the CSV path is used.
+Ray Okonkwo dirige a Okonkwo Mechanical, uma empresa de climatização com quatro técnicos. O Canva
+Pro está conectado. Sem Shopify (é um negócio de serviços, não de varejo). O HubSpot
+está no Starter, então a preparação social não está disponível e o caminho do CSV é usado.
 
-Voice profile is already built and is the one in `../../../../compartilhado/perfil-de-voz.md`:
-short sentences, contractions, "the work" not "solutions," never "reach out."
+O perfil de voz já está criado e é o de `../../../../compartilhado/perfil-de-voz.md`:
+frases curtas, contrações, "o trabalho" e não "soluções", nunca "entrar em contato".
 
 ---
 
-## Run 1 — the standing calendar
+## Execução 1 — o calendário permanente
 
 ```
-Owner: "We've gone quiet on Facebook. Can you get us posting again?"
+Dono: "Nosso Facebook ficou parado. Você consegue nos fazer voltar a postar?"
 ```
 
-Open the existing calendar. There isn't one yet, so say so and set a cadence
-before drafting anything:
+Abra o calendário existente. Ainda não há um, então diga isso e defina uma cadência
+antes de redigir qualquer coisa:
 
 ```
-Nothing on file yet, so this is the first calendar.
+Não há nada registrado ainda, então este é o primeiro calendário.
 
-You're a four-tech shop with an office manager, so three posts a week is
-realistic and two is comfortable. I'd start at two and add the third once
-it's sticking. Sound right?
+Vocês são uma oficina de quatro técnicos com um gerente administrativo, então três posts por semana é
+realista e dois é confortável. Eu começaria com dois e acrescentaria o terceiro quando
+estiver pegando. Faz sentido?
 ```
 
-Ray picks two a week for 30 days, Facebook and Instagram. Eight posts, plus
-one email for service-plan renewals.
+Ray escolhe dois por semana durante 30 dias, no Facebook e no Instagram. Oito posts, mais
+um e-mail sobre renovações do plano de serviço.
 
-Calendar presented, with the Path column doing its job:
+Calendário apresentado, com a coluna Caminho fazendo o trabalho dela:
 
-| Date | Channel | Path | Theme | Asset type | Angle |
+| Data | Canal | Caminho | Tema | Tipo de peça | Ângulo |
 |---|---|---|---|---|---|
-| Jul 8 | Instagram feed | Canva (social) | Useful | Square post | "what that rattling noise means" |
-| Jul 8 | Facebook | Repurpose of Jul 8 IG | Useful | 1200×630 | same |
-| Jul 11 | Email | Text-only | Offer | Email body | "your plan renews Aug 1" |
-| Jul 15 | Instagram feed | Canva (social) | Proof | Square post | Kirby Street install, before and after |
-| Jul 18 | Instagram feed | Canva (social) | Offer | Square post | "July tune-up slots are open" |
-| Jul 22 | Instagram feed | Canva (social) | People | Square post | Marcus joining the crew |
-| Jul 25 | Instagram feed | Canva (social) | Useful | Square post | "why the upstairs is always hotter" |
-| Jul 29 | Instagram feed | Canva (social) | Proof | Square post | Six-building commercial plan |
+| 8 de jul | Feed do Instagram | Canva (social) | Útil | Post quadrado | "o que aquele barulho significa" |
+| 8 de jul | Facebook | Reaproveita o IG de 8 de jul | Útil | 1200×630 | o mesmo |
+| 11 de jul | E-mail | Só texto | Oferta | Corpo de e-mail | "seu plano renova em 1º de ago" |
+| 15 de jul | Feed do Instagram | Canva (social) | Prova | Post quadrado | Instalação da Kirby Street, antes e depois |
+| 18 de jul | Feed do Instagram | Canva (social) | Oferta | Post quadrado | "as vagas de revisão de julho estão abertas" |
+| 22 de jul | Feed do Instagram | Canva (social) | Pessoas | Post quadrado | Marcus entrando na equipe |
+| 25 de jul | Feed do Instagram | Canva (social) | Útil | Post quadrado | "por que o andar de cima é sempre mais quente" |
+| 29 de jul | Feed do Instagram | Canva (social) | Prova | Post quadrado | Plano comercial de seis prédios |
 
-Restate the split before moving on:
+Reafirme a divisão antes de seguir:
 
 ```
-Six rows go through Canva. One row is a repurpose of the Jul 8 design, so
-it costs no generation. One row is text-only email. Good to lock this?
+Seis linhas passam pelo Canva. Uma linha reaproveita o design de 8 de jul, então
+não custa geração. Uma linha é e-mail só de texto. Posso fechar assim?
 ```
 
 ---
 
-## The generation budget
+## O orçamento de geração
 
 ```
-Generation budget for this batch:
-  Canva rows:          6
-  Candidates per row:  3
-  Total designs:       18
-  API calls (approx):  ~90
+Orçamento de geração deste lote:
+  Linhas do Canva:       6
+  Candidatos por linha:  3
+  Total de designs:      18
+  Chamadas de API (aprox.): ~90
 
-Canva's limit is 100 requests a minute. Running one row at a time with a
-30-second gap, this takes about 2 minutes. Proceed?
+O limite do Canva é de 100 requisições por minuto. Uma linha por vez com
+intervalo de 30 segundos, isto leva cerca de 2 minutos. Prossigo?
 ```
 
-Ray says yes at the default. Locked at 3 for the session.
+Ray diz sim no padrão. Fixado em 3 para a sessão.
 
 ---
 
-## Slot inventory — where the first problem showed up
+## Inventário de espaços — onde o primeiro problema apareceu
 
-The Jul 15 proof post uses a two-image before-and-after template. Ray sent one
-photo.
+O post de prova de 15 de jul usa um modelo de antes e depois com duas imagens. Ray enviou uma
+foto.
 
 ```
-The before-and-after template has 2 image slots — Before_Image and
-After_Image. You sent me one photo (kirby_after.jpg). How should I fill
+O modelo de antes e depois tem 2 espaços de imagem — Before_Image e
+After_Image. Você me enviou uma foto (kirby_after.jpg). Como devo preencher
 Before_Image?
 
-  1. You send me the before photo
-  2. Switch to a single-image template for this post
+  1. Você me envia a foto do antes
+  2. Trocar por um modelo de uma imagem só neste post
 ```
 
-He finds the before shot. Both uploads poll to success, both asset IDs
-recorded, and only then does generation start. Without this, slot two would
-have rendered a stock landscape and the post would have looked finished.
+Ele acha a foto do antes. Os dois envios são consultados até o sucesso, os dois IDs de material são
+registrados e só então a geração começa. Sem isso, o segundo espaço teria
+mostrado uma paisagem de banco de imagens e o post teria parecido pronto.
 
 ---
 
-## Generation, row at a time
+## Geração, uma linha por vez
 
-Row 1 fires three candidates in parallel, exports all three to permanent PNGs,
-and each one gets looked at. Candidate 2 comes back with the headline in
-template-default lorem text — that one candidate is regenerated, not the row.
-Three good options are presented as a single carousel, Ray picks one, then a
-30-second pause before row 2.
+A linha 1 dispara três candidatos em paralelo, exporta os três para PNGs permanentes
+e cada um é olhado. O candidato 2 volta com o título em
+texto lorem padrão do modelo: só esse candidato é gerado de novo, não a linha.
+Três boas opções são apresentadas em um único carrossel, Ray escolhe uma e vem a
+pausa de 30 segundos antes da linha 2.
 
-At row 4, Canva returns a rate-limit error. First hit this session, so wait
-60 seconds and retry that one candidate. It succeeds. Nothing is announced to
-Ray for a transient spike; it costs a minute and no decision.
+Na linha 4, o Canva devolve um erro de limite de uso. É o primeiro da sessão, então espere
+60 segundos e repita só aquele candidato. Dá certo. Nada é anunciado a
+Ray por um pico passageiro; custa um minuto e nenhuma decisão.
 
-Had it hit a second time, the run would have stopped and asked:
+Se tivesse batido uma segunda vez, a execução teria parado e perguntado:
 
 ```
-Canva is rate-limiting us. Where things stand:
-  Generated:  posts 1-4 (12 designs)
-  Remaining:  posts 5-6 (6 designs not yet generated)
+O Canva está nos limitando. Situação:
+  Gerados:  posts 1-4 (12 designs)
+  Faltam:   posts 5-6 (6 designs ainda não gerados)
 
-  1. Drop to one candidate each for the last two — finishes now
-  2. Pause and resume in an hour when quota refills
-  3. Stop here and move to captions with what we have
+  1. Baixar para um candidato em cada um dos dois últimos — termina agora
+  2. Pausar e retomar em uma hora, quando a cota se renovar
+  3. Parar aqui e seguir para as legendas com o que temos
 ```
 
 ---
 
-## Copy, in Ray's voice
+## Texto, na voz de Ray
 
-Anchored on the profile before each caption, not just the first.
+Ancorado no perfil antes de cada legenda, não só da primeira.
 
-Jul 8, Instagram:
+8 de jul, Instagram:
 
 ```
-That rattling when the AC kicks on is usually the blower wheel, not the
-compressor. Cheap fix if you catch it. Not cheap if you don't.
+Aquele barulho quando o ar liga costuma ser a turbina, não o
+compressor. Conserto barato se você pega cedo. Nada barato se não pega.
 
-If yours is doing it, send us a video — we can usually tell from the sound.
+Se o seu tá fazendo isso, manda um vídeo — quase sempre dá pra saber pelo som.
 
 #hvac #okonkwomechanical #homemaintenance
 ```
 
-Short sentences, contractions, gets to the point in line two. What it does
-not say: "reach out," "we're excited," "solutions." Those are on his never-do
-list, and they are the first thing he would have flagged.
+Frases curtas, contrações, chega ao ponto na segunda linha. O que ela
+não diz: "entrar em contato", "estamos animados", "soluções". Essas estão na lista do que ele nunca
+usa e são a primeira coisa que ele teria apontado.
 
-Jul 11, email, text only, no Canva anywhere near it:
+11 de jul, e-mail, só texto, sem nenhum Canva por perto:
 
 ```
-Subject: Your service plan renews Aug 1
-Preheader: Nothing to do unless you want to change it
+Assunto: Seu plano de serviço renova em 1º de ago
+Pré-cabeçalho: Nada a fazer, a menos que queira mudar algo
 
-Hi Dana,
+Oi, Dana,
 
-Straight answer: your plan renews Aug 1 at the same rate as last year.
-Nothing you need to do.
+Resposta direta: seu plano renova em 1º de ago pelo mesmo valor do ano passado.
+Você não precisa fazer nada.
 
-If you've added a unit or want to move to the commercial plan, tell me
-before the 25th and I'll adjust it.
+Se você pôs mais uma unidade ou quer passar pro plano comercial, me avisa
+antes do dia 25 que eu ajusto.
 
-Thanks, Ray
+Obrigado, Ray
 ```
 
 ---
 
-## Staging
+## Preparação
 
-HubSpot Starter means no social staging, so the CSV path runs:
+HubSpot Starter significa sem preparação social, então roda o caminho do CSV:
 
 ```
-Your HubSpot plan doesn't include social scheduling, so here's a CSV you can
-import into Buffer or Later — same dates, captions, and images:
+Seu plano do HubSpot não inclui agendamento social, então aqui está um CSV para
+importar no Buffer ou no Later — as mesmas datas, legendas e imagens:
 
   content-calendar-july.csv
 
-Two things to know before you import:
-  - The Jul 8 Facebook row reuses the Instagram image, cropped to 1200×630
-  - Nothing publishes until you import it and hit schedule
+Duas coisas a saber antes de importar:
+  - A linha do Facebook de 8 de jul reutiliza a imagem do Instagram, recortada em 1200×630
+  - Nada é publicado até você importar e clicar em agendar
 
-The email for Jul 11 is above. Paste it into your email tool when you're
-ready — I haven't queued it anywhere.
+O e-mail de 11 de jul está acima. Cole na sua ferramenta de e-mail quando
+estiver pronto — não deixei nada na fila em lugar nenhum.
 ```
 
 ---
 
-## Run 2 — three weeks later
+## Execução 2 — três semanas depois
 
-The calendar is opened first, not rebuilt:
+O calendário é aberto primeiro, não refeito:
 
 ```
-Since we last talked:
-  Published:      6 posts (Jul 8 – Jul 25)
-  Still queued:   2 posts (through Jul 29)
-  Gap starting:   Jul 30
+Desde a nossa última conversa:
+  Publicados:         6 posts (8 de jul – 25 de jul)
+  Ainda na fila:      2 posts (até 29 de jul)
+  Lacuna começa em:   30 de jul
 
-The Kirby Street before-and-after got the most comments by a distance.
-Want me to extend from Jul 30 with more of the proof posts, same two a
-week?
+O antes e depois da Kirby Street teve, de longe, o maior número de comentários.
+Quer que eu estenda a partir de 30 de jul com mais posts de prova, os mesmos dois por
+semana?
 ```
 
-That is the difference between a campaign generator and a content operation.
+Essa é a diferença entre um gerador de campanhas e uma operação de conteúdo.

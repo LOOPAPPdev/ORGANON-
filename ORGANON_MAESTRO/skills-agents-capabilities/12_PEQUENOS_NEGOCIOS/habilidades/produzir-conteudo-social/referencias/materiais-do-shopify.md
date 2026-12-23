@@ -1,77 +1,77 @@
-# Shopify product data into content
+# Dados de produtos do Shopify no conteúdo
 
-When Shopify is connected, product photos, titles, descriptions, and prices
-flow straight into design fields and captions. That removes the two steps
-owners abandon on: hunting for a photo, and retyping a price they then get
-wrong.
+Quando o Shopify está conectado, fotos, títulos, descrições e preços de produtos
+entram direto nos campos do design e nas legendas. Isso elimina os dois passos em que
+os donos desistem: procurar uma foto e redigitar um preço que depois sai
+errado.
 
 ---
 
-## What to pull
+## O que puxar
 
-Read products and their variants. The fields that matter:
+Leia os produtos e as variantes. Os campos que importam:
 
-| Shopify field | Used for |
+| Campo do Shopify | Usado para |
 |---|---|
-| `title` | Headline slot, caption subject |
-| `body_html` | Source for the benefit line — strip tags, never paste raw HTML |
-| `images[].src` | Design image slots |
-| `variants[].price` | Price in the caption or a price slot |
-| `variants[].compare_at_price` | Only source for a "was / now" claim |
-| `variants[].inventory_quantity` | Whether to feature it at all |
-| `tags`, `product_type` | Grouping products into a theme |
+| `title` | Espaço do título, assunto da legenda |
+| `body_html` | Fonte da linha de benefício; retire as tags, nunca cole HTML bruto |
+| `images[].src` | Espaços de imagem do design |
+| `variants[].price` | Preço na legenda ou em um espaço de preço |
+| `variants[].compare_at_price` | Única fonte para uma alegação "de / por" |
+| `variants[].inventory_quantity` | Se vale a pena destacar o produto |
+| `tags`, `product_type` | Agrupar produtos em um tema |
 
 ---
 
-## Turning a product into a post
+## Transformar um produto em post
 
-1. **Pick products worth posting.** Skip anything out of stock or with
-   inventory too thin to survive the post working. A sold-out product
-   featured on a Tuesday is a customer complaint on Wednesday.
-2. **Get the image into Canva.** Upload from the Shopify image URL, poll the
-   upload job to success, and record the returned asset ID. That ID is the
-   only value an autofill image field accepts.
-3. **Write the benefit line from the description, not with it.** Product
-   descriptions are written for a product page, not a feed. Pull the one
-   concrete thing and drop the rest.
-4. **Carry the price through unchanged.** Copy the number from the API
-   response. Do not round it, convert it, or infer a sale price.
-
----
-
-## Price and claim rules
-
-A wrong price in a public post is the most expensive error this skill can
-make. The owner cannot quietly fix it after a hundred people have seen it.
-
-- Only state a price the connector actually returned.
-- Only say "was X, now Y" when `compare_at_price` exists and is higher than
-  `price`. Never compute a discount percentage that Shopify did not imply.
-- Never write "limited stock" or "almost gone" unless the inventory number
-  supports it.
-- If a price is missing, say so and ask. Do not fall back to the last price
-  seen in an earlier session — prices change and the calendar is long-lived.
+1. **Escolha produtos que valham um post.** Pule tudo que estiver em falta ou com
+   estoque pequeno demais para sobreviver ao sucesso do post. Um produto esgotado
+   em destaque na terça é uma reclamação de cliente na quarta.
+2. **Leve a imagem ao Canva.** Envie a partir da URL de imagem do Shopify, consulte o
+   job de envio até o sucesso e registre o ID de material devolvido. Esse ID é o
+   único valor que um campo de imagem do preenchimento aceita.
+3. **Escreva a linha de benefício a partir da descrição, não com ela.** Descrições de
+   produto são escritas para uma página de produto, não para um feed. Tire a única
+   coisa concreta e deixe o resto.
+4. **Leve o preço sem alteração.** Copie o número da resposta da
+   API. Não arredonde, não converta nem deduza um preço promocional.
 
 ---
 
-## Multiple products in one design
+## Regras de preço e de alegação
 
-Product grids and carousels have one image slot per product. Enumerate them
-individually and map each to a specific product before generating:
+Um preço errado em um post público é o erro mais caro que esta habilidade pode
+cometer. O dono não consegue corrigi-lo discretamente depois que cem pessoas o viram.
+
+- Só declare um preço que o conector de fato devolveu.
+- Só diga "de X por Y" quando `compare_at_price` existir e for maior do que
+  `price`. Nunca calcule uma porcentagem de desconto que o Shopify não indicou.
+- Nunca escreva "estoque limitado" ou "quase acabando", a menos que o número do estoque
+  sustente isso.
+- Se faltar um preço, diga isso e pergunte. Não recorra ao último preço
+  visto em uma sessão anterior: preços mudam e o calendário tem vida longa.
+
+---
+
+## Vários produtos em um design
+
+Grades de produtos e carrosséis têm um espaço de imagem por produto. Liste-os
+um a um e associe cada um a um produto específico antes de gerar:
 
 ```
-Slot Product1_Image → "18k BTU Mini-Split"  → asset_id confirmed
-Slot Product2_Image → "Smart Thermostat"    → asset_id confirmed
-Slot Product3_Image → —                     → MISSING, ask the owner
+Espaço Product1_Image → "18k BTU Mini-Split"  → asset_id confirmado
+Espaço Product2_Image → "Smart Thermostat"    → asset_id confirmado
+Espaço Product3_Image → —                     → FALTA, perguntar ao dono
 ```
 
-Never fill a slot with a repeated photo without asking. Three identical tiles
-in a "three products" grid reads as a mistake, because it is one.
+Nunca preencha um espaço com uma foto repetida sem perguntar. Três blocos idênticos
+em uma grade de "três produtos" parecem um erro, porque são.
 
 ---
 
-## Without Shopify
+## Sem o Shopify
 
-The fallback is the owner's photo folder plus whatever the brief states. It is
-a complete path — it just costs an upload and a typed price, and the price
-then needs confirming out loud before anything publishes.
+A alternativa é a pasta de fotos do dono mais o que o briefing disser. É
+um caminho completo: só custa um envio e um preço digitado, e o preço
+então precisa ser confirmado em voz alta antes de qualquer publicação.
