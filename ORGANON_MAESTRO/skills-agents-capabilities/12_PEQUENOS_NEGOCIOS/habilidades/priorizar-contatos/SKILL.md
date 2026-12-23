@@ -11,69 +11,69 @@ description: >
   /montar-lista-de-ligacoes, que roda esta habilidade primeiro e depois reserva o horário.
 ---
 
-# Lead Triage
+# Priorizar contatos
 
-## Quick start
+## Começo rápido
 
-Pull inbound leads from HubSpot, score them, and surface a ranked call list with talking points. Drafts follow-ups and proposes calendar slots — never sends or books without owner approval.
+Puxe os contatos recebidos no HubSpot, pontue-os e mostre uma lista de ligações em ordem, com pontos de conversa. Redige acompanhamentos e propõe horários no calendário; nunca envia nem reserva sem aprovação do dono.
 
 ```
-User: "prioritize my leads"
-→ Pull contacts: lifecycle stage Lead or MQL, status ≠ Unqualified
-→ Score each across engagement, company fit, urgency, recency
-→ Return ranked list (size adapts to volume) with talking points
-→ Offer to draft follow-ups and propose calendar slots
+Usuário: "priorize meus contatos"
+→ Puxar contatos: fase de ciclo de vida Lead ou MQL, status ≠ Unqualified
+→ Pontuar cada um em engajamento, adequação da empresa, urgência, recência
+→ Retornar lista em ordem (tamanho se adapta ao volume) com pontos de conversa
+→ Oferecer redigir acompanhamentos e propor horários no calendário
 ```
 
-## Workflow
+## Fluxo de trabalho
 
-1. **Pull leads from HubSpot.** Fetch contacts with `lifecyclestage` = `Lead` or `MQL` and `hs_lead_status` ≠ `Unqualified`. Use the field list in [referencias/pontuacao-no-hubspot.md](referencias/pontuacao-no-hubspot.md). If HubSpot is unavailable — not installed, not connected, or erroring — do not stop. Say so plainly and run the "No HubSpot?" path at the bottom of this file: ask for a CSV export or a rough pasted list, and score that instead.
-   - **Empty portal check.** If the pull returns zero contacts of any lifecycle stage, the portal is empty, not filtered wrong. Say so in one line, offer HubSpot's own setup (`manage_onboarding`, action `SET_GOAL`) or the "No HubSpot?" path, and do not diagnose lifecycle stages on a portal with nothing in it. The count is the test: `get_user_details` returns an `onboarded` flag, but a portal can report `onboarded: false` while holding hundreds of contacts, so the flag alone never decides this.
+1. **Puxe os contatos do HubSpot.** Busque contatos com `lifecyclestage` = `Lead` ou `MQL` e `hs_lead_status` ≠ `Unqualified`. Use a lista de campos em [referencias/pontuacao-no-hubspot.md](referencias/pontuacao-no-hubspot.md). Se o HubSpot não estiver disponível (não instalado, não conectado ou com erro), não pare. Diga isso com clareza e rode o caminho "Sem HubSpot?" no fim deste arquivo: peça uma exportação CSV ou uma lista aproximada colada e pontue isso.
+   - **Checagem de portal vazio.** Se a busca não retornar nenhum contato em nenhuma fase do ciclo de vida, o portal está vazio, não filtrado errado. Diga isso em uma linha, ofereça a configuração do próprio HubSpot (`manage_onboarding`, ação `SET_GOAL`) ou o caminho "Sem HubSpot?" e não diagnostique fases de ciclo de vida em um portal sem nada dentro. A contagem é o teste: `get_user_details` retorna uma marcação `onboarded`, mas um portal pode informar `onboarded: false` e ter centenas de contatos, então a marcação sozinha nunca decide isso.
 
-2. **Clarify if trigger is ambiguous.** If the user said only "pipeline" without a qualifier, ask: *"Quick pipeline overview (deal stages + total value) or prioritized call list?"* — then route accordingly. Do not score leads on a bare "pipeline."
+2. **Esclareça se o gatilho for ambíguo.** Se o usuário disse só "funil", sem mais detalhe, pergunte: *"Um panorama rápido do funil (fases das negociações + valor total) ou uma lista de ligações priorizada?"* e siga conforme a resposta. Não pontue contatos com um simples "funil".
 
-3. **Score each lead.** Apply the four-dimension model in [referencias/pontuacao-no-hubspot.md](referencias/pontuacao-no-hubspot.md):
-   - **Engagement** — email replies, opens, site visits in HubSpot (last 30 days only)
-   - **Company fit** — industry and employee count vs. owner's ICP (default: any industry, 1–50 employees). Read these from the company associated with the lead, not from the contact record — see the scoring reference. When leads have no associated company and a lead-data connector (Apollo or Clay) is connected, the enrichment leg in the scoring reference fills industry and size from the lead's email domain. It is metered — say how many rows it would enrich and what that costs in credits, and run it only on the owner's yes for this run. Nothing enriched is written back to the CRM from here.
-   - **Urgency** — lead age, stage duration, notes containing "urgent / ASAP / deadline / budget approved". The keyword check requires actually fetching note bodies via the contact → notes association — follow the "Fetch note bodies" section of the scoring reference; the note count alone cannot fire it.
-   - **Recency penalty** — subtract points if last activity was <24 hours ago (already touched today)
+3. **Pontue cada contato.** Aplique o modelo de quatro dimensões de [referencias/pontuacao-no-hubspot.md](referencias/pontuacao-no-hubspot.md):
+   - **Engajamento** — respostas de e-mail, aberturas, visitas ao site no HubSpot (só últimos 30 dias)
+   - **Adequação da empresa** — setor e número de funcionários contra o perfil de cliente ideal do dono (padrão: qualquer setor, 1–50 funcionários). Leia isso na empresa associada ao contato, não no registro do contato; veja a referência de pontuação. Quando os contatos não têm empresa associada e um conector de dados de contatos (Apollo ou Clay) está conectado, a etapa de enriquecimento da referência de pontuação preenche setor e porte pelo domínio do e-mail. Ela é cobrada por uso: diga quantas linhas enriqueceria e quanto isso custa em créditos, e rode só com o sim do dono para esta execução. Nada enriquecido é gravado de volta no CRM daqui.
+   - **Urgência** — idade do contato, tempo na fase, notas que contenham "urgente / o quanto antes / prazo / orçamento aprovado" (em inglês: "urgent / ASAP / deadline / budget approved"). A checagem de palavras exige buscar de fato o corpo das notas pela associação contato → notas; siga a seção "Buscar o corpo das notas" da referência de pontuação. A contagem de notas sozinha não consegue acioná-la.
+   - **Penalidade por recência** — subtraia pontos se a última atividade foi há <24 horas (já contatado hoje)
 
-   **Then check whether the scores actually separated.** If the highest and lowest composite differ by less than 10 points, the CRM has no signal to rank on. Do not present the order as a ranking — run the flat-score path in the scoring reference, say plainly that the signals are empty, and order by CRM facts instead. A false ranking sends the owner to call the wrong person.
+   **Depois verifique se as pontuações realmente se separaram.** Se a maior e a menor pontuação composta diferirem em menos de 10 pontos, o CRM não tem sinal para ordenar. Não apresente a ordem como classificação: rode o caminho de pontuações iguais da referência de pontuação, diga com clareza que os sinais estão vazios e ordene por fatos do CRM. Uma classificação falsa manda o dono ligar para a pessoa errada.
 
-4. **Build the ranked list.** Sort descending by composite score. Adapt list size to volume:
-   - ≤10 leads → show all
-   - 11–30 leads → show top 5
-   - >30 leads → show top 8
+4. **Monte a lista em ordem.** Ordene por pontuação composta decrescente. Adapte o tamanho da lista ao volume:
+   - ≤10 contatos → mostre todos
+   - 11–30 contatos → mostre os 5 primeiros
+   - >30 contatos → mostre os 8 primeiros
 
-   For each lead: name, company, score, one-paragraph talking point, last activity summary. If engagement signals are all >30 days old, flag: *"Engagement signals are stale — approach as cold outreach."*
+   Para cada contato: nome, empresa, pontuação, ponto de conversa em um parágrafo, resumo da última atividade. Se todos os sinais de engajamento tiverem >30 dias, aponte: *"Os sinais de engajamento são antigos; aborde como contato frio."*
 
-5. **Offer follow-up drafts.** Ask: *"Draft follow-ups for any of these?"* If yes, write one email per selected lead in the owner's voice per [the shared voice profile](../../compartilhado/perfil-de-voz.md). If that file has no profile yet, follow its "When there is no sample" instruction — ask for three emails the owner was happy with; if they decline, draft plain and neutral and say the drafts are un-voiced. Never invent a personality. Show drafts; do not send. If Mail is unavailable, hand the drafts over in chat as subject plus body for the owner to paste — that is a complete outcome.
+5. **Ofereça rascunhos de acompanhamento.** Pergunte: *"Redijo acompanhamentos para algum destes?"* Se sim, escreva um e-mail por contato escolhido, na voz do dono conforme [o perfil de voz compartilhado](../../compartilhado/perfil-de-voz.md). Se esse arquivo ainda não tiver um perfil, siga a instrução "Quando não há amostra" dele: peça três e-mails de que o dono gostou; se ele recusar, redija de forma simples e neutra e diga que os rascunhos estão sem voz própria. Nunca invente uma personalidade. Mostre os rascunhos; não envie. Se o Mail estiver indisponível, entregue os rascunhos na conversa como assunto mais corpo, para o dono colar; é um resultado completo.
 
-6. **Render the triage board as an artifact.** After the short chat answer — never instead of it — build an HTML page using the house artifact style (`../../compartilhado/estilo-do-artefato.md`): a ranked table with each lead's composite score in mono, an urgency status pill per row (good / warn / critical), and a talking-points line under each lead. If the flat-score path fired, say so on the page and drop the pill colors to neutral.
+6. **Apresente o quadro de triagem como artefato.** Depois da resposta curta na conversa, nunca no lugar dela, monte uma página HTML no estilo de artefato da casa (`../../compartilhado/estilo-do-artefato.md`): uma tabela em ordem com a pontuação composta de cada contato em fonte monoespaçada, uma etiqueta de urgência por linha (good / warn / critical) e uma linha de pontos de conversa sob cada contato. Se o caminho de pontuações iguais foi acionado, diga isso na página e deixe as cores das etiquetas neutras.
 
-7. **Offer calendar slots.** Ask: *"Propose call slots for any of these?"* If yes, check Calendar for open 30-minute windows in the next two business days (avoid slots with existing events ±15 min). Propose two options per lead. Never create calendar events without explicit owner approval. If Calendar is unavailable, ask the owner for two or three windows they can offer and use those instead of inventing times.
+7. **Ofereça horários no calendário.** Pergunte: *"Proponho horários de ligação para algum destes?"* Se sim, procure no Calendar janelas livres de 30 minutos nos próximos dois dias úteis (evite horários com eventos existentes a ±15 min). Proponha duas opções por contato. Nunca crie eventos no calendário sem aprovação explícita do dono. Se o Calendar estiver indisponível, peça ao dono duas ou três janelas que possa oferecer e use-as em vez de inventar horários.
 
-## Approval gates
+## Pontos de aprovação
 
-- **Never send an email.** Draft only; owner sends from their inbox.
-- **Never create calendar events until approved by the user.**
-- **Never change lifecycle stage or mark a lead Unqualified** unless the owner explicitly asks.
-- **Never include `Customer` or `Evangelist` lifecycle contacts** in the lead list.
-- **If zero leads match the filter**, explain why and offer to check what lifecycle stages are in use — do not fabricate a list.
+- **Nunca envie um e-mail.** Só rascunho; o dono envia da caixa de e-mail dele.
+- **Nunca crie eventos no calendário até o usuário aprovar.**
+- **Nunca mude a fase do ciclo de vida nem marque um contato como Unqualified** sem pedido explícito do dono.
+- **Nunca inclua contatos nas fases `Customer` ou `Evangelist`** na lista.
+- **Se nenhum contato corresponder ao filtro**, explique o motivo e ofereça verificar quais fases do ciclo de vida estão em uso; não fabrique uma lista.
 
-## Reference
+## Referência
 
-- [referencias/pontuacao-no-hubspot.md](referencias/pontuacao-no-hubspot.md) — HubSpot field names, scoring weights, ICP defaults
-- [referencias/armadilhas.md](referencias/armadilhas.md) — edge cases: stale data, zero leads, pipeline disambiguation, customer contamination
-- [referencias/exemplos/exemplo-de-triagem.md](referencias/exemplos/exemplo-de-triagem.md) — worked output for a 7-lead list with draft and slot proposal
+- [referencias/pontuacao-no-hubspot.md](referencias/pontuacao-no-hubspot.md) — nomes de campos do HubSpot, pesos da pontuação, padrões do perfil de cliente ideal
+- [referencias/armadilhas.md](referencias/armadilhas.md) — casos-limite: dados antigos, zero contatos, ambiguidade de "funil", clientes misturados
+- [referencias/exemplos/exemplo-de-triagem.md](referencias/exemplos/exemplo-de-triagem.md) — saída resolvida para uma lista de 7 contatos, com rascunho e proposta de horário
 
-## Closing offer
+## Oferta de encerramento
 
-End with one line on what the triage produced, then the most relevant next step with its trigger phrase — usually "call list" (`/montar-lista-de-ligacoes`) to add calendar blocks around the ranking. Up to two others when they fit: "write this outreach" (`escrever-abordagem`) or "update the CRM" (`manter-crm`). Never more than three, and never re-offer something the owner already declined this session.
+Termine com uma linha sobre o que a triagem produziu e depois o próximo passo mais relevante com a frase-gatilho, em geral "lista de ligações" (`/montar-lista-de-ligacoes`), para acrescentar reservas no calendário em torno da ordem. Até outros dois quando couberem: "escreva esta abordagem" (`escrever-abordagem`) ou "atualize o CRM" (`manter-crm`). Nunca mais de três, e nunca ofereça de novo algo que o dono já recusou nesta sessão.
 
-## No HubSpot?
+## Sem HubSpot?
 
-Paste or upload the lead list — a CSV export or even a rough list works. Scoring and talking points run the same; the ranked call list comes back as chat plus a file instead of writing to the CRM.
+Cole ou envie a lista de contatos: uma exportação CSV ou até uma lista aproximada funciona. A pontuação e os pontos de conversa rodam do mesmo jeito; a lista de ligações em ordem volta na conversa mais um arquivo, em vez de ser gravada no CRM.
 
 ## Usar uma ferramenta que não está na lista
 

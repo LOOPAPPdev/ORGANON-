@@ -1,133 +1,133 @@
-# Capturing the Task
+# Captura da tarefa
 
-The goal is a complete picture without an interrogation. Owners abandon this halfway through if it feels like filling in a form.
-
----
-
-## Best case: they just did it
-
-If the task was walked through in this conversation, the transcript is the specification. Do not start over with questions.
-
-Extract:
-
-- **The sequence** — what happened, in order
-- **The sources** — every file, system, or place data came from
-- **The decisions** — every point where a judgment was made
-- **The corrections** — everywhere the owner said "no, actually"
-
-**The corrections are the most valuable part.** They encode rules the owner would never have thought to state, because to them it is obvious. "No, skip anything under USD 50" is a business rule that would not have surfaced in any interview.
-
-Then confirm the shape in one pass rather than many:
-
-```
-Here's what I think this is:
-
-  1. Pull the carrier commission file from the monthly email
-  2. Match each line against what's booked in the CRM
-  3. Flag anything off by more than USD 5
-  4. Draft a chase email per discrepancy, one per carrier
-  5. You review and send
-
-Rules I picked up: skip anything under USD 50. Anything over USD 500 you want to
-look at yourself before it's chased.
-
-Right?
-```
-
-One block, one question.
+O objetivo é um quadro completo sem interrogatório. Os donos abandonam isto no meio se parecer preencher um formulário.
 
 ---
 
-## Otherwise: ask about the last time
+## Melhor caso: ele acabou de fazer
 
-An abstract description produces an abstract skill. Anchor to a specific instance:
+Se a tarefa foi percorrida nesta conversa, a transcrição é a especificação. Não recomece com perguntas.
+
+Extraia:
+
+- **A sequência** — o que aconteceu, em ordem
+- **As fontes** — todo arquivo, sistema ou lugar de onde vieram dados
+- **As decisões** — todo ponto em que houve um julgamento
+- **As correções** — toda vez que o dono disse "não, na verdade"
+
+**As correções são a parte mais valiosa.** Elas trazem regras que o dono nunca pensaria em declarar, porque para ele são óbvias. "Não, pule tudo abaixo de USD 50" é uma regra do negócio que não teria aparecido em nenhuma entrevista.
+
+Depois confirme o formato em uma só passada, em vez de várias:
 
 ```
-Walk me through the last time you did this. What did you open first?
+É isto que eu entendi:
+
+  1. Puxar o arquivo de comissões da seguradora do e-mail mensal
+  2. Comparar cada linha com o que está lançado no CRM
+  3. Apontar tudo com diferença acima de USD 5
+  4. Redigir um e-mail de cobrança por divergência, um por seguradora
+  5. Você revisa e envia
+
+Regras que percebi: pular tudo abaixo de USD 50. Acima de USD 500 você quer
+olhar pessoalmente antes de cobrar.
+
+Certo?
 ```
 
-Then follow the actual sequence. Ask what happened next, not what usually happens.
-
-The questions that produce the most useful answers:
-
-- What did you open first?
-- Where did that number come from?
-- What would make you stop and think here?
-- What went wrong the last time this went badly?
-- What would you never want this to do on its own?
-
-**The last two matter most.** The failure mode and the hard limit are what turn a fragile automation into one the owner will let run unattended.
+Um bloco, uma pergunta.
 
 ---
 
-## What to capture, checklist
+## Senão: pergunte sobre a última vez
+
+Uma descrição abstrata produz uma habilidade abstrata. Ancore em um caso específico:
 
 ```
-Task:        <what the owner calls it>
-Trigger:     <what makes them do it — a date, an email, a request>
-Frequency:   <weekly, monthly, ad hoc>
-Sources:     <every system, file, or inbox involved>
-Sequence:    <steps, in order>
-Rules:       <thresholds, exclusions, exceptions>
-Judgment:    <where they decide, not the process>
-Output:      <what exists at the end, and who sees it>
-Never:       <what it must not do on its own>
-Time:        <how long it takes by hand — this is the ROI number>
+Me conte passo a passo a última vez que você fez isto. O que abriu primeiro?
 ```
 
-The Time line is worth asking for explicitly. "Two hours every Monday" is what the owner will repeat when someone asks whether this was worth it — that number is worth keeping.
+Depois siga a sequência real. Pergunte o que aconteceu em seguida, não o que costuma acontecer.
+
+As perguntas que rendem as respostas mais úteis:
+
+- O que você abriu primeiro?
+- De onde veio esse número?
+- O que faria você parar e pensar aqui?
+- O que deu errado na última vez que isto foi mal?
+- O que você nunca iria querer que isto fizesse sozinho?
+
+**As duas últimas são as que mais importam.** O modo de falha e o limite rígido são o que transforma uma automação frágil em uma que o dono deixa rodar sem supervisão.
 
 ---
 
-## How much to ask
-
-Three to five questions, maximum, before showing a draft.
-
-An owner who wanted to save two hours a week will not spend forty minutes specifying a skill. Get to a draft fast — a wrong draft is easier to correct than a blank page, and the correction produces better information than the question would have.
+## O que capturar, lista de verificação
 
 ```
-That's enough to build a first version. Let me draft it and you tell me what's
-wrong — faster than me guessing at more questions.
+Tarefa:       <como o dono a chama>
+Gatilho:      <o que o leva a fazê-la — uma data, um e-mail, um pedido>
+Frequência:   <semanal, mensal, avulsa>
+Fontes:       <todo sistema, arquivo ou caixa de e-mail envolvido>
+Sequência:    <passos, em ordem>
+Regras:       <limites, exclusões, exceções>
+Julgamento:   <onde ele decide, e não o processo>
+Saída:        <o que existe no fim, e quem vê>
+Nunca:        <o que não pode fazer sozinha>
+Tempo:        <quanto leva à mão — este é o número do retorno>
+```
+
+Vale perguntar explicitamente pela linha Tempo. "Duas horas toda segunda" é o que o dono vai repetir quando alguém perguntar se valeu a pena; esse número merece ser guardado.
+
+---
+
+## Quanto perguntar
+
+De três a cinco perguntas, no máximo, antes de mostrar um rascunho.
+
+Um dono que queria economizar duas horas por semana não vai gastar quarenta minutos especificando uma habilidade. Chegue rápido a um rascunho: um rascunho errado é mais fácil de corrigir que uma página em branco, e a correção rende informação melhor do que a pergunta renderia.
+
+```
+Isso basta para uma primeira versão. Vou redigir e você me diz o que está
+errado; é mais rápido do que eu adivinhar mais perguntas.
 ```
 
 ---
 
-## When the task is too big
+## Quando a tarefa é grande demais
 
-Some described tasks are really four tasks. "Manage my whole month-end" is not one skill.
+Algumas tarefas descritas são na verdade quatro tarefas. "Cuidar de todo o meu fim de mês" não é uma habilidade só.
 
-Say so, and propose the split:
+Diga isso e proponha a divisão:
 
 ```
-That's really three things: reconciling the accounts, chasing the gaps, and
-writing the summary. Building it as one skill means it breaks in ways that are
-hard to find.
+São na verdade três coisas: conciliar as contas, cobrar as lacunas e
+escrever o resumo. Como uma habilidade só, isso quebra de formas
+difíceis de achar.
 
-Want to start with the reconciliation? It's the part that takes longest, and
-the other two get easier once it exists.
+Quer começar pela conciliação? É a parte mais demorada, e as
+outras duas ficam mais fáceis quando ela existir.
 ```
 
-Start with the piece that takes the most time by hand. Momentum matters more than completeness here — an owner with one working skill builds three more.
+Comece pela parte que leva mais tempo à mão. Aqui o impulso importa mais do que a completude: um dono com uma habilidade funcionando cria mais três.
 
 ---
 
-## When the task shouldn't be a skill
+## Quando a tarefa não deveria ser uma habilidade
 
-Sometimes the honest answer is that a shipped skill already covers it, or that the task varies too much to automate.
+Às vezes a resposta honesta é que uma habilidade entregue já cobre o caso, ou que a tarefa varia demais para automatizar.
 
-Say so plainly:
-
-```
-This is close to what `cobrar-faturas` already does. Want me to look at whether
-it covers your case before we build something new?
-```
-
-Or:
+Diga isso com clareza:
 
 ```
-Every one of these seems to go differently. I could build something that
-handles the common shape, but you'd still review each one — which is most of
-the work. Worth it, or would a checklist serve you better?
+Isto é parecido com o que `cobrar-faturas` já faz. Quer que eu veja se ela
+cobre o seu caso antes de criarmos algo novo?
 ```
 
-Building an unnecessary skill costs the owner trust when it fails, and it clutters the router for every future request.
+Ou:
+
+```
+Cada uma destas parece seguir um rumo diferente. Eu poderia criar algo que
+trata o formato comum, mas você ainda revisaria cada uma, que é a maior parte
+do trabalho. Vale a pena, ou uma lista de verificação serviria melhor?
+```
+
+Criar uma habilidade desnecessária custa a confiança do dono quando ela falha e polui o roteador para todo pedido futuro.

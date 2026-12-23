@@ -14,92 +14,96 @@ description: >
   formato do que o plugin entrega.
 ---
 
-# Brand Style
+# Estilo da marca
 
-One place the owner controls how everything looks and how everything is
-delivered. Set once during onboarding, changed any time after with one
-sentence.
+Um só lugar onde o dono controla como tudo aparece e como tudo é
+entregue. Definido uma vez na configuração, mudado a qualquer momento com uma
+frase.
 
-## Step 1 — Show what is set now
+## Etapa 1 — Mostrar o que está definido agora
 
-Read the `## Business context` block. If Brand colors, Logo, or Output
-preference exist, play them back in plain words first: "Right now your pages
-use a deep green and cream with your leaf logo, and you get visual pages.
-What's changing?" An owner updating one thing should not re-answer the rest.
+Leia o bloco `## Business context`. Se Brand colors, Logo ou Output
+preference existirem, repita-os antes em palavras simples: "Hoje suas páginas
+usam verde-escuro e creme com seu logo de folha, e você recebe páginas visuais.
+O que vai mudar?" Um dono que atualiza uma coisa não deve responder de novo ao resto.
 
-If nothing is stored yet (first run, usually inside `configurar-pequeno-negocio`), skip
-straight to capture.
+Se nada estiver salvo ainda (primeira execução, em geral dentro de `configurar-pequeno-negocio`), vá
+direto à captura.
 
-## Step 2 — Capture the brand, frictionlessly
+## Etapa 2 — Capturar a marca, sem esforço
 
-Two paths, both costing the owner almost nothing:
+Dois caminhos, ambos quase sem custo para o dono:
 
-- **A website link.** Fetch the site (WebFetch) and pull the logo URL,
-  primary brand colors (from the CSS, theme, or social-preview image), and
-  tagline. The owner does nothing but paste the link. Guidance in
+- **Um link do site.** Busque o site (WebFetch) e tire a URL do logo, as
+  cores principais da marca (do CSS, do tema ou da imagem de prévia social) e o
+  slogan. O dono só cola o link. Orientação em
   [`../configurar-pequeno-negocio/referencias/pesquisa-do-site.md`](../configurar-pequeno-negocio/referencias/pesquisa-do-site.md).
-- **A plain-words description.** "Forest green and cream," "navy and warm
-  gray," "like a modern law firm." Translate the words to real colors
-  yourself.
+- **Uma descrição em palavras simples.** "Verde-floresta e creme", "azul-marinho e cinza
+  quente", "como um escritório de advocacia moderno". Traduza as palavras em cores reais
+  você mesmo.
 
-**Never ask for hex codes, color pickers, or file uploads.** Branding costs
-one pasted link or one spoken sentence, nothing more. "Skip" is always an
-answer and means the clean house default.
+**Nunca peça códigos hexadecimais, seletores de cores ou envio de arquivos.** A marca custa
+um link colado ou uma frase falada, nada mais. "Pular" é sempre uma
+resposta e significa o padrão limpo da casa.
 
-## Step 3 — Preview before saving
+## Etapa 3 — Mostrar uma prévia antes de salvar
 
-Render a small sample page as an HTML artifact in the house style
-(`../../compartilhado/estilo-do-artefato.md`) with the candidate brand applied — a
-title, one stat tile, a short table, a status pill — so the owner sees the
-look on real components, not a color swatch. Ask one question: "Match?"
+Apresente uma pequena página de amostra como artefato HTML no estilo da casa
+(`../../compartilhado/estilo-do-artefato.md`) com a marca candidata aplicada (um
+título, um bloco de número, uma tabela curta, uma etiqueta de situação), para que o dono veja a
+aparência em componentes reais, não em uma amostra de cor. Faça uma pergunta: "Combina?"
 
-If they adjust ("darker green," "less cream"), apply and re-preview. This
-loop is cheap; a wrong brand on every future page is not.
+Se ele ajustar ("verde mais escuro", "menos creme"), aplique e mostre a prévia de novo. Esta
+repetição é barata; uma marca errada em toda página futura não é.
 
-## Step 4 — Ask how outputs should arrive
+## Etapa 4 — Perguntar como as entregas devem chegar
 
-The six-way choice, as a multiple choice (skip if the owner only came to
-change colors and the preference is already stored):
+A escolha entre seis opções, como múltipla escolha (pule se o dono só veio
+mudar cores e a preferência já está salva):
 
-1. **Visual artifacts** — styled pages viewed right here (the default)
-2. **Word docs** — DOCX files to download
-3. **Markdown** — plain .md files to download
-4. **Notion** — pages created in their Notion workspace (needs the Notion connector; ask where in the workspace they should land)
-5. **Canva** — Canva Docs created in their Canva account (needs the Canva connector; if it is connected, run `list-brand-kits` and ask once which brand kit to apply, or none; if not, the first skill that delivers to Canva asks)
-6. **Best for the skill** — each skill picks what fits its job
+1. **Artefatos visuais** — páginas com estilo vistas aqui mesmo (o padrão)
+2. **Documentos Word** — arquivos DOCX para baixar
+3. **Markdown** — arquivos .md simples para baixar
+4. **Notion** — páginas criadas no espaço do Notion dele (precisa do conector do Notion; pergunte onde no espaço elas devem ficar)
+5. **Canva** — Canva Docs criados na conta do Canva dele (precisa do conector do Canva; se estiver conectado, rode `list-brand-kits` e pergunte uma vez qual kit de marca aplicar, ou nenhum; se não, a primeira habilidade que entregar no Canva pergunta)
+6. **O melhor para a habilidade** — cada habilidade escolhe o que serve ao seu trabalho
 
-Store the answer verbatim as one of: `visual artifacts`, `docx`, `md`,
-`notion`, `canva`, `best for skill`. If they pick Notion or Canva and that
-connector is not connected, store it anyway, say deliverables fall back to
-visual artifacts until it is connected, and offer to help connect it.
+Guarde a resposta literalmente como um destes valores: `visual artifacts`, `docx`, `md`,
+`notion`, `canva`, `best for skill`. Se ele escolher Notion ou Canva e esse
+conector não estiver conectado, guarde mesmo assim, diga que as entregas usam
+artefatos visuais até ele ser conectado e ofereça ajuda para conectá-lo.
 
-## Step 5 — Save, with approval
+## Etapa 5 — Salvar, com aprovação
 
-Show what will be stored — Website, Brand colors, Logo, Output preference,
-and Canva brand kit (name and id) when the preference is Canva — and wait
-for the yes. Then update only those fields in the
-`## Business context` block, using the exact field names in
+Mostre o que será guardado (Website, Brand colors, Logo, Output preference
+e Canva brand kit, com nome e id, quando a preferência for Canva) e espere
+o sim. Depois atualize só esses campos no
+bloco `## Business context`, usando os nomes exatos de campo em
 [`../configurar-pequeno-negocio/referencias/lista-de-configuracao.md`](../configurar-pequeno-negocio/referencias/lista-de-configuracao.md).
-Never touch the other fields, and never overwrite silently.
+Nunca toque nos outros campos e nunca sobrescreva em silêncio.
 
-Close with the effect, not the mechanics: "Done — every page and document
-from here on uses the new look."
+Encerre com o efeito, não com a mecânica: "Pronto: toda página e todo documento
+daqui em diante usam a nova aparência."
 
-## What not to do
+## O que não fazer
 
-- **Do not ask for hex codes, pickers, or uploads.** One link or one
-  sentence, always.
-- **Do not re-run the whole interview.** This skill changes look and
-  delivery, nothing else — an owner who says "update my brand" is not
-  signing up for onboarding again.
-- **Do not save without the preview and the yes.** A brand applied to every
-  future page deserves one confirmation.
-- **Do not restyle old deliverables.** The change applies from now on;
-  never claim past documents were updated.
+- **Não peça códigos hexadecimais, seletores nem envios.** Um link ou uma
+  frase, sempre.
+- **Não refaça a entrevista inteira.** Esta habilidade muda aparência e
+  entrega, nada mais: um dono que diz "atualize minha marca" não está
+  pedindo a configuração inicial de novo.
+- **Não salve sem a prévia e sem o sim.** Uma marca aplicada a toda
+  página futura merece uma confirmação.
+- **Não mude o estilo de entregas antigas.** A mudança vale daqui em diante;
+  nunca afirme que documentos passados foram atualizados.
 
-## After the update
+## Depois da atualização
 
-One line on what changed. The natural next step is seeing it live: offer
-"Monday brief" (`/resumir-a-semana`) or "how's the business doing?"
-(`ver-pulso-do-negocio`) so the first branded page arrives immediately. Never more
-than three offers; never repeat one declined this session.
+Uma linha sobre o que mudou. O próximo passo natural é ver funcionando: ofereça
+"resumo de segunda" (`/resumir-a-semana`) ou "como está o negócio?"
+(`ver-pulso-do-negocio`), para que a primeira página com a marca chegue na hora. Nunca mais
+de três ofertas; nunca repita uma recusada nesta sessão.
+
+## Usar uma ferramenta que não está na lista
+
+Os conectores citados nesta habilidade são os caminhos testados, não uma barreira. Se o dono quiser que este fluxo use uma ferramenta não conectada ou não listada, ofereça `criar-conector`: ela verifica primeiro o diretório de conectores e, se não houver, conecta pelo Zapier, nunca programando à mão sobre uma API bruta. Quando a conexão existe, a ferramenta entra nesta habilidade como qualquer outro conector opcional, com os mesmos pontos de aprovação.

@@ -5,10 +5,10 @@
 | `small-business` → `pequenos-negocios` | Total |
 |---|---|
 | Arquivos com identificadores migrados | 214 de 214 |
-| Arquivos traduzidos por completo | 46 |
-| Skills com descrição traduzida e corpo pendente | 29 |
-| Arquivos com todo o texto pendente | 138 |
-| Palavras traduzidas | 51851 de 214238 (24.2%) |
+| Arquivos traduzidos por completo | 59 |
+| Skills com descrição traduzida e corpo pendente | 25 |
+| Arquivos com todo o texto pendente | 129 |
+| Palavras traduzidas | 61626 de 214238 (28.8%) |
 
 ## Regra de nomes
 
@@ -121,10 +121,10 @@
 | `skills/smb-onboard/reference/examples/happy-path.md` | `habilidades/configurar-pequeno-negocio/referencias/exemplos/exemplo-completo.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/smb-onboard/reference/onboard-checklist.md` | `habilidades/configurar-pequeno-negocio/referencias/lista-de-configuracao.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/smb-onboard/reference/website-research.md` | `habilidades/configurar-pequeno-negocio/referencias/pesquisa-do-site.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/build-agent/SKILL.md` | `habilidades/criar-agente/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
-| `skills/build-agent/reference/gotchas.md` | `habilidades/criar-agente/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/build-agent/reference/capture.md` | `habilidades/criar-agente/referencias/captura-da-rotina.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/build-agent/reference/skill_authoring.md` | `habilidades/criar-agente/referencias/escrever-habilidade.md` | Pendente | só identificadores e caminhos migrados | links |
+| `skills/build-agent/SKILL.md` | `habilidades/criar-agente/SKILL.md` | Traduzido | — | paridade estrutural |
+| `skills/build-agent/reference/gotchas.md` | `habilidades/criar-agente/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
+| `skills/build-agent/reference/capture.md` | `habilidades/criar-agente/referencias/captura-da-rotina.md` | Traduzido | — | paridade estrutural |
+| `skills/build-agent/reference/skill_authoring.md` | `habilidades/criar-agente/referencias/escrever-habilidade.md` | Traduzido | — | paridade estrutural |
 | `skills/build-connector/SKILL.md` | `habilidades/criar-conector/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
 | `skills/build-connector/reference/gotchas.md` | `habilidades/criar-conector/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/build-connector/reference/paths.md` | `habilidades/criar-conector/referencias/caminhos-de-conexao.md` | Pendente | só identificadores e caminhos migrados | links |
@@ -156,7 +156,7 @@
 | `skills/job-post-builder/reference/interview-guide-structure.md` | `habilidades/criar-vaga/referencias/estrutura-do-guia-de-entrevista.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/job-post-builder/reference/examples/worked-example.md` | `habilidades/criar-vaga/referencias/exemplos/exemplo-resolvido.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/job-post-builder/reference/offer-letter-template.md` | `habilidades/criar-vaga/referencias/modelo-de-carta-proposta.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/brand-style/SKILL.md` | `habilidades/definir-estilo-da-marca/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
+| `skills/brand-style/SKILL.md` | `habilidades/definir-estilo-da-marca/SKILL.md` | Traduzido | — | paridade estrutural |
 | `skills/lead-finder/SKILL.md` | `habilidades/encontrar-clientes/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
 | `skills/lead-finder/reference/gotchas.md` | `habilidades/encontrar-clientes/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/lead-finder/reference/sourcing.md` | `habilidades/encontrar-clientes/referencias/busca-de-contatos.md` | Pendente | só identificadores e caminhos migrados | links |
@@ -213,10 +213,10 @@
 | `skills/inbox-manager/reference/reply_drafting.md` | `habilidades/organizar-emails/referencias/redigir-respostas.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/inbox-manager/reference/triage_rules.md` | `habilidades/organizar-emails/referencias/regras-de-triagem.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/pay-the-bills/SKILL.md` | `habilidades/pagar-contas/SKILL.md` | Traduzido | — | paridade estrutural |
-| `skills/content-strategy/SKILL.md` | `habilidades/planejar-conteudo/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
-| `skills/content-strategy/reference/gotchas.md` | `habilidades/planejar-conteudo/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/content-strategy/reference/examples/retail-boutique-example.md` | `habilidades/planejar-conteudo/referencias/exemplos/exemplo-boutique.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/content-strategy/reference/v2_sources.md` | `habilidades/planejar-conteudo/referencias/fontes-v2.md` | Pendente | só identificadores e caminhos migrados | links |
+| `skills/content-strategy/SKILL.md` | `habilidades/planejar-conteudo/SKILL.md` | Traduzido | — | paridade estrutural |
+| `skills/content-strategy/reference/gotchas.md` | `habilidades/planejar-conteudo/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
+| `skills/content-strategy/reference/examples/retail-boutique-example.md` | `habilidades/planejar-conteudo/referencias/exemplos/exemplo-boutique.md` | Traduzido | — | paridade estrutural |
+| `skills/content-strategy/reference/v2_sources.md` | `habilidades/planejar-conteudo/referencias/fontes-v2.md` | Traduzido | — | paridade estrutural |
 | `skills/inventory-planner/SKILL.md` | `habilidades/planejar-estoque/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
 | `skills/inventory-planner/reference/gotchas.md` | `habilidades/planejar-estoque/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/inventory-planner/reference/data_sources.md` | `habilidades/planejar-estoque/referencias/fontes-de-dados.md` | Pendente | só identificadores e caminhos migrados | links |
@@ -235,10 +235,10 @@
 | `skills/cash-flow-snapshot/reference/gotchas.md` | `habilidades/prever-fluxo-de-caixa/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
 | `skills/cash-flow-snapshot/reference/examples/worked-example.md` | `habilidades/prever-fluxo-de-caixa/referencias/exemplos/exemplo-resolvido.md` | Traduzido | — | paridade estrutural |
 | `skills/cash-flow-snapshot/reference/v2_sources.md` | `habilidades/prever-fluxo-de-caixa/referencias/fontes-v2.md` | Traduzido | — | paridade estrutural |
-| `skills/lead-triage/SKILL.md` | `habilidades/priorizar-contatos/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
-| `skills/lead-triage/reference/gotchas.md` | `habilidades/priorizar-contatos/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/lead-triage/reference/examples/happy-path-triage.md` | `habilidades/priorizar-contatos/referencias/exemplos/exemplo-de-triagem.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/lead-triage/reference/hubspot-scoring.md` | `habilidades/priorizar-contatos/referencias/pontuacao-no-hubspot.md` | Pendente | só identificadores e caminhos migrados | links |
+| `skills/lead-triage/SKILL.md` | `habilidades/priorizar-contatos/SKILL.md` | Traduzido | — | paridade estrutural |
+| `skills/lead-triage/reference/gotchas.md` | `habilidades/priorizar-contatos/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
+| `skills/lead-triage/reference/examples/happy-path-triage.md` | `habilidades/priorizar-contatos/referencias/exemplos/exemplo-de-triagem.md` | Traduzido | — | paridade estrutural |
+| `skills/lead-triage/reference/hubspot-scoring.md` | `habilidades/priorizar-contatos/referencias/pontuacao-no-hubspot.md` | Traduzido | — | paridade estrutural |
 | `skills/ap-processor/SKILL.md` | `habilidades/processar-contas-a-pagar/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
 | `skills/ap-processor/reference/gotchas.md` | `habilidades/processar-contas-a-pagar/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/ap-processor/reference/matching_and_exceptions.md` | `habilidades/processar-contas-a-pagar/referencias/conferencia-e-excecoes.md` | Pendente | só identificadores e caminhos migrados | links |

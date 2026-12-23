@@ -1,76 +1,76 @@
-# Gotchas — priorizar-contatos
+# Armadilhas — priorizar-contatos
 
 ---
 
-## Gotcha: "Pipeline" bare trigger runs full scoring when user just wants a status check
+## Armadilha: o gatilho simples "funil" roda a pontuação completa quando o usuário só quer uma checagem
 
-**Why it matters:** "Pipeline" alone is ambiguous — the owner may want deal-stage totals, not a scored call list.
+**Por que importa:** "funil" sozinho é ambíguo: o dono pode querer totais por fase, não uma lista de ligações pontuada.
 
-### ✗ Bad
+### ✗ Errado
 ```
-User: "how's my pipeline?"
-Claude: [runs full scoring, returns 12-lead ranked list]
-```
-
-### ✓ Good
-```
-User: "how's my pipeline?"
-Claude: "Quick pipeline overview (deal stages + total value) or prioritized
-         call list for today?"
+Usuário: "como está meu funil?"
+Claude: [roda a pontuação completa, retorna lista em ordem com 12 contatos]
 ```
 
----
-
-## Gotcha: Stale engagement data inflates scores
-
-**Why it matters:** `hs_email_open` is cumulative — opens from a year-old campaign make a cold lead look hot.
-
-### ✗ Bad
+### ✓ Certo
 ```
-Lead has 20 opens (all 11 months ago). Scores 25/25 on engagement.
-Appears as #1. Owner calls; lead has no memory of the brand.
-```
-
-### ✓ Good
-```
-Cap engagement signals at 30 days. If all signals are older than 30 days,
-engagement score = 0 and talking point notes:
-"Engagement signals are stale (last: [date]) — approach as cold outreach."
+Usuário: "como está meu funil?"
+Claude: "Um panorama rápido do funil (fases + valor total) ou uma lista de
+         ligações priorizada para hoje?"
 ```
 
 ---
 
-## Gotcha: Customers appear in the lead list
+## Armadilha: dados antigos de engajamento inflam as pontuações
 
-**Why it matters:** Calling a `Customer` or `Evangelist` as a lead prospect is embarrassing.
+**Por que importa:** `hs_email_open` é cumulativo: aberturas de uma campanha de um ano atrás fazem um contato frio parecer quente.
 
-### ✗ Bad
+### ✗ Errado
 ```
-Lifecycle filter not applied → existing customer appears as #2 on the list.
+O contato tem 20 aberturas (todas há 11 meses). Pontua 25/25 em engajamento.
+Aparece em 1º. O dono liga; o contato nem se lembra da marca.
 ```
 
-### ✓ Good
+### ✓ Certo
 ```
-Filter strictly: lifecyclestage = Lead or MQL only.
-If a contact has a blank lifecycle stage, include with a warning flag:
-"⚠ Lifecycle stage not set — confirm this is a lead before calling."
+Limite os sinais de engajamento a 30 dias. Se todos tiverem mais de 30 dias,
+pontuação de engajamento = 0 e o ponto de conversa registra:
+"Os sinais de engajamento são antigos (último: [data]); aborde como contato frio."
 ```
 
 ---
 
-## Gotcha: Proposing calendar slots that conflict with existing events
+## Armadilha: clientes aparecem na lista de contatos
 
-**Why it matters:** Proposing a time the owner is already booked erodes trust immediately.
+**Por que importa:** ligar para um `Customer` ou `Evangelist` como se fosse um possível cliente é constrangedor.
 
-### ✗ Bad
+### ✗ Errado
 ```
-Claude proposes "Tuesday 2–2:30 PM" without checking Calendar.
-Owner already has a client call in that slot.
+Filtro de ciclo de vida não aplicado → um cliente atual aparece em 2º na lista.
 ```
 
-### ✓ Good
+### ✓ Certo
 ```
-Fetch Calendar for next two business days before proposing any slot.
-Only propose windows with no existing events ±15 minutes buffer.
-If no free window exists, say so and offer to look further out.
+Filtre com rigor: só lifecyclestage = Lead ou MQL.
+Se um contato estiver sem fase de ciclo de vida, inclua com um aviso:
+"⚠ Fase do ciclo de vida não definida; confirme que é um contato novo antes de ligar."
+```
+
+---
+
+## Armadilha: propor horários que conflitam com eventos existentes
+
+**Por que importa:** propor um horário em que o dono já está ocupado desgasta a confiança na hora.
+
+### ✗ Errado
+```
+O Claude propõe "terça, 2–2:30 PM" sem conferir o Calendar.
+O dono já tem uma ligação com cliente nesse horário.
+```
+
+### ✓ Certo
+```
+Busque o Calendar dos próximos dois dias úteis antes de propor qualquer horário.
+Proponha só janelas sem eventos existentes, com folga de ±15 minutos.
+Se não houver janela livre, diga isso e ofereça olhar mais adiante.
 ```

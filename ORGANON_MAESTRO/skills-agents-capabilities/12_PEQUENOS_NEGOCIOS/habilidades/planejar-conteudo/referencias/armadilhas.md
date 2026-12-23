@@ -1,104 +1,104 @@
-# Gotchas
+# Armadilhas
 
-## Gotcha: Confusing correlation with causation
+## Armadilha: confundir correlação com causa
 
-Sales data shows a product peaked in March. That doesn't mean March marketing caused it — it might be seasonal demand.
+Os dados de vendas mostram que um produto teve pico em março. Isso não significa que o marketing de março causou o pico; pode ser demanda sazonal.
 
-**Why it matters:** If you push hard on a slow-moving product just because it sold well once, you waste creative energy on something that doesn't actually resonate.
+**Por que importa:** se você promove com força um produto lento só porque ele vendeu bem uma vez, gasta energia criativa em algo que não interessa de verdade ao público.
 
-### ✗ Bad
-"Widgets sold 10 units in March. Push widgets hard in May because March worked."
+### ✗ Errado
+"As peças venderam 10 unidades em março. Promova-as com força em maio, porque março funcionou."
 
-### ✓ Good
-"Widgets sell well in March. Check if that's seasonal demand (tax-season gifting?) or a one-off spike. If seasonal, position for March next year. If one-off, don't over-index on it."
-
----
-
-## Gotcha: Ignoring low-velocity, high-margin products
-
-Revenue is tempting. A low-volume, high-margin service (like consulting) might generate less total revenue than a cheap commodity product, but it's far more profitable.
-
-**Why it matters:** If you obsess over volume winners and ignore margin leaders, you prioritize busy-work over profit.
-
-### ✗ Bad
-"Service packages sold USD 500 total, but widget bundles sold USD 2000. Push widgets."
-
-### ✓ Good
-"Ask: Which brings in the most profit per unit? Service packages might be 70% margin × USD 500 = USD 350 profit. Widget bundles might be 20% margin × USD 2000 = USD 400 profit. Different story now."
+### ✓ Certo
+"As peças vendem bem em março. Verifique se é demanda sazonal (presentes na época do imposto?) ou um pico isolado. Se for sazonal, prepare-se para março do ano que vem. Se for isolado, não dê peso demais."
 
 ---
 
-## Gotcha: Seasonal benchmarks that don't fit your niche
+## Armadilha: ignorar produtos de baixa velocidade e alta margem
 
-"Retail peaks in November" is true for many, but not all. A tax prep service peaks in March; a swimming pool company peaks in May.
+A receita é tentadora. Um serviço de baixo volume e alta margem (como consultoria) pode gerar menos receita total que um produto barato e comum, mas é muito mais lucrativo.
 
-**Why it matters:** Generic benchmarks steer you wrong. Always ask the user: "Does this seasonality match your reality?"
+**Por que importa:** se você se fixa nos campeões de volume e ignora os líderes de margem, prioriza ocupação em vez de lucro.
 
-### ✗ Bad
-"Industry benchmarks say Q4 is peak retail. You're a pool company. Push hard in Q4 anyway."
+### ✗ Errado
+"Os pacotes de serviço venderam USD 500 no total, mas os combos de peças venderam USD 2000. Promova as peças."
 
-### ✓ Good
-"Pool companies peak May–August. Q4 benchmarks don't apply. Confirm with user: 'Do your sales match May–August peak?'"
-
----
-
-## Gotcha: Missing the composite picture
-
-"What's selling" can mean by revenue, margin, velocity, customer lifetime value, or retention. Different metrics tell different stories.
-
-**Why it matters:** Pick the wrong metric and you prioritize products that look good once but don't deliver repeat customers.
-
-### ✗ Bad
-Assume "top seller" = highest revenue. Rank by revenue only.
-
-### ✓ Good
-"How do you measure success? Revenue? Profit? Customer lifetime value? Repeat purchases?" Then rank by their chosen metric — or combine multiple metrics for balance.
+### ✓ Certo
+"Pergunte: qual traz mais lucro por unidade? Os pacotes de serviço podem ter 70% de margem × USD 500 = USD 350 de lucro. Os combos de peças podem ter 20% de margem × USD 2000 = USD 400 de lucro. Agora a história é outra."
 
 ---
 
-## Gotcha: Not accounting for inventory constraints
+## Armadilha: referências sazonais que não servem ao seu nicho
 
-A product might be flying off the shelves, but if inventory is low, pushing hard could create stockouts and frustration.
+"O varejo tem pico em novembro" vale para muitos, mas não para todos. Um serviço de declaração de impostos tem pico em março; uma empresa de piscinas, em maio.
 
-**Why it matters:** You want to drive sales, not broken customer experiences.
+**Por que importa:** referências genéricas levam ao erro. Pergunte sempre ao usuário: "Esta sazonalidade corresponde à sua realidade?"
 
-### ✗ Bad
-"Widget sales are strong. Push widgets harder."
+### ✗ Errado
+"As referências do setor dizem que o Q4 é o pico do varejo. Você é uma empresa de piscinas. Promova com força no Q4 mesmo assim."
 
-### ✓ Good
-"Widget sales are strong, but inventory is down to 5 units. Flag: 'Before pushing, confirm inventory. Consider promoting a similar alternative or pausing until restock.'"
-
----
-
-## Gotcha: QuickBooks profile not set up before first use
-
-New QuickBooks users often skip the business profile setup (industry, business name). When you try to pull P&L data, the connector returns `profile_info_required` error.
-
-**Why it matters:** A dead-end error frustrates the user. Pre-flight validation prevents wasted time.
-
-### ✗ Bad
-User: "What should I post?"
-Skill: [calls profit_loss_quickbooks_account] → Error: "Profile required"
-User: [confused, doesn't know what to do next]
-
-### ✓ Good
-User: "What should I post?"
-Skill: [calls company-info] → Industry = "Unknown"
-Skill: "I need your industry to pull the right benchmarks. What industry are you in?"
-User: [provides industry]
-Skill: [calls quickbooks-profile-info-update] → Profile updated
-Skill: [now calls profit_loss_quickbooks_account successfully]
+### ✓ Certo
+"Empresas de piscinas têm pico de maio a agosto. As referências do Q4 não se aplicam. Confirme com o usuário: 'Suas vendas têm pico de maio a agosto?'"
 
 ---
 
-## Gotcha: PayPal rate-limiting on repeated calls
+## Armadilha: perder o quadro composto
 
-If you call `list_transactions` multiple times in rapid succession (e.g., looping through date ranges), PayPal may rate-limit and return 429 errors.
+"O que está vendendo" pode ser por receita, margem, velocidade, valor do cliente ao longo do tempo ou retenção. Métricas diferentes contam histórias diferentes.
 
-**Why it matters:** Without retry logic, the skill fails mid-analysis when it should gracefully degrade.
+**Por que importa:** escolha a métrica errada e você prioriza produtos que parecem bons uma vez, mas não trazem clientes recorrentes.
 
-### ✗ Bad
-Call list_transactions → 429 error → Skill crashes
+### ✗ Errado
+Supor que "mais vendido" = maior receita. Ordenar só por receita.
 
-### ✓ Good
-Call list_transactions → 429 error → Wait 30 seconds → Retry → If still blocked, offer fallback: "PayPal is temporarily rate-limited. Would you like to switch to QuickBooks/Square, or continue with partial data?"
+### ✓ Certo
+"Como você mede o sucesso? Receita? Lucro? Valor do cliente ao longo do tempo? Recompra?" Depois ordene pela métrica escolhida, ou combine várias para equilibrar.
+
+---
+
+## Armadilha: não considerar limites de estoque
+
+Um produto pode estar voando das prateleiras, mas, se o estoque está baixo, promovê-lo com força pode causar falta e frustração.
+
+**Por que importa:** você quer gerar vendas, não experiências ruins para o cliente.
+
+### ✗ Errado
+"As vendas das peças estão fortes. Promova-as mais."
+
+### ✓ Certo
+"As vendas das peças estão fortes, mas o estoque caiu para 5 unidades. Aponte: 'Antes de promover, confirme o estoque. Considere promover uma alternativa parecida ou pausar até a reposição.'"
+
+---
+
+## Armadilha: perfil do QuickBooks não configurado antes do primeiro uso
+
+Usuários novos do QuickBooks costumam pular a configuração do perfil do negócio (setor, nome). Quando você tenta puxar o resultado, o conector retorna o erro `profile_info_required`.
+
+**Por que importa:** um erro sem saída frustra o usuário. A checagem prévia evita perda de tempo.
+
+### ✗ Errado
+Usuário: "O que devo postar?"
+Habilidade: [chama profit_loss_quickbooks_account] → Erro: "Profile required"
+Usuário: [confuso, não sabe o que fazer]
+
+### ✓ Certo
+Usuário: "O que devo postar?"
+Habilidade: [chama company-info] → Industry = "Unknown"
+Habilidade: "Preciso do seu setor para usar as referências certas. Em que setor você atua?"
+Usuário: [informa o setor]
+Habilidade: [chama quickbooks-profile-info-update] → Perfil atualizado
+Habilidade: [agora chama profit_loss_quickbooks_account com sucesso]
+
+---
+
+## Armadilha: limite de requisições do PayPal em chamadas repetidas
+
+Se você chamar `list_transactions` várias vezes em sequência rápida (ex.: percorrendo intervalos de datas), o PayPal pode limitar as requisições e retornar erros 429.
+
+**Por que importa:** sem lógica de nova tentativa, a habilidade falha no meio da análise, quando deveria reduzir o alcance sem quebrar.
+
+### ✗ Errado
+Chamar list_transactions → erro 429 → a habilidade quebra
+
+### ✓ Certo
+Chamar list_transactions → erro 429 → esperar 30 segundos → tentar de novo → se continuar bloqueado, oferecer alternativa: "O PayPal está limitando as requisições por enquanto. Quer mudar para QuickBooks/Square ou seguir com dados parciais?"

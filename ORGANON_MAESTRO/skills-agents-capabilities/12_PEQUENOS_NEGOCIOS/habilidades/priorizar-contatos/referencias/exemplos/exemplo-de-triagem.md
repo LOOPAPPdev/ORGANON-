@@ -1,68 +1,68 @@
-# Example: Happy-path triage — 7-lead list
+# Exemplo: triagem no caminho ideal — lista de 7 contatos
 
-7 leads → show all (≤10 rule). Owner ICP: SaaS, 10–50 employees.
+7 contatos → mostrar todos (regra de ≤10). Perfil de cliente ideal do dono: SaaS, 10–50 funcionários.
 
 ---
 
-## Ranked output
+## Saída em ordem
 
 ```
-Here are your 7 leads, ranked by priority:
+Aqui estão seus 7 contatos, em ordem de prioridade:
 
 ─────────────────────────────────────
-1. Sarah Chen · Acme SaaS · Score: 78
-   Last activity: 2 days ago (email reply)
-   Sarah replied asking about API limits — evaluating for a 22-person team.
-   Strong ICP fit. Lead is 12 days old (prime window). Open with her API
-   question; offer a 20-min demo to walk through limits live.
+1. Sarah Chen · Acme SaaS · Pontuação: 78
+   Última atividade: há 2 dias (resposta de e-mail)
+   Sarah respondeu perguntando sobre limites da API; avalia para uma equipe de 22 pessoas.
+   Perfil muito adequado. O contato tem 12 dias (janela ideal). Abra com a pergunta
+   sobre a API; ofereça uma demonstração de 20 min para mostrar os limites ao vivo.
 
-2. Marcus Webb · Loop Analytics · Score: 64
-   Last activity: 5 days ago (site visit)
-   Visited pricing page twice this week, no reply to outreach. 31 employees,
-   SaaS — good fit. Try a softer touch: share a case study instead of another
-   demo ask.
+2. Marcus Webb · Loop Analytics · Pontuação: 64
+   Última atividade: há 5 dias (visita ao site)
+   Visitou a página de preços duas vezes nesta semana, sem responder à abordagem. 31
+   funcionários, SaaS: boa adequação. Tente algo mais leve: envie um caso de sucesso
+   em vez de pedir outra demonstração.
 
-3. Priya Nair · BuildFast · Score: 51
-   Last activity: 9 days ago (email open)
-   Opened the intro email, no reply. 18 days old — approaching stale. One
-   more value-add touch (ROI one-pager) before deprioritizing.
+3. Priya Nair · BuildFast · Pontuação: 51
+   Última atividade: há 9 dias (abertura de e-mail)
+   Abriu o e-mail de apresentação, sem resposta. 18 dias de idade, quase antigo. Mais um
+   contato com valor (uma página sobre retorno) antes de baixar a prioridade.
 
-[4–7 follow same format, scores 30–45]
+[4–7 seguem o mesmo formato, pontuações 30–45]
 ─────────────────────────────────────
 
-Draft follow-ups for any of these? (e.g., "draft for 1 and 2")
-Propose call slots? (e.g., "find times for Sarah and Marcus")
+Redijo acompanhamentos para algum destes? (ex.: "redija para 1 e 2")
+Proponho horários de ligação? (ex.: "ache horários para Sarah e Marcus")
 ```
 
 ---
 
-## Follow-up draft — Sarah Chen
+## Rascunho de acompanhamento — Sarah Chen
 
 ```
-Subject: Re: API limits question
+Assunto: Re: Dúvida sobre limites da API
 
-Hi Sarah,
+Oi, Sarah,
 
-Happy to answer the API limits question properly on a short call rather
-than over email.
+Prefiro responder bem à dúvida sobre os limites da API em uma ligação curta
+do que por e-mail.
 
-[Owner adds availability after booking]
+[O dono acrescenta a disponibilidade depois de reservar]
 
-Would that work?
+Funciona para você?
 
-[Owner name]
+[Nome do dono]
 ```
-Draft shown. Not sent.
+Rascunho mostrado. Não enviado.
 
 ---
 
-## Calendar proposal — Sarah Chen
+## Proposta de calendário — Sarah Chen
 
 ```
-Open 30-min slots (next 2 business days):
-  • Thu Apr 25 · 10:00–10:30 AM
-  • Thu Apr 25 · 2:00–2:30 PM
-  • Fri Apr 26 · 9:00–9:30 AM
+Janelas livres de 30 min (próximos 2 dias úteis):
+  • qui 25 abr · 10:00–10:30 AM
+  • qui 25 abr · 2:00–2:30 PM
+  • sex 26 abr · 9:00–9:30 AM
 
-No events created — pick one and book it directly.
+Nenhum evento criado: escolha um e reserve diretamente.
 ```

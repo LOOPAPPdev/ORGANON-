@@ -13,91 +13,95 @@ description: >
   automação.
 ---
 
-# Build Agent
+# Criar agente
 
-Turn something the owner does every week into something they ask for by name.
+Transforme algo que o dono faz toda semana em algo que ele pede pelo nome.
 
-This is what keeps the plugin from having to ship every industry's workflow. No catalog can cover a septic contractor's permit routine or an insurance agency's carrier commission reconciliation. Those owners can build them.
+É isto que evita que o plugin tenha de trazer o fluxo de trabalho de todos os setores. Nenhum catálogo cobre a rotina de licenças de um empreiteiro de fossas sépticas ou a conciliação de comissões de uma corretora de seguros. Esses donos podem criar os seus.
 
-## Step 1 — Watch it happen, or hear it described
+## Etapa 1 — Ver acontecer, ou ouvir a descrição
 
-Two starting points, and the first is much better.
+Dois pontos de partida, e o primeiro é muito melhor.
 
-**Best: they just did it in this conversation.** If the owner has walked through the task with you — pulled the files, made the decisions, corrected you twice — that transcript is the specification. Extract it rather than re-interviewing them. The corrections they made are the most valuable part, because they encode judgment the owner would never have thought to state.
+**Melhor: ele acabou de fazer nesta conversa.** Se o dono percorreu a tarefa com você (puxou os arquivos, tomou as decisões, corrigiu você duas vezes), essa transcrição é a especificação. Extraia dela em vez de entrevistá-lo de novo. As correções que ele fez são a parte mais valiosa, porque trazem um julgamento que o dono nunca pensaria em declarar.
 
-**Otherwise: they describe it.** Ask them to walk through the last time they did it, concretely. Real specifics beat an abstract description every time — "last Tuesday I pulled the carrier file, matched it against what we'd booked, and chased six discrepancies" tells you more than "I reconcile commissions."
+**Senão: ele descreve.** Peça que percorra a última vez em que fez a tarefa, de forma concreta. Detalhes reais vencem uma descrição abstrata sempre: "na terça passada puxei o arquivo da seguradora, comparei com o que tínhamos lançado e cobrei seis divergências" diz mais do que "eu concilio comissões".
 
-Read `referencias/captura-da-rotina.md` for how to get a complete picture without an interrogation.
+Leia `referencias/captura-da-rotina.md` para saber como obter um quadro completo sem interrogatório.
 
-## Step 2 — Separate what varies from what stays fixed
+## Etapa 2 — Separar o que varia do que é fixo
 
-This is the whole craft of the step. A skill that hardcodes last Tuesday's specifics only works on last Tuesday.
+Esta é toda a arte da etapa. Uma habilidade que grava os detalhes da terça passada só funciona na terça passada.
 
-For each part of the task, decide:
+Para cada parte da tarefa, decida:
 
-- **Fixed** — the sequence, the sources, the output format, the rules
-- **Varies** — dates, names, amounts, which file, which customer
-- **Judgment** — the parts where the owner decides, which become approval gates
+- **Fixo** — a sequência, as fontes, o formato de saída, as regras
+- **Varia** — datas, nomes, valores, qual arquivo, qual cliente
+- **Julgamento** — as partes em que o dono decide, que viram pontos de aprovação
 
-The corrections the owner made while walking through it usually mark the judgment points. When someone says "no, not that one — we skip anything under USD 50," that is a rule. When they say "hmm, depends," that is an approval gate.
+As correções que o dono fez ao percorrer a tarefa costumam marcar os pontos de julgamento. Quando alguém diz "não, essa não; pulamos tudo abaixo de USD 50", isso é uma regra. Quando diz "hum, depende", isso é um ponto de aprovação.
 
-## Step 3 — Find the approval gates
+## Etapa 3 — Achar os pontos de aprovação
 
-Every step that sends, spends, publishes, or deletes needs a gate. So does every step where the owner hesitated.
+Toda etapa que envia, gasta, publica ou exclui precisa de aprovação. E também toda etapa em que o dono hesitou.
 
-Do not gate everything — a skill that asks permission nine times is worse than doing it by hand. Gate the consequential and the ambiguous, and let the rest run.
+Não peça aprovação para tudo: uma habilidade que pede permissão nove vezes é pior do que fazer à mão. Peça para o que tem consequência e para o ambíguo, e deixe o resto rodar.
 
-Read `referencias/escrever-habilidade.md` for where gates belong and how to phrase them.
+Leia `referencias/escrever-habilidade.md` para saber onde ficam os pontos de aprovação e como redigi-los.
 
-## Step 4 — Write it
+## Etapa 4 — Escrever
 
-Produce a real skill in the same shape as everything else in this plugin: a `SKILL.md` with frontmatter and numbered steps, plus a `referencias/` folder if the detail warrants it.
+Produza uma habilidade de verdade, no mesmo formato de tudo o mais neste plugin: um `SKILL.md` com frontmatter e etapas numeradas, mais uma pasta `referencias/` se o detalhe justificar.
 
-Requirements it must meet, same as every shipped skill:
+Requisitos que ela deve cumprir, iguais aos de toda habilidade entregue:
 
-- Name and folder match, lowercase with hyphens
-- Description says what it does **and** when to trigger, in third person
-- A real fallback for when a connector is missing
-- Approval gates on anything consequential
-- Never invents a number; missing data is reported as missing
+- Nome e pasta iguais, em minúsculas com hífens
+- A descrição diz o que ela faz **e** quando acioná-la, em terceira pessoa
+- Uma alternativa real para quando falta um conector
+- Pontos de aprovação em tudo que tem consequência
+- Nunca inventa um número; dado que falta é relatado como faltante
 
-**Write it in the owner's terms, not in generic business language.** If they call it "the carrier file," the skill says carrier file. A skill full of unfamiliar vocabulary is one they will not trust to run unattended.
+**Escreva nos termos do dono, não em linguagem genérica de negócios.** Se ele chama de "o arquivo da seguradora", a habilidade diz arquivo da seguradora. Uma habilidade cheia de vocabulário estranho é uma que ele não vai confiar em deixar rodar sozinha.
 
-## Step 5 — Test it on a real case, before they rely on it
+## Etapa 5 — Testar em um caso real, antes que ele dependa dela
 
-Run the new skill against a case the owner already knows the answer to — ideally the exact one they walked through. Show the output next to what they got by hand.
+Rode a nova habilidade em um caso cuja resposta o dono já conhece, de preferência exatamente o que ele percorreu. Mostre o resultado ao lado do que ele obteve à mão.
 
-This is the step that determines whether the skill gets used. An owner who has seen it reproduce a known-good result will schedule it. One who hasn't will run it manually and check it every time, which saves nothing.
+Esta é a etapa que decide se a habilidade será usada. Um dono que a viu reproduzir um resultado sabidamente certo vai agendá-la. Um que não viu vai rodá-la à mão e conferir toda vez, o que não economiza nada.
 
-If it doesn't match, fix the skill and run it again. Do not ask the owner to accept a near-miss.
+Se não bater, corrija a habilidade e rode de novo. Não peça ao dono que aceite um quase acerto.
 
-## Step 6 — Register and set the cadence
+## Etapa 6 — Registrar e definir a recorrência
 
-Add it to `roteador-pequenos-negocios` so plain-English requests reach it, and record the trigger phrases the owner actually uses.
+Acrescente-a a `roteador-pequenos-negocios`, para que pedidos em linguagem comum cheguem a ela, e registre as frases-gatilho que o dono realmente usa.
 
-If it is a recurring task, offer to schedule it. Scheduling is what converts "a skill I could run" into "something that happens without me," which is the outcome they wanted.
+Se for uma tarefa recorrente, ofereça agendá-la. O agendamento é o que converte "uma habilidade que eu poderia rodar" em "algo que acontece sem mim", que é o resultado que ele queria.
 
-## Step 7 — Share it, with approval
+## Etapa 7 — Compartilhar, com aprovação
 
-Offer to share with the team. Say what sharing means: who gets it, what data it can reach, and what it can do unattended.
+Ofereça compartilhar com a equipe. Diga o que compartilhar significa: quem recebe, que dados ela alcança e o que pode fazer sem supervisão.
 
-**Be specific about the risk when a skill sends, spends, or writes.** A skill that emails customers, running for someone who did not build it and does not know its assumptions, is a real hazard. Recommend draft-only for shared skills that send anything.
+**Seja específico sobre o risco quando uma habilidade envia, gasta ou grava.** Uma habilidade que envia e-mails a clientes, rodando para alguém que não a criou e não conhece suas premissas, é um perigo real. Recomende só rascunho para habilidades compartilhadas que enviam qualquer coisa.
 
-## What not to do
+## O que não fazer
 
-- **Do not re-interview about a task they just walked through.** The transcript is the spec.
-- **Do not hardcode the example.** Names, dates, and amounts vary; the sequence does not.
-- **Do not gate every step.** Nine approvals is worse than doing it by hand.
-- **Do not skip the test run.** An untested skill gets checked manually forever, which saves nothing.
-- **Do not write it in generic business language.** Their words, or they won't trust it.
-- **Do not build something that sends or spends without approval gates.** Ever, regardless of what the owner asks for.
+- **Não entreviste de novo sobre uma tarefa que acabou de ser percorrida.** A transcrição é a especificação.
+- **Não grave o exemplo no código.** Nomes, datas e valores variam; a sequência não.
+- **Não peça aprovação em toda etapa.** Nove aprovações é pior do que fazer à mão.
+- **Não pule o teste.** Uma habilidade não testada é conferida à mão para sempre, o que não economiza nada.
+- **Não escreva em linguagem genérica de negócios.** As palavras dele, ou ele não vai confiar.
+- **Não crie algo que envia ou gasta sem pontos de aprovação.** Nunca, peça o dono o que pedir.
 
-## After the build
+## Depois da criação
 
-The owner now has a named skill they can trigger or schedule. If the new skill hit a tool that isn't connected, "connect to my ERP" (`criar-conector`) is the natural next step — it turns the missing system into a working source. Also nearby: "brief me" to fold the new output into the daily picture, and "Monday brief" if the skill should feed the weekly one. Offer at most three, and skip any offer the owner already declined this session.
+O dono agora tem uma habilidade com nome que pode acionar ou agendar. Se a nova habilidade esbarrou em uma ferramenta não conectada, "conecte ao meu ERP" (`criar-conector`) é o próximo passo natural: transforma o sistema que falta em uma fonte que funciona. Também por perto: "me atualize", para juntar a nova saída ao quadro diário, e "resumo de segunda", se a habilidade deve alimentar o semanal. Ofereça no máximo três e pule qualquer oferta que o dono já recusou nesta sessão.
 
-## Reference files
+## Arquivos de referência
 
-- `referencias/captura-da-rotina.md` — getting a complete picture of the task without an interrogation
-- `referencias/escrever-habilidade.md` — the structure, frontmatter, and where approval gates belong
-- `referencias/armadilhas.md` — the failure modes that produce a skill nobody uses
+- `referencias/captura-da-rotina.md` — como obter um quadro completo da tarefa sem interrogatório
+- `referencias/escrever-habilidade.md` — a estrutura, o frontmatter e onde ficam os pontos de aprovação
+- `referencias/armadilhas.md` — os modos de falha que produzem uma habilidade que ninguém usa
+
+## Usar uma ferramenta que não está na lista
+
+Os conectores citados nesta habilidade são os caminhos testados, não uma barreira. Se o dono quiser que este fluxo use uma ferramenta não conectada ou não listada, ofereça `criar-conector`: ela verifica primeiro o diretório de conectores e, se não houver, conecta pelo Zapier, nunca programando à mão sobre uma API bruta. Quando a conexão existe, a ferramenta entra nesta habilidade como qualquer outro conector opcional, com os mesmos pontos de aprovação.

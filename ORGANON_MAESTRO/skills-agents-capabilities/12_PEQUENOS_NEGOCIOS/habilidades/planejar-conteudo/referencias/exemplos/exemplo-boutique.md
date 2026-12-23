@@ -1,71 +1,71 @@
-# Example: Retail boutique — 18 months of data
+# Exemplo: butique de varejo — 18 meses de dados
 
-**Business:** Vintage clothing boutique
-**Trigger:** "What should I push this month?"
-**Data source:** QuickBooks (18 months)
-**User's metric:** Revenue
-**User's seasonality:** "We peak April–May and November–December. Dead in July–August."
-
----
-
-## Input data summary
-
-- Total revenue (18 months): USD 67,500
-- Top product category: Vintage leather jackets (USD 18,200 / 27% of revenue)
-- Second: 90s band tees (USD 12,400 / 18%)
-- Third: High-waisted denim (USD 9,800 / 14%)
-- Slowest: Vintage hats (USD 2,100 / 3%)
-
-**Trending up:** Band tees (growing 12% month-over-month for 3 months)
-**Trending down:** Vintage accessories (declining 8% month-over-month)
+**Negócio:** butique de roupas vintage
+**Gatilho:** "O que devo promover neste mês?"
+**Fonte de dados:** QuickBooks (18 meses)
+**Métrica do usuário:** receita
+**Sazonalidade do usuário:** "Temos pico em abril–maio e novembro–dezembro. Parado em julho–agosto."
 
 ---
 
-## The brief (ready for owner approval)
+## Resumo dos dados de entrada
 
-### Executive Summary
+- Receita total (18 meses): USD 67,500
+- Principal categoria: jaquetas de couro vintage (USD 18,200 / 27% da receita)
+- Segunda: camisetas de bandas dos anos 90 (USD 12,400 / 18%)
+- Terceira: jeans de cintura alta (USD 9,800 / 14%)
+- Mais lenta: chapéus vintage (USD 2,100 / 3%)
 
-Your bestseller is vintage leather jackets — they consistently drive 27% of revenue. Band tees are surging and should be featured. April peak season is starting; push jackets and tees hard. July slowdown is coming; plan summer clearance strategy for slower items.
-
-### Push hard (next 30 days)
-
-1. **Vintage leather jackets**
-   - What to say: "Built to last. Investment pieces with character." (customer testimonials about durability)
-   - Recommended angle: Behind-the-scenes sourcing story, care/styling tips
-   - Timeline: Start mid-April for May peak
-
-2. **90s band tees**
-   - What to say: "Nostalgia + authenticity. No reproductions, all vintage." (emphasize rarity)
-   - Recommended angle: "Which era are you? 1990s vs 2000s collector's guide"
-   - Timeline: Capitalize on momentum now; feature weekly
-
-### Hold steady
-
-- **High-waisted denim** — solid performer, 14% of revenue. Maintain weekly rotation in feed; don't over-index.
-
-### Reposition / pause
-
-- **Vintage hats** — only 3% of revenue. Options:
-  - Bundle with leather jackets ("Complete the look")
-  - Offer 20% off to test demand
-  - Or pause until holiday season (Christmas styling posts)
-
-- **Vintage accessories** — declining. Similar options: bundle or pause until Q4.
-
-### Seasonal opportunity
-
-- **July–August slowdown:** Plan clearance content for May/June. "Summer refresh" angle for lighter pieces. (Consider a flash sale in early July to drive traffic during slow season.)
-- **November–December:** Position leather jackets as holiday gifts (luxury, timeless); feature gift guides in October.
-
-### Recommended offers
-
-1. **Bundle:** Jacket + tee + belt = styled outfit at 5–10% bundle discount
-2. **Flash sale:** Mid-July, 15% off slower items to build July traffic
-3. **Free perks:** First buyer gets free styling guide or cleaning cloth
+**Em alta:** camisetas de bandas (crescendo 12% ao mês há 3 meses)
+**Em queda:** acessórios vintage (caindo 8% ao mês)
 
 ---
 
-## Next steps
+## O briefing (pronto para a aprovação do dono)
 
-- **Owner approval:** "Does this feel right? Anything to adjust?"
-- **Feed to produzir-conteudo-social:** Once approved, pass this brief to `produzir-conteudo-social` to generate social posts, emails, and graphics for the next 30 days.
+### Resumo executivo
+
+Seu mais vendido são as jaquetas de couro vintage: elas trazem 27% da receita com regularidade. As camisetas de bandas estão disparando e merecem destaque. O pico de abril está começando; promova jaquetas e camisetas com força. A queda de julho vem aí; planeje uma estratégia de liquidação de verão para os itens mais lentos.
+
+### Promover com força (próximos 30 dias)
+
+1. **Jaquetas de couro vintage**
+   - O que dizer: "Feitas para durar. Peças de investimento com personalidade." (depoimentos de clientes sobre durabilidade)
+   - Ângulo recomendado: bastidores da garimpagem, dicas de cuidado e estilo
+   - Prazo: comece em meados de abril para o pico de maio
+
+2. **Camisetas de bandas dos anos 90**
+   - O que dizer: "Nostalgia + autenticidade. Sem reproduções, tudo vintage." (destaque a raridade)
+   - Ângulo recomendado: "Qual é a sua era? Guia do colecionador: anos 1990 contra anos 2000"
+   - Prazo: aproveite o impulso agora; destaque toda semana
+
+### Manter estável
+
+- **Jeans de cintura alta** — desempenho sólido, 14% da receita. Mantenha a presença semanal no feed; não dê peso demais.
+
+### Reposicionar / pausar
+
+- **Chapéus vintage** — só 3% da receita. Opções:
+  - Combo com jaquetas de couro ("Complete o visual")
+  - Ofereça 20% de desconto para testar a demanda
+  - Ou pause até as festas de fim de ano (posts de estilo para o Natal)
+
+- **Acessórios vintage** — em queda. Opções parecidas: combo ou pausa até o Q4.
+
+### Oportunidade sazonal
+
+- **Queda de julho–agosto:** planeje conteúdo de liquidação para maio/junho. Ângulo "renovação de verão" para peças mais leves. (Considere uma promoção relâmpago no início de julho para atrair movimento na época fraca.)
+- **Novembro–dezembro:** posicione as jaquetas de couro como presente de fim de ano (luxo, atemporal); publique guias de presentes em outubro.
+
+### Ofertas recomendadas
+
+1. **Combo:** jaqueta + camiseta + cinto = visual montado com 5–10% de desconto
+2. **Promoção relâmpago:** meados de julho, 15% de desconto nos itens mais lentos para gerar movimento
+3. **Brindes:** o primeiro comprador ganha um guia de estilo ou um pano de limpeza
+
+---
+
+## Próximos passos
+
+- **Aprovação do dono:** "Parece certo? Algo a ajustar?"
+- **Passar a produzir-conteudo-social:** depois de aprovado, passe este briefing a `produzir-conteudo-social` para gerar posts, e-mails e artes dos próximos 30 dias.
