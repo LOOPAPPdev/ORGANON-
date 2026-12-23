@@ -99,10 +99,10 @@ describe("Feature: Google OAuth requests", () => {
 describe("ORGANON public paths (owner decision 2026-12-21)", () => {
   it("opens the POLIS landing and the presentation without login", async () => {
     const { isPublicPath } = await import("../src/middleware");
-    for (const p of ["/", "/_root.data", "/polis", "/polis/", "/polis.data", "/apresentacao", "/apresentacao/", "/apresentacao/guiada", "/apresentacao/roteiro", "/apresentacao/app"]) expect(isPublicPath(p), p).toBe(true);
+    for (const p of ["/", "/_root.data", "/polis", "/polis/", "/polis.data", "/organon", "/organon/", "/organon.data", "/apresentacao", "/apresentacao/", "/apresentacao/guiada", "/apresentacao/roteiro", "/apresentacao/app"]) expect(isPublicPath(p), p).toBe(true);
   });
   it("keeps the dashboard and every other area protected", async () => {
     const { isPublicPath } = await import("../src/middleware");
-    for (const p of ["/polis/dashboard", "/polis/app", "/polis/design-system", "/polis/dashboard.data", "/apresentacao/x", "/projects", "/abap", "/admin/settings", "/api/v1/projects", "/polisx"]) expect(isPublicPath(p), p).toBe(false);
+    for (const p of ["/polis/dashboard", "/polis/app", "/polis/design-system", "/polis/dashboard.data", "/apresentacao/x", "/projects", "/abap", "/admin/settings", "/api/v1/projects", "/polisx", "/organonx", "/organon/x"]) expect(isPublicPath(p), p).toBe(false);
   });
 });

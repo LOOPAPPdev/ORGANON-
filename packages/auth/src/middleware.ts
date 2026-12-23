@@ -17,7 +17,8 @@ export const MCP_PATH = "/mcp";
 // ORGANON (owner decision, 2026-12-21): the POLIS landing (`/polis`) and the presentation
 // (`/apresentacao`, `/apresentacao/guiada`, `/apresentacao/roteiro`, `/apresentacao/app`, clema clone, ADR-0003) open without login, as does `/`
 // (it only redirects to `/polis`). `.data` = React Router single-fetch. Dashboard and the rest stay protected.
-const PUBLIC = [/^\/$/, /^\/_root\.data$/, /^\/polis(\.data)?\/?$/, /^\/apresentacao(\/(guiada|roteiro|app))?\/?$/, /^\/health$/, /^\/studio\/raw\//, /^\/login\/?$/, /^\/auth\//, /^\/api\/v1\/health$/, /^\/assets\//, /^\/favicon\.ico$/, /^\/__manifest/];
+// Owner decision, 2026-12-23: the ORGANON landing (`/organon`, page and lead form) also opens without login (ADR-0006).
+const PUBLIC = [/^\/$/, /^\/_root\.data$/, /^\/polis(\.data)?\/?$/, /^\/organon(\.data)?\/?$/, /^\/apresentacao(\/(guiada|roteiro|app))?\/?$/, /^\/health$/, /^\/studio\/raw\//, /^\/login\/?$/, /^\/auth\//, /^\/api\/v1\/health$/, /^\/assets\//, /^\/favicon\.ico$/, /^\/__manifest/];
 export const isPublicPath = (path: string) => PUBLIC.some((r) => r.test(path));
 
 export async function resolveUser(cfg: AppConfig, cookieHeader: string | undefined | null, db?: D1Database): Promise<AppUser | null> {

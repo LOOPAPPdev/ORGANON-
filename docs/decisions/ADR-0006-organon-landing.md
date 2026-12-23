@@ -20,4 +20,4 @@ tokens SOT        → claro + [data-theme=dark] nas seções de contraste ──
 
 **Consequências.** Uma mudança de token ou de cena aparece nas duas landings. Componente novo só como extensão da família existente.
 
-**Pendências antes de abrir ao público** (dependem de pessoa): e-mail, endereço e CNPJ; `ORGANON_FORM_ENDPOINT`; Política de Privacidade e Termos; confirmação da resposta 3 das perguntas; revisão jurídica da nota regulatória. Até lá a rota exige login.
+**Pendências antes de abrir ao público** (dependem de pessoa): e-mail, endereço e CNPJ; `ORGANON_FORM_ENDPOINT`; Política de Privacidade e Termos; confirmação da resposta 3 das perguntas; revisão jurídica da nota regulatória. Em 2026-12-23 o dono abriu a rota sem login; as pendências continuam abertas.

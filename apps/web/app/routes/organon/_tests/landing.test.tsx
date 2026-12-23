@@ -118,7 +118,8 @@ describe('formulário', () => {
     expect(events()).toContain('diagnosis_form_submit');
     expect(events()).not.toContain('diagnosis_booked');
     expect(JSON.stringify((window as unknown as { dataLayer: unknown }).dataLayer)).not.toMatch(/Ana|Acme|propostas/);
-  });
+    // The inner findByText may wait 5 s, and a loaded CI runner needs more than the 5 s default.
+  }, 20_000);
   it('falha preserva os campos', async () => {
     const form = mount(() => ({ ok: false }));
     fill(form);

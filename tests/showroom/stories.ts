@@ -42,4 +42,6 @@ export async function open(page: Page, e: Entry, theme = 'light'): Promise<Outco
 export async function setTheme(page: Page, theme: 'light' | 'dark') {
   await page.evaluate((t) => (window as unknown as { __STORYBOOK_ADDONS_CHANNEL__: { emit: (e: string, p: unknown) => void } }).__STORYBOOK_ADDONS_CHANNEL__.emit('updateGlobals', { globals: { theme: t } }), theme);
   await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme);
+  // Colors fade to the new theme: axe must not read them halfway. Infinite CSS animations are not transitions.
+  await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a instanceof CSSTransition).map((a) => a.finished.catch(() => undefined))));
 }

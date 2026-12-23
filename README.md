@@ -163,7 +163,7 @@ No computador, use `apps/web/.dev.vars`. Em produção, use os segredos do Worke
 |---|---|---|
 | `/polis` | Landing do POLIS | Não |
 | `/apresentacao` | Protótipo CleanSea | Não |
-| `/organon` | Landing do ÓRGANON | Sim |
+| `/organon` | Landing do ÓRGANON | Não |
 | `/polis/dashboard` | Workspace de agentes | Sim |
 | `/hub` | Início | Sim |
 | `/projects` | Projetos | Sim |
