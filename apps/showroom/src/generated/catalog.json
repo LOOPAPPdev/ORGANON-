@@ -1,0 +1,3471 @@
+{
+ "$comment": "GERADO por apps/showroom/scripts/catalog.mjs. Não edite: rode `pnpm showroom:catalog`.",
+ "totals": {
+  "components": 78,
+  "storyFiles": 100,
+  "stories": 223,
+  "routes": 32,
+  "screens": 33,
+  "templates": 12,
+  "patterns": 12
+ },
+ "shell": [
+  "AppShell",
+  "BottomSheet",
+  "Button",
+  "Chip",
+  "CommandPalette",
+  "Dialog",
+  "Input",
+  "Logo",
+  "OfflineBanner",
+  "SemanticIcon",
+  "Skeleton"
+ ],
+ "unused": [
+  "Marquee",
+  "MasterDetail",
+  "Measure",
+  "MobileNavItem",
+  "MobileShell",
+  "ToastProvider"
+ ],
+ "components": [
+  {
+   "name": "Accordion",
+   "group": "Conteúdo",
+   "file": "packages/ui/src/primitives/Accordion.tsx",
+   "dependsOn": [],
+   "usedBy": [],
+   "tokens": [
+    "--color-border",
+    "--color-field",
+    "--color-text",
+    "--color-text-muted",
+    "--control-h-lg",
+    "--dur-chevron",
+    "--dur-disclosure",
+    "--ease-disclosure",
+    "--font-body",
+    "--radius-pill",
+    "--weight-title"
+   ],
+   "routes": [
+    "/abap/showcase",
+    "/design-system",
+    "/organon"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Conteúdo/Accordion",
+     "id": "04-components-conteúdo-accordion--padrao"
+    }
+   ]
+  },
+  {
+   "name": "AppShell",
+   "group": "Layout",
+   "file": "packages/ui/src/layouts/AppShell.tsx",
+   "dependsOn": [],
+   "usedBy": [],
+   "tokens": [
+    "--color-action",
+    "--color-bg",
+    "--color-border",
+    "--color-brand-black",
+    "--color-field",
+    "--color-surface",
+    "--color-text",
+    "--color-text-muted",
+    "--dur-overlay",
+    "--dur-panel",
+    "--ease-overlay",
+    "--ease-panel",
+    "--font-cta",
+    "--grid-max-w",
+    "--gutter",
+    "--hit-min",
+    "--mobile-bottom-bar-h",
+    "--radius-media",
+    "--radius-pill",
+    "--shadow-overlay",
+    "--shell-backdrop-blur",
+    "--shell-backdrop-opacity",
+    "--shell-canvas-w-min",
+    "--shell-inspector-w-max",
+    "--shell-rail-w",
+    "--shell-sidebar-w-max",
+    "--shell-toolbar-h",
+    "--space-1",
+    "--space-2",
+    "--space-3",
+    "--space-4",
+    "--space-6",
+    "--weight-title",
+    "--z-modal",
+    "--z-nav",
+    "--z-sheet"
+   ],
+   "routes": [],
+   "shell": true,
+   "stories": [
+    {
+     "title": "04 Components/Layout/AppShell",
+     "id": "04-components-layout-appshell--padrao"
+    },
+    {
+     "title": "05 Patterns/Navegação",
+     "id": "05-patterns-navegação--trilhaeabas"
+    }
+   ]
+  },
+  {
+   "name": "Avatar",
+   "group": "Conteúdo",
+   "file": "packages/ui/src/primitives/Avatar.tsx",
+   "dependsOn": [],
+   "usedBy": [
+    "AvatarStack"
+   ],
+   "tokens": [
+    "--color-action",
+    "--color-action-soft",
+    "--color-brand-black",
+    "--color-field",
+    "--color-on-action",
+    "--color-text",
+    "--font-body",
+    "--font-cta",
+    "--font-label",
+    "--font-title-md",
+    "--radius-pill",
+    "--viz-3",
+    "--viz-4",
+    "--weight-title"
+   ],
+   "routes": [
+    "/abap/showcase",
+    "/design-system",
+    "/organon",
+    "/polis"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Conteúdo/Avatar",
+     "id": "04-components-conteúdo-avatar--padrao"
+    }
+   ]
+  },
+  {
+   "name": "AvatarStack",
+   "group": "Conteúdo",
+   "file": "packages/ui/src/primitives/Avatar.tsx",
+   "dependsOn": [
+    "Avatar"
+   ],
+   "usedBy": [],
+   "tokens": [
+    "--color-bg"
+   ],
+   "routes": [
+    "/design-system"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Conteúdo/Avatar",
+     "id": "04-components-conteúdo-avatar--padrao"
+    }
+   ]
+  },
+  {
+   "name": "Banner",
+   "group": "Feedback",
+   "file": "packages/ui/src/components/Feedback.tsx",
+   "dependsOn": [],
+   "usedBy": [],
+   "tokens": [
+    "--color-action-soft",
+    "--color-bg-subtle",
+    "--color-border",
+    "--color-field",
+    "--color-text",
+    "--font-body",
+    "--hit-min",
+    "--radius-panel",
+    "--radius-pill",
+    "--space-2",
+    "--space-3",
+    "--space-4"
+   ],
+   "routes": [
+    "/design-system"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Feedback/Banner",
+     "id": "04-components-feedback-banner--padrao"
+    },
+    {
+     "title": "05 Patterns/Erros",
+     "id": "05-patterns-erros--nocampo"
+    },
+    {
+     "title": "05 Patterns/Feedback",
+     "id": "05-patterns-feedback--estadodotrabalho"
+    },
+    {
+     "title": "05 Patterns/Notificações",
+     "id": "05-patterns-notificações--toastcomdesfazer"
+    }
+   ]
+  },
+  {
+   "name": "BarsViz",
+   "group": "Gráficos",
+   "file": "packages/ui/src/charts/BarsViz.tsx",
+   "dependsOn": [],
+   "usedBy": [
+    "RegionViz"
+   ],
+   "tokens": [
+    "--color-action",
+    "--color-action-soft",
+    "--color-border-strong",
+    "--color-field",
+    "--color-text",
+    "--color-text-muted",
+    "--font-label",
+    "--radius-field",
+    "--radius-pill",
+    "--viz-ink"
+   ],
+   "routes": [
+    "/abap/dashboard",
+    "/abap/showcase"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Gráficos/BarsViz",
+     "id": "04-components-gráficos-barsviz--padrao"
+    }
+   ]
+  },
+  {
+   "name": "BottomSheet",
+   "group": "Overlay",
+   "file": "packages/ui/src/components/BottomSheet.tsx",
+   "dependsOn": [],
+   "usedBy": [],
+   "tokens": [
+    "--color-border",
+    "--color-border-strong",
+    "--color-field",
+    "--color-overlay",
+    "--color-surface",
+    "--color-text",
+    "--color-text-muted",
+    "--dur-base",
+    "--ease-standard",
+    "--font-cta",
+    "--font-title-md",
+    "--hit-min",
+    "--radius-media",
+    "--radius-pill",
+    "--shadow-overlay",
+    "--z-sheet"
+   ],
+   "routes": [
+    "/organon"
+   ],
+   "shell": true,
+   "stories": [
+    {
+     "title": "04 Components/Overlay/BottomSheet",
+     "id": "04-components-overlay-bottomsheet--padrao"
+    },
+    {
+     "title": "05 Patterns/Modais",
+     "id": "05-patterns-modais--exclusaoconfirmada"
+    }
+   ]
+  },
+  {
+   "name": "BrushProvider",
+   "group": "Gráficos",
+   "file": "packages/ui/src/charts/brushing.tsx",
+   "dependsOn": [],
+   "usedBy": [],
+   "tokens": [],
+   "routes": [
+    "/organon",
+    "/polis/app",
+    "/polis/dashboard"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Gráficos/RegionViz",
+     "id": "04-components-gráficos-regionviz--padrao"
+    }
+   ]
+  },
+  {
+   "name": "BulkActionBar",
+   "group": "Dados",
+   "file": "packages/ui/src/components/DataTools.tsx",
+   "dependsOn": [
+    "Button"
+   ],
+   "usedBy": [],
+   "tokens": [
+    "--color-border",
+    "--color-surface",
+    "--color-text",
+    "--font-cta",
+    "--radius-panel",
+    "--shadow-float",
+    "--space-2",
+    "--space-3",
+    "--space-4",
+    "--weight-title",
+    "--z-nav"
+   ],
+   "routes": [
+    "/design-system",
+    "/projects/:projectId/activities",
+    "/projects/:projectId/activities/:activityId"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Dados/BulkActionBar",
+     "id": "04-components-dados-bulkactionbar--padrao"
+    },
+    {
+     "title": "05 Patterns/Tabelas",
+     "id": "05-patterns-tabelas--selecaoemlote"
+    }
+   ]
+  },
+  {
+   "name": "Button",
+   "group": "Ações",
+   "file": "packages/ui/src/primitives/Button.tsx",
+   "dependsOn": [
+    "Spinner"
+   ],
+   "usedBy": [
+    "BulkActionBar",
+    "ConfirmDialog",
+    "ErrorState",
+    "FileDrop",
+    "FilterBar",
+    "Region",
+    "WorkspaceFooter"
+   ],
+   "tokens": [
+    "--color-action",
+    "--color-action-hover",
+    "--color-action-pressed",
+    "--color-action-soft",
+    "--color-border",
+    "--color-field",
+    "--color-field-hover",
+    "--color-on-action",
+    "--color-surface",
+    "--color-text",
+    "--control-h-lg",
+    "--control-h-md",
+    "--control-h-sm",
+    "--dur-fast",
+    "--ease-standard",
+    "--font-cta",
+    "--hit-min",
+    "--radius-pill",
+    "--weight-title"
+   ],
+   "routes": [
+    "/abap/*",
+    "/abap/agent",
+    "/abap/canvas",
+    "/abap/dashboard",
+    "/abap/showcase",
+    "/admin/settings",
+    "/design-system",
+    "/hub",
+    "/login",
+    "/logout",
+    "/organon",
+    "/polis",
+    "/projects",
+    "/projects/:projectId/activities",
+    "/projects/:projectId/activities/:activityId",
+    "/projects/:projectId/docs",
+    "/projects/:projectId/evidence",
+    "/projects/:projectId/models",
+    "/projects/:projectId/models/:modelId",
+    "/projects/:projectId/sheets",
+    "/projects/:projectId/studio"
+   ],
+   "shell": true,
+   "stories": [
+    {
+     "title": "04 Components/Ações/Button",
+     "id": "04-components-ações-button--primaria"
+    },
+    {
+     "title": "05 Patterns/Formulários",
+     "id": "05-patterns-formulários--criaratividade"
+    }
+   ]
+  },
+  {
+   "name": "Card",
+   "group": "Conteúdo",
+   "file": "packages/ui/src/primitives/Card.tsx",
+   "dependsOn": [],
+   "usedBy": [],
+   "tokens": [
+    "--color-action-soft",
+    "--color-border",
+    "--color-field",
+    "--color-surface",
+    "--density-card-pad",
+    "--dur-base",
+    "--ease-standard",
+    "--radius-panel",
+    "--radius-xl",
+    "--shadow-float"
+   ],
+   "routes": [
+    "/abap",
+    "/abap/agent",
+    "/abap/canvas",
+    "/abap/dashboard",
+    "/abap/showcase",
+    "/abap/studio",
+    "/admin/settings",
+    "/design-system",
+    "/hub",
+    "/login",
+    "/logout",
+    "/organon",
+    "/projects",
+    "/projects/:projectId",
+    "/projects/:projectId/*",
+    "/projects/:projectId/activities",
+    "/projects/:projectId/activities/:activityId",
+    "/projects/:projectId/docs",
+    "/projects/:projectId/evidence",
+    "/projects/:projectId/models",
+    "/projects/:projectId/models/:modelId",
+    "/projects/:projectId/sheets",
+    "/projects/:projectId/studio"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Conteúdo/Card",
+     "id": "04-components-conteúdo-card--padrao"
+    }
+   ]
+  },
+  {
+   "name": "Chip",
+   "group": "Conteúdo",
+   "file": "packages/ui/src/primitives/Chip.tsx",
+   "dependsOn": [],
+   "usedBy": [
+    "TechniqueHeader"
+   ],
+   "tokens": [
+    "--color-action",
+    "--color-action-soft",
+    "--color-border",
+    "--color-field",
+    "--color-surface",
+    "--color-text",
+    "--font-label",
+    "--radius-pill",
+    "--weight-title"
+   ],
+   "routes": [
+    "/abap",
+    "/abap/agent",
+    "/abap/canvas",
+    "/abap/dashboard",
+    "/abap/showcase",
+    "/abap/studio",
+    "/design-system",
+    "/hub",
+    "/organon",
+    "/polis/app",
+    "/polis/dashboard",
+    "/projects/:projectId/activities",
+    "/projects/:projectId/activities/:activityId"
+   ],
+   "shell": true,
+   "stories": [
+    {
+     "title": "04 Components/Conteúdo/Chip",
+     "id": "04-components-conteúdo-chip--padrao"
+    }
+   ]
+  },
+  {
+   "name": "Col",
+   "group": "Layout",
+   "file": "packages/ui/src/primitives/Grid.tsx",
+   "dependsOn": [],
+   "usedBy": [],
+   "tokens": [],
+   "routes": [
+    "/design-system",
+    "/hub"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Layout/Grid",
+     "id": "04-components-layout-grid--vaos"
+    }
+   ]
+  },
+  {
+   "name": "CommandPalette",
+   "group": "Navegação",
+   "file": "packages/ui/src/components/CommandPalette.tsx",
+   "dependsOn": [],
+   "usedBy": [],
+   "tokens": [
+    "--color-action",
+    "--color-action-soft",
+    "--color-border",
+    "--color-field",
+    "--color-overlay",
+    "--color-surface",
+    "--color-text",
+    "--color-text-muted",
+    "--dur-overlay",
+    "--ease-overlay",
+    "--font-body",
+    "--font-cta",
+    "--font-label",
+    "--gutter",
+    "--hit-min",
+    "--radius-item",
+    "--radius-media",
+    "--shadow-overlay",
+    "--shell-backdrop-blur",
+    "--space-12",
+    "--space-2",
+    "--space-3",
+    "--space-4",
+    "--z-modal"
+   ],
+   "routes": [],
+   "shell": true,
+   "stories": [
+    {
+     "title": "04 Components/Navegação/CommandPalette",
+     "id": "04-components-navegação-commandpalette--padrao"
+    },
+    {
+     "title": "05 Patterns/Busca",
+     "id": "05-patterns-busca--nalista"
+    }
+   ]
+  },
+  {
+   "name": "ConfirmDialog",
+   "group": "Overlay",
+   "file": "packages/ui/src/components/Feedback.tsx",
+   "dependsOn": [
+    "Button",
+    "Dialog"
+   ],
+   "usedBy": [],
+   "tokens": [
+    "--color-danger",
+    "--color-field",
+    "--color-on-danger",
+    "--color-text",
+    "--color-text-muted",
+    "--control-h-md",
+    "--font-body",
+    "--font-cta",
+    "--radius-field",
+    "--space-2",
+    "--space-3",
+    "--space-5"
+   ],
+   "routes": [
+    "/design-system",
+    "/logout",
+    "/projects/:projectId/activities/:activityId",
+    "/projects/:projectId/docs",
+    "/projects/:projectId/models/:modelId"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Overlay/ConfirmDialog",
+     "id": "04-components-overlay-confirmdialog--padrao"
+    },
+    {
+     "title": "05 Patterns/Modais",
+     "id": "05-patterns-modais--exclusaoconfirmada"
+    }
+   ]
+  },
+  {
+   "name": "Container",
+   "group": "Layout",
+   "file": "packages/ui/src/primitives/Container.tsx",
+   "dependsOn": [],
+   "usedBy": [],
+   "tokens": [
+    "--container",
+    "--container-media",
+    "--container-narrow",
+    "--container-site",
+    "--container-wide",
+    "--gutter"
+   ],
+   "routes": [
+    "/admin/settings",
+    "/design-system",
+    "/login",
+    "/logout",
+    "/organon",
+    "/polis"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Layout/Container",
+     "id": "04-components-layout-container--padrao"
+    }
+   ]
+  },
+  {
+   "name": "Diagram",
+   "group": "Dados",
+   "file": "packages/ui/src/components/Diagram.tsx",
+   "dependsOn": [],
+   "usedBy": [],
+   "tokens": [
+    "--diagram-border",
+    "--diagram-core",
+    "--diagram-core-w",
+    "--diagram-muted",
+    "--diagram-root",
+    "--diagram-surface",
+    "--diagram-text",
+    "--font-cta",
+    "--font-label",
+    "--radius-field",
+    "--radius-panel",
+    "--space-3",
+    "--space-4",
+    "--space-5",
+    "--weight-heading"
+   ],
+   "routes": [
+    "/design-system"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Dados/Diagram",
+     "id": "04-components-dados-diagram--padrao"
+    }
+   ]
+  },
+  {
+   "name": "Dialog",
+   "group": "Overlay",
+   "file": "packages/ui/src/primitives/Dialog.tsx",
+   "dependsOn": [],
+   "usedBy": [
+    "ConfirmDialog"
+   ],
+   "tokens": [
+    "--color-field",
+    "--color-overlay",
+    "--color-surface",
+    "--font-title-md",
+    "--radius-media",
+    "--radius-pill",
+    "--shadow-overlay",
+    "--space-5",
+    "--space-6",
+    "--weight-heading",
+    "--z-modal"
+   ],
+   "routes": [
+    "/abap/showcase",
+    "/projects",
+    "/projects/:projectId/activities",
+    "/projects/:projectId/activities/:activityId"
+   ],
+   "shell": true,
+   "stories": [
+    {
+     "title": "04 Components/Overlay/Dialog",
+     "id": "04-components-overlay-dialog--padrao"
+    },
+    {
+     "title": "05 Patterns/Modais",
+     "id": "05-patterns-modais--exclusaoconfirmada"
+    }
+   ]
+  },
+  {
+   "name": "EmptyState",
+   "group": "Feedback",
+   "file": "packages/ui/src/components/EmptyState.tsx",
+   "dependsOn": [],
+   "usedBy": [],
+   "tokens": [
+    "--color-bg-subtle",
+    "--color-field",
+    "--color-text",
+    "--color-text-muted",
+    "--font-body-lg",
+    "--font-cta",
+    "--radius-panel",
+    "--radius-pill",
+    "--space-6",
+    "--weight-title"
+   ],
+   "routes": [
+    "/abap",
+    "/abap/*",
+    "/abap/agent",
+    "/abap/canvas",
+    "/abap/dashboard",
+    "/abap/showcase",
+    "/abap/studio",
+    "/admin/settings",
+    "/projects",
+    "/projects/:projectId/activities",
+    "/projects/:projectId/activities/:activityId",
+    "/projects/:projectId/docs",
+    "/projects/:projectId/evidence",
+    "/projects/:projectId/models",
+    "/projects/:projectId/studio"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Feedback/EmptyState",
+     "id": "04-components-feedback-emptystate--padrao"
+    },
+    {
+     "title": "05 Patterns/Busca",
+     "id": "05-patterns-busca--nalista"
+    },
+    {
+     "title": "05 Patterns/Estado vazio",
+     "id": "05-patterns-estado-vazio--primeirouso"
+    }
+   ]
+  },
+  {
+   "name": "ErrorState",
+   "group": "Feedback",
+   "file": "packages/ui/src/components/EmptyState.tsx",
+   "dependsOn": [
+    "Button"
+   ],
+   "usedBy": [],
+   "tokens": [
+    "--color-bg",
+    "--color-border",
+    "--color-field",
+    "--color-text",
+    "--color-text-muted",
+    "--font-cta",
+    "--font-label",
+    "--font-title-md",
+    "--radius-field",
+    "--radius-panel",
+    "--radius-pill",
+    "--viz-ink"
+   ],
+   "routes": [
+    "/abap",
+    "/abap/agent",
+    "/abap/canvas",
+    "/abap/dashboard",
+    "/abap/showcase",
+    "/abap/studio",
+    "/admin/settings",
+    "/login",
+    "/projects",
+    "/projects/:projectId",
+    "/projects/:projectId/*",
+    "/projects/:projectId/activities",
+    "/projects/:projectId/activities/:activityId",
+    "/projects/:projectId/docs",
+    "/projects/:projectId/evidence",
+    "/projects/:projectId/models",
+    "/projects/:projectId/models/:modelId",
+    "/projects/:projectId/sheets",
+    "/projects/:projectId/studio"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Feedback/ErrorState",
+     "id": "04-components-feedback-errorstate--padrao"
+    },
+    {
+     "title": "05 Patterns/Erros",
+     "id": "05-patterns-erros--nocampo"
+    }
+   ]
+  },
+  {
+   "name": "EvidenceTag",
+   "group": "Feedback",
+   "file": "packages/ui/src/primitives/EvidenceTag.tsx",
+   "dependsOn": [],
+   "usedBy": [
+    "ListViz",
+    "Region"
+   ],
+   "tokens": [
+    "--color-action",
+    "--color-bg",
+    "--color-on-action",
+    "--color-text",
+    "--font-label",
+    "--radius-pill",
+    "--viz-1",
+    "--viz-2",
+    "--viz-ink",
+    "--weight-title"
+   ],
+   "routes": [
+    "/abap/showcase",
+    "/polis/app",
+    "/polis/dashboard"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Feedback/EvidenceTag",
+     "id": "04-components-feedback-evidencetag--padrao"
+    },
+    {
+     "title": "05 Patterns/Agentes e evidências",
+     "id": "05-patterns-agentes-e-evidências--aprovacaohumana"
+    }
+   ]
+  },
+  {
+   "name": "Field",
+   "group": "Formulários",
+   "file": "packages/ui/src/components/Field.tsx",
+   "dependsOn": [],
+   "usedBy": [],
+   "tokens": [
+    "--color-text",
+    "--color-text-muted",
+    "--font-cta",
+    "--font-label",
+    "--weight-title"
+   ],
+   "routes": [
+    "/abap/showcase",
+    "/admin/settings",
+    "/organon",
+    "/projects/:projectId/activities",
+    "/projects/:projectId/activities/:activityId",
+    "/projects/:projectId/docs",
+    "/projects/:projectId/models",
+    "/projects/:projectId/models/:modelId",
+    "/projects/:projectId/studio"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Formulários/Field",
+     "id": "04-components-formulários-field--padrao"
+    },
+    {
+     "title": "05 Patterns/Filtros",
+     "id": "05-patterns-filtros--padrao"
+    },
+    {
+     "title": "05 Patterns/Formulários",
+     "id": "05-patterns-formulários--criaratividade"
+    }
+   ]
+  },
+  {
+   "name": "FileDrop",
+   "group": "Formulários",
+   "file": "packages/ui/src/components/DataTools.tsx",
+   "dependsOn": [
+    "Button"
+   ],
+   "usedBy": [],
+   "tokens": [
+    "--color-action",
+    "--color-action-soft",
+    "--color-border",
+    "--color-border-strong",
+    "--color-danger",
+    "--color-field",
+    "--color-text",
+    "--color-text-muted",
+    "--font-body",
+    "--font-cta",
+    "--font-label",
+    "--hit-min",
+    "--radius-field",
+    "--radius-panel",
+    "--radius-pill",
+    "--radius-tag",
+    "--space-2",
+    "--space-3",
+    "--space-6"
+   ],
+   "routes": [
+    "/design-system",
+    "/projects/:projectId/docs"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Formulários/FileDrop",
+     "id": "04-components-formulários-filedrop--padrao"
+    }
+   ]
+  },
+  {
+   "name": "FilterBar",
+   "group": "Dados",
+   "file": "packages/ui/src/components/DataTools.tsx",
+   "dependsOn": [
+    "Button"
+   ],
+   "usedBy": [],
+   "tokens": [
+    "--color-action",
+    "--color-action-soft",
+    "--color-text-muted",
+    "--control-h-sm",
+    "--font-label",
+    "--radius-pill",
+    "--space-2",
+    "--space-3",
+    "--weight-title"
+   ],
+   "routes": [
+    "/design-system",
+    "/projects/:projectId/activities",
+    "/projects/:projectId/activities/:activityId"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Dados/FilterBar",
+     "id": "04-components-dados-filterbar--padrao"
+    },
+    {
+     "title": "05 Patterns/Filtros",
+     "id": "05-patterns-filtros--padrao"
+    }
+   ]
+  },
+  {
+   "name": "GettingStarted",
+   "group": "Feedback",
+   "file": "packages/ui/src/components/GettingStarted.tsx",
+   "dependsOn": [],
+   "usedBy": [],
+   "tokens": [
+    "--color-action",
+    "--color-border",
+    "--color-field",
+    "--color-on-action",
+    "--color-surface",
+    "--color-text",
+    "--color-text-muted",
+    "--density-card-pad",
+    "--font-body",
+    "--font-caption",
+    "--font-label",
+    "--font-title-md",
+    "--grid-gutter",
+    "--hit-min",
+    "--radius-panel",
+    "--radius-pill",
+    "--space-1",
+    "--space-3",
+    "--weight-heading",
+    "--weight-title"
+   ],
+   "routes": [
+    "/design-system",
+    "/hub"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Feedback/GettingStarted",
+     "id": "04-components-feedback-gettingstarted--padrao"
+    }
+   ]
+  },
+  {
+   "name": "GradientBorderCard",
+   "group": "Conteúdo",
+   "file": "packages/ui/src/primitives/GradientBorderCard.tsx",
+   "dependsOn": [],
+   "usedBy": [],
+   "tokens": [
+    "--color-surface",
+    "--gradient-accent",
+    "--radius-xl"
+   ],
+   "routes": [
+    "/organon"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Conteúdo/GradientBorderCard",
+     "id": "04-components-conteúdo-gradientbordercard--padrao"
+    }
+   ]
+  },
+  {
+   "name": "Grid",
+   "group": "Layout",
+   "file": "packages/ui/src/primitives/Grid.tsx",
+   "dependsOn": [],
+   "usedBy": [],
+   "tokens": [
+    "--grid-cols",
+    "--grid-gutter"
+   ],
+   "routes": [
+    "/design-system",
+    "/hub"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Layout/Grid",
+     "id": "04-components-layout-grid--vaos"
+    }
+   ]
+  },
+  {
+   "name": "Heading",
+   "group": "Conteúdo",
+   "file": "packages/ui/src/primitives/Heading.tsx",
+   "dependsOn": [],
+   "usedBy": [
+    "SectionHeader"
+   ],
+   "tokens": [
+    "--color-text",
+    "--font-body",
+    "--font-display",
+    "--font-h3",
+    "--font-page",
+    "--font-title-md",
+    "--weight-heading"
+   ],
+   "routes": [
+    "/abap/agent",
+    "/abap/canvas",
+    "/abap/dashboard",
+    "/abap/showcase",
+    "/admin/settings",
+    "/design-system",
+    "/login",
+    "/logout",
+    "/organon",
+    "/polis",
+    "/projects",
+    "/projects/:projectId",
+    "/projects/:projectId/activities/:activityId",
+    "/projects/:projectId/docs",
+    "/projects/:projectId/models",
+    "/projects/:projectId/models/:modelId",
+    "/projects/:projectId/sheets",
+    "/projects/:projectId/studio"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Conteúdo/Heading",
+     "id": "04-components-conteúdo-heading--padrao"
+    }
+   ]
+  },
+  {
+   "name": "HelpTip",
+   "group": "Feedback",
+   "file": "packages/ui/src/components/Feedback.tsx",
+   "dependsOn": [],
+   "usedBy": [],
+   "tokens": [
+    "--color-border",
+    "--color-surface",
+    "--color-text",
+    "--color-text-muted",
+    "--font-label",
+    "--hit-min",
+    "--radius-field",
+    "--radius-pill",
+    "--shadow-float",
+    "--space-3",
+    "--z-tooltip"
+   ],
+   "routes": [
+    "/design-system",
+    "/projects/:projectId/activities",
+    "/projects/:projectId/activities/:activityId"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Feedback/HelpTip",
+     "id": "04-components-feedback-helptip--padrao"
+    },
+    {
+     "title": "05 Patterns/Feedback",
+     "id": "05-patterns-feedback--estadodotrabalho"
+    }
+   ]
+  },
+  {
+   "name": "Iceberg",
+   "group": "Gráficos",
+   "file": "packages/ui/src/charts/Iceberg.tsx",
+   "dependsOn": [],
+   "usedBy": [
+    "RegionViz"
+   ],
+   "tokens": [
+    "--color-action",
+    "--color-action-soft",
+    "--color-border-strong",
+    "--color-field",
+    "--color-on-action",
+    "--color-surface",
+    "--color-text",
+    "--color-text-muted",
+    "--font-label",
+    "--radius-hair",
+    "--viz-1",
+    "--viz-2",
+    "--viz-3",
+    "--viz-4",
+    "--viz-gray",
+    "--weight-title"
+   ],
+   "routes": [
+    "/design-system"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Gráficos/Iceberg",
+     "id": "04-components-gráficos-iceberg--padrao"
+    }
+   ]
+  },
+  {
+   "name": "IconTile",
+   "group": "Marca e ícones",
+   "file": "packages/ui/src/primitives/IconTile.tsx",
+   "dependsOn": [],
+   "usedBy": [
+    "ListRow"
+   ],
+   "tokens": [
+    "--radius-field"
+   ],
+   "routes": [
+    "/design-system"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Marca e ícones/IconTile",
+     "id": "04-components-marca-e-ícones-icontile--padrao"
+    }
+   ]
+  },
+  {
+   "name": "Illustration",
+   "group": "Marca e ícones",
+   "file": "packages/ui/src/icons/Illustration.tsx",
+   "dependsOn": [],
+   "usedBy": [
+    "SemanticIcon"
+   ],
+   "tokens": [
+    "--color-action",
+    "--color-action-soft",
+    "--illus-bg",
+    "--radius-field",
+    "--radius-panel"
+   ],
+   "routes": [
+    "/design-system"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Marca e ícones/Illustration",
+     "id": "04-components-marca-e-ícones-illustration--padrao"
+    }
+   ]
+  },
+  {
+   "name": "InlineGlyph",
+   "group": "Conteúdo",
+   "file": "packages/ui/src/primitives/InlineGlyph.tsx",
+   "dependsOn": [],
+   "usedBy": [],
+   "tokens": [
+    "--color-action",
+    "--color-action-soft",
+    "--color-surface",
+    "--viz-2",
+    "--viz-3",
+    "--viz-4"
+   ],
+   "routes": [
+    "/design-system",
+    "/polis"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Conteúdo/InlineGlyph",
+     "id": "04-components-conteúdo-inlineglyph--padrao"
+    }
+   ]
+  },
+  {
+   "name": "Input",
+   "group": "Formulários",
+   "file": "packages/ui/src/primitives/Input.tsx",
+   "dependsOn": [],
+   "usedBy": [],
+   "tokens": [
+    "--color-action",
+    "--color-field",
+    "--color-field-hover",
+    "--color-surface",
+    "--color-text",
+    "--color-text-muted",
+    "--control-h-lg",
+    "--control-h-md",
+    "--dur-fast",
+    "--font-body",
+    "--font-cta",
+    "--font-label",
+    "--radius-pill",
+    "--viz-ink",
+    "--weight-title"
+   ],
+   "routes": [
+    "/abap/showcase",
+    "/admin/settings",
+    "/design-system",
+    "/login",
+    "/organon",
+    "/projects",
+    "/projects/:projectId/activities/:activityId",
+    "/projects/:projectId/docs",
+    "/projects/:projectId/models/:modelId",
+    "/projects/:projectId/studio"
+   ],
+   "shell": true,
+   "stories": [
+    {
+     "title": "04 Components/Formulários/Input",
+     "id": "04-components-formulários-input--padrao"
+    },
+    {
+     "title": "05 Patterns/Busca",
+     "id": "05-patterns-busca--nalista"
+    },
+    {
+     "title": "05 Patterns/Erros",
+     "id": "05-patterns-erros--nocampo"
+    },
+    {
+     "title": "05 Patterns/Formulários",
+     "id": "05-patterns-formulários--criaratividade"
+    }
+   ]
+  },
+  {
+   "name": "LinesViz",
+   "group": "Gráficos",
+   "file": "packages/ui/src/charts/LinesViz.tsx",
+   "dependsOn": [],
+   "usedBy": [
+    "RegionViz"
+   ],
+   "tokens": [
+    "--color-border",
+    "--color-text-muted",
+    "--font-label",
+    "--radius-pill",
+    "--viz-4"
+   ],
+   "routes": [],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Gráficos/LinesViz",
+     "id": "04-components-gráficos-linesviz--padrao"
+    }
+   ]
+  },
+  {
+   "name": "ListRow",
+   "group": "Conteúdo",
+   "file": "packages/ui/src/primitives/ListRow.tsx",
+   "dependsOn": [
+    "IconTile"
+   ],
+   "usedBy": [],
+   "tokens": [
+    "--color-bg-subtle",
+    "--color-border",
+    "--color-text",
+    "--color-text-muted",
+    "--dur-fast",
+    "--font-body",
+    "--font-cta",
+    "--weight-title"
+   ],
+   "routes": [
+    "/abap/showcase",
+    "/design-system",
+    "/polis"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Conteúdo/ListRow",
+     "id": "04-components-conteúdo-listrow--padrao"
+    },
+    {
+     "title": "05 Patterns/Navegação",
+     "id": "05-patterns-navegação--trilhaeabas"
+    }
+   ]
+  },
+  {
+   "name": "ListViz",
+   "group": "Gráficos",
+   "file": "packages/ui/src/charts/ListViz.tsx",
+   "dependsOn": [
+    "EvidenceTag"
+   ],
+   "usedBy": [
+    "RegionViz"
+   ],
+   "tokens": [
+    "--color-action",
+    "--color-action-soft",
+    "--color-border",
+    "--color-text",
+    "--color-text-muted",
+    "--font-cta",
+    "--font-label"
+   ],
+   "routes": [],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Gráficos/ListViz",
+     "id": "04-components-gráficos-listviz--padrao"
+    }
+   ]
+  },
+  {
+   "name": "LockedAction",
+   "group": "Feedback",
+   "file": "packages/ui/src/components/Feedback.tsx",
+   "dependsOn": [],
+   "usedBy": [],
+   "tokens": [
+    "--color-field",
+    "--color-text-muted",
+    "--control-h-md",
+    "--font-cta",
+    "--font-label",
+    "--radius-pill",
+    "--space-1",
+    "--space-2",
+    "--space-4",
+    "--weight-title"
+   ],
+   "routes": [
+    "/design-system",
+    "/projects/:projectId/activities/:activityId",
+    "/projects/:projectId/docs"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Feedback/LockedAction",
+     "id": "04-components-feedback-lockedaction--padrao"
+    },
+    {
+     "title": "05 Patterns/Agentes e evidências",
+     "id": "05-patterns-agentes-e-evidências--aprovacaohumana"
+    },
+    {
+     "title": "05 Patterns/Feedback",
+     "id": "05-patterns-feedback--estadodotrabalho"
+    }
+   ]
+  },
+  {
+   "name": "Logo",
+   "group": "Marca e ícones",
+   "file": "packages/ui/src/components/Logo.tsx",
+   "dependsOn": [],
+   "usedBy": [],
+   "tokens": [
+    "--color-brand-wordmark",
+    "--logo-h-lg",
+    "--logo-h-md",
+    "--logo-h-sm",
+    "--logo-h-xl"
+   ],
+   "routes": [
+    "/design-system",
+    "/organon",
+    "/polis",
+    "/polis/app",
+    "/polis/dashboard"
+   ],
+   "shell": true,
+   "stories": [
+    {
+     "title": "04 Components/Marca e ícones/Logo",
+     "id": "04-components-marca-e-ícones-logo--padrao"
+    }
+   ]
+  },
+  {
+   "name": "Marquee",
+   "group": "Conteúdo",
+   "file": "packages/ui/src/primitives/Marquee.tsx",
+   "dependsOn": [],
+   "usedBy": [],
+   "tokens": [],
+   "routes": [],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Conteúdo/Marquee",
+     "id": "04-components-conteúdo-marquee--padrao"
+    }
+   ]
+  },
+  {
+   "name": "MasterDetail",
+   "group": "Layout",
+   "file": "packages/ui/src/primitives/Grid.tsx",
+   "dependsOn": [],
+   "usedBy": [],
+   "tokens": [
+    "--grid-gutter",
+    "--grid-master-w"
+   ],
+   "routes": [],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Layout/Grid",
+     "id": "04-components-layout-grid--vaos"
+    }
+   ]
+  },
+  {
+   "name": "MatrixViz",
+   "group": "Gráficos",
+   "file": "packages/ui/src/charts/MatrixViz.tsx",
+   "dependsOn": [],
+   "usedBy": [
+    "RegionViz"
+   ],
+   "tokens": [
+    "--color-text",
+    "--color-text-muted",
+    "--font-label",
+    "--radius-hair",
+    "--weight-body",
+    "--weight-title"
+   ],
+   "routes": [],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Gráficos/MatrixViz",
+     "id": "04-components-gráficos-matrixviz--padrao"
+    }
+   ]
+  },
+  {
+   "name": "Measure",
+   "group": "Layout",
+   "file": "packages/ui/src/primitives/Grid.tsx",
+   "dependsOn": [],
+   "usedBy": [],
+   "tokens": [
+    "--measure"
+   ],
+   "routes": [],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Layout/Grid",
+     "id": "04-components-layout-grid--vaos"
+    }
+   ]
+  },
+  {
+   "name": "MobileNavItem",
+   "group": "Layout",
+   "file": "packages/ui/src/layouts/MobileShell.tsx",
+   "dependsOn": [],
+   "usedBy": [],
+   "tokens": [
+    "--color-action",
+    "--color-action-soft",
+    "--color-field",
+    "--color-text",
+    "--font-cta",
+    "--mobile-touch",
+    "--radius-field",
+    "--space-3",
+    "--weight-title"
+   ],
+   "routes": [],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Layout/MobileShell",
+     "id": "04-components-layout-mobileshell--padrao"
+    }
+   ]
+  },
+  {
+   "name": "MobileShell",
+   "group": "Layout",
+   "file": "packages/ui/src/layouts/MobileShell.tsx",
+   "dependsOn": [],
+   "usedBy": [],
+   "tokens": [
+    "--color-bg",
+    "--color-border",
+    "--color-field",
+    "--color-overlay",
+    "--color-surface",
+    "--color-text",
+    "--color-text-muted",
+    "--font-label",
+    "--font-title-md",
+    "--mobile-bottom-bar-h",
+    "--mobile-content-pad",
+    "--mobile-drawer-w",
+    "--mobile-header-h",
+    "--mobile-touch",
+    "--radius-pill",
+    "--shadow-overlay",
+    "--space-1",
+    "--space-2",
+    "--space-3",
+    "--space-4",
+    "--z-nav",
+    "--z-sheet"
+   ],
+   "routes": [],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Layout/MobileShell",
+     "id": "04-components-layout-mobileshell--padrao"
+    }
+   ]
+  },
+  {
+   "name": "NetworkViz",
+   "group": "Gráficos",
+   "file": "packages/ui/src/charts/NetworkViz.tsx",
+   "dependsOn": [],
+   "usedBy": [
+    "RegionViz"
+   ],
+   "tokens": [
+    "--color-action",
+    "--color-border-strong",
+    "--color-on-action",
+    "--color-surface",
+    "--color-text",
+    "--font-label",
+    "--viz-1",
+    "--viz-2",
+    "--viz-3",
+    "--viz-ink"
+   ],
+   "routes": [],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Gráficos/NetworkViz",
+     "id": "04-components-gráficos-networkviz--padrao"
+    }
+   ]
+  },
+  {
+   "name": "OfflineBanner",
+   "group": "Feedback",
+   "file": "packages/ui/src/components/Feedback.tsx",
+   "dependsOn": [],
+   "usedBy": [],
+   "tokens": [
+    "--color-bg-subtle",
+    "--color-border",
+    "--color-text",
+    "--font-cta",
+    "--gutter",
+    "--hit-min",
+    "--space-2"
+   ],
+   "routes": [],
+   "shell": true,
+   "stories": [
+    {
+     "title": "04 Components/Feedback/OfflineBanner",
+     "id": "04-components-feedback-offlinebanner--padrao"
+    }
+   ]
+  },
+  {
+   "name": "PageHeader",
+   "group": "Layout",
+   "file": "packages/ui/src/components/PageHeader.tsx",
+   "dependsOn": [],
+   "usedBy": [],
+   "tokens": [
+    "--color-border",
+    "--color-text",
+    "--color-text-muted",
+    "--font-body",
+    "--font-label",
+    "--font-page",
+    "--measure",
+    "--weight-heading",
+    "--weight-title"
+   ],
+   "routes": [
+    "/abap",
+    "/abap/agent",
+    "/abap/canvas",
+    "/abap/dashboard",
+    "/abap/showcase",
+    "/abap/studio",
+    "/admin/settings",
+    "/hub",
+    "/projects",
+    "/projects/:projectId",
+    "/projects/:projectId/activities",
+    "/projects/:projectId/activities/:activityId",
+    "/projects/:projectId/docs",
+    "/projects/:projectId/evidence",
+    "/projects/:projectId/models",
+    "/projects/:projectId/models/:modelId",
+    "/projects/:projectId/sheets",
+    "/projects/:projectId/studio"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Layout/PageHeader",
+     "id": "04-components-layout-pageheader--padrao"
+    },
+    {
+     "title": "05 Patterns/Navegação",
+     "id": "05-patterns-navegação--trilhaeabas"
+    }
+   ]
+  },
+  {
+   "name": "PipelineStepper",
+   "group": "Workspace de agentes",
+   "file": "packages/ui/src/workspace/PipelineStepper.tsx",
+   "dependsOn": [],
+   "usedBy": [],
+   "tokens": [
+    "--color-action",
+    "--color-action-soft",
+    "--color-border",
+    "--color-field",
+    "--color-on-action",
+    "--color-text",
+    "--color-text-muted",
+    "--dur-fast",
+    "--font-label",
+    "--hit-min",
+    "--radius-pill",
+    "--viz-gray",
+    "--weight-title"
+   ],
+   "routes": [
+    "/polis/app",
+    "/polis/dashboard"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Workspace de agentes/WorkspaceHeader",
+     "id": "04-components-workspace-de-agentes-workspaceheader--padrao"
+    }
+   ]
+  },
+  {
+   "name": "Region",
+   "group": "Workspace de agentes",
+   "file": "packages/ui/src/workspace/Region.tsx",
+   "dependsOn": [
+    "Button",
+    "EvidenceTag",
+    "RegionViz",
+    "Skeleton",
+    "StatusPill",
+    "VizTable"
+   ],
+   "usedBy": [
+    "RegionGrid"
+   ],
+   "tokens": [
+    "--color-action",
+    "--color-action-soft",
+    "--color-field",
+    "--color-field-hover",
+    "--color-on-action",
+    "--color-surface",
+    "--color-text",
+    "--color-text-muted",
+    "--dur-base",
+    "--font-body",
+    "--font-cta",
+    "--font-label",
+    "--hit-min",
+    "--radius-field",
+    "--radius-pill",
+    "--weight-title"
+   ],
+   "routes": [],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Workspace de agentes/RegionGrid",
+     "id": "04-components-workspace-de-agentes-regiongrid--padrao"
+    }
+   ]
+  },
+  {
+   "name": "RegionChips",
+   "group": "Workspace de agentes",
+   "file": "packages/ui/src/workspace/RegionGrid.tsx",
+   "dependsOn": [],
+   "usedBy": [],
+   "tokens": [
+    "--color-action",
+    "--color-action-soft",
+    "--color-field",
+    "--color-text",
+    "--font-cta",
+    "--gutter",
+    "--radius-pill",
+    "--weight-title"
+   ],
+   "routes": [
+    "/organon",
+    "/polis/app",
+    "/polis/dashboard"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Workspace de agentes/RegionGrid",
+     "id": "04-components-workspace-de-agentes-regiongrid--padrao"
+    }
+   ]
+  },
+  {
+   "name": "RegionGrid",
+   "group": "Workspace de agentes",
+   "file": "packages/ui/src/workspace/RegionGrid.tsx",
+   "dependsOn": [
+    "Region"
+   ],
+   "usedBy": [],
+   "tokens": [
+    "--color-border",
+    "--dur-base",
+    "--ease-standard",
+    "--radius-media"
+   ],
+   "routes": [
+    "/organon",
+    "/polis/app",
+    "/polis/dashboard"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Workspace de agentes/RegionGrid",
+     "id": "04-components-workspace-de-agentes-regiongrid--padrao"
+    },
+    {
+     "title": "05 Patterns/Agentes e evidências",
+     "id": "05-patterns-agentes-e-evidências--aprovacaohumana"
+    }
+   ]
+  },
+  {
+   "name": "RegionViz",
+   "group": "Gráficos",
+   "file": "packages/ui/src/charts/RegionViz.tsx",
+   "dependsOn": [
+    "BarsViz",
+    "Iceberg",
+    "LinesViz",
+    "ListViz",
+    "MatrixViz",
+    "NetworkViz"
+   ],
+   "usedBy": [
+    "Region"
+   ],
+   "tokens": [
+    "--color-text-muted",
+    "--font-label"
+   ],
+   "routes": [],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Gráficos/RegionViz",
+     "id": "04-components-gráficos-regionviz--padrao"
+    }
+   ]
+  },
+  {
+   "name": "ReorderList",
+   "group": "Dados",
+   "file": "packages/ui/src/components/DataTools.tsx",
+   "dependsOn": [],
+   "usedBy": [],
+   "tokens": [
+    "--color-action",
+    "--color-border",
+    "--color-field",
+    "--color-surface",
+    "--color-text",
+    "--color-text-muted",
+    "--font-body",
+    "--hit-min",
+    "--radius-field",
+    "--radius-pill",
+    "--space-2",
+    "--space-3"
+   ],
+   "routes": [
+    "/design-system",
+    "/projects/:projectId/activities",
+    "/projects/:projectId/activities/:activityId"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Dados/ReorderList",
+     "id": "04-components-dados-reorderlist--padrao"
+    }
+   ]
+  },
+  {
+   "name": "Reveal",
+   "group": "Conteúdo",
+   "file": "packages/ui/src/primitives/Reveal.tsx",
+   "dependsOn": [],
+   "usedBy": [],
+   "tokens": [],
+   "routes": [
+    "/organon",
+    "/polis"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Conteúdo/Reveal",
+     "id": "04-components-conteúdo-reveal--padrao"
+    }
+   ]
+  },
+  {
+   "name": "SaveStatus",
+   "group": "Feedback",
+   "file": "packages/ui/src/components/Feedback.tsx",
+   "dependsOn": [
+    "Spinner"
+   ],
+   "usedBy": [],
+   "tokens": [
+    "--color-action",
+    "--color-text-muted",
+    "--font-label",
+    "--hit-min",
+    "--space-2"
+   ],
+   "routes": [
+    "/design-system",
+    "/logout",
+    "/projects/:projectId/activities/:activityId",
+    "/projects/:projectId/docs",
+    "/projects/:projectId/models/:modelId"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Feedback/SaveStatus",
+     "id": "04-components-feedback-savestatus--padrao"
+    },
+    {
+     "title": "05 Patterns/Feedback",
+     "id": "05-patterns-feedback--estadodotrabalho"
+    },
+    {
+     "title": "05 Patterns/Formulários",
+     "id": "05-patterns-formulários--criaratividade"
+    }
+   ]
+  },
+  {
+   "name": "ScrollHint",
+   "group": "Ações",
+   "file": "packages/ui/src/primitives/ScrollHint.tsx",
+   "dependsOn": [],
+   "usedBy": [],
+   "tokens": [
+    "--color-border",
+    "--color-field",
+    "--color-text",
+    "--color-text-muted",
+    "--control-h-sm",
+    "--dur-fast",
+    "--font-cta",
+    "--radius-pill",
+    "--weight-title"
+   ],
+   "routes": [
+    "/design-system",
+    "/polis"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Ações/ScrollHint",
+     "id": "04-components-ações-scrollhint--padrao"
+    }
+   ]
+  },
+  {
+   "name": "Section",
+   "group": "Layout",
+   "file": "packages/ui/src/primitives/Section.tsx",
+   "dependsOn": [],
+   "usedBy": [],
+   "tokens": [
+    "--color-bg",
+    "--color-bg-subtle",
+    "--section-y"
+   ],
+   "routes": [
+    "/organon"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Layout/Section",
+     "id": "04-components-layout-section--padrao"
+    }
+   ]
+  },
+  {
+   "name": "SectionHeader",
+   "group": "Layout",
+   "file": "packages/ui/src/primitives/SectionHeader.tsx",
+   "dependsOn": [
+    "Heading",
+    "Text"
+   ],
+   "usedBy": [],
+   "tokens": [
+    "--container-narrow",
+    "--gap-split"
+   ],
+   "routes": [
+    "/organon",
+    "/polis"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Layout/Section",
+     "id": "04-components-layout-section--padrao"
+    }
+   ]
+  },
+  {
+   "name": "SegmentedControl",
+   "group": "Navegação",
+   "file": "packages/ui/src/primitives/SegmentedControl.tsx",
+   "dependsOn": [],
+   "usedBy": [
+    "Tabs"
+   ],
+   "tokens": [
+    "--color-action",
+    "--color-field",
+    "--color-surface",
+    "--color-text",
+    "--color-text-muted",
+    "--control-h-sm",
+    "--dur-segmented",
+    "--ease-segmented",
+    "--font-cta",
+    "--radius-pill",
+    "--shadow-sm",
+    "--weight-title"
+   ],
+   "routes": [
+    "/abap/canvas",
+    "/organon",
+    "/projects/:projectId/models/:modelId",
+    "/projects/:projectId/sheets"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Navegação/SegmentedControl",
+     "id": "04-components-navegação-segmentedcontrol--padrao"
+    }
+   ]
+  },
+  {
+   "name": "Select",
+   "group": "Formulários",
+   "file": "packages/ui/src/components/Field.tsx",
+   "dependsOn": [],
+   "usedBy": [],
+   "tokens": [
+    "--color-action",
+    "--color-field",
+    "--color-field-hover",
+    "--color-surface",
+    "--color-text",
+    "--color-text-muted",
+    "--control-h-lg",
+    "--control-h-md",
+    "--dur-fast",
+    "--font-body",
+    "--radius-pill",
+    "--viz-ink"
+   ],
+   "routes": [
+    "/abap/canvas",
+    "/abap/showcase",
+    "/admin/settings",
+    "/projects/:projectId/activities",
+    "/projects/:projectId/activities/:activityId",
+    "/projects/:projectId/studio"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Formulários/Select",
+     "id": "04-components-formulários-select--padrao"
+    },
+    {
+     "title": "05 Patterns/Filtros",
+     "id": "05-patterns-filtros--padrao"
+    },
+    {
+     "title": "05 Patterns/Formulários",
+     "id": "05-patterns-formulários--criaratividade"
+    }
+   ]
+  },
+  {
+   "name": "SemanticIcon",
+   "group": "Marca e ícones",
+   "file": "packages/ui/src/icons/SemanticIcon.tsx",
+   "dependsOn": [
+    "Illustration"
+   ],
+   "usedBy": [],
+   "tokens": [],
+   "routes": [
+    "/design-system"
+   ],
+   "shell": true,
+   "stories": [
+    {
+     "title": "04 Components/Marca e ícones/SemanticIcon",
+     "id": "04-components-marca-e-ícones-semanticicon--padrao"
+    }
+   ]
+  },
+  {
+   "name": "Skeleton",
+   "group": "Feedback",
+   "file": "packages/ui/src/primitives/Skeleton.tsx",
+   "dependsOn": [],
+   "usedBy": [
+    "Region",
+    "Table"
+   ],
+   "tokens": [
+    "--color-field",
+    "--color-surface",
+    "--ease-standard",
+    "--radius-field",
+    "--radius-pill"
+   ],
+   "routes": [
+    "/abap",
+    "/abap/agent",
+    "/abap/canvas",
+    "/abap/dashboard",
+    "/abap/showcase",
+    "/abap/studio",
+    "/design-system",
+    "/projects",
+    "/projects/:projectId",
+    "/projects/:projectId/*",
+    "/projects/:projectId/activities",
+    "/projects/:projectId/activities/:activityId",
+    "/projects/:projectId/docs",
+    "/projects/:projectId/evidence",
+    "/projects/:projectId/models",
+    "/projects/:projectId/models/:modelId",
+    "/projects/:projectId/sheets",
+    "/projects/:projectId/studio"
+   ],
+   "shell": true,
+   "stories": [
+    {
+     "title": "04 Components/Feedback/Skeleton",
+     "id": "04-components-feedback-skeleton--padrao"
+    },
+    {
+     "title": "05 Patterns/Carregamento",
+     "id": "05-patterns-carregamento--esqueleto"
+    }
+   ]
+  },
+  {
+   "name": "Spinner",
+   "group": "Ações",
+   "file": "packages/ui/src/primitives/Button.tsx",
+   "dependsOn": [],
+   "usedBy": [
+    "Button",
+    "SaveStatus",
+    "StatusPill"
+   ],
+   "tokens": [
+    "--radius-pill"
+   ],
+   "routes": [],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Ações/Button",
+     "id": "04-components-ações-button--primaria"
+    },
+    {
+     "title": "05 Patterns/Carregamento",
+     "id": "05-patterns-carregamento--esqueleto"
+    }
+   ]
+  },
+  {
+   "name": "StatusPill",
+   "group": "Feedback",
+   "file": "packages/ui/src/primitives/StatusPill.tsx",
+   "dependsOn": [
+    "Spinner"
+   ],
+   "usedBy": [
+    "Region"
+   ],
+   "tokens": [
+    "--color-action",
+    "--color-action-soft",
+    "--color-bg",
+    "--color-on-action",
+    "--color-text-muted",
+    "--font-label",
+    "--radius-pill",
+    "--viz-gray",
+    "--viz-ink",
+    "--weight-title"
+   ],
+   "routes": [
+    "/abap/dashboard",
+    "/abap/showcase",
+    "/admin/settings",
+    "/design-system",
+    "/login",
+    "/organon",
+    "/polis",
+    "/projects/:projectId/activities",
+    "/projects/:projectId/activities/:activityId"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Feedback/StatusPill",
+     "id": "04-components-feedback-statuspill--padrao"
+    },
+    {
+     "title": "05 Patterns/Tabelas",
+     "id": "05-patterns-tabelas--selecaoemlote"
+    }
+   ]
+  },
+  {
+   "name": "Switch",
+   "group": "Formulários",
+   "file": "packages/ui/src/components/Field.tsx",
+   "dependsOn": [],
+   "usedBy": [],
+   "tokens": [
+    "--color-action",
+    "--color-border-strong",
+    "--color-field",
+    "--color-surface",
+    "--color-text",
+    "--color-text-muted",
+    "--dur-fast",
+    "--ease-standard",
+    "--font-cta",
+    "--font-label",
+    "--hit-min",
+    "--radius-pill",
+    "--shadow-sm",
+    "--weight-title"
+   ],
+   "routes": [
+    "/abap/showcase"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Formulários/Switch",
+     "id": "04-components-formulários-switch--padrao"
+    },
+    {
+     "title": "05 Patterns/Formulários",
+     "id": "05-patterns-formulários--criaratividade"
+    }
+   ]
+  },
+  {
+   "name": "Table",
+   "group": "Dados",
+   "file": "packages/ui/src/components/Table.tsx",
+   "dependsOn": [
+    "Skeleton"
+   ],
+   "usedBy": [],
+   "tokens": [
+    "--color-action",
+    "--color-action-soft",
+    "--color-bg-subtle",
+    "--color-border",
+    "--color-border-strong",
+    "--color-field",
+    "--color-text",
+    "--color-text-muted",
+    "--density-row-h",
+    "--dur-fast",
+    "--font-body",
+    "--font-caption",
+    "--font-cta",
+    "--font-label",
+    "--hit-min",
+    "--radius-panel",
+    "--radius-pill",
+    "--space-1",
+    "--space-2",
+    "--space-3",
+    "--space-4",
+    "--weight-title"
+   ],
+   "routes": [
+    "/abap/showcase",
+    "/admin/settings",
+    "/design-system",
+    "/projects",
+    "/projects/:projectId/activities",
+    "/projects/:projectId/activities/:activityId",
+    "/projects/:projectId/docs",
+    "/projects/:projectId/evidence",
+    "/projects/:projectId/models/:modelId",
+    "/projects/:projectId/sheets",
+    "/projects/:projectId/studio"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Dados/Table",
+     "id": "04-components-dados-table--padrao"
+    },
+    {
+     "title": "05 Patterns/Busca",
+     "id": "05-patterns-busca--nalista"
+    },
+    {
+     "title": "05 Patterns/Carregamento",
+     "id": "05-patterns-carregamento--esqueleto"
+    },
+    {
+     "title": "05 Patterns/Filtros",
+     "id": "05-patterns-filtros--padrao"
+    },
+    {
+     "title": "05 Patterns/Tabelas",
+     "id": "05-patterns-tabelas--selecaoemlote"
+    }
+   ]
+  },
+  {
+   "name": "TabPanel",
+   "group": "Navegação",
+   "file": "packages/ui/src/components/Tabs.tsx",
+   "dependsOn": [],
+   "usedBy": [
+    "Tabs"
+   ],
+   "tokens": [
+    "--radius-panel"
+   ],
+   "routes": [],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Navegação/Tabs",
+     "id": "04-components-navegação-tabs--padrao"
+    }
+   ]
+  },
+  {
+   "name": "Tabs",
+   "group": "Navegação",
+   "file": "packages/ui/src/components/Tabs.tsx",
+   "dependsOn": [
+    "SegmentedControl",
+    "TabPanel"
+   ],
+   "usedBy": [],
+   "tokens": [],
+   "routes": [
+    "/abap/showcase",
+    "/design-system",
+    "/projects/:projectId/models/:modelId"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Navegação/Tabs",
+     "id": "04-components-navegação-tabs--padrao"
+    },
+    {
+     "title": "05 Patterns/Navegação",
+     "id": "05-patterns-navegação--trilhaeabas"
+    }
+   ]
+  },
+  {
+   "name": "TechniqueHeader",
+   "group": "Workspace de agentes",
+   "file": "packages/ui/src/workspace/TechniqueHeader.tsx",
+   "dependsOn": [
+    "Chip"
+   ],
+   "usedBy": [],
+   "tokens": [
+    "--color-text",
+    "--color-text-muted",
+    "--font-cta",
+    "--font-label",
+    "--font-title-md",
+    "--weight-title"
+   ],
+   "routes": [
+    "/polis/app",
+    "/polis/dashboard"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Workspace de agentes/TechniqueHeader",
+     "id": "04-components-workspace-de-agentes-techniqueheader--padrao"
+    }
+   ]
+  },
+  {
+   "name": "Text",
+   "group": "Conteúdo",
+   "file": "packages/ui/src/primitives/Text.tsx",
+   "dependsOn": [],
+   "usedBy": [
+    "SectionHeader"
+   ],
+   "tokens": [
+    "--color-action",
+    "--color-text",
+    "--color-text-muted",
+    "--font-body",
+    "--font-body-lg",
+    "--font-caption",
+    "--font-cta",
+    "--font-label",
+    "--weight-title"
+   ],
+   "routes": [
+    "/abap/showcase",
+    "/admin/settings",
+    "/design-system",
+    "/login",
+    "/logout",
+    "/organon",
+    "/polis"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Conteúdo/Text",
+     "id": "04-components-conteúdo-text--padrao"
+    }
+   ]
+  },
+  {
+   "name": "Textarea",
+   "group": "Formulários",
+   "file": "packages/ui/src/components/Field.tsx",
+   "dependsOn": [],
+   "usedBy": [],
+   "tokens": [
+    "--color-action",
+    "--color-field",
+    "--color-field-hover",
+    "--color-surface",
+    "--color-text",
+    "--color-text-muted",
+    "--dur-fast",
+    "--font-body",
+    "--radius-field",
+    "--viz-ink"
+   ],
+   "routes": [
+    "/abap/showcase",
+    "/organon",
+    "/projects/:projectId/docs",
+    "/projects/:projectId/models",
+    "/projects/:projectId/models/:modelId"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Formulários/Textarea",
+     "id": "04-components-formulários-textarea--padrao"
+    },
+    {
+     "title": "05 Patterns/Formulários",
+     "id": "05-patterns-formulários--criaratividade"
+    }
+   ]
+  },
+  {
+   "name": "Toast",
+   "group": "Feedback",
+   "file": "packages/ui/src/components/Toast.tsx",
+   "dependsOn": [],
+   "usedBy": [
+    "ToastProvider"
+   ],
+   "tokens": [
+    "--color-bg",
+    "--color-danger",
+    "--color-on-danger",
+    "--color-text",
+    "--color-warning",
+    "--font-cta",
+    "--hit-min",
+    "--radius-field",
+    "--radius-pill",
+    "--shadow-overlay",
+    "--weight-title"
+   ],
+   "routes": [],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Feedback/Toast",
+     "id": "04-components-feedback-toast--padrao"
+    },
+    {
+     "title": "05 Patterns/Notificações",
+     "id": "05-patterns-notificações--toastcomdesfazer"
+    }
+   ]
+  },
+  {
+   "name": "ToastProvider",
+   "group": "Feedback",
+   "file": "packages/ui/src/components/Toast.tsx",
+   "dependsOn": [
+    "Toast"
+   ],
+   "usedBy": [],
+   "tokens": [
+    "--gutter",
+    "--z-toast"
+   ],
+   "routes": [],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Feedback/Toast",
+     "id": "04-components-feedback-toast--padrao"
+    },
+    {
+     "title": "05 Patterns/Notificações",
+     "id": "05-patterns-notificações--toastcomdesfazer"
+    }
+   ]
+  },
+  {
+   "name": "Tooltip",
+   "group": "Overlay",
+   "file": "packages/ui/src/components/Tooltip.tsx",
+   "dependsOn": [],
+   "usedBy": [],
+   "tokens": [
+    "--color-bg",
+    "--color-text",
+    "--font-label",
+    "--radius-tag",
+    "--shadow-float",
+    "--z-tooltip"
+   ],
+   "routes": [
+    "/abap/showcase"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Overlay/Tooltip",
+     "id": "04-components-overlay-tooltip--padrao"
+    }
+   ]
+  },
+  {
+   "name": "VizTable",
+   "group": "Gráficos",
+   "file": "packages/ui/src/charts/RegionViz.tsx",
+   "dependsOn": [],
+   "usedBy": [
+    "Region"
+   ],
+   "tokens": [
+    "--color-border",
+    "--color-text",
+    "--color-text-muted",
+    "--font-label",
+    "--weight-title"
+   ],
+   "routes": [],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Gráficos/RegionViz",
+     "id": "04-components-gráficos-regionviz--padrao"
+    },
+    {
+     "title": "05 Patterns/Agentes e evidências",
+     "id": "05-patterns-agentes-e-evidências--aprovacaohumana"
+    }
+   ]
+  },
+  {
+   "name": "WorkspaceFooter",
+   "group": "Workspace de agentes",
+   "file": "packages/ui/src/workspace/WorkspaceFooter.tsx",
+   "dependsOn": [
+    "Button"
+   ],
+   "usedBy": [],
+   "tokens": [
+    "--color-bg",
+    "--color-border",
+    "--color-text",
+    "--color-text-muted",
+    "--font-cta",
+    "--font-label",
+    "--gutter",
+    "--weight-title",
+    "--z-nav"
+   ],
+   "routes": [
+    "/polis/app",
+    "/polis/dashboard"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Workspace de agentes/WorkspaceFooter",
+     "id": "04-components-workspace-de-agentes-workspacefooter--padrao"
+    }
+   ]
+  },
+  {
+   "name": "WorkspaceHeader",
+   "group": "Workspace de agentes",
+   "file": "packages/ui/src/workspace/WorkspaceHeader.tsx",
+   "dependsOn": [],
+   "usedBy": [],
+   "tokens": [
+    "--color-action",
+    "--color-bg",
+    "--color-border",
+    "--color-field",
+    "--color-text",
+    "--color-text-muted",
+    "--dur-slow",
+    "--ease-standard",
+    "--font-cta",
+    "--font-label",
+    "--font-title-md",
+    "--gutter",
+    "--hit-min",
+    "--radius-field",
+    "--radius-pill",
+    "--weight-title"
+   ],
+   "routes": [
+    "/polis/app",
+    "/polis/dashboard"
+   ],
+   "shell": false,
+   "stories": [
+    {
+     "title": "04 Components/Workspace de agentes/WorkspaceHeader",
+     "id": "04-components-workspace-de-agentes-workspaceheader--padrao"
+    }
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "path": "/",
+   "file": "routes/_index.tsx",
+   "template": null,
+   "patterns": [],
+   "components": [],
+   "story": null,
+   "noScreen": "Só redireciona (/hub ou /polis)."
+  },
+  {
+   "path": "/abap",
+   "file": "routes/abap/home.tsx",
+   "template": "home",
+   "patterns": [
+    "navegacao"
+   ],
+   "components": [
+    "Card",
+    "Chip",
+    "EmptyState",
+    "ErrorState",
+    "PageHeader",
+    "Skeleton"
+   ],
+   "story": {
+    "title": "07 Page Storyboard/Home",
+    "id": "07-page-storyboard-home--abapinicio"
+   }
+  },
+  {
+   "path": "/abap/*",
+   "file": "routes/abap/splat.tsx",
+   "template": "error",
+   "patterns": [
+    "erros"
+   ],
+   "components": [
+    "Button",
+    "EmptyState"
+   ],
+   "story": {
+    "title": "07 Page Storyboard/Erros",
+    "id": "07-page-storyboard-erros--abapinexistente"
+   }
+  },
+  {
+   "path": "/abap/agent",
+   "file": "routes/abap/agent.tsx",
+   "template": "detail",
+   "patterns": [
+    "agentes",
+    "feedback"
+   ],
+   "components": [
+    "Button",
+    "Card",
+    "Chip",
+    "EmptyState",
+    "ErrorState",
+    "Heading",
+    "PageHeader",
+    "Skeleton"
+   ],
+   "story": {
+    "title": "07 Page Storyboard/Detalhamento",
+    "id": "07-page-storyboard-detalhamento--agenteabap"
+   }
+  },
+  {
+   "path": "/abap/agent.zip",
+   "file": "routes/abap/agent-zip.ts",
+   "template": null,
+   "patterns": [],
+   "components": [],
+   "story": null,
+   "noScreen": "Download do plugin."
+  },
+  {
+   "path": "/abap/canvas",
+   "file": "routes/abap/canvas.tsx",
+   "template": "canvas",
+   "patterns": [
+    "navegacao",
+    "agentes"
+   ],
+   "components": [
+    "Button",
+    "Card",
+    "Chip",
+    "EmptyState",
+    "ErrorState",
+    "Heading",
+    "PageHeader",
+    "SegmentedControl",
+    "Select",
+    "Skeleton"
+   ],
+   "story": {
+    "title": "07 Page Storyboard/Canvas",
+    "id": "07-page-storyboard-canvas--abap"
+   }
+  },
+  {
+   "path": "/abap/dashboard",
+   "file": "routes/abap/dashboard.tsx",
+   "template": "dashboard",
+   "patterns": [
+    "navegacao",
+    "feedback"
+   ],
+   "components": [
+    "BarsViz",
+    "Button",
+    "Card",
+    "Chip",
+    "EmptyState",
+    "ErrorState",
+    "Heading",
+    "PageHeader",
+    "Skeleton",
+    "StatusPill"
+   ],
+   "story": {
+    "title": "07 Page Storyboard/Dashboard",
+    "id": "07-page-storyboard-dashboard--abap"
+   }
+  },
+  {
+   "path": "/abap/showcase",
+   "file": "routes/abap/showcase.tsx",
+   "template": "docs",
+   "patterns": [
+    "navegacao"
+   ],
+   "components": [
+    "Accordion",
+    "Avatar",
+    "BarsViz",
+    "Button",
+    "Card",
+    "Chip",
+    "Dialog",
+    "EmptyState",
+    "ErrorState",
+    "EvidenceTag",
+    "Field",
+    "Heading",
+    "Input",
+    "ListRow",
+    "PageHeader",
+    "Select",
+    "Skeleton",
+    "StatusPill",
+    "Switch",
+    "Table",
+    "Tabs",
+    "Text",
+    "Textarea",
+    "Tooltip"
+   ],
+   "story": {
+    "title": "07 Page Storyboard/Catálogo",
+    "id": "07-page-storyboard-catálogo--showcaseabap"
+   }
+  },
+  {
+   "path": "/abap/studio",
+   "file": "routes/abap/studio-index.tsx",
+   "template": "list",
+   "patterns": [
+    "navegacao",
+    "vazio"
+   ],
+   "components": [
+    "Card",
+    "Chip",
+    "EmptyState",
+    "ErrorState",
+    "PageHeader",
+    "Skeleton"
+   ],
+   "story": {
+    "title": "07 Page Storyboard/Listagem",
+    "id": "07-page-storyboard-listagem--studioabap"
+   }
+  },
+  {
+   "path": "/admin",
+   "file": "routes/admin/index.tsx",
+   "template": null,
+   "patterns": [],
+   "components": [],
+   "story": null,
+   "noScreen": "Redireciona para /admin/settings."
+  },
+  {
+   "path": "/admin/settings",
+   "file": "routes/admin/settings.tsx",
+   "template": "settings",
+   "patterns": [
+    "formularios",
+    "tabelas",
+    "feedback"
+   ],
+   "components": [
+    "Button",
+    "Card",
+    "Container",
+    "EmptyState",
+    "ErrorState",
+    "Field",
+    "Heading",
+    "Input",
+    "PageHeader",
+    "Select",
+    "StatusPill",
+    "Table",
+    "Text"
+   ],
+   "story": {
+    "title": "07 Page Storyboard/Configurações",
+    "id": "07-page-storyboard-configurações--administracao"
+   }
+  },
+  {
+   "path": "/design-system",
+   "file": "routes/design-system.tsx",
+   "template": "docs",
+   "patterns": [
+    "navegacao"
+   ],
+   "components": [
+    "Accordion",
+    "Avatar",
+    "AvatarStack",
+    "Banner",
+    "BulkActionBar",
+    "Button",
+    "Card",
+    "Chip",
+    "Col",
+    "ConfirmDialog",
+    "Container",
+    "Diagram",
+    "FileDrop",
+    "FilterBar",
+    "GettingStarted",
+    "Grid",
+    "Heading",
+    "HelpTip",
+    "Iceberg",
+    "IconTile",
+    "Illustration",
+    "InlineGlyph",
+    "Input",
+    "ListRow",
+    "LockedAction",
+    "Logo",
+    "ReorderList",
+    "SaveStatus",
+    "ScrollHint",
+    "SemanticIcon",
+    "Skeleton",
+    "StatusPill",
+    "Table",
+    "Tabs",
+    "Text"
+   ],
+   "story": {
+    "title": "07 Page Storyboard/Catálogo",
+    "id": "07-page-storyboard-catálogo--designsystem"
+   }
+  },
+  {
+   "path": "/hub",
+   "file": "routes/hub/index.tsx",
+   "template": "home",
+   "patterns": [
+    "navegacao",
+    "busca"
+   ],
+   "components": [
+    "Button",
+    "Card",
+    "Chip",
+    "Col",
+    "GettingStarted",
+    "Grid",
+    "PageHeader"
+   ],
+   "story": {
+    "title": "07 Page Storyboard/Home",
+    "id": "07-page-storyboard-home--hub"
+   }
+  },
+  {
+   "path": "/login",
+   "file": "routes/_auth/login.tsx",
+   "template": "auth",
+   "patterns": [
+    "formularios",
+    "erros"
+   ],
+   "components": [
+    "Button",
+    "Card",
+    "Container",
+    "ErrorState",
+    "Heading",
+    "Input",
+    "StatusPill",
+    "Text"
+   ],
+   "story": {
+    "title": "07 Page Storyboard/Autenticação",
+    "id": "07-page-storyboard-autenticação--entrar"
+   }
+  },
+  {
+   "path": "/logout",
+   "file": "routes/_auth/logout.tsx",
+   "template": "auth",
+   "patterns": [
+    "formularios"
+   ],
+   "components": [
+    "Button",
+    "Card",
+    "ConfirmDialog",
+    "Container",
+    "Heading",
+    "SaveStatus",
+    "Text"
+   ],
+   "story": {
+    "title": "07 Page Storyboard/Autenticação",
+    "id": "07-page-storyboard-autenticação--sair"
+   }
+  },
+  {
+   "path": "/organon",
+   "file": "routes/organon/index.tsx",
+   "template": "landing",
+   "patterns": [
+    "navegacao",
+    "formularios",
+    "feedback"
+   ],
+   "components": [
+    "Accordion",
+    "Avatar",
+    "BottomSheet",
+    "BrushProvider",
+    "Button",
+    "Card",
+    "Chip",
+    "Container",
+    "Field",
+    "GradientBorderCard",
+    "Heading",
+    "Input",
+    "Logo",
+    "RegionChips",
+    "RegionGrid",
+    "Reveal",
+    "Section",
+    "SectionHeader",
+    "SegmentedControl",
+    "StatusPill",
+    "Text",
+    "Textarea"
+   ],
+   "story": {
+    "title": "07 Page Storyboard/Landing",
+    "id": "07-page-storyboard-landing--organon"
+   }
+  },
+  {
+   "path": "/polis",
+   "file": "routes/polis/index.tsx",
+   "template": "landing",
+   "patterns": [
+    "navegacao",
+    "formularios"
+   ],
+   "components": [
+    "Avatar",
+    "Button",
+    "Container",
+    "Heading",
+    "InlineGlyph",
+    "ListRow",
+    "Logo",
+    "Reveal",
+    "ScrollHint",
+    "SectionHeader",
+    "StatusPill",
+    "Text"
+   ],
+   "story": {
+    "title": "07 Page Storyboard/Landing",
+    "id": "07-page-storyboard-landing--polis"
+   }
+  },
+  {
+   "path": "/polis/app",
+   "file": "routes/polis/dashboard.tsx",
+   "template": "workspace",
+   "patterns": [
+    "agentes",
+    "navegacao",
+    "feedback"
+   ],
+   "components": [
+    "BrushProvider",
+    "Chip",
+    "EvidenceTag",
+    "Logo",
+    "PipelineStepper",
+    "RegionChips",
+    "RegionGrid",
+    "TechniqueHeader",
+    "WorkspaceFooter",
+    "WorkspaceHeader"
+   ],
+   "story": {
+    "title": "07 Page Storyboard/Workspace de agentes",
+    "id": "07-page-storyboard-workspace-de-agentes--polisdashboard"
+   }
+  },
+  {
+   "path": "/polis/dashboard",
+   "file": "routes/polis/dashboard.tsx",
+   "template": "workspace",
+   "patterns": [
+    "agentes",
+    "navegacao",
+    "feedback"
+   ],
+   "components": [
+    "BrushProvider",
+    "Chip",
+    "EvidenceTag",
+    "Logo",
+    "PipelineStepper",
+    "RegionChips",
+    "RegionGrid",
+    "TechniqueHeader",
+    "WorkspaceFooter",
+    "WorkspaceHeader"
+   ],
+   "story": {
+    "title": "07 Page Storyboard/Workspace de agentes",
+    "id": "07-page-storyboard-workspace-de-agentes--polisdashboard"
+   }
+  },
+  {
+   "path": "/polis/design-system",
+   "file": "routes/polis/design-system.tsx",
+   "template": null,
+   "patterns": [],
+   "components": [],
+   "story": null,
+   "noScreen": "Redireciona para /design-system."
+  },
+  {
+   "path": "/projects",
+   "file": "routes/projects/_index.tsx",
+   "template": "list",
+   "patterns": [
+    "tabelas",
+    "formularios",
+    "modais",
+    "vazio"
+   ],
+   "components": [
+    "Button",
+    "Card",
+    "Dialog",
+    "EmptyState",
+    "ErrorState",
+    "Heading",
+    "Input",
+    "PageHeader",
+    "Skeleton",
+    "Table"
+   ],
+   "story": {
+    "title": "07 Page Storyboard/Listagem",
+    "id": "07-page-storyboard-listagem--projetos"
+   }
+  },
+  {
+   "path": "/projects/:projectId",
+   "file": "routes/projects/$projectId._index.tsx",
+   "template": "detail",
+   "patterns": [
+    "navegacao",
+    "erros"
+   ],
+   "components": [
+    "Card",
+    "ErrorState",
+    "Heading",
+    "PageHeader",
+    "Skeleton"
+   ],
+   "story": {
+    "title": "07 Page Storyboard/Detalhamento",
+    "id": "07-page-storyboard-detalhamento--projeto"
+   }
+  },
+  {
+   "path": "/projects/:projectId/*",
+   "file": "routes/projects/$projectId.$.tsx",
+   "template": "error",
+   "patterns": [
+    "erros"
+   ],
+   "components": [
+    "Card",
+    "ErrorState",
+    "Skeleton"
+   ],
+   "story": {
+    "title": "07 Page Storyboard/Erros",
+    "id": "07-page-storyboard-erros--secaoinexistente"
+   }
+  },
+  {
+   "path": "/projects/:projectId/activities",
+   "file": "routes/projects/$projectId.activities.tsx",
+   "template": "list",
+   "patterns": [
+    "filtros",
+    "tabelas",
+    "notificacoes",
+    "vazio"
+   ],
+   "components": [
+    "BulkActionBar",
+    "Button",
+    "Card",
+    "Chip",
+    "Dialog",
+    "EmptyState",
+    "ErrorState",
+    "Field",
+    "FilterBar",
+    "HelpTip",
+    "PageHeader",
+    "ReorderList",
+    "Select",
+    "Skeleton",
+    "StatusPill",
+    "Table"
+   ],
+   "story": {
+    "title": "07 Page Storyboard/Listagem",
+    "id": "07-page-storyboard-listagem--atividades"
+   }
+  },
+  {
+   "path": "/projects/:projectId/activities/:activityId",
+   "file": "routes/projects/$projectId.activities.$activityId.tsx",
+   "template": "detail",
+   "patterns": [
+    "formularios",
+    "agentes",
+    "feedback"
+   ],
+   "components": [
+    "BulkActionBar",
+    "Button",
+    "Card",
+    "Chip",
+    "ConfirmDialog",
+    "Dialog",
+    "EmptyState",
+    "ErrorState",
+    "Field",
+    "FilterBar",
+    "Heading",
+    "HelpTip",
+    "Input",
+    "LockedAction",
+    "PageHeader",
+    "ReorderList",
+    "SaveStatus",
+    "Select",
+    "Skeleton",
+    "StatusPill",
+    "Table"
+   ],
+   "story": {
+    "title": "07 Page Storyboard/Detalhamento",
+    "id": "07-page-storyboard-detalhamento--atividade"
+   }
+  },
+  {
+   "path": "/projects/:projectId/docs",
+   "file": "routes/projects/$projectId.docs.tsx",
+   "template": "form",
+   "patterns": [
+    "formularios",
+    "feedback",
+    "vazio"
+   ],
+   "components": [
+    "Button",
+    "Card",
+    "ConfirmDialog",
+    "EmptyState",
+    "ErrorState",
+    "Field",
+    "FileDrop",
+    "Heading",
+    "Input",
+    "LockedAction",
+    "PageHeader",
+    "SaveStatus",
+    "Skeleton",
+    "Table",
+    "Textarea"
+   ],
+   "story": {
+    "title": "07 Page Storyboard/Formulários",
+    "id": "07-page-storyboard-formulários--documentos"
+   }
+  },
+  {
+   "path": "/projects/:projectId/evidence",
+   "file": "routes/projects/$projectId.evidence.tsx",
+   "template": "list",
+   "patterns": [
+    "tabelas",
+    "agentes",
+    "vazio"
+   ],
+   "components": [
+    "Button",
+    "Card",
+    "EmptyState",
+    "ErrorState",
+    "PageHeader",
+    "Skeleton",
+    "Table"
+   ],
+   "story": {
+    "title": "07 Page Storyboard/Listagem",
+    "id": "07-page-storyboard-listagem--evidencias"
+   }
+  },
+  {
+   "path": "/projects/:projectId/models",
+   "file": "routes/projects/$projectId.models.tsx",
+   "template": "list",
+   "patterns": [
+    "formularios",
+    "vazio"
+   ],
+   "components": [
+    "Button",
+    "Card",
+    "EmptyState",
+    "ErrorState",
+    "Field",
+    "Heading",
+    "PageHeader",
+    "Skeleton",
+    "Textarea"
+   ],
+   "story": {
+    "title": "07 Page Storyboard/Listagem",
+    "id": "07-page-storyboard-listagem--modelos"
+   }
+  },
+  {
+   "path": "/projects/:projectId/models/:modelId",
+   "file": "routes/projects/$projectId.models.$modelId.tsx",
+   "template": "detail",
+   "patterns": [
+    "navegacao",
+    "formularios"
+   ],
+   "components": [
+    "Button",
+    "Card",
+    "ConfirmDialog",
+    "ErrorState",
+    "Field",
+    "Heading",
+    "Input",
+    "PageHeader",
+    "SaveStatus",
+    "SegmentedControl",
+    "Skeleton",
+    "Table",
+    "Tabs",
+    "Textarea"
+   ],
+   "story": {
+    "title": "07 Page Storyboard/Detalhamento",
+    "id": "07-page-storyboard-detalhamento--modelo"
+   }
+  },
+  {
+   "path": "/projects/:projectId/sheets",
+   "file": "routes/projects/$projectId.sheets.tsx",
+   "template": "detail",
+   "patterns": [
+    "tabelas",
+    "feedback",
+    "erros"
+   ],
+   "components": [
+    "Button",
+    "Card",
+    "ErrorState",
+    "Heading",
+    "PageHeader",
+    "SegmentedControl",
+    "Skeleton",
+    "Table"
+   ],
+   "story": {
+    "title": "07 Page Storyboard/Detalhamento",
+    "id": "07-page-storyboard-detalhamento--planilha"
+   }
+  },
+  {
+   "path": "/projects/:projectId/studio",
+   "file": "routes/projects/$projectId.studio.tsx",
+   "template": "detail",
+   "patterns": [
+    "formularios",
+    "agentes"
+   ],
+   "components": [
+    "Button",
+    "Card",
+    "EmptyState",
+    "ErrorState",
+    "Field",
+    "Heading",
+    "Input",
+    "PageHeader",
+    "Select",
+    "Skeleton",
+    "Table"
+   ],
+   "story": {
+    "title": "07 Page Storyboard/Detalhamento",
+    "id": "07-page-storyboard-detalhamento--studio"
+   }
+  },
+  {
+   "path": "/shell-index",
+   "file": "routes/shell-index.ts",
+   "template": null,
+   "patterns": [
+    "busca"
+   ],
+   "components": [],
+   "story": null,
+   "noScreen": "JSON da busca global."
+  }
+ ]
+}

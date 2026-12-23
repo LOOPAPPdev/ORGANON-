@@ -1,0 +1,15 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { TokenTable, DoDont } from '../../src/kit/blocks';
+import { Heading } from '@organon/ui';
+
+<Meta title="02 Foundations/Tipografia" />
+
+# Tipografia
+
+Inter para a interface e JetBrains Mono para código. A tela de trabalho usa a escala curta: 24, 18, 14, 13 e 12.
+
+<TokenTable of={['font']} caption="Tipografia" />
+
+## Uso
+
+<DoDont good={<Heading level={3} size="page">Atividades</Heading>} why="Título com nível e tamanho do sistema." bad={<p className="text-title">ATIVIDADES</p>} whyNot="Parágrafo com cara de título, em maiúsculas. O leitor de tela não o encontra." />

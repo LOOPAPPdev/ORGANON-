@@ -1,0 +1,13 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { TokenTable, DoDont } from '../../src/kit/blocks';
+import { Card } from '@organon/ui';
+
+<Meta title="02 Foundations/Elevação" />
+
+# Elevação
+
+Sombra só em algo que flutua: menu, painel, modal e aviso.
+
+<TokenTable of={['shadow', 'z']} caption="Elevação" />
+
+<DoDont good={<Card tone="outline" pad="density">Projeto Acme</Card>} why="Card plano, com contorno." bad={<Card tone="outline" pad="density" className="shadow-overlay">Projeto Acme</Card>} whyNot="A sombra de modal em um card comum quebra a hierarquia." />

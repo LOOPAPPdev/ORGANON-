@@ -1,0 +1,12 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { TokenUsage } from '../../src/kit/blocks';
+
+<Meta title="03 Design Tokens/Dependências" />
+
+# Dependências
+
+Antes de mudar um token, veja quem depende dele. O catálogo mede o uso direto no código de cada componente.
+
+<TokenUsage />
+
+O teste `pnpm propagation` prova que uma mudança em `color.action` chega ao CSS de todos os apps.

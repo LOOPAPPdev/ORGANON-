@@ -1,0 +1,35 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Diagram } from '@organon/ui';
+
+<Meta title="12 Governance/Processo" />
+
+# Processo
+
+## Criar uma rota
+
+<div className="sb-unstyled"><Diagram title="Ordem obrigatória" layers={[
+  { id: 'a', kind: 'modules', nodes: [{ title: '1. Consultar o catálogo' }, { title: '2. Escolher o template' }] },
+  { id: 'b', kind: 'modules', nodes: [{ title: '3. Mapear componentes' }, { title: '4. Apresentar o mapa' }] },
+  { id: 'c', kind: 'modules', nodes: [{ title: '5. Compor a tela' }, { title: '6. Validar' }] },
+]} /></div>
+
+O agente segue a skill `new-route`. Ela exige o mapa de composição antes do código.
+
+## Criar um componente
+
+Um componente novo só entra se as quatro respostas forem "sim":
+
+1. Nenhum componente atual resolve, nem com outra variante?
+2. A composição de dois componentes não resolve?
+3. Mais de uma tela vai usar?
+4. A acessibilidade e os estados estão definidos?
+
+## Mudar ou aposentar
+
+| Mudança | Versão | O que fazer |
+|---|---|---|
+| Correção sem mudar a API | patch | Teste e changelog |
+| Prop ou componente novo | minor | Story, registro e changelog |
+| Remoção ou troca de nome | major | Aviso, substituto e prazo antes de remover |
+
+Para aposentar: marque `@deprecated` com o substituto, avise no changelog, migre as rotas da matriz e só então remova.

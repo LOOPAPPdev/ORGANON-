@@ -1,0 +1,17 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { TokenTable } from '../../src/kit/blocks';
+
+<Meta title="02 Foundations/Responsividade" />
+
+# Responsividade
+
+Quatro pontos de quebra. O layout nasce no celular e ganha colunas.
+
+<TokenTable of={['breakpoint']} caption="Responsividade" />
+
+| Largura | Colunas | Shell |
+|---|---|---|
+| até 767 | 4 | Barra inferior |
+| 768 a 1023 | 8 | Menu em gaveta |
+| 1024 a 1279 | 12 | Barra lateral fixa |
+| 1280 ou mais | 12 | Barra lateral e inspetor |

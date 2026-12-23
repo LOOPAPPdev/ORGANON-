@@ -39,6 +39,10 @@ jobs:
       - name: testes da infra de verificação (ds-audit, propagação)
         run: pnpm test:infra
 
+      # ADR-0007: todo componente tem story, toda rota tem template, e o catálogo está em dia.
+      - name: catálogo do showroom
+        run: pnpm showroom:check
+
       - run: pnpm build
       - run: pnpm test
       - run: pnpm check-types
@@ -70,3 +74,19 @@ jobs:
         env:
           E2E_DB_RESET: '1'
         run: pnpm e2e
+
+  showroom:
+    # Storybook: renderização, interação, axe (claro e escuro) e rolagem horizontal de cada story (ADR-0007).
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm --filter @organon/showroom build
+      - run: pnpm showroom:test

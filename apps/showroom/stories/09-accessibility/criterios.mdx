@@ -1,0 +1,31 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+
+<Meta title="09 Accessibility/Critérios" />
+
+# Critérios
+
+O alvo é WCAG 2.2 nível AA.
+
+| Tema | Regra | Como o showroom confere |
+|---|---|---|
+| Teclado | Tudo que clica também funciona por teclado | Stories com interação: abas, modal, tabela, dica |
+| Foco | O foco é visível e volta à origem | `Dialog`, `BottomSheet`, `ConfirmDialog` |
+| Contraste | 4,5:1 em texto e 3:1 em controles | axe nos temas claro e escuro |
+| Leitor de tela | Nome, papel e estado em texto | axe e papéis nas interações |
+| Movimento | Respeita a preferência do sistema | Testes com movimento reduzido |
+
+## Defeitos conhecidos
+
+| Id | Onde | Defeito |
+|---|---|---|
+| A11Y-1 | `EvidenceTag` extraído e gráficos, no escuro | Contraste de 3,05:1 |
+| A11Y-2 | Planilha e Modelo | `SegmentedControl` aponta para um painel que não existe |
+| A11Y-3 | Diagrama do Modelo | O nome acessível não contém o texto visível |
+| A11Y-4 | `Table` estreita, sem controle dentro | A região rola, mas não recebe foco |
+
+A correção muda componentes já aprovados, então espera o dono. Os detalhes estão na auditoria.
+
+## O que não foi testado
+
+Não houve teste com VoiceOver, NVDA, Safari ou pessoas usuárias. O axe encontra só parte dos problemas.
