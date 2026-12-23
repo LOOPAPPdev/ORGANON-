@@ -1,103 +1,103 @@
-# Fair screening
+# Seleção justa
 
-The constraint, what it rules out, and how to read an application inside it.
-
----
-
-## The rule
-
-**Score only against the rubric.** Skills, experience, and requirements stated in the job post. Nothing else enters the score.
-
-Two reasons, and both matter.
-
-**It is the law in most of the work this touches.** Screening decisions that turn on age, sex, race, national origin, disability, religion, or several state-protected characteristics are unlawful. An SMB owner without an HR department is exactly the person most exposed and least equipped to defend it.
-
-**It produces a better shortlist.** The strongest field hire in a trade often has the worst resume in the stack. Every point of score spent on presentation is a point not spent on whether they can do the job.
+A restrição, o que ela exclui e como ler uma candidatura dentro dela.
 
 ---
 
-## Off-limits, explicitly
+## A regra
 
-Do not score, rank, comment on, or let influence the ordering:
+**Pontue só pelos critérios.** Habilidades, experiência e requisitos declarados no anúncio da vaga. Nada mais entra na nota.
 
-| Signal | Why it is out |
+Duas razões, e as duas importam.
+
+**É a lei na maior parte do trabalho em que isto toca.** Decisões de seleção baseadas em idade, sexo, raça, origem nacional, deficiência, religião ou várias características protegidas por estados são ilegais. Um dono de pequeno negócio sem departamento de RH é exatamente quem fica mais exposto e menos preparado para se defender.
+
+**Produz uma lista curta melhor.** A melhor contratação de campo em um ofício muitas vezes tem o pior currículo da pilha. Cada ponto da nota gasto com apresentação é um ponto não gasto com a capacidade de fazer o trabalho.
+
+---
+
+## Proibido, de forma explícita
+
+Não pontue, ordene, comente nem deixe influenciar a ordem:
+
+| Sinal | Por que está fora |
 |---|---|
-| Name | Proxy for ethnicity, gender, and national origin |
-| Age, graduation years, "digital native" reads | Age discrimination, directly |
-| Gender, pronouns, photo | Protected, and irrelevant to the work |
-| Address, neighborhood, commute guess | Proxy for race and class. Let the candidate judge their own commute |
-| School name or prestige | Proxy for class and money, and a weak predictor of trade performance |
-| Employer prestige or brand name | Score the work described, not the logo it was done under. A big name buys no points and a small shop loses none |
-| Employment gaps | Caregiving, illness, immigration, layoffs. Not evidence of anything |
-| Resume formatting, typos beyond job relevance | Proxy for schooling. Only counts if the job requires written output |
-| Accent, ESL markers in a cover letter | Protected, and unrelated unless the role is language-specific |
-| Current or prior salary | Perpetuates existing pay gaps; unlawful to ask in many states |
-| Arrest records, and convictions unrelated to the role | Heavily regulated; the owner's counsel handles this, not this skill |
-| "Culture fit," "vibe," "seems like one of us" | Where unexamined preference hides |
+| Nome | Substituto de etnia, gênero e origem nacional |
+| Idade, anos de formatura, leituras de "nativo digital" | Discriminação por idade, diretamente |
+| Gênero, pronomes, foto | Protegidos, e irrelevantes para o trabalho |
+| Endereço, bairro, palpite sobre o trajeto | Substituto de raça e classe. Deixe o candidato julgar o próprio trajeto |
+| Nome ou prestígio da escola | Substituto de classe e dinheiro, e um previsor fraco do desempenho no ofício |
+| Prestígio ou marca do empregador | Pontue o trabalho descrito, não o logotipo sob o qual foi feito. Um nome grande não compra pontos e uma oficina pequena não perde nenhum |
+| Intervalos sem emprego | Cuidado de familiares, doença, imigração, demissões. Não são evidência de nada |
+| Formatação do currículo, erros de digitação além da relevância para o cargo | Substituto de escolaridade. Só conta se o cargo exige produção escrita |
+| Sotaque, marcas de inglês como segunda língua em uma carta | Protegidos e sem relação, a menos que o cargo seja específico de idioma |
+| Salário atual ou anterior | Perpetua diferenças salariais existentes; ilegal perguntar em muitos estados |
+| Registros de prisão e condenações sem relação com o cargo | Fortemente regulados; quem trata é o advogado do dono, não esta habilidade |
+| "Afinidade com a cultura", "clima", "parece um dos nossos" | Onde se esconde a preferência não examinada |
 
-**If the owner asks for a screen on one of these, say no plainly and once, and offer the legitimate version.** "You can't screen on the gap, but you can ask about it — want me to draft that question for the interview?" is usually what they were actually after.
-
----
-
-## The anonymization pass
-
-Before scoring, strip what should not influence the read. It is a small step with a large effect, because the constraint is easier to hold when the information is not on the page.
-
-Remove or set aside: name, contact details, photo, address, graduation dates, school names, and any personal detail unrelated to the work.
-
-Keep: job titles, employers, tenure lengths, described responsibilities, tools and systems, certifications, and stated availability.
-
-Scoring runs on the stripped version. Identity comes back only when the ranking is done and the owner is looking at candidates as people.
-
-**Employers stay visible even though they carry some signal** — a resume without the companies is unreadable, and the work described is the whole point. The judgment is about the work done there, not the brand.
+**Se o dono pedir uma triagem por um desses, diga não com clareza e uma vez, e ofereça a versão legítima.** "Não dá para triar pelo intervalo, mas dá para perguntar sobre ele; quer que eu redija essa pergunta para a entrevista?" costuma ser o que ele de fato queria.
 
 ---
 
-## Extracting the evidence
+## A passada de anonimização
 
-For each rubric criterion, find the line in the application that speaks to it, and quote it.
+Antes de pontuar, retire o que não deve influenciar a leitura. É um passo pequeno com um efeito grande, porque a restrição é mais fácil de manter quando a informação não está na página.
+
+Remova ou separe: nome, dados de contato, foto, endereço, datas de formatura, nomes de escolas e qualquer detalhe pessoal sem relação com o trabalho.
+
+Mantenha: títulos de cargo, empregadores, tempo em cada um, responsabilidades descritas, ferramentas e sistemas, certificações e disponibilidade declarada.
+
+A pontuação roda na versão limpa. A identidade só volta quando a ordenação está pronta e o dono está olhando os candidatos como pessoas.
+
+**Os empregadores continuam visíveis mesmo carregando algum sinal**: um currículo sem as empresas é ilegível, e o trabalho descrito é todo o ponto. O julgamento é sobre o trabalho feito lá, não sobre a marca.
+
+---
+
+## Extrair a evidência
+
+Para cada critério, ache a linha da candidatura que fala dele e cite-a.
 
 ```
-Criterion: Commercial rooftop unit experience (weight 35)
-Score: 3
-Evidence: "Serviced 40+ rooftop package units across 6 retail sites,
-          Carrier and Trane, 2021-2025" — Candidate 7, current role
+Critério: experiência com unidades de cobertura comerciais (peso 35)
+Nota: 3
+Evidência: "Manutenção de 40+ unidades compactas de cobertura em 6 lojas,
+           Carrier e Trane, 2021-2025" — Candidato 7, cargo atual
 ```
 
-**A score with no quoted evidence is an impression, not a screen.** The quote is what makes the ranking defensible to the owner, to the candidate who asks, and to anyone who reviews it later.
+**Uma nota sem evidência citada é uma impressão, não uma avaliação.** É a citação que torna a ordenação defensável diante do dono, do candidato que pergunta e de quem revisar depois.
 
-**Read past presentation.** "Fixed AC units at stores" and "Managed HVAC asset lifecycle across a retail portfolio" may describe the same work. Score the work.
+**Leia além da apresentação.** "Consertava ar-condicionado em lojas" e "Gestão do ciclo de vida de ativos de climatização em um portfólio de varejo" podem descrever o mesmo trabalho. Pontue o trabalho.
 
-**When the resume does not say, mark it as a dash.** Do not infer. "Probably has rooftop experience since they worked commercial" is exactly the kind of guess that lets bias in through the back door, in both directions.
+**Quando o currículo não diz, marque com traço.** Não deduza. "Provavelmente tem experiência com cobertura, já que trabalhou no comercial" é exatamente o tipo de palpite que deixa o viés entrar pela porta dos fundos, nos dois sentidos.
 
 ---
 
-## The "cannot assess" band
+## O grupo "não dá para avaliar"
 
-Any candidate whose must-have or heavily weighted criteria came back as dashes goes here, not into the rejection pile.
+Todo candidato cujos critérios obrigatórios ou de grande peso voltaram como traços vem para cá, não para a pilha das recusas.
 
-These are usually a two-line email away from a decision:
+Em geral estão a um e-mail de duas linhas de uma decisão:
 
 ```
-Hi Marcus — quick question before we go further. Does your EPA 608
-certification cover Universal? Wasn't clear from your application.
-Thanks, Ray
+Oi, Marcus, uma pergunta rápida antes de seguirmos. Sua certificação EPA 608
+cobre a Universal? Não ficou claro na sua candidatura.
+Obrigado, Ray
 ```
 
-**People who are bad at resumes are not bad at the job.** This band is where an SMB out-hires a company with an applicant tracking system, and losing it to a formatting problem is a real cost.
+**Quem é ruim de currículo não é ruim de trabalho.** É neste grupo que um pequeno negócio contrata melhor do que uma empresa com sistema de triagem automática, e perdê-lo por um problema de formatação é um custo real.
 
 ---
 
-## Showing the work
+## Mostrar o trabalho
 
-Every candidate the owner sees comes with the score per criterion and the quote behind each one.
+Todo candidato que o dono vê vem com a nota por critério e a citação por trás de cada uma.
 
-This does three things: it lets the owner disagree specifically rather than vaguely, it makes the process explainable to a candidate who asks why, and it keeps the ranking honest, because a score with nothing to quote becomes visible immediately.
+Isto faz três coisas: permite que o dono discorde de forma específica em vez de vaga, torna o processo explicável a um candidato que pergunte por quê e mantém a ordenação honesta, porque uma nota sem nada para citar fica visível na hora.
 
 ---
 
-## What the owner still decides
+## O que o dono ainda decide
 
-This skill produces an ordered, evidenced list. It does not hire anyone.
+Esta habilidade produz uma lista ordenada e com evidências. Ela não contrata ninguém.
 
-The owner brings context that is not on any resume and not in any rubric — a reference they trust, how the role fits the crew, what they saw in the interview. That is their job and it should stay their job. The value here is that they spend their judgment on five well-evidenced candidates instead of on sorting forty PDFs at 10pm.
+O dono traz um contexto que não está em nenhum currículo nem em nenhum critério: uma referência em que confia, como o cargo se encaixa na equipe, o que viu na entrevista. Esse é o trabalho dele e deve continuar sendo. O valor aqui é que ele gaste o julgamento em cinco candidatos com boas evidências em vez de em separar quarenta PDFs às 10 da noite.

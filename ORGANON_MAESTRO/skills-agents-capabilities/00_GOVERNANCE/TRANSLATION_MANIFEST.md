@@ -5,10 +5,10 @@
 | `small-business` → `pequenos-negocios` | Total |
 |---|---|
 | Arquivos com identificadores migrados | 214 de 214 |
-| Arquivos traduzidos por completo | 119 |
-| Skills com descrição traduzida e corpo pendente | 14 |
-| Arquivos com todo o texto pendente | 80 |
-| Palavras traduzidas | 117378 de 214238 (54.8%) |
+| Arquivos traduzidos por completo | 134 |
+| Skills com descrição traduzida e corpo pendente | 12 |
+| Arquivos com todo o texto pendente | 67 |
+| Palavras traduzidas | 129166 de 214238 (60.3%) |
 
 ## Regra de nomes
 
@@ -147,15 +147,15 @@
 | `skills/report-builder/reference/data_sources.md` | `habilidades/criar-relatorio/referencias/fontes-de-dados.md` | Traduzido | — | paridade estrutural |
 | `skills/report-builder/reference/output_template.md` | `habilidades/criar-relatorio/referencias/modelo-de-saida.md` | Traduzido | — | paridade estrutural |
 | `skills/report-builder/reference/saved_reports.md` | `habilidades/criar-relatorio/referencias/relatorios-salvos.md` | Traduzido | — | paridade estrutural |
-| `skills/job-post-builder/SKILL.md` | `habilidades/criar-vaga/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
-| `skills/job-post-builder/reference/gotchas.md` | `habilidades/criar-vaga/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/job-post-builder/reference/existing-document-merge.md` | `habilidades/criar-vaga/referencias/combinar-documento-existente.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/job-post-builder/reference/role-intake.md` | `habilidades/criar-vaga/referencias/entrevista-sobre-a-vaga.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/job-post-builder/reference/docusign-routing.md` | `habilidades/criar-vaga/referencias/enviar-pelo-docusign.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/job-post-builder/reference/job-post-structure.md` | `habilidades/criar-vaga/referencias/estrutura-da-vaga.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/job-post-builder/reference/interview-guide-structure.md` | `habilidades/criar-vaga/referencias/estrutura-do-guia-de-entrevista.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/job-post-builder/reference/examples/worked-example.md` | `habilidades/criar-vaga/referencias/exemplos/exemplo-resolvido.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/job-post-builder/reference/offer-letter-template.md` | `habilidades/criar-vaga/referencias/modelo-de-carta-proposta.md` | Pendente | só identificadores e caminhos migrados | links |
+| `skills/job-post-builder/SKILL.md` | `habilidades/criar-vaga/SKILL.md` | Traduzido | — | paridade estrutural |
+| `skills/job-post-builder/reference/gotchas.md` | `habilidades/criar-vaga/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
+| `skills/job-post-builder/reference/existing-document-merge.md` | `habilidades/criar-vaga/referencias/combinar-documento-existente.md` | Traduzido | — | paridade estrutural |
+| `skills/job-post-builder/reference/role-intake.md` | `habilidades/criar-vaga/referencias/entrevista-sobre-a-vaga.md` | Traduzido | — | paridade estrutural |
+| `skills/job-post-builder/reference/docusign-routing.md` | `habilidades/criar-vaga/referencias/enviar-pelo-docusign.md` | Traduzido | — | paridade estrutural |
+| `skills/job-post-builder/reference/job-post-structure.md` | `habilidades/criar-vaga/referencias/estrutura-da-vaga.md` | Traduzido | — | paridade estrutural |
+| `skills/job-post-builder/reference/interview-guide-structure.md` | `habilidades/criar-vaga/referencias/estrutura-do-guia-de-entrevista.md` | Traduzido | — | paridade estrutural |
+| `skills/job-post-builder/reference/examples/worked-example.md` | `habilidades/criar-vaga/referencias/exemplos/exemplo-resolvido.md` | Traduzido | — | paridade estrutural |
+| `skills/job-post-builder/reference/offer-letter-template.md` | `habilidades/criar-vaga/referencias/modelo-de-carta-proposta.md` | Traduzido | — | paridade estrutural |
 | `skills/brand-style/SKILL.md` | `habilidades/definir-estilo-da-marca/SKILL.md` | Traduzido | — | paridade estrutural |
 | `skills/lead-finder/SKILL.md` | `habilidades/encontrar-clientes/SKILL.md` | Traduzido | — | paridade estrutural |
 | `skills/lead-finder/reference/gotchas.md` | `habilidades/encontrar-clientes/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
@@ -273,12 +273,12 @@
 | `skills/contract-review/reference/examples/flagged-summary-saas.md` | `habilidades/revisar-contrato/referencias/exemplos/resumo-com-alertas-saas.md` | Traduzido | — | paridade estrutural |
 | `skills/smb-router/SKILL.md` | `habilidades/roteador-pequenos-negocios/SKILL.md` | Traduzido | — | paridade estrutural |
 | `skills/smb-router/reference/connector-map.md` | `habilidades/roteador-pequenos-negocios/referencias/mapa-de-conectores.md` | Traduzido | — | paridade estrutural |
-| `skills/hiring-screener/SKILL.md` | `habilidades/selecionar-candidatos/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
-| `skills/hiring-screener/reference/gotchas.md` | `habilidades/selecionar-candidatos/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/hiring-screener/reference/rubric.md` | `habilidades/selecionar-candidatos/referencias/criterios-de-avaliacao.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/hiring-screener/reference/onboarding.md` | `habilidades/selecionar-candidatos/referencias/integracao-do-contratado.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/hiring-screener/reference/candidate_comms.md` | `habilidades/selecionar-candidatos/referencias/mensagens-aos-candidatos.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/hiring-screener/reference/fair_screening.md` | `habilidades/selecionar-candidatos/referencias/selecao-justa.md` | Pendente | só identificadores e caminhos migrados | links |
+| `skills/hiring-screener/SKILL.md` | `habilidades/selecionar-candidatos/SKILL.md` | Traduzido | — | paridade estrutural |
+| `skills/hiring-screener/reference/gotchas.md` | `habilidades/selecionar-candidatos/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
+| `skills/hiring-screener/reference/rubric.md` | `habilidades/selecionar-candidatos/referencias/criterios-de-avaliacao.md` | Traduzido | — | paridade estrutural |
+| `skills/hiring-screener/reference/onboarding.md` | `habilidades/selecionar-candidatos/referencias/integracao-do-contratado.md` | Traduzido | — | paridade estrutural |
+| `skills/hiring-screener/reference/candidate_comms.md` | `habilidades/selecionar-candidatos/referencias/mensagens-aos-candidatos.md` | Traduzido | — | paridade estrutural |
+| `skills/hiring-screener/reference/fair_screening.md` | `habilidades/selecionar-candidatos/referencias/selecao-justa.md` | Traduzido | — | paridade estrutural |
 | `skills/growth-pulse/SKILL.md` | `habilidades/ver-pulso-do-crescimento/SKILL.md` | Traduzido | — | paridade estrutural |
 | `skills/growth-pulse/reference/gotchas.md` | `habilidades/ver-pulso-do-crescimento/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
 | `skills/growth-pulse/reference/data_sources.md` | `habilidades/ver-pulso-do-crescimento/referencias/fontes-de-dados.md` | Traduzido | — | paridade estrutural |

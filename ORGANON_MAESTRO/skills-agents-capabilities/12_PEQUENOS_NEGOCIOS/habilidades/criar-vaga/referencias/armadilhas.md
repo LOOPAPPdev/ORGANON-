@@ -1,68 +1,68 @@
-# Gotchas
+# Armadilhas
 
-## 1. DocuSign login state
+## 1. Estado do login no DocuSign
 
-✗ **Bad:** Claude navigates to `https://app.docusign.com` and immediately tries
-to upload the offer letter without checking whether the user is logged in.
+✗ **Errado:** o Claude navega até `https://app.docusign.com` e tenta na hora
+enviar a carta-proposta sem verificar se o usuário está com a sessão iniciada.
 
-✓ **Good:** Immediately after navigating to DocuSign, check for a login screen.
-If a login prompt appears, pause and ask the user to log in, then wait for
-confirmation before continuing.
+✓ **Certo:** logo depois de abrir o DocuSign, verifique se há uma tela de login.
+Se aparecer um pedido de login, pare, peça ao usuário que entre e espere a
+confirmação antes de continuar.
 
-**Why it matters:** DocuSign redirects unauthenticated sessions silently. If the
-login check is skipped, the automation tries to click UI elements that don't exist
-and fails mid-flow with no clear error.
-
----
-
-## 2. Missing candidate details before entering the browser
-
-✗ **Bad:** Claude reaches Phase 6, opens DocuSign in Chrome, and then asks mid-flow:
-"What's the candidate's email address?"
-
-✓ **Good:** If the user chose DocuSign delivery in Phase 1, collect the candidate's
-full name and email address before Phase 6 begins — either in Phase 1 or at the
-end of Phase 5. Never enter the browser flow without both fields.
-
-**Why it matters:** Interrupting an open browser session to collect missing data
-disrupts the automation state and confuses the user.
+**Por que importa:** o DocuSign redireciona em silêncio sessões não autenticadas. Se a
+verificação de login for pulada, a automação tenta clicar em elementos que não existem
+e falha no meio do fluxo sem um erro claro.
 
 ---
 
-## 3. Re-asking for context the user already provided
+## 2. Dados do candidato ausentes antes de entrar no navegador
 
-✗ **Bad:** The user says "we need to hire a senior PM, fully remote, USD 160–180k"
-and Phase 1 asks for role title, location, and compensation anyway.
+✗ **Errado:** o Claude chega à Fase 6, abre o DocuSign no Chrome e então pergunta no meio do fluxo:
+"Qual é o e-mail do candidato?"
 
-✓ **Good:** Extract role title, location, and compensation from the message, confirm
-them in a single sentence, and ask only for the fields that are genuinely missing.
+✓ **Certo:** se o usuário escolheu entrega pelo DocuSign na Fase 1, reúna o nome
+completo e o e-mail do candidato antes de a Fase 6 começar, na Fase 1 ou no
+fim da Fase 5. Nunca entre no fluxo do navegador sem os dois campos.
 
-**Why it matters:** The skill explicitly requires "one focused clarifying question
-rather than a long form." Redundant questions break trust and slow the workflow.
-
----
-
-## 4. Silently expanding the user's existing format
-
-✗ **Bad:** The user has a 3-section job post on file. Claude produces a 7-section
-post based on `estrutura-da-vaga.md` without asking.
-
-✓ **Good:** Map the user's existing format against the reference, identify missing
-sections, and ask one question: "Your existing JD has X and Y — want me to add Z,
-or keep your current format?"
-
-**Why it matters:** The user's format is the source of truth. Overriding it silently
-may conflict with internal HR or legal standards the user hasn't mentioned.
+**Por que importa:** interromper uma sessão de navegador aberta para reunir dados que faltam
+atrapalha o estado da automação e confunde o usuário.
 
 ---
 
-## 5. Inventing compensation figures
+## 3. Perguntar de novo o contexto que o usuário já deu
 
-✗ **Bad:** No salary range was provided, so Claude writes "USD 120,000–USD 150,000 DOE"
-in the job post or offer letter.
+✗ **Errado:** o usuário diz "precisamos contratar um gerente de produto sênior, totalmente remoto, USD 160–180k"
+e a Fase 1 pergunta título, local e remuneração assim mesmo.
 
-✓ **Good:** If compensation isn't provided, omit the range from the job post entirely.
-In the offer letter, use `[ANNUAL SALARY — confirm with HR]` as a bracketed placeholder.
+✓ **Certo:** extraia título, local e remuneração da mensagem, confirme
+em uma única frase e pergunte só pelos campos que de fato faltam.
 
-**Why it matters:** Inventing compensation figures creates legal and HR liability.
-The skill's instructions are explicit: "Don't invent a range."
+**Por que importa:** a habilidade exige explicitamente "uma pergunta de esclarecimento focada
+em vez de um formulário longo". Perguntas redundantes quebram a confiança e atrasam o fluxo.
+
+---
+
+## 4. Ampliar em silêncio o formato existente do usuário
+
+✗ **Errado:** o usuário tem um anúncio de 3 seções arquivado. O Claude produz um anúncio de 7 seções
+com base em `estrutura-da-vaga.md` sem perguntar.
+
+✓ **Certo:** compare o formato existente do usuário com a referência, identifique as seções
+que faltam e faça uma pergunta: "Sua descrição de cargo atual tem X e Y; quer que eu acrescente Z
+ou mantenha o formato atual?"
+
+**Por que importa:** o formato do usuário é a fonte da verdade. Trocá-lo em silêncio
+pode conflitar com padrões internos de RH ou jurídicos que o usuário não mencionou.
+
+---
+
+## 5. Inventar valores de remuneração
+
+✗ **Errado:** nenhuma faixa salarial foi informada, então o Claude escreve "USD 120,000–USD 150,000 conforme experiência"
+no anúncio ou na carta-proposta.
+
+✓ **Certo:** se a remuneração não foi informada, omita a faixa do anúncio por completo.
+Na carta-proposta, use `[SALÁRIO ANUAL — confirmar com o RH]` como marcador entre colchetes.
+
+**Por que importa:** inventar valores de remuneração cria responsabilidade jurídica e de RH.
+As instruções da habilidade são explícitas: "Não invente uma faixa."

@@ -1,73 +1,73 @@
-# Role Intake
+# Levantamento do cargo
 
-Everything Phase 1 needs to collect before any research or writing starts.
+Tudo que a Fase 1 precisa reunir antes de qualquer pesquisa ou escrita começar.
 
-Ask for whatever is genuinely missing in one grouped message rather than one question
-at a time. If the user has already provided most of this — including a stated preference
-like "send it to DocuSign" — extract it and confirm rather than re-asking.
+Pergunte o que de fato falta em uma mensagem agrupada, em vez de uma pergunta
+por vez. Se o usuário já informou a maior parte, inclusive uma preferência declarada
+como "mande pelo DocuSign", extraia e confirme em vez de perguntar de novo.
 
-**Never guess at a field to avoid asking.** A wrong assumption about compensation or
-credentials costs more than a question.
+**Nunca adivinhe um campo para evitar perguntar.** Uma suposição errada sobre remuneração ou
+credenciais custa mais do que uma pergunta.
 
 ---
 
-## Fields
+## Campos
 
-| Field | What to get |
+| Campo | O que obter |
 |---|---|
-| Role title | The exact title they want to post |
-| Team and function | Who this person reports to and works with |
-| Key responsibilities | Three to five things this person will own day to day |
-| Must-have qualifications | Hard requirements: years of experience, specific skills, credentials |
-| Nice-to-have qualifications | Preferred but not required |
-| Location and remote policy | On-site, hybrid, or fully remote; location where it matters |
-| Compensation range | The salary band if they have one. Flag that it needs HR or legal sign-off |
-| Existing JD or template | Ask whether a prior version sits in Google Drive or M365, or on their Desktop |
-| Offer delivery preference | See below |
-| Interview process | See below |
+| Título do cargo | O título exato que querem publicar |
+| Equipe e função | A quem esta pessoa responde e com quem trabalha |
+| Principais responsabilidades | De três a cinco coisas que esta pessoa vai assumir no dia a dia |
+| Qualificações obrigatórias | Requisitos rígidos: anos de experiência, habilidades específicas, credenciais |
+| Qualificações desejáveis | Preferidas, mas não obrigatórias |
+| Local e política de trabalho remoto | Presencial, híbrido ou totalmente remoto; o local, quando importa |
+| Faixa de remuneração | A faixa salarial, se houver. Avise que precisa de aval do RH ou do jurídico |
+| Descrição de cargo ou modelo existente | Pergunte se há uma versão anterior no Google Drive ou M365, ou na área de trabalho |
+| Preferência de entrega da proposta | Veja abaixo |
+| Processo de entrevistas | Veja abaixo |
 
 ---
 
-## Offer delivery preference
+## Preferência de entrega da proposta
 
-Capture this in Phase 1 so the right Phase 5 and 6 path is clear before any writing starts.
+Registre isto na Fase 1, para que o caminho certo das Fases 5 e 6 esteja claro antes de começar a escrever.
 
-- **Send via DocuSign** — the skill opens DocuSign in Chrome, uploads the letter, sets up
-  the envelope, and saves a draft for review before sending.
-- **Word doc only** — the skill saves the offer letter as a `.docx` and stops. The user
-  handles routing themselves.
+- **Enviar pelo DocuSign** — a habilidade abre o DocuSign no Chrome, envia a carta, configura
+  o envelope e salva um rascunho para revisão antes do envio.
+- **Só documento do Word** — a habilidade salva a carta-proposta como `.docx` e para. O usuário
+  cuida do encaminhamento.
 
 ---
 
-## Interview process
+## Processo de entrevistas
 
-This one is critical. The interview guide is organized by stage, and each stage gets its
-own question set. Ask:
+Este é crítico. O guia de entrevista é organizado por etapa, e cada etapa recebe o
+próprio conjunto de perguntas. Pergunte:
 
-- How many rounds or stages are there?
-- Who conducts each stage? Recruiter, hiring manager, peer, skip-level, panel.
-- What is each stage meant to assess? Culture fit, technical depth, cross-functional
-  collaboration.
-- Is there a take-home exercise or work sample at any stage?
+- Quantas rodadas ou etapas existem?
+- Quem conduz cada etapa? Recrutador, gestor da vaga, par, gestor do gestor, banca.
+- O que cada etapa deve avaliar? Afinidade com a cultura, profundidade técnica, colaboração
+  entre áreas.
+- Há um exercício para casa ou uma amostra de trabalho em alguma etapa?
 
-If the user does not know yet, suggest a sensible default based on role level and company
-size, then confirm before proceeding.
+Se o usuário ainda não souber, sugira um padrão sensato conforme o nível do cargo e o tamanho
+da empresa e confirme antes de seguir.
 
-### Default for a business under roughly 25 people
+### Padrão para um negócio com menos de umas 25 pessoas
 
-There is no recruiter and no skip-level. Default to two owner-run stages plus a work
-sample:
+Não há recrutador nem gestor do gestor. Use como padrão duas etapas conduzidas pelo dono mais uma amostra
+de trabalho:
 
-1. A 20-minute screening call
-2. A working interview
-3. A short final talk on terms and start date
+1. Uma ligação de triagem de 20 minutos
+2. Uma entrevista prática
+3. Uma conversa final curta sobre condições e data de início
 
-### Default for a mid-senior individual-contributor role at a larger company
+### Padrão para um cargo técnico individual de nível pleno a sênior em uma empresa maior
 
-| Stage | Interviewer | Focus |
+| Etapa | Entrevistador | Foco |
 |---|---|---|
-| Phone screen | Recruiter | Communication, baseline fit, logistics |
-| Hiring manager interview | Hiring manager | Scope, ownership, role-specific depth |
-| Peer interview | Team member | Collaboration, working style |
-| Skills or case exercise | Senior IC | Relevant technical or domain depth |
-| Final or culture interview | Skip-level or exec | Values, long-term trajectory |
+| Triagem por telefone | Recrutador | Comunicação, adequação básica, logística |
+| Entrevista com o gestor da vaga | Gestor da vaga | Escopo, responsabilidade, profundidade no cargo |
+| Entrevista com par | Membro da equipe | Colaboração, estilo de trabalho |
+| Exercício prático ou de caso | Especialista sênior | Profundidade técnica ou no domínio |
+| Entrevista final ou de cultura | Gestor do gestor ou executivo | Valores, trajetória de longo prazo |

@@ -1,93 +1,93 @@
-# Interview Guide Structure
+# Estrutura do guia de entrevista
 
-This reference covers how to build the interview guide and scoring rubric.
-A good guide reduces bias, improves consistency, and makes debrief conversations
-sharper because everyone evaluated the same things the same way.
-
----
-
-## Recommended Document Structure
-
-### Section 1: Role Summary
-One paragraph. Remind interviewers what we're hiring for and why.
-Include the stage of the process this guide covers (phone screen, full loop, etc.)
-
-### Section 2: Interview Stage Map
-A simple table showing who interviews the candidate at each stage and what
-competency each stage is assessing. This avoids interviewers asking the same
-questions and lets them compare notes on different dimensions.
-
-| Stage | Interviewer(s) | Competencies Assessed |
-|---|---|---|
-| Phone screen | Recruiter | Communication, baseline fit |
-| Hiring manager interview | HM | Role-specific scope, leadership |
-| Peer interview | Team member | Collaboration, working style |
-| Skills/case interview | Senior IC | Technical depth, problem-solving |
-
-### Section 3: Competency Question Bank
-For each competency, include 4–6 behavioral questions and 2–3 follow-up probes.
-
-**Format:**
-
-#### [Competency Name]
-*What we're evaluating:* [1-sentence description of what good looks like]
-
-**Questions:**
-1. Tell me about a time you [specific situation relevant to this competency]...
-2. Describe a moment when you had to [challenge]...
-3. Walk me through how you [process or decision relevant to the role]...
-
-**Follow-up probes (use any of these to go deeper):**
-- What was the outcome?
-- What would you do differently?
-- Who else was involved and what was your specific role?
-- What was the hardest part?
-
-**Typical competency areas to cover (adapt to the role):**
-- Communication & stakeholder management
-- Problem-solving & analytical thinking
-- Ownership & accountability
-- Collaboration & influence
-- Domain/technical skills
-- Adaptability & learning
-
-### Section 4: Scoring Rubric
-For each competency, define what a 1, 3, and 5 look like.
-This gives interviewers a shared frame of reference and prevents grade inflation.
-
-| Score | Label | What it means |
-|---|---|---|
-| 5 | Exceptional | Exceeds bar; would be a top 10% hire for this competency |
-| 4 | Strong | Clearly meets bar; evidence is specific and compelling |
-| 3 | Meets bar | Adequate evidence; some gaps but nothing disqualifying |
-| 2 | Below bar | Gaps are significant; would need close management in this area |
-| 1 | Does not meet bar | Clear deficiency; would be a blocker for this role |
-
-Write out the 1/3/5 behavioral anchors for each competency so interviewers
-aren't just using their gut.
-
-**Example — Ownership & Accountability:**
-- **5:** Proactively identified a problem no one asked them to solve; drove it
-  to resolution and documented learnings for the team.
-- **3:** Followed through on assigned work reliably; flagged risks early but
-  didn't typically expand scope independently.
-- **1:** Waited for direction; examples were vague about their personal
-  contribution vs. the team's contribution.
-
-### Section 5: Debrief Guide
-A short set of instructions for running the post-interview debrief:
-- Each interviewer shares their scores before discussion begins (no anchoring)
-- Focus debrief time on competencies where scores diverged
-- Identify any disqualifying signals separately from overall score
-- Decision framework: "Would we be excited to have this person on the team?"
-  not just "Did they clear the bar?"
+Esta referência cobre como montar o guia de entrevista e os critérios de pontuação.
+Um bom guia reduz vieses, melhora a consistência e torna as discussões finais
+mais afiadas, porque todos avaliaram as mesmas coisas do mesmo jeito.
 
 ---
 
-## Question Writing Tips
+## Estrutura recomendada do documento
 
-- Behavioral questions ("Tell me about a time...") surface real evidence, not hypotheticals
-- Situational questions ("What would you do if...") are fine for roles where
-  the candidate has no prior experience in that specific domain
-- Avoid leading questions ("We value collaboration — how collaborative are you?")
-- One question at a time — don't bundle two questions into one
+### Seção 1: Resumo do cargo
+Um parágrafo. Lembre aos entrevistadores para que estamos contratando e por quê.
+Inclua a etapa do processo que este guia cobre (triagem por telefone, ciclo completo etc.)
+
+### Seção 2: Mapa das etapas de entrevista
+Uma tabela simples que mostra quem entrevista o candidato em cada etapa e que
+competência cada etapa avalia. Isto evita que os entrevistadores façam as mesmas
+perguntas e permite comparar notas sobre dimensões diferentes.
+
+| Etapa | Entrevistador(es) | Competências avaliadas |
+|---|---|---|
+| Triagem por telefone | Recrutador | Comunicação, adequação básica |
+| Entrevista com o gestor da vaga | Gestor | Escopo específico do cargo, liderança |
+| Entrevista com par | Membro da equipe | Colaboração, estilo de trabalho |
+| Entrevista prática/de caso | Especialista sênior | Profundidade técnica, solução de problemas |
+
+### Seção 3: Banco de perguntas por competência
+Para cada competência, inclua 4–6 perguntas comportamentais e 2–3 perguntas de aprofundamento.
+
+**Formato:**
+
+#### [Nome da competência]
+*O que estamos avaliando:* [descrição em 1 frase de como é um bom desempenho]
+
+**Perguntas:**
+1. Conte uma vez em que você [situação específica relevante para esta competência]...
+2. Descreva um momento em que você precisou [desafio]...
+3. Explique passo a passo como você [processo ou decisão relevante para o cargo]...
+
+**Perguntas de aprofundamento (use qualquer uma para ir mais fundo):**
+- Qual foi o resultado?
+- O que você faria diferente?
+- Quem mais participou e qual foi o seu papel específico?
+- Qual foi a parte mais difícil?
+
+**Áreas de competência típicas a cobrir (adapte ao cargo):**
+- Comunicação e gestão de partes interessadas
+- Solução de problemas e pensamento analítico
+- Iniciativa e responsabilidade
+- Colaboração e influência
+- Habilidades técnicas ou do domínio
+- Adaptabilidade e aprendizado
+
+### Seção 4: Critérios de pontuação
+Para cada competência, defina como são um 1, um 3 e um 5.
+Isto dá aos entrevistadores uma referência comum e evita notas infladas.
+
+| Nota | Rótulo | O que significa |
+|---|---|---|
+| 5 | Excepcional | Acima do padrão; estaria entre as 10% melhores contratações nesta competência |
+| 4 | Forte | Atende claramente ao padrão; a evidência é específica e convincente |
+| 3 | Atende ao padrão | Evidência adequada; algumas lacunas, mas nada eliminatório |
+| 2 | Abaixo do padrão | As lacunas são significativas; precisaria de gestão próxima nesta área |
+| 1 | Não atende ao padrão | Deficiência clara; seria um impedimento para este cargo |
+
+Escreva as descrições comportamentais 1/3/5 de cada competência, para que os entrevistadores
+não usem só a intuição.
+
+**Exemplo — Iniciativa e responsabilidade:**
+- **5:** identificou por iniciativa própria um problema que ninguém pediu para resolver; levou-o
+  até a solução e documentou os aprendizados para a equipe.
+- **3:** cumpriu com constância o trabalho atribuído; apontou riscos cedo, mas
+  em geral não ampliou o escopo por conta própria.
+- **1:** esperou orientação; os exemplos eram vagos sobre a contribuição
+  pessoal em comparação com a da equipe.
+
+### Seção 5: Guia de discussão final
+Um conjunto curto de instruções para conduzir a discussão depois das entrevistas:
+- Cada entrevistador mostra suas notas antes de a discussão começar (sem ancoragem)
+- Concentre o tempo da discussão nas competências em que as notas divergiram
+- Identifique sinais eliminatórios separadamente da nota geral
+- Critério de decisão: "Ficaríamos animados de ter esta pessoa na equipe?",
+  não só "Ela passou do padrão?"
+
+---
+
+## Dicas para escrever perguntas
+
+- Perguntas comportamentais ("Conte uma vez em que...") revelam evidência real, não hipóteses
+- Perguntas situacionais ("O que você faria se...") servem para cargos em que
+  o candidato não tem experiência anterior naquele domínio específico
+- Evite perguntas que induzem a resposta ("Valorizamos a colaboração; o quanto você é colaborativo?")
+- Uma pergunta por vez; não junte duas perguntas em uma

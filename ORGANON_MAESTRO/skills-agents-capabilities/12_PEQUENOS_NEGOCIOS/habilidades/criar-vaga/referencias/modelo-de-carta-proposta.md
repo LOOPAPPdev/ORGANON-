@@ -1,145 +1,145 @@
-# Offer Letter Template
+# Modelo de carta-proposta
 
-Use this as the base template for the offer letter .docx file.
-Replace all `[BRACKETED FIELDS]` with actual values or leave them as placeholders
-for the user to fill in. Mark any placeholder clearly so it's obvious what
-still needs to be completed before sending.
+Use este como modelo base do arquivo .docx da carta-proposta.
+Troque todos os `[CAMPOS ENTRE COLCHETES]` por valores reais ou deixe-os como marcadores
+para o usuário preencher. Assinale cada marcador com clareza, para que fique óbvio o que
+ainda precisa ser completado antes do envio.
 
-> ⚠️ Legal reminder: This template requires review by qualified legal counsel
-> before use. Employment law varies by jurisdiction. The default clauses below
-> (at-will employment, FLSA exempt status, 401(k)) are US terms; outside the
-> US they are placeholders for the equivalent local terms, not defaults.
-
----
-
-## Template
+> ⚠️ Lembrete jurídico: este modelo exige revisão por um advogado qualificado
+> antes do uso. A legislação trabalhista varia conforme a jurisdição. As cláusulas padrão abaixo
+> (vínculo at-will, condição de isento na FLSA, 401(k)) são termos dos EUA; fora dos
+> EUA são marcadores para os termos locais equivalentes, não padrões.
 
 ---
 
-[COMPANY LETTERHEAD / LOGO]
+## Modelo
 
-[DATE]
+---
 
-[CANDIDATE FULL NAME]
-[CANDIDATE ADDRESS LINE 1]
-[CANDIDATE ADDRESS LINE 2]
-[CITY, STATE, ZIP]
+[PAPEL TIMBRADO / LOGOTIPO DA EMPRESA]
 
-Dear [CANDIDATE FIRST NAME],
+[DATA]
 
-We are thrilled to offer you the position of **<JOB TITLE>** at <COMPANY NAME>.
-We were genuinely impressed by [a brief, specific, warm note about the candidate —
-e.g., "your approach to the product design challenge and your thoughtful questions
-about the team's roadmap"], and we believe you will be an outstanding addition to
-our team.
+[NOME COMPLETO DO CANDIDATO]
+[ENDEREÇO DO CANDIDATO, LINHA 1]
+[ENDEREÇO DO CANDIDATO, LINHA 2]
+[CIDADE, ESTADO, CÓDIGO POSTAL]
 
-**Position Details**
+Prezado(a) [PRIMEIRO NOME DO CANDIDATO],
+
+É com grande alegria que oferecemos a você o cargo de **<TÍTULO DO CARGO>** na <NOME DA EMPRESA>.
+Ficamos genuinamente impressionados com [uma nota breve, específica e calorosa sobre o candidato;
+ex.: "a sua abordagem ao desafio de design de produto e suas perguntas atentas
+sobre o roteiro da equipe"] e acreditamos que você será uma excelente adição à
+nossa equipe.
+
+**Detalhes do cargo**
 
 | | |
 |---|---|
-| Position Title | [JOB TITLE] |
-| Department | [DEPARTMENT] |
-| Reports To | [MANAGER NAME], [MANAGER TITLE] |
-| Employment Type | [Full-Time / Part-Time] |
-| FLSA Status | [Exempt / Non-Exempt] |
-| Start Date | [PROPOSED START DATE] |
-| Work Location | [OFFICE ADDRESS / Remote / Hybrid — specify days on-site if applicable] |
+| Título do cargo | [TÍTULO DO CARGO] |
+| Departamento | [DEPARTAMENTO] |
+| Responde a | [NOME DO GESTOR], [CARGO DO GESTOR] |
+| Tipo de vínculo | [Tempo integral / Meio período] |
+| Condição na FLSA | [Isento / Não isento] |
+| Data de início | [DATA DE INÍCIO PROPOSTA] |
+| Local de trabalho | [ENDEREÇO DO ESCRITÓRIO / Remoto / Híbrido — especifique os dias presenciais, se for o caso] |
 
-**Compensation**
+**Remuneração**
 
-Your starting base salary will be **<ANNUAL SALARY OR HOURLY RATE>**,
-paid [bi-weekly / semi-monthly / monthly] in accordance with <COMPANY NAME>'s
-standard payroll schedule.
+Seu salário base inicial será de **<SALÁRIO ANUAL OU VALOR POR HORA>**,
+pago [a cada duas semanas / duas vezes por mês / mensalmente], conforme o calendário
+padrão de folha da <NOME DA EMPRESA>.
 
-[IF APPLICABLE — EQUITY]
-You will be eligible to receive a grant of **<NUMBER> <shares or options>** of
-<COMPANY NAME> [common stock / stock options] at the fair market value on the
-date of grant, subject to approval by the Board of Directors and the terms of
-the company's equity incentive plan. Your grant will vest over [VESTING SCHEDULE,
-e.g., "four years with a one-year cliff"].
+[SE APLICÁVEL — PARTICIPAÇÃO SOCIETÁRIA]
+Você terá direito a receber uma outorga de **<NÚMERO> <ações ou opções>** de
+<NOME DA EMPRESA> [ações ordinárias / opções de ações] pelo valor justo de mercado na
+data da outorga, sujeita à aprovação do Conselho de Administração e aos termos do
+plano de incentivo em ações da empresa. Sua outorga será adquirida ao longo de [CRONOGRAMA DE AQUISIÇÃO,
+ex.: "quatro anos com carência de um ano"].
 
-[IF APPLICABLE — BONUS]
-You will be eligible to participate in <COMPANY NAME>'s annual bonus program,
-with a target bonus of **<BONUS AMOUNT OR %>** of your base salary, subject to
-company and individual performance.
+[SE APLICÁVEL — BÔNUS]
+Você poderá participar do programa anual de bônus da <NOME DA EMPRESA>,
+com um bônus-alvo de **<VALOR DO BÔNUS OU %>** do seu salário base, sujeito ao
+desempenho da empresa e individual.
 
-[IF APPLICABLE — BENEFITS. Delete this whole section when the employer has
-named no benefits program. A small business with none is common, and an
-unedited paragraph promising one is a promise the owner did not make.]
+[SE APLICÁVEL — BENEFÍCIOS. Apague esta seção inteira quando o empregador não
+tiver indicado um programa de benefícios. Um pequeno negócio sem nenhum é comum, e um
+parágrafo não editado que promete um é uma promessa que o dono não fez.]
 
-**Benefits**
+**Benefícios**
 
-You will be eligible to participate in <COMPANY NAME>'s benefits program,
-which includes [list 3–5 key benefits, e.g., medical/dental/vision insurance,
-401(k) with employer match, paid parental leave, etc.]. Full details will be
-provided during your onboarding.
+Você poderá participar do programa de benefícios da <NOME DA EMPRESA>,
+que inclui [liste 3–5 benefícios principais, ex.: seguro médico/odontológico/oftalmológico,
+401(k) com contrapartida do empregador, licença parental remunerada etc.]. Os detalhes completos serão
+fornecidos durante a sua integração.
 
-**Conditions of Employment**
+**Condições de contratação**
 
-This offer is contingent upon:
-- [Successful completion of a background check — delete if not applicable]
-- [Satisfactory reference checks — delete if not applicable]
-- [Verification of your legal right to work in [COUNTRY/JURISDICTION]]
-- Your execution of <COMPANY NAME>'s standard Confidentiality and Intellectual
-  Property Agreement (enclosed / provided separately)
+Esta proposta depende de:
+- [Conclusão satisfatória de uma verificação de antecedentes — apague se não se aplicar]
+- [Verificação satisfatória de referências — apague se não se aplicar]
+- [Verificação do seu direito legal de trabalhar em [PAÍS/JURISDIÇÃO]]
+- Assinatura, por você, do Acordo de Confidencialidade e Propriedade
+  Intelectual padrão da <NOME DA EMPRESA> (anexo / fornecido à parte)
 
-**Employment At-Will**
-[Include or delete depending on jurisdiction and employment type]
-Your employment with <COMPANY NAME> is at-will, meaning either you or the
-company may terminate the employment relationship at any time, with or without
-cause or advance notice.
+**Vínculo at-will**
+[Inclua ou apague conforme a jurisdição e o tipo de vínculo]
+Seu vínculo com a <NOME DA EMPRESA> é at-will, o que significa que você ou a
+empresa podem encerrar a relação de emprego a qualquer momento, com ou sem
+motivo ou aviso prévio.
 
-**Acceptance**
+**Aceite**
 
-To accept this offer, please sign and return this letter by **<OFFER EXPIRATION DATE>**.
-We've enclosed a copy for your records.
+Para aceitar esta proposta, assine e devolva esta carta até **<DATA DE VALIDADE DA PROPOSTA>**.
+Anexamos uma cópia para os seus registros.
 
-[DOCUSIGN ENVELOPE LINK — paste here before sending]
+[LINK DO ENVELOPE NO DOCUSIGN — cole aqui antes de enviar]
 
-We are excited about the prospect of you joining <COMPANY NAME> and look forward
-to welcoming you to the team. Please don't hesitate to reach out to [HR CONTACT NAME]
-at [HR CONTACT EMAIL] if you have any questions.
+Estamos animados com a perspectiva de ter você na <NOME DA EMPRESA> e ansiosos
+para dar as boas-vindas à equipe. Se tiver qualquer dúvida, fale com [NOME DO CONTATO DE RH]
+em [E-MAIL DO CONTATO DE RH].
 
-Sincerely,
+Atenciosamente,
 
-[HIRING MANAGER NAME]
-[HIRING MANAGER TITLE]
-<COMPANY NAME>
-[DATE]
-
----
-
-**Acceptance:**
-
-I, [CANDIDATE FULL NAME], accept the offer of employment described in this letter
-under the terms and conditions stated above.
-
-Signature: _______________________________ Date: _______________
-
-[CANDIDATE FULL NAME] (printed)
+[NOME DO GESTOR DA VAGA]
+[CARGO DO GESTOR DA VAGA]
+<NOME DA EMPRESA>
+[DATA]
 
 ---
 
-*⚠️ This template requires legal review before use in any employment context.
-Compensation ranges, equity terms, and at-will provisions vary by jurisdiction
-and should be reviewed by qualified legal counsel.*
+**Aceite:**
+
+Eu, [NOME COMPLETO DO CANDIDATO], aceito a proposta de emprego descrita nesta carta
+nos termos e condições acima.
+
+Assinatura: _______________________________ Data: _______________
+
+[NOME COMPLETO DO CANDIDATO] (por extenso)
 
 ---
 
-## Field Reference
+*⚠️ Este modelo exige revisão jurídica antes do uso em qualquer contexto de emprego.
+Faixas de remuneração, termos de participação societária e disposições at-will variam conforme a jurisdição
+e devem ser revisados por um advogado qualificado.*
 
-| Field | Description |
+---
+
+## Referência dos campos
+
+| Campo | Descrição |
 |---|---|
-| [COMPANY LETTERHEAD / LOGO] | Replace with actual letterhead or remove |
-| [DATE] | Date the letter is signed/sent |
-| [CANDIDATE FULL NAME] | Full legal name |
-| [JOB TITLE] | Exact title as posted |
-| [DEPARTMENT] | Team or business unit |
-| [MANAGER NAME / TITLE] | Direct manager |
-| [PROPOSED START DATE] | Target start date |
-| [ANNUAL SALARY OR HOURLY RATE] | Confirmed comp — verify with HR |
-| [EQUITY FIELDS] | Delete entire section if no equity |
-| [BONUS FIELDS] | Delete entire section if no bonus |
-| [OFFER EXPIRATION DATE] | Typically 3–5 business days from send |
-| [HR CONTACT] | Who candidate should call with questions |
-| [DOCUSIGN ENVELOPE LINK] | Paste after uploading .docx to DocuSign |
+| [PAPEL TIMBRADO / LOGOTIPO DA EMPRESA] | Troque pelo papel timbrado real ou remova |
+| [DATA] | Data em que a carta é assinada/enviada |
+| [NOME COMPLETO DO CANDIDATO] | Nome legal completo |
+| [TÍTULO DO CARGO] | Título exato, como publicado |
+| [DEPARTAMENTO] | Equipe ou unidade de negócio |
+| [NOME / CARGO DO GESTOR] | Gestor direto |
+| [DATA DE INÍCIO PROPOSTA] | Data de início pretendida |
+| [SALÁRIO ANUAL OU VALOR POR HORA] | Remuneração confirmada — verifique com o RH |
+| [CAMPOS DE PARTICIPAÇÃO SOCIETÁRIA] | Apague a seção inteira se não houver participação |
+| [CAMPOS DE BÔNUS] | Apague a seção inteira se não houver bônus |
+| [DATA DE VALIDADE DA PROPOSTA] | Em geral de 3–5 dias úteis após o envio |
+| [CONTATO DE RH] | Quem o candidato deve procurar com dúvidas |
+| [LINK DO ENVELOPE NO DOCUSIGN] | Cole depois de enviar o .docx ao DocuSign |

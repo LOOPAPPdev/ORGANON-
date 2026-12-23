@@ -1,122 +1,122 @@
-# The rubric
+# Os critérios
 
-The list of things the job actually requires. Everything downstream is measured against it and nothing else.
-
----
-
-## Where it comes from
-
-**In order of preference:**
-
-1. **From `criar-vaga`.** That skill produces the post, the structured interview guide, and the scoring rubric together. If it ran, the rubric already exists and is already agreed.
-2. **Derived from the job post.** Read the post and pull out every stated requirement, responsibility, and preference. Show it back for correction.
-3. **Built with the owner now.** Fifteen minutes of questions. Use this only when there is no post.
-
-**Do not read resumes before the rubric exists.** Once you have seen the candidates, the rubric gets written to fit whoever looked good, which is exactly backwards and impossible to defend later.
+A lista do que o cargo de fato exige. Tudo adiante é medido contra ela e contra nada mais.
 
 ---
 
-## What goes in it
+## De onde vêm
 
-Three tiers, and the tier matters more than the wording.
+**Em ordem de preferência:**
 
-**Must-have.** Absence disqualifies. Keep this list short and honest — three or four items. A must-have that is really a nice-to-have shrinks the field for no reason and disproportionately screens out good candidates from non-traditional paths.
+1. **De `criar-vaga`.** Essa habilidade produz o anúncio, o guia de entrevista estruturado e os critérios de pontuação juntos. Se ela rodou, os critérios já existem e já estão combinados.
+2. **Extraídos do anúncio da vaga.** Leia o anúncio e retire todo requisito, responsabilidade e preferência declarados. Mostre para correção.
+3. **Montados agora com o dono.** Quinze minutos de perguntas. Use só quando não houver anúncio.
 
-Examples: the license the work legally requires, a clean driving record for a driving role, availability for the actual shift.
-
-**Should-have.** The real differentiators. Weighted, scored, and where the ranking comes from.
-
-Examples: years doing comparable work, specific systems or equipment, scale handled, supervisory experience where the role includes it.
-
-**Nice-to-have.** Small positive weight. Never disqualifying.
+**Não leia currículos antes de os critérios existirem.** Depois de ver os candidatos, os critérios acabam escritos para servir a quem pareceu bom, o que é exatamente o contrário e impossível de defender depois.
 
 ---
 
-## Weighting
+## O que entra neles
 
-Assign weights to the should-have criteria totaling 100. Force the owner to make the trade-off explicitly, because they are making it either way.
+Três níveis, e o nível importa mais do que a redação.
 
-Ask directly: "If one candidate has five years of commercial rooftop work and no supervisory experience, and another has two years plus three years leading a crew — who do you want in the room?" The answer sets the weights faster than any abstract discussion.
+**Obrigatório.** A ausência elimina. Mantenha esta lista curta e honesta: três ou quatro itens. Um obrigatório que na verdade é um bônus encolhe o grupo sem motivo e elimina de forma desproporcional bons candidatos de trajetórias não tradicionais.
 
-**Cap any single criterion at 40.** Above that the rubric is really a one-question screen, and everything else is decoration.
+Exemplos: a licença que o trabalho exige por lei, um histórico de motorista limpo para um cargo que dirige, disponibilidade para o turno real.
 
----
+**Desejável.** Os diferenciais de verdade. Têm peso, recebem nota e é deles que vem a ordenação.
 
-## Writing a criterion so it can be scored
+Exemplos: anos em trabalho comparável, sistemas ou equipamentos específicos, escala tratada, experiência de supervisão quando o cargo a inclui.
 
-A criterion has to be checkable against a resume. Vague criteria get scored on impressions.
-
-**Bad:** "Strong communicator." Unmeasurable from a resume, and in practice it becomes a proxy for writing polish, which is a proxy for schooling.
-
-**Good:** "Has worked directly with commercial customers on site — scheduling, explaining work, handling complaints." Now there is something to look for and quote.
-
-**Bad:** "Culture fit." Not a criterion. It is the place unexamined preference hides, and it will not survive being read aloud.
-
-**Good:** Whatever the owner actually means by it, stated as behavior: "Has worked in a small team without a dispatcher, self-directed on route."
+**Bônus.** Pequeno peso positivo. Nunca elimina.
 
 ---
 
-## The scale
+## Pesos
 
-Four points per criterion. More granularity is false precision from a one-page document.
+Atribua aos critérios desejáveis pesos que somem 100. Faça o dono decidir a troca de forma explícita, porque ele a faz de qualquer jeito.
 
-| Score | Means |
+Pergunte diretamente: "Se um candidato tem cinco anos de trabalho em cobertura comercial e nenhuma experiência de supervisão, e outro tem dois anos mais três anos à frente de uma equipe, quem você quer na sala?" A resposta define os pesos mais rápido do que qualquer discussão abstrata.
+
+**Limite qualquer critério a 40.** Acima disso os critérios são na verdade uma triagem de uma pergunta só, e todo o resto é enfeite.
+
+---
+
+## Escrever um critério que possa ser pontuado
+
+Um critério precisa ser verificável em um currículo. Critérios vagos são pontuados por impressão.
+
+**Errado:** "Bom comunicador." Impossível de medir em um currículo e, na prática, vira substituto de refinamento da escrita, que é substituto de escolaridade.
+
+**Certo:** "Trabalhou diretamente com clientes comerciais no local: agendar, explicar o serviço, tratar reclamações." Agora há algo para procurar e citar.
+
+**Errado:** "Afinidade com a cultura." Não é um critério. É o lugar onde se esconde a preferência não examinada, e não sobrevive a ser lido em voz alta.
+
+**Certo:** o que o dono de fato quer dizer com isso, expresso como comportamento: "Trabalhou em equipe pequena sem despachante, com autonomia na rota."
+
+---
+
+## A escala
+
+Quatro pontos por critério. Mais detalhe do que isso é falsa precisão a partir de um documento de uma página.
+
+| Nota | Significa |
 |---|---|
-| 3 | Clear evidence, at or above what the role needs |
-| 2 | Evidence of something close or adjacent |
-| 1 | Little evidence, but not contradicted |
-| 0 | Absent, or evidence points the other way |
-| — | Cannot assess from what was submitted |
+| 3 | Evidência clara, no nível do que o cargo precisa ou acima |
+| 2 | Evidência de algo próximo ou vizinho |
+| 1 | Pouca evidência, mas não contradita |
+| 0 | Ausente, ou a evidência aponta o contrário |
+| — | Não dá para avaliar com o que foi enviado |
 
-**The dash is not a zero.** It routes the candidate to the "cannot assess" band and generates a question, not a rejection.
+**O traço não é um zero.** Ele leva o candidato ao grupo "não dá para avaliar" e gera uma pergunta, não uma recusa.
 
 ---
 
-## The scoring math
+## A conta da pontuação
 
-One formula, used for every candidate:
+Uma fórmula, usada para todo candidato:
 
-**weighted = sum(score ÷ 3 × weight) over scored criteria; dashes excluded from numerator and denominator; report as % of assessed weight.**
+**ponderado = soma(nota ÷ 3 × peso) nos critérios pontuados; traços excluídos do numerador e do denominador; relate como % do peso avaliado.**
 
-Read that as three rules:
+Leia isso como três regras:
 
-1. **Each scored criterion contributes score ÷ 3 of its weight.** A 3 earns the full weight, a 2 earns two-thirds, a 1 earns one-third, a 0 earns none.
-2. **A dash is excluded from both sides.** It does not earn points and its weight drops out of the total the candidate is measured against. That is what keeps a missing fact from acting like a zero.
-3. **Report the result as a percentage of the weight actually assessed**, and say how much weight that was.
+1. **Cada critério pontuado contribui com nota ÷ 3 do seu peso.** Um 3 ganha o peso inteiro, um 2 ganha dois terços, um 1 ganha um terço, um 0 não ganha nada.
+2. **Um traço é excluído dos dois lados.** Não ganha pontos, e seu peso sai do total contra o qual o candidato é medido. É isso que impede um fato que falta de agir como zero.
+3. **Relate o resultado como porcentagem do peso de fato avaliado** e diga quanto peso foi.
 
-Worked through, for a candidate scoring 3 on rooftop (weight 35), 3 on diagnostics (25), 2 on customer contact (20), and dashes on work orders (15) and controls (5):
+Resolvido, para um candidato com nota 3 em cobertura (peso 35), 3 em diagnóstico (25), 2 em contato com clientes (20) e traços em ordens de serviço (15) e controles (5):
 
 ```
 35 × 3/3  = 35.0
 25 × 3/3  = 25.0
 20 × 2/3  = 13.3
-                    73.3 points earned
-Assessed weight     80  (100 less the 20 behind the two dashes)
-Reported score      73.3 ÷ 80 = 92
+                    73.3 pontos obtidos
+Peso avaliado       80  (100 menos os 20 por trás dos dois traços)
+Nota relatada       73.3 ÷ 80 = 92
 ```
 
-Always show the assessed weight next to the score. 92 out of 80 assessed weight is a very different candidate from 92 out of 100, and the difference is exactly the questions worth asking them.
+Mostre sempre o peso avaliado ao lado da nota. 92 sobre 80 de peso avaliado é um candidato bem diferente de 92 sobre 100, e a diferença são exatamente as perguntas que vale a pena fazer a ele.
 
 ---
 
-## Worked example — Okonkwo Mechanical, Commercial Service Tech
+## Exemplo resolvido — Okonkwo Mechanical, técnico de serviço comercial
 
 ```
-MUST-HAVE
-  EPA 608 Universal certification
-  Valid driver's license, insurable record
-  Available weekdays 7am-4pm, on-call rotation 1 week in 4
+OBRIGATÓRIO
+  Certificação EPA 608 Universal
+  Carteira de motorista válida, histórico segurável
+  Disponível em dias úteis 7am-4pm, plantão em rodízio de 1 semana a cada 4
 
-SHOULD-HAVE (weighted to 100)
-  35  Commercial rooftop unit experience — install, service, or both
-  25  Diagnostic depth on packaged units and splits
-  20  Direct customer contact on site
-  15  Documented work orders / service records
-   5  Controls and BAS familiarity
+DESEJÁVEL (pesos que somam 100)
+  35  Experiência com unidades de cobertura comerciais — instalação, serviço ou ambos
+  25  Profundidade de diagnóstico em unidades compactas e splits
+  20  Contato direto com clientes no local
+  15  Ordens de serviço / registros de serviço documentados
+   5  Familiaridade com controles e automação predial
 
-NICE-TO-HAVE
-  Refrigeration experience beyond HVAC
-  Spanish
+BÔNUS
+  Experiência com refrigeração além de climatização
+  Espanhol
 ```
 
-Note what is not there: no degree, no "professional appearance," no minimum years figure that would exclude a strong two-year tech. Everything listed is something Ray would defend out loud to the person he did not hire.
+Note o que não está lá: nenhum diploma, nenhuma "aparência profissional", nenhum mínimo de anos que excluísse um técnico forte com dois anos. Tudo o que está listado é algo que Ray defenderia em voz alta diante da pessoa que não contratou.

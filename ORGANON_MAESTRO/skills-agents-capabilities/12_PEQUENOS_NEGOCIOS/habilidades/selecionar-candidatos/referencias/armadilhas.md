@@ -1,183 +1,183 @@
-# Gotchas
+# Armadilhas
 
-Failure modes that produce an unfair shortlist, an indefensible one, or a candidate experience that costs the owner their reputation.
-
----
-
-## Gotcha: screening without a rubric
-
-**Why it matters:** With no rubric, scoring runs on impressions. Impressions are where bias lives, and there is nothing to show the owner or the candidate when someone asks why.
-
-### Bad
-
-```
-"I've read all 40. Here are the 5 strongest."
-```
-
-Strongest by what measure? Nobody can check it, including the model that wrote it.
-
-### Good
-
-```
-"Before I read any of these — there's no scoring rubric from the job post.
-Ten minutes to build one and every score afterward is defensible. Want to
-do that now?"
-```
+Modos de falha que produzem uma lista curta injusta, uma indefensável ou uma experiência de candidato que custa a reputação do dono.
 
 ---
 
-## Gotcha: scoring something the rubric does not name
+## Armadilha: avaliar sem critérios
 
-**Why it matters:** Several of these are unlawful, all of them are noise, and the owner cannot see it happening because the score looks the same either way.
+**Por que importa:** sem critérios, a pontuação roda por impressões. É nas impressões que mora o viés, e não há nada para mostrar ao dono ou ao candidato quando alguém pergunta por quê.
 
-### Bad
-
-```
-Candidate 12: 5 years commercial rooftop, strong diagnostics.
-Note: two-year gap 2022-2024, and the resume has several typos.
-```
-
-Neither of those is in the rubric. Both just moved the ranking.
-
-### Good
+### Errado
 
 ```
-Candidate 12: 5 years commercial rooftop (3), diagnostics on packaged
-units (3), direct customer contact (2). Work orders and controls not
-evidenced — scored as dashes.
-73.3 points earned of 80 assessed weight = 92.
-Evidence quoted for each.
+"Li os 40. Aqui estão os 5 mais fortes."
 ```
 
-That number is reproducible: 35 + 25 + (20 × 2/3) = 73.3, over the 80 of weight actually assessed. The 20 behind the two dashes is out of both sides, per `criterios-de-avaliacao.md`.
+Mais fortes por que medida? Ninguém consegue conferir, nem o modelo que escreveu isso.
 
-Never raise the gap yourself. If the owner brings it up first, say plainly that it cannot be scored, and offer the legitimate version: an interview question you can draft for them. It is never a score.
-
----
-
-## Gotcha: the prestige proxy
-
-**Why it matters:** School name, resume polish, and job-title inflation all track money and schooling far more than they track competence in the work. In the trades particularly, the best candidate frequently has the worst-looking document.
-
-### Bad
-
-Rank the tidy two-page resume from the well-known company above the one-page list from the small shop, without comparing what each person actually did.
-
-### Good
-
-Strip names, schools, and formatting before scoring. Compare the described work against the criteria. Bring identity back only once the ranking is done.
-
----
-
-## Gotcha: rejecting for a missing fact
-
-**Why it matters:** People who are bad at resumes are not bad at the job. Silently dropping them is how an SMB loses the hire it wanted over a formatting problem.
-
-### Bad
+### Certo
 
 ```
-Candidate 23: no EPA cert listed. Declined.
-```
-
-### Good
-
-```
-Candidate 23: cannot assess — 608 not mentioned, everything else scores
-well. Drafted a two-line question. 4 candidates are in this band.
+"Antes de ler qualquer um: não há critérios de pontuação no anúncio da vaga.
+Dez minutos para montar e toda nota depois é defensável. Quer
+fazer isso agora?"
 ```
 
 ---
 
-## Gotcha: the invented rejection reason
+## Armadilha: pontuar algo que os critérios não citam
 
-**Why it matters:** It is a lie the candidate can sometimes check, and in a mid-size town those circulate. It also invites an argument the owner never needed to have.
+**Por que importa:** várias dessas coisas são ilegais, todas são ruído, e o dono não vê acontecer, porque a nota tem a mesma aparência dos dois jeitos.
 
-### Bad
-
-```
-"We've decided to go with candidates who have more experience."
-```
-
-Written about someone with more experience than the person hired.
-
-### Good
-
-Either a true and useful reason:
+### Errado
 
 ```
-"The 608 Universal is what ruled it out for this role. If you get it,
-send me a note."
+Candidato 12: 5 anos de cobertura comercial, diagnóstico forte.
+Nota: intervalo de dois anos 2022-2024, e o currículo tem vários erros de digitação.
 ```
 
-Or no reason at all, kindly. Both are honest. The invented middle is not.
+Nenhuma dessas duas coisas está nos critérios. As duas acabaram de mexer na ordem.
+
+### Certo
+
+```
+Candidato 12: 5 anos de cobertura comercial (3), diagnóstico em unidades
+compactas (3), contato direto com clientes (2). Ordens de serviço e controles sem
+evidência — marcados com traço.
+73.3 pontos obtidos de 80 de peso avaliado = 92.
+Evidência citada para cada um.
+```
+
+Esse número é reproduzível: 35 + 25 + (20 × 2/3) = 73.3, sobre os 80 de peso de fato avaliados. Os 20 por trás dos dois traços saem dos dois lados, conforme `criterios-de-avaliacao.md`.
+
+Nunca levante você o assunto do intervalo. Se o dono o trouxer primeiro, diga com clareza que ele não pode ser pontuado e ofereça a versão legítima: uma pergunta de entrevista que você pode redigir. Nunca é uma nota.
 
 ---
 
-## Gotcha: silence
+## Armadilha: o prestígio como substituto
 
-**Why it matters:** The two-week no-reply costs more goodwill than any decline. The candidate tells people, and in a trade in a mid-size town that reaches the person the owner wants to hire next year.
+**Por que importa:** nome da escola, refinamento do currículo e inflação de título de cargo acompanham dinheiro e escolaridade muito mais do que a competência no trabalho. Nos ofícios em especial, o melhor candidato muitas vezes tem o documento mais feio.
 
-### Bad
+### Errado
 
-Send the three invites. Deal with the other 37 later, which means never.
+Pôr o currículo arrumado de duas páginas da empresa conhecida acima da lista de uma página da oficina pequena, sem comparar o que cada pessoa de fato fez.
 
-### Good
+### Certo
 
-Draft all 40 replies in the same pass. Declines go out as soon as the decision is real, not when the role closes.
-
----
-
-## Gotcha: sending without approval
-
-**Why it matters:** A rejection sent to the person who was supposed to get an interview cannot be recalled. It is the kind of mistake an owner remembers for years, and it is one mis-sorted list away.
-
-### Bad
-
-Send the batch and report it afterward.
-
-### Good
-
-```
-Ready to send, pending your yes:
-  3 interview invites — Marcus O., Dana R., Priya S.
-  2 holds through Aug 8 — Luis T., Ana G.
-  31 declines — Alvarez, Brennan, Cho, Deng, Ferro, … (full list below)
-  4 question emails (cannot-assess) — Kim, Osei, Vance, Whitlock
-Want to read any before I send?
-```
-
-Grouped, so approving forty is one decision. But it is still a decision.
+Retire nomes, escolas e formatação antes de pontuar. Compare o trabalho descrito com os critérios. Traga a identidade de volta só quando a ordenação estiver pronta.
 
 ---
 
-## Gotcha: deciding the hire
+## Armadilha: recusar por um fato que falta
 
-**Why it matters:** The owner has context no resume carries — a reference they trust, how the person fits the crew, what happened in the room. Presenting a ranking as a decision takes that away and puts the responsibility somewhere it does not belong.
+**Por que importa:** quem é ruim de currículo não é ruim de trabalho. Descartar essas pessoas em silêncio é como um pequeno negócio perde a contratação que queria por um problema de formatação.
 
-### Bad
-
-```
-"Marcus is your hire."
-```
-
-### Good
+### Errado
 
 ```
-"Ranked by the rubric: Marcus 89, Dana 84, Priya 81. Evidence on each below.
-Dana scores lower on rooftop specifically but higher on customer contact,
-which you weighted at 20 — worth a look if that's the bigger gap on the crew."
+Candidato 23: sem certificação EPA listada. Recusado.
+```
+
+### Certo
+
+```
+Candidato 23: não dá para avaliar — 608 não mencionada, todo o resto pontua
+bem. Redigi uma pergunta de duas linhas. 4 candidatos estão neste grupo.
 ```
 
 ---
 
-## Gotcha: auto-creating the payroll record
+## Armadilha: o motivo de recusa inventado
 
-**Why it matters:** Pay rate, classification, and start date have legal and tax consequences. A misclassification found six months later is expensive, and nobody remembers who typed it.
+**Por que importa:** é uma mentira que o candidato às vezes consegue conferir, e em uma cidade média elas circulam. Também abre uma discussão que o dono nunca precisou ter.
 
-### Bad
+### Errado
 
-Push the new hire to Gusto as part of the onboarding checklist.
+```
+"Decidimos seguir com candidatos que têm mais experiência."
+```
 
-### Good
+Escrito a alguém com mais experiência do que a pessoa contratada.
 
-Show the exact values, confirm each with the owner, then hand off. When employee-versus-contractor or exempt-versus-non-exempt is genuinely unclear, say so and point at their accountant rather than picking one.
+### Certo
+
+Ou um motivo verdadeiro e útil:
+
+```
+"Foi a 608 Universal que descartou para este cargo. Se você tirar a certificação,
+me mande uma mensagem."
+```
+
+Ou motivo nenhum, com gentileza. Os dois são honestos. O meio-termo inventado não é.
+
+---
+
+## Armadilha: o silêncio
+
+**Por que importa:** duas semanas sem resposta custam mais boa vontade do que qualquer recusa. O candidato conta para as pessoas, e em um ofício em uma cidade média isso chega a quem o dono quer contratar no ano que vem.
+
+### Errado
+
+Mandar os três convites. Tratar dos outros 37 depois, ou seja, nunca.
+
+### Certo
+
+Redija as 40 respostas na mesma passada. As recusas saem assim que a decisão for real, não quando a vaga fechar.
+
+---
+
+## Armadilha: enviar sem aprovação
+
+**Por que importa:** uma recusa enviada à pessoa que deveria receber uma entrevista não pode ser retirada. É o tipo de erro de que um dono se lembra por anos, e está a uma lista mal classificada de distância.
+
+### Errado
+
+Enviar o lote e relatar depois.
+
+### Certo
+
+```
+Prontas para enviar, à espera do seu sim:
+  3 convites para entrevista — Marcus O., Dana R., Priya S.
+  2 em espera até 8 de ago — Luis T., Ana G.
+  31 recusas — Alvarez, Brennan, Cho, Deng, Ferro, … (lista completa abaixo)
+  4 e-mails com pergunta (não dá para avaliar) — Kim, Osei, Vance, Whitlock
+Quer ler alguma antes de eu enviar?
+```
+
+Agrupadas, para que aprovar quarenta seja uma decisão. Mas ainda é uma decisão.
+
+---
+
+## Armadilha: decidir a contratação
+
+**Por que importa:** o dono tem um contexto que nenhum currículo traz: uma referência em que confia, como a pessoa se encaixa na equipe, o que aconteceu na sala. Apresentar uma ordenação como decisão tira isso dele e põe a responsabilidade onde ela não cabe.
+
+### Errado
+
+```
+"O Marcus é a sua contratação."
+```
+
+### Certo
+
+```
+"Na ordem dos critérios: Marcus 89, Dana 84, Priya 81. Evidência de cada um abaixo.
+A Dana pontua menos em cobertura especificamente, mas mais em contato com clientes,
+a que você deu peso 20; vale olhar se essa for a maior lacuna da equipe."
+```
+
+---
+
+## Armadilha: criar automaticamente o cadastro na folha
+
+**Por que importa:** salário, classificação e data de início têm consequências legais e fiscais. Uma classificação errada descoberta seis meses depois é cara, e ninguém lembra quem digitou.
+
+### Errado
+
+Mandar o novo contratado ao Gusto como parte da lista de integração.
+
+### Certo
+
+Mostre os valores exatos, confirme cada um com o dono e só então passe adiante. Quando empregado ou prestador, ou isento ou não isento, for de fato incerto, diga isso e indique o contador do dono em vez de escolher um.

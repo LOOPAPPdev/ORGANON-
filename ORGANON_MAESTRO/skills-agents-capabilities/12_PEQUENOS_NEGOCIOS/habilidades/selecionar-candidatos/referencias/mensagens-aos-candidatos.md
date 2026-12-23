@@ -1,132 +1,132 @@
-# Candidate communications
+# Mensagens aos candidatos
 
-Everyone who applied hears back. Drafted in the owner's voice, sent only with approval.
+Todos que se candidataram recebem retorno. Redigido na voz do dono, enviado só com aprovação.
 
-Read [the shared voice profile](../../../compartilhado/perfil-de-voz.md) before drafting. A hiring email that sounds like a corporate HR department from a four-truck company reads as fake, and candidates notice.
-
----
-
-## Why every candidate gets a reply
-
-For an SMB this is reputation management, not courtesy. The candidate who never heard back tells people. In a trade in a mid-size town, that reaches the exact person the owner wants to hire next year.
-
-It is also cheap. Three drafted messages cover the entire field.
+Leia [o perfil de voz compartilhado](../../../compartilhado/perfil-de-voz.md) antes de redigir. Um e-mail de contratação que soa como o RH de uma grande corporação, vindo de uma empresa de quatro caminhões, parece falso, e os candidatos percebem.
 
 ---
 
-## Invite to interview
+## Por que todo candidato recebe resposta
 
-Short. The point is to get a time on the calendar, not to sell the job yet.
+Para um pequeno negócio, isto é cuidar da reputação, não cortesia. O candidato que nunca teve retorno conta para as pessoas. Em um ofício em uma cidade média, isso chega exatamente a quem o dono quer contratar no ano que vem.
 
-Carries: that they are moving forward, what the interview is (who, how long, in person or call), two or three specific time options, and anything to bring — license, references, tools.
+Também é barato. Três mensagens redigidas cobrem o grupo inteiro.
+
+---
+
+## Convite para entrevista
+
+Curto. O objetivo é pôr um horário no calendário, não vender a vaga ainda.
+
+Traz: que a pessoa avançou, como é a entrevista (com quem, quanto tempo, presencial ou por ligação), duas ou três opções específicas de horário e o que levar: licença, referências, ferramentas.
 
 ```
-Hi Marcus,
+Oi, Marcus,
 
-Thanks for applying for the commercial service tech role. I'd like to talk.
+Obrigado por se candidatar à vaga de técnico de serviço comercial. Quero conversar.
 
-It's about 45 minutes with me at the shop on Vernon. Any of these work?
-  Tue Jul 29, 8am
-  Tue Jul 29, 2pm
-  Thu Jul 31, 8am
+São uns 45 minutos comigo na oficina da Vernon. Algum destes serve?
+  Ter, 29 de jul, 8am
+  Ter, 29 de jul, 2pm
+  Qui, 31 de jul, 8am
 
-Bring your 608 card if you have it handy.
+Traga seu cartão da 608, se estiver à mão.
 
-Thanks, Ray
+Obrigado, Ray
 ```
 
 ---
 
-## Hold
+## Em espera
 
-For strong candidates who are not first in line. Honest that they are still in it, with a date.
+Para candidatos fortes que não são os primeiros da fila. Honesta sobre eles continuarem no processo, com uma data.
 
-Carries: that they are under consideration, roughly where things stand, and a specific date by which they will hear. The date is the whole value of the message.
+Traz: que a pessoa está em consideração, mais ou menos em que pé as coisas estão e uma data específica até a qual terá notícia. A data é todo o valor da mensagem.
 
 ```
-Hi Dana,
+Oi, Dana,
 
-Wanted to update you rather than leave you hanging. You're still in
-consideration for the service tech role — I'm talking to a couple of people
-this week and will know by Friday Aug 8.
+Quis dar notícia em vez de deixar você esperando. Você continua em
+consideração para a vaga de técnico de serviço; vou conversar com umas pessoas
+nesta semana e saberei até sexta, 8 de ago.
 
-I'll let you know either way by then.
+Aviso você até lá, de um jeito ou de outro.
 
-Thanks, Ray
+Obrigado, Ray
 ```
 
-**Then actually follow up on that date.** A hold message with a broken promise is worse than no message. Put the date on the calendar as part of sending it.
+**Depois, dê mesmo retorno nessa data.** Uma mensagem de espera com promessa quebrada é pior do que mensagem nenhuma. Ponha a data no calendário como parte do envio.
 
 ---
 
-## Decline
+## Recusa
 
-Kind, prompt, honest. In that order.
+Gentil, rápida, honesta. Nessa ordem.
 
-Carries: a clear no, thanks for the time they spent, and nothing else. It does not need a reason and it should not have an invented one.
+Traz: um não claro, um agradecimento pelo tempo dedicado e nada mais. Não precisa de motivo e não deve ter um inventado.
 
 ```
-Hi Sam,
+Oi, Sam,
 
-Thanks for applying for the service tech role, and for taking the time.
+Obrigado por se candidatar à vaga de técnico de serviço e pelo tempo que dedicou.
 
-We're moving forward with other candidates for this one. I appreciate you
-putting your name in.
+Vamos seguir com outros candidatos desta vez. Agradeço por você
+ter se apresentado.
 
-Thanks, Ray
+Obrigado, Ray
 ```
 
-**Fast beats gentle.** Two weeks of silence costs the owner far more goodwill than a clear no on day three. Send declines as soon as the decision is real.
+**Rápido vence suave.** Duas semanas de silêncio custam ao dono muito mais boa vontade do que um não claro no terceiro dia. Envie as recusas assim que a decisão for real.
 
 ---
 
-## Reasons in a decline
+## Motivos em uma recusa
 
-**Do not invent one.** "We went with someone with more experience" when that is not what happened is a lie the candidate may be able to check, and it is the kind that circulates.
+**Não invente um.** "Escolhemos alguém com mais experiência", quando não foi isso que aconteceu, é uma mentira que o candidato talvez consiga conferir, e é do tipo que circula.
 
-**A true, specific reason is a gift when it is genuinely useful and factual:**
+**Um motivo verdadeiro e específico é um presente quando é de fato útil e factual:**
 
 ```
-For what it's worth: the 608 Universal is the piece that ruled it out for
-this role. If you get it, send me a note — we hire a couple of times a year.
+Se ajudar: foi a 608 Universal que descartou para
+este cargo. Se você tirar a certificação, me mande uma mensagem; contratamos umas duas vezes por ano.
 ```
 
-That is honest, actionable, and it keeps a good person available.
+É honesto, dá para agir a partir disso e mantém disponível uma boa pessoa.
 
-**When the reason is a judgment call rather than a fact, stay general.** Kind and vague beats specific and arguable. Never write a reason that touches anything from the off-limits list, even as a compliment.
+**Quando o motivo é um julgamento, não um fato, fique no geral.** Gentil e vago vence específico e discutível. Nunca escreva um motivo que toque em algo da lista proibida, nem como elogio.
 
 ---
 
-## Special cases
+## Casos especiais
 
-**The internal or referred candidate.** The owner may want to make that call personally. Ask before drafting anything.
+**O candidato interno ou indicado.** O dono pode querer fazer essa ligação em pessoa. Pergunte antes de redigir qualquer coisa.
 
-**The overqualified applicant.** Not a rejection reason on its own — it is a conversation. Flag it for the owner rather than deciding it.
+**O candidato com qualificação acima do cargo.** Não é motivo de recusa por si só: é uma conversa. Sinalize ao dono em vez de decidir.
 
-**The candidate who applied before.** Note it. Someone applying a second time is showing real interest, and the owner will want to know.
+**O candidato que já se candidatou antes.** Anote. Quem se candidata uma segunda vez mostra interesse real, e o dono vai querer saber.
 
-**The angry reply to a decline.** Draft nothing automatically. Show it to the owner and let them decide whether to respond at all.
+**A resposta irritada a uma recusa.** Não redija nada automaticamente. Mostre ao dono e deixe que ele decida se responde.
 
 ---
 
-## Approval
+## Aprovação
 
-**Every message and every calendar invite is shown before it sends.** No exceptions and no batching past the owner's eyes.
+**Toda mensagem e todo convite de calendário são mostrados antes do envio.** Sem exceções e sem lotes que passem longe dos olhos do dono.
 
-Present them grouped, with counts, so approving forty is one decision and not forty:
+Apresente agrupadas, com contagens, para que aprovar quarenta seja uma decisão e não quarenta:
 
 ```
-Ready to send, pending your yes:
-  3 interview invites — Marcus R., Dana W., Priya S. (times below)
-  2 holds — through Aug 8 — Luis T., Ana G.
-  31 declines — Alvarez, Brennan, Cho, Deng, Ferro, … (full list below)
-  4 question emails — the "cannot assess" group — Kim, Osei, Vance, Whitlock
+Prontas para enviar, à espera do seu sim:
+  3 convites para entrevista — Marcus R., Dana W., Priya S. (horários abaixo)
+  2 em espera — até 8 de ago — Luis T., Ana G.
+  31 recusas — Alvarez, Brennan, Cho, Deng, Ferro, … (lista completa abaixo)
+  4 e-mails com pergunta — o grupo "não dá para avaliar" — Kim, Osei, Vance, Whitlock
 
-Want to read any of them before I send?
+Quer ler alguma antes de eu enviar?
 ```
 
-**Name every recipient, including the declines.** A bare count of 31 is unauditable, and the whole point of the approval step is that the owner can spot the name that is in the wrong group.
+**Cite todos os destinatários, inclusive os das recusas.** Uma contagem seca de 31 não se audita, e todo o sentido da etapa de aprovação é que o dono possa ver o nome que está no grupo errado.
 
-A misdirected rejection cannot be recalled, and a decline sent to someone who was supposed to get an invite is the kind of mistake an owner remembers for years.
+Uma recusa mandada à pessoa errada não pode ser retirada, e uma recusa enviada a alguém que deveria receber um convite é o tipo de erro de que um dono se lembra por anos.
 
-**Without a mail connector**, the same grouped list is the deliverable: every message in full, labelled with its recipient, ready for the owner to paste and send. Nothing about that is degraded — the writing and the sorting were the work.
+**Sem um conector de e-mail**, a mesma lista agrupada é o entregável: cada mensagem por inteiro, identificada com o destinatário, pronta para o dono colar e enviar. Nada nisso é reduzido: escrever e classificar eram o trabalho.

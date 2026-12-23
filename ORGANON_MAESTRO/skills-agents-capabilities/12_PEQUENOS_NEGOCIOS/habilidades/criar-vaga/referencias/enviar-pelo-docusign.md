@@ -1,63 +1,63 @@
-# Routing the Offer Letter to DocuSign
+# Encaminhar a carta-proposta ao DocuSign
 
-Phase 6 only, and only when the user chose DocuSign in Phase 1.
+Só na Fase 6, e só quando o usuário escolheu DocuSign na Fase 1.
 
-Uses Claude in Chrome to drive the DocuSign UI, so the owner does not have to touch
-DocuSign manually.
-
----
-
-## The hard rule
-
-**The envelope is saved as a draft and never sent.** Phase 6 does not advance past
-"Save as draft" without the user explicitly confirming they have reviewed the envelope
-and want it sent. An offer letter reaching a candidate before the owner has read it is
-not recoverable.
+Usa o Claude in Chrome para operar a tela do DocuSign, para que o dono não precise mexer
+no DocuSign à mão.
 
 ---
 
-## Why the browser and not the API
+## A regra rígida
 
-The DocuSign API will only accept a document from a template already in the account or
-from a URL it can fetch without credentials. It does not accept file uploads. An offer
-letter names a person and states their pay, so standing it up at a publicly reachable
-address to satisfy the connector is not an option at any convenience.
-
-The browser flow sidesteps this: the file is uploaded from the user's own logged-in
-session, and nothing is ever published. That is why this phase is written as a UI flow.
+**O envelope é salvo como rascunho e nunca enviado.** A Fase 6 não passa de
+"Save as draft" sem o usuário confirmar explicitamente que revisou o envelope
+e quer que ele seja enviado. Uma carta-proposta que chega a um candidato antes de o dono lê-la
+não tem volta.
 
 ---
 
-## Browser flow
+## Por que o navegador e não a API
 
-1. Navigate to `https://app.docusign.com`. The user should already be logged in. If a
-   login screen appears, pause and ask them to log in, then continue.
-2. Click **Start**, then **Send an Envelope**. Depending on the UI version this may be
-   labelled **New** or **Use a Template**.
-3. **Upload the offer letter.** Click "Upload Documents" and upload the
-   `[Role]-Offer-Letter.docx` file created in Phase 5.
-4. **Add the signer.** In Recipients, add the candidate as a signer with role "Signer".
-   Ask for the candidate's name and email if not already provided.
-5. **Add the sender as a CC recipient** if the user wants a copy. Ask if unsure.
-6. **Set the subject line:** `Offer of Employment — [Role Title] at [Company Name]`
-7. **Add a message.** A warm two-liner to the candidate by first name: pleased to extend
-   the offer, review and sign when they can, questions welcome.
-8. **Place signature fields.** On the document, place a Signature field and a Date Signed
-   field on the candidate acceptance line at the bottom of the letter.
-9. **Save as draft.** Do not send.
+A API do DocuSign só aceita um documento de um modelo já presente na conta ou
+de uma URL que ela consiga buscar sem credenciais. Não aceita envio de arquivos. Uma
+carta-proposta cita uma pessoa e diz o salário dela, então colocá-la em um endereço
+público para satisfazer o conector não é uma opção, por mais cômodo que seja.
 
-Then hand over the draft link and ask the user to review the signature placement and
-confirm here when they are ready to send.
+O fluxo no navegador contorna isso: o arquivo é enviado da própria sessão iniciada do
+usuário, e nada é publicado em momento algum. É por isso que esta fase é escrita como um fluxo de tela.
 
 ---
 
-## Fallback
+## Fluxo no navegador
 
-If DocuSign is unavailable or the browser flow fails at any step, draft an email via the
-the connected mail connector (Gmail or Microsoft 365) with the offer letter attached and a note to upload it to DocuSign manually.
+1. Navegue até `https://app.docusign.com`. O usuário já deve estar com a sessão iniciada. Se uma
+   tela de login aparecer, pare, peça que ele entre e continue depois.
+2. Clique em **Start** e depois em **Send an Envelope**. Conforme a versão da tela, pode aparecer
+   como **New** ou **Use a Template**.
+3. **Envie a carta-proposta.** Clique em "Upload Documents" e envie o
+   arquivo `[Role]-Offer-Letter.docx` criado na Fase 5.
+4. **Acrescente o signatário.** Em Recipients, acrescente o candidato como signatário com o papel "Signer".
+   Peça o nome e o e-mail do candidato, se ainda não foram informados.
+5. **Acrescente o remetente como destinatário em cópia (CC)** se o usuário quiser uma cópia. Pergunte na dúvida.
+6. **Defina o assunto:** `Proposta de emprego — [Título do cargo] na [Nome da empresa]`
+7. **Acrescente uma mensagem.** Duas linhas calorosas ao candidato, pelo primeiro nome: é um prazer fazer
+   a proposta, revise e assine quando puder, perguntas são bem-vindas.
+8. **Posicione os campos de assinatura.** No documento, ponha um campo Signature e um campo Date Signed
+   na linha de aceite do candidato, no fim da carta.
+9. **Salve como rascunho.** Não envie.
 
-**Show the draft to the user before sending.** The fallback does not lower the approval
-bar; it is the same gate reached a different way.
+Depois entregue o link do rascunho e peça ao usuário que revise a posição das assinaturas e
+confirme aqui quando estiver pronto para enviar.
 
-If neither path works, the `.docx` on disk is a complete outcome. Say the routing did not
-happen and hand over the file.
+---
+
+## Alternativa
+
+Se o DocuSign estiver indisponível ou o fluxo no navegador falhar em qualquer passo, redija um e-mail
+pelo conector de e-mail conectado (Gmail ou Microsoft 365) com a carta-proposta anexada e uma nota para enviá-la ao DocuSign à mão.
+
+**Mostre o rascunho ao usuário antes de enviar.** A alternativa não reduz a exigência de
+aprovação; é o mesmo ponto de aprovação alcançado por outro caminho.
+
+Se nenhum caminho funcionar, o `.docx` em disco é um resultado completo. Diga que o encaminhamento não
+aconteceu e entregue o arquivo.

@@ -1,82 +1,82 @@
-# Onboarding
+# Integração
 
-From "they said yes" to the end of the first 30 days.
-
----
-
-## The checklist
-
-Six groups. Generate it when the owner picks someone, with owners and dates on every line.
-
-**Paperwork.** Offer letter, employment agreement, the country's right-to-work and tax-withholding forms (in the US: I-9 and supporting documents, W-4 and state equivalent — substitute the local equivalents elsewhere, per `Country` in the `## Business context` block), direct deposit, emergency contact, any policy acknowledgments, and role-specific items — a driving record consent for a driving role, certification copies where the work requires them.
-
-**Payroll and benefits.** Employee record, pay rate, pay schedule, classification, tax withholding, benefits enrollment and its deadline, PTO accrual start.
-
-**Access and accounts.** Email, phone, any software they need, building or shop keys, alarm code, vehicle assignment and fuel card.
-
-**Equipment.** Tools, laptop or tablet, uniforms, PPE, vehicle. Ordered with enough lead time that day one is not spent waiting.
-
-**People and schedule.** Who they report to, who they shadow in week one, the day-one schedule hour by hour, and introductions to everyone they will work with.
-
-**Learning.** The SOPs relevant to the role, in reading order, from whatever the business already has written down. Safety and compliance training with its deadline. The first-week goal, stated concretely.
+Do "a pessoa disse sim" ao fim dos primeiros 30 dias.
 
 ---
 
-## The payroll handoff
+## A lista
 
-Hand to `preparar-folha` and Gusto with: legal name, start date, pay rate and basis, classification (employee or contractor, exempt or non-exempt), work location, and pay schedule.
+Seis grupos. Gere-a quando o dono escolher alguém, com responsável e data em cada linha.
 
-**Every one of those is confirmed by the owner before anything is created.** Wage, classification, and start date carry legal and tax consequences, and a misclassification is expensive to unwind months later.
+**Documentos.** Carta-proposta, contrato de trabalho, os formulários de direito ao trabalho e retenção de imposto do país (nos EUA: I-9 e documentos de apoio, W-4 e o equivalente estadual; em outros lugares, troque pelos equivalentes locais, conforme `Country` no bloco `## Business context`), depósito direto, contato de emergência, ciência das políticas e itens específicos do cargo: autorização de consulta ao histórico de motorista para um cargo que dirige, cópias de certificações quando o trabalho as exige.
 
-**Never create a payroll record automatically.** Show the values, get an explicit yes on each, then hand off.
+**Folha e benefícios.** Cadastro do empregado, valor do pagamento, calendário de pagamento, classificação, retenção de imposto, adesão a benefícios e o prazo dela, início do acúmulo de folgas.
 
-**Classification is not a guess.** If it is genuinely unclear whether a role is employee or contractor, or exempt or non-exempt, say so and point the owner at their accountant or counsel. Getting it wrong is a real liability and this skill is not the place to decide it.
+**Acessos e contas.** E-mail, telefone, os programas de que precisar, chaves do prédio ou da oficina, código do alarme, veículo atribuído e cartão de combustível.
 
----
+**Equipamento.** Ferramentas, notebook ou tablet, uniformes, equipamento de proteção, veículo. Pedidos com antecedência suficiente para que o primeiro dia não seja gasto esperando.
 
-## Offer letter and signatures
+**Pessoas e agenda.** A quem responde, quem acompanha na primeira semana, a agenda do primeiro dia hora a hora e apresentações a todos com quem vai trabalhar.
 
-The offer letter states role, start date, pay, classification, reporting line, and any conditions — background check, license verification, probation period.
-
-**With DocuSign connected**, route for signature. **Without it**, produce the DOCX and PDF and the owner sends them. Either way the owner approves the exact document and the recipient before it goes anywhere.
-
-**Do not send an offer before the owner has confirmed the numbers in it.** An offer letter is a commitment, and a wrong rate in writing is a conversation nobody wants to have twice.
+**Aprendizado.** Os procedimentos relevantes para o cargo, em ordem de leitura, a partir do que o negócio já tem escrito. Treinamento de segurança e conformidade com o prazo dele. A meta da primeira semana, dita de forma concreta.
 
 ---
 
-## Day one
+## A passagem para a folha
 
-A bad first day is the most common cause of a hire not sticking, and it is entirely preventable. Almost always it is the same failure: their access does not work and nobody knows what they should be doing.
+Passe a `preparar-folha` e ao Gusto com: nome legal, data de início, valor e base do pagamento, classificação (empregado ou prestador, isento ou não isento), local de trabalho e calendário de pagamento.
 
-The day-one schedule is specific:
+**Cada um desses é confirmado pelo dono antes de qualquer coisa ser criada.** Salário, classificação e data de início têm consequências legais e fiscais, e uma classificação errada é cara de desfazer meses depois.
+
+**Nunca crie um cadastro na folha automaticamente.** Mostre os valores, obtenha um sim explícito em cada um e só então passe adiante.
+
+**Classificação não é um palpite.** Se for de fato incerto se um cargo é de empregado ou prestador, ou isento ou não isento, diga isso e indique o contador ou advogado do dono. Errar é uma responsabilidade real, e esta habilidade não é o lugar para decidir.
+
+---
+
+## Carta-proposta e assinaturas
+
+A carta-proposta declara cargo, data de início, pagamento, classificação, a quem a pessoa responde e quaisquer condições: verificação de antecedentes, verificação de licença, período de experiência.
+
+**Com o DocuSign conectado**, encaminhe para assinatura. **Sem ele**, produza o DOCX e o PDF, e o dono envia. De qualquer forma, o dono aprova o documento exato e o destinatário antes de ele ir a qualquer lugar.
+
+**Não envie uma proposta antes de o dono confirmar os números dela.** Uma carta-proposta é um compromisso, e um valor errado por escrito é uma conversa que ninguém quer ter duas vezes.
+
+---
+
+## O primeiro dia
+
+Um primeiro dia ruim é a causa mais comum de uma contratação não durar, e é totalmente evitável. Quase sempre é a mesma falha: os acessos não funcionam e ninguém sabe o que a pessoa deveria estar fazendo.
+
+A agenda do primeiro dia é específica:
 
 ```
-7:00  Ray - welcome, paperwork, walk the shop
-8:00  Marcus - truck, tools, inventory
-9:00  Ride along with Marcus, 3 service calls
-3:00  Ray - questions, what week 1 looks like
+7:00  Ray - boas-vindas, documentos, visita à oficina
+8:00  Marcus - caminhão, ferramentas, inventário
+9:00  Acompanhar o Marcus, 3 chamados de serviço
+3:00  Ray - perguntas, como será a semana 1
 ```
 
-**Confirm access works the day before, not on the morning.** Email, keys, alarm code, vehicle. This is the single highest-value item on the checklist.
+**Confirme que os acessos funcionam no dia anterior, não na manhã.** E-mail, chaves, código do alarme, veículo. É o item de maior valor da lista.
 
 ---
 
-## The first 30 days
+## Os primeiros 30 dias
 
-Three checkpoints, on the calendar before day one:
+Três conversas, no calendário antes do primeiro dia:
 
-**End of week 1.** Do they have what they need? What is unclear? Cheap to fix now.
+**Fim da semana 1.** A pessoa tem o que precisa? O que não está claro? É barato corrigir agora.
 
-**Day 14.** How is the work going, from both sides. First real feedback, in both directions.
+**Dia 14.** Como vai o trabalho, dos dois lados. Primeiro retorno de verdade, nos dois sentidos.
 
-**Day 30.** Honest read on fit against the rubric that got them hired. The same criteria, now with evidence from actual work. This is the moment to address a mismatch, and it is the moment most SMBs skip and then regret at month six.
+**Dia 30.** Leitura honesta da adequação contra os critérios que a contrataram. Os mesmos critérios, agora com evidência do trabalho real. É o momento de tratar uma incompatibilidade, e é o que a maioria dos pequenos negócios pula e lamenta no sexto mês.
 
 ---
 
-## Closing the loop
+## Fechar o ciclo
 
-Two things worth doing when the hire is settled:
+Duas coisas que valem a pena quando a contratação estiver assentada:
 
-**Feed the outcome back.** Which rubric criteria actually predicted performance, and which turned out not to matter. The next hire's rubric gets better for it, and that compounds.
+**Devolva o resultado aos critérios.** Que critérios de fato previram o desempenho e quais acabaram não importando. Os critérios da próxima contratação melhoram com isso, e o ganho se acumula.
 
-**Capture their first-weeks questions.** Every question a new person had to ask is a gap in the knowledge base. Collect them into a running list for the owner — a new hire is the best SOP auditor the company will ever have, and only for about a month.
+**Registre as perguntas das primeiras semanas.** Cada pergunta que uma pessoa nova precisou fazer é uma lacuna na base de conhecimento. Reúna-as em uma lista contínua para o dono: uma pessoa recém-contratada é a melhor auditora de procedimentos que a empresa vai ter, e só por cerca de um mês.
