@@ -5,10 +5,10 @@
 | `small-business` → `pequenos-negocios` | Total |
 |---|---|
 | Arquivos com identificadores migrados | 214 de 214 |
-| Arquivos traduzidos por completo | 30 |
-| Skills com descrição traduzida e corpo pendente | 32 |
-| Arquivos com todo o texto pendente | 151 |
-| Palavras traduzidas | 38688 de 214238 (18.1%) |
+| Arquivos traduzidos por completo | 46 |
+| Skills com descrição traduzida e corpo pendente | 29 |
+| Arquivos com todo o texto pendente | 138 |
+| Palavras traduzidas | 51851 de 214238 (24.2%) |
 
 ## Regra de nomes
 
@@ -101,12 +101,12 @@
 | `skills/review-reputation/reference/response-patterns.md` | `habilidades/acompanhar-reputacao/referencias/padroes-de-resposta.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/review-reputation/reference/churn-signals.md` | `habilidades/acompanhar-reputacao/referencias/sinais-de-perda-de-clientes.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/grow-pipeline/SKILL.md` | `habilidades/ampliar-funil-de-vendas/SKILL.md` | Traduzido | — | paridade estrutural |
-| `skills/invoice-chase/SKILL.md` | `habilidades/cobrar-faturas/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
-| `skills/invoice-chase/reference/tone-matching.md` | `habilidades/cobrar-faturas/referencias/ajuste-de-tom.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/invoice-chase/reference/gotchas.md` | `habilidades/cobrar-faturas/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/invoice-chase/reference/examples/firm-reminder.md` | `habilidades/cobrar-faturas/referencias/exemplos/lembrete-firme.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/invoice-chase/reference/examples/gentle-reminder.md` | `habilidades/cobrar-faturas/referencias/exemplos/lembrete-gentil.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/invoice-chase/reference/v2_sources.md` | `habilidades/cobrar-faturas/referencias/fontes-v2.md` | Pendente | só identificadores e caminhos migrados | links |
+| `skills/invoice-chase/SKILL.md` | `habilidades/cobrar-faturas/SKILL.md` | Traduzido | — | paridade estrutural |
+| `skills/invoice-chase/reference/tone-matching.md` | `habilidades/cobrar-faturas/referencias/ajuste-de-tom.md` | Traduzido | — | paridade estrutural |
+| `skills/invoice-chase/reference/gotchas.md` | `habilidades/cobrar-faturas/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
+| `skills/invoice-chase/reference/examples/firm-reminder.md` | `habilidades/cobrar-faturas/referencias/exemplos/lembrete-firme.md` | Traduzido | — | paridade estrutural |
+| `skills/invoice-chase/reference/examples/gentle-reminder.md` | `habilidades/cobrar-faturas/referencias/exemplos/lembrete-gentil.md` | Traduzido | — | paridade estrutural |
+| `skills/invoice-chase/reference/v2_sources.md` | `habilidades/cobrar-faturas/referencias/fontes-v2.md` | Traduzido | — | paridade estrutural |
 | `skills/month-end-prep/SKILL.md` | `habilidades/conciliar-o-mes/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
 | `skills/month-end-prep/reference/gotchas.md` | `habilidades/conciliar-o-mes/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/month-end-prep/reference/quickbooks-reconcile.md` | `habilidades/conciliar-o-mes/referencias/conciliar-quickbooks.md` | Pendente | só identificadores e caminhos migrados | links |
@@ -231,10 +231,10 @@
 | `skills/payroll-prep/reference/anomaly_rules.md` | `habilidades/preparar-folha/referencias/regras-de-anomalia.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/payroll-prep/reference/books_sync.md` | `habilidades/preparar-folha/referencias/sincronizar-contabilidade.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/tax-prep/SKILL.md` | `habilidades/preparar-impostos/SKILL.md` | Traduzido | — | paridade estrutural |
-| `skills/cash-flow-snapshot/SKILL.md` | `habilidades/prever-fluxo-de-caixa/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
-| `skills/cash-flow-snapshot/reference/gotchas.md` | `habilidades/prever-fluxo-de-caixa/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/cash-flow-snapshot/reference/examples/worked-example.md` | `habilidades/prever-fluxo-de-caixa/referencias/exemplos/exemplo-resolvido.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/cash-flow-snapshot/reference/v2_sources.md` | `habilidades/prever-fluxo-de-caixa/referencias/fontes-v2.md` | Pendente | só identificadores e caminhos migrados | links |
+| `skills/cash-flow-snapshot/SKILL.md` | `habilidades/prever-fluxo-de-caixa/SKILL.md` | Traduzido | — | paridade estrutural |
+| `skills/cash-flow-snapshot/reference/gotchas.md` | `habilidades/prever-fluxo-de-caixa/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
+| `skills/cash-flow-snapshot/reference/examples/worked-example.md` | `habilidades/prever-fluxo-de-caixa/referencias/exemplos/exemplo-resolvido.md` | Traduzido | — | paridade estrutural |
+| `skills/cash-flow-snapshot/reference/v2_sources.md` | `habilidades/prever-fluxo-de-caixa/referencias/fontes-v2.md` | Traduzido | — | paridade estrutural |
 | `skills/lead-triage/SKILL.md` | `habilidades/priorizar-contatos/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
 | `skills/lead-triage/reference/gotchas.md` | `habilidades/priorizar-contatos/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/lead-triage/reference/examples/happy-path-triage.md` | `habilidades/priorizar-contatos/referencias/exemplos/exemplo-de-triagem.md` | Pendente | só identificadores e caminhos migrados | links |
@@ -284,9 +284,9 @@
 | `skills/growth-pulse/reference/data_sources.md` | `habilidades/ver-pulso-do-crescimento/referencias/fontes-de-dados.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/growth-pulse/reference/thresholds.md` | `habilidades/ver-pulso-do-crescimento/referencias/limites.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/growth-pulse/reference/output_template.md` | `habilidades/ver-pulso-do-crescimento/referencias/modelo-de-saida.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/business-pulse/SKILL.md` | `habilidades/ver-pulso-do-negocio/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
-| `skills/business-pulse/reference/gotchas.md` | `habilidades/ver-pulso-do-negocio/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/business-pulse/reference/data_sources.md` | `habilidades/ver-pulso-do-negocio/referencias/fontes-de-dados.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/business-pulse/reference/v2_sources.md` | `habilidades/ver-pulso-do-negocio/referencias/fontes-v2.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/business-pulse/reference/thresholds.md` | `habilidades/ver-pulso-do-negocio/referencias/limites.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/business-pulse/reference/output_template.md` | `habilidades/ver-pulso-do-negocio/referencias/modelo-de-saida.md` | Pendente | só identificadores e caminhos migrados | links |
+| `skills/business-pulse/SKILL.md` | `habilidades/ver-pulso-do-negocio/SKILL.md` | Traduzido | — | paridade estrutural |
+| `skills/business-pulse/reference/gotchas.md` | `habilidades/ver-pulso-do-negocio/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
+| `skills/business-pulse/reference/data_sources.md` | `habilidades/ver-pulso-do-negocio/referencias/fontes-de-dados.md` | Traduzido | — | paridade estrutural |
+| `skills/business-pulse/reference/v2_sources.md` | `habilidades/ver-pulso-do-negocio/referencias/fontes-v2.md` | Traduzido | — | paridade estrutural |
+| `skills/business-pulse/reference/thresholds.md` | `habilidades/ver-pulso-do-negocio/referencias/limites.md` | Traduzido | — | paridade estrutural |
+| `skills/business-pulse/reference/output_template.md` | `habilidades/ver-pulso-do-negocio/referencias/modelo-de-saida.md` | Traduzido | — | paridade estrutural |

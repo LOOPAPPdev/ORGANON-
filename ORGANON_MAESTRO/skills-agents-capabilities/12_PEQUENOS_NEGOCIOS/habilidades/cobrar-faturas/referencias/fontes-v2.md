@@ -1,78 +1,78 @@
-# More sources
+# Mais fontes
 
-More invoices in scope. Same tone-matching, same approval gates.
+Mais faturas no alcance. O mesmo ajuste de tom, os mesmos pontos de aprovação.
 
 ---
 
-## AR sources
+## Fontes de contas a receber
 
-Ledgers are peers (`../../../compartilhado/neutralidade-de-conectores.md`): whichever is connected is the AR source. If two are connected, ask which holds the invoices and name it.
+Sistemas contábeis são equivalentes (`../../../compartilhado/neutralidade-de-conectores.md`): o que estiver conectado é a fonte de contas a receber. Se houver dois conectados, pergunte qual guarda as faturas e cite-o.
 
-| Source | Notes |
+| Fonte | Observações |
 |---|---|
-| MYOB | Per-customer outstanding balances with at-risk flags, plus standard payment terms. Read-only, three financial years of history |
-| NetSuite | AR aging via reports and SuiteQL |
-| QuickBooks | AR aging report with invoice dates, due dates, and days outstanding |
-| Xero | Aged receivables by contact (`get_aged_receivables`) with invoice detail |
-| Zoho Books | `list_invoices` with `status=overdue` (sort by `due_date`): each row carries `due_days`, `balance`, `customer_name`, `email`, `reminders_sent`, `last_reminder_sent_date`, and the hosted `invoice_url` to put in the reminder. `list_contacts` with `filter_by=Invoice.OverDue` gives the per-customer total. No send-reminder tool: reminders route to the mail connector or come back as copy, as for MYOB |
-| PayPal | Invoices and settlement timing |
-| Stripe | Overdue invoices and failed subscription charges. Pull it whenever it's connected |
-| Airwallex | `list_billing_invoices` with `status: FINALIZED` and `payment_status: UNPAID`. Each row carries `amount_due`, `currency`, `due_at`, `days_until_due`, `billing_customer_id`, and the `hosted_url` pay page to put in the reminder. Airwallex assigns its own `number` (`INV-XXXX-0002`) that matches nothing in the ledger — match by the ledger invoice number in `metadata` when the invoice was created with one, else by customer (`retrieve_billing_customer` on `billing_customer_id` for the name and email) plus amount plus due date. `VOIDED` invoices still report `UNPAID`; the status filter drops them. `hosted_url` is present only for `CHARGE_ON_CHECKOUT` invoices; an `OUT_OF_BAND` (bank transfer) invoice may carry only `pdf_url`. No send-reminder tool: reminders route to the mail connector with the pay link in the body |
+| MYOB | Saldos em aberto por cliente, com alertas de risco, mais os prazos padrão de pagamento. Só leitura, três anos fiscais de histórico |
+| NetSuite | Contas a receber por idade por relatórios e SuiteQL |
+| QuickBooks | Relatório de contas a receber por idade com datas das faturas, vencimentos e dias em aberto |
+| Xero | Recebíveis por idade por contato (`get_aged_receivables`) com detalhe das faturas |
+| Zoho Books | `list_invoices` com `status=overdue` (ordene por `due_date`): cada linha traz `due_days`, `balance`, `customer_name`, `email`, `reminders_sent`, `last_reminder_sent_date` e a `invoice_url` hospedada para colocar no lembrete. `list_contacts` com `filter_by=Invoice.OverDue` dá o total por cliente. Sem ferramenta de envio de lembrete: os lembretes vão para o conector de e-mail ou voltam como texto, como no MYOB |
+| PayPal | Faturas e prazos de repasse |
+| Stripe | Faturas vencidas e cobranças de assinatura com falha. Puxe sempre que estiver conectado |
+| Airwallex | `list_billing_invoices` com `status: FINALIZED` e `payment_status: UNPAID`. Cada linha traz `amount_due`, `currency`, `due_at`, `days_until_due`, `billing_customer_id` e a página de pagamento `hosted_url` para colocar no lembrete. O Airwallex atribui um `number` próprio (`INV-XXXX-0002`) que não corresponde a nada no sistema contábil: associe pelo número da fatura contábil em `metadata` quando a fatura foi criada com um; senão, por cliente (`retrieve_billing_customer` em `billing_customer_id` para nome e e-mail) mais valor mais vencimento. Faturas `VOIDED` ainda informam `UNPAID`; o filtro de status as descarta. `hosted_url` só existe em faturas `CHARGE_ON_CHECKOUT`; uma fatura `OUT_OF_BAND` (transferência bancária) pode trazer só `pdf_url`. Sem ferramenta de envio de lembrete: os lembretes vão para o conector de e-mail com o link de pagamento no corpo |
 
-**Pull from every connected source, then deduplicate.** The same invoice can appear in both the ledger and the processor. Match on customer plus amount plus date, and prefer the ledger's version — it is what the owner's books say.
+**Puxe de toda fonte conectada e depois remova duplicidades.** A mesma fatura pode aparecer no sistema contábil e no processador. Associe por cliente mais valor mais data e prefira a versão do sistema contábil: é o que a contabilidade do dono diz.
 
-**MYOB gives you the balance and not the person.** It returns customer names and what they owe, with no email address or phone number attached. Match each name to a contact in Gmail, Microsoft 365, or the CRM before drafting, and when no match exists say so by name — "three customers on the list have no email on file" — rather than dropping them out of the run quietly.
+**O MYOB dá o saldo, não a pessoa.** Ele retorna nomes de clientes e quanto devem, sem e-mail nem telefone. Associe cada nome a um contato no Gmail, no Microsoft 365 ou no CRM antes de redigir e, quando não houver correspondência, diga isso pelo nome ("três clientes da lista não têm e-mail registrado") em vez de retirá-los da execução sem avisar.
 
-MYOB is also the one AR source that cannot send. Every MYOB-sourced reminder routes to the mail connector or comes back as copy.
-
----
-
-## The paid-in-the-last-14-days check
-
-This check runs across every connected processor, not just PayPal.
-
-A customer who paid through Stripe on Friday and gets a QuickBooks-driven reminder on Monday is the single most damaging failure in this skill. It is embarrassing, it looks careless, and it lands on the customers who pay reliably.
-
-Check PayPal, Stripe, Square, and Shopify settlements before drafting anything. If any of them shows a recent payment, flag as "possibly paid — verify" rather than drafting.
-
-Window: 14 days for every source except PayPal, which is queried over 7 days (3 on a rate-limit retry) because wider windows trigger its 429s. Say in the summary when PayPal ran on the short window.
-
-Matching key: email where both the ledger and the processor or storefront expose one; otherwise name, marked "name match only — verify" in the table. A processor's customer record and a ledger's customer record for the same person routinely differ in name form; the email is the stable key.
-
-Airwallex's check is the invoice's own `payment_status`: an Airwallex invoice that reads `PAID` while the ledger still carries the balance is "possibly paid — verify." One list call, no date window.
+O MYOB é também a única fonte de contas a receber que não consegue enviar. Todo lembrete com origem no MYOB vai para o conector de e-mail ou volta como texto.
 
 ---
 
-## Sending
+## A checagem de pago nos últimos 14 dias
 
-| Route | When |
+Esta checagem roda em todo processador conectado, não só no PayPal.
+
+Um cliente que pagou pelo Stripe na sexta e recebe um lembrete do QuickBooks na segunda é a falha mais prejudicial desta habilidade. É constrangedor, parece descuido e atinge os clientes que pagam em dia.
+
+Confira as liquidações de PayPal, Stripe, Square e Shopify antes de redigir qualquer coisa. Se alguma mostrar um pagamento recente, marque como "possivelmente paga — verificar" em vez de redigir.
+
+Janela: 14 dias para toda fonte, exceto o PayPal, consultado em 7 dias (3 em nova tentativa por limite), porque janelas maiores acionam os erros 429 dele. Diga no resumo quando o PayPal rodou com a janela curta.
+
+Chave de associação: e-mail quando tanto o sistema contábil quanto o processador ou a loja o expõem; senão, nome, marcado como "associado só pelo nome — verificar" na tabela. O registro de cliente de um processador e o de um sistema contábil para a mesma pessoa costumam diferir na forma do nome; o e-mail é a chave estável.
+
+A checagem do Airwallex é o próprio `payment_status` da fatura: uma fatura do Airwallex que mostra `PAID` enquanto o sistema contábil ainda traz o saldo é "possivelmente paga — verificar". Uma chamada de lista, sem janela de datas.
+
+---
+
+## Envio
+
+| Caminho | Quando |
 |---|---|
-| PayPal | The invoice originated in PayPal. Sends directly, with approval |
-| Stripe | Stripe's own reminder, with approval |
-| Airwallex | No send tool (Airwallex Billing has no API to email an invoice). The reminder goes out through the mail connector (or as copy) with the invoice's `hosted_url` as the pay link, or `pdf_url` when there is no hosted page. For a ledger-only invoice the owner can ask for a link: `create_payment_link` with `title`, `amount`, `currency`, `reference` and `metadata` set to the ledger invoice number, no `shopper_email`. Minted inside the batch approval, never on its own |
-| Gmail or Microsoft 365 | Everything else — queues a real draft in the owner's mailbox |
-| Draft only | No mail connector. Copy formatted to paste |
+| PayPal | A fatura nasceu no PayPal. Envia diretamente, com aprovação |
+| Stripe | O lembrete do próprio Stripe, com aprovação |
+| Airwallex | Sem ferramenta de envio (o Airwallex Billing não tem API para enviar fatura por e-mail). O lembrete sai pelo conector de e-mail (ou como texto) com a `hosted_url` da fatura como link de pagamento, ou `pdf_url` quando não há página hospedada. Para uma fatura que só existe no sistema contábil, o dono pode pedir um link: `create_payment_link` com `title`, `amount`, `currency`, `reference` e `metadata` com o número da fatura contábil, sem `shopper_email`. Gerado dentro da aprovação do lote, nunca por conta própria |
+| Gmail ou Microsoft 365 | Todo o resto: coloca um rascunho real na caixa de e-mail do dono |
+| Só rascunho | Sem conector de e-mail. Texto formatado para colar |
 
-Queuing into the owner's actual mail client is a meaningful improvement over handing back text. It lands in their drafts folder where they already work, and it keeps the thread history intact.
-
----
-
-## Voice
-
-Reminders go out under the owner's name. Read [the shared voice profile](../../../compartilhado/perfil-de-voz.md) before drafting.
-
-Two separate things are at work and both matter:
-
-- `ajuste-de-tom.md` decides **how firm** the message is, from payment history
-- The voice profile decides **how it sounds**
-
-A correctly firm reminder that doesn't sound like the owner still gets rewritten by hand, which is the outcome the skill exists to prevent.
+Colocar na fila do próprio aplicativo de e-mail do dono é uma melhora real em relação a devolver texto. Cai na pasta de rascunhos onde ele já trabalha e mantém o histórico da conversa intacto.
 
 ---
 
-## What doesn't change
+## Voz
 
-- Nothing sends without explicit approval, one batch at a time
-- No reminder to anyone not in an AR report. Never from memory
-- Good payers get gentle, repeat-late payers get firm, and the scoring is unchanged
-- No connector at all still works: an AR CSV in, drafted reminders out
+Os lembretes saem no nome do dono. Leia [o perfil de voz compartilhado](../../../compartilhado/perfil-de-voz.md) antes de redigir.
+
+Duas coisas separadas atuam aqui, e as duas importam:
+
+- `ajuste-de-tom.md` decide **quão firme** é a mensagem, pelo histórico de pagamento
+- O perfil de voz decide **como ela soa**
+
+Um lembrete com a firmeza certa que não soa como o dono ainda acaba reescrito à mão, que é o resultado que a habilidade existe para evitar.
+
+---
+
+## O que não muda
+
+- Nada é enviado sem aprovação explícita, um lote por vez
+- Nenhum lembrete para quem não está em um relatório de contas a receber. Nunca de memória
+- Bons pagadores recebem o tom gentil, quem atrasa com frequência recebe o firme, e a pontuação não muda
+- Sem nenhum conector ainda funciona: entra um CSV de contas a receber, saem lembretes redigidos

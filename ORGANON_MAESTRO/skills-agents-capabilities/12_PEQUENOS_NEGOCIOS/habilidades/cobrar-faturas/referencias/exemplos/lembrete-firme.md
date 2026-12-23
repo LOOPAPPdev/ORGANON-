@@ -1,28 +1,28 @@
-# Firm Reminder — Repeat Late Payer Example
+# Lembrete firme — exemplo de quem atrasa com frequência
 
-**Scenario:** Smith LLC, USD 450 invoice, 47 days past due. Paid late in 3 of last 4 invoices.
+**Situação:** Smith LLC, fatura de USD 450, 47 dias de atraso. Pagou com atraso 3 das últimas 4 faturas.
 
-**Score:** `repeat-late` · **Tone:** Firm
-
----
-
-**Subject:** Past due notice: Invoice #1038 — USD 450 (47 days overdue)
-
-Hi Tom,
-
-Invoice #1038 for USD 450 is now 47 days past due. The original due date was March 11.
-
-Please remit payment by May 2. You can pay online here: [Pay Invoice #1038 — USD 450]
-
-If there's a question about this invoice, reply to this email and I'll sort it out quickly.
-
-[Owner name]
+**Pontuação:** `repeat-late` · **Tom:** Firme
 
 ---
 
-**Why this works:**
-- States the facts directly: amount, invoice number, days overdue, original due date
-- One clear deadline in the body
-- Leaves a professional out ("if there's a question") without being apologetic
-- Single call to action — one payment link
-- Firm but professional — no threats, no caps
+**Assunto:** Aviso de atraso: fatura nº 1038 — USD 450 (47 dias de atraso)
+
+Oi, Tom,
+
+A fatura nº 1038, no valor de USD 450, está com 47 dias de atraso. O vencimento original era 11 de março.
+
+Por favor, faça o pagamento até 2 de maio. Você pode pagar online aqui: [Pagar fatura nº 1038 — USD 450]
+
+Se houver alguma dúvida sobre esta fatura, responda a este e-mail e eu resolvo rapidamente.
+
+[Nome do dono]
+
+---
+
+**Por que funciona:**
+- Diz os fatos diretamente: valor, número da fatura, dias de atraso, vencimento original
+- Um prazo claro no corpo
+- Deixa uma saída profissional ("se houver alguma dúvida") sem pedir desculpas
+- Uma só chamada para ação: um link de pagamento
+- Firme, mas profissional: sem ameaças, sem maiúsculas

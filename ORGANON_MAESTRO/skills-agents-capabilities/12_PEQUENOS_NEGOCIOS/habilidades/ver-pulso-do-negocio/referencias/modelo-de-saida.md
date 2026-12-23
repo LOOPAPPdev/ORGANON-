@@ -1,109 +1,109 @@
-# Output Template
+# Modelo de saída
 
-This is the exact structure every pulse must follow. Do not reorder sections. Omit a section only if its connector returned no data — never leave an empty header.
+Esta é a estrutura exata que todo pulso deve seguir. Não reordene as seções. Omita uma seção só se o conector dela não retornou dados; nunca deixe um título vazio.
 
-Variables in `{{double braces}}` are placeholders — replace with computed values. Arrow convention: ▲ up, ▼ down, ▬ flat (<1% change). Always show the delta value after the arrow.
+Variáveis em `{{chaves duplas}}` são espaços a preencher: troque-as pelos valores calculados. Convenção de setas: ▲ subiu, ▼ caiu, ▬ estável (<1% de mudança). Mostre sempre o valor da variação depois da seta.
 
-`{{CCY}}` is the business's ISO currency code from the `## Business context` block (`../../../compartilhado/moeda-e-pais.md`) — `AUD`, `GBP`, `USD`. Never emit a bare `$`.
+`{{CCY}}` é o código ISO da moeda do negócio, do bloco `## Business context` (`../../../compartilhado/moeda-e-pais.md`) — `AUD`, `GBP`, `USD`. Nunca emita um `$` sozinho.
 
 ---
 
 ```markdown
-# Business Pulse — {{Day, Month Date, Year}}
+# Pulso do negócio — {{dia da semana, dia de mês de ano}}
 
-**Overall: {{🟢|🟡|🔴}} {{one-line status, e.g. "Cash healthy, one overdue invoice needs attention."}}}**
+**Geral: {{🟢|🟡|🔴}} {{situação em uma linha, ex.: "Caixa saudável, uma fatura vencida precisa de atenção."}}}**
 
-## TL;DR
+## Resumo
 
-- {{Most important number-backed fact, e.g. "Cash balance USD 84k, down USD 6k WoW — two large vendor payments cleared."}}
-- {{Second most important, e.g. "USD 3,400 from Acme Corp is 47 days overdue — no response since Mar 12."}}
-- {{Third, e.g. "Pipeline USD 128k weighted; two deals gone cold this week."}}
-
----
-
-## 💰 Cash & Finance — {{🟢|🟡|🔴}}
-
-- **Cash balance**: {{CCY}} {{BALANCE}} ({{▲|▼|▬}} {{CCY}} {{DELTA}} WoW)
-- **MTD revenue**: {{CCY}} {{MTD}} vs. {{CCY}} {{PRIOR_MTD}} last month ({{▲|▼|▬}} {{PCT}}%)
-- **Outstanding AR**: {{CCY}} {{AR_TOTAL}} across {{N}} open invoices
-
-**AR aging**
-- 0–30 days: {{CCY}} {{AR_0_30}}
-- 31–60 days: {{CCY}} {{AR_31_60}} {{🟡 if nonzero}}
-- 61+ days: {{CCY}} {{AR_61}} {{🔴 if nonzero}}
-
-**Overdue > 30 days**
-- {{customer}} — {{CCY}} {{amount}} ({{days}} days overdue)
-- {{customer}} — {{CCY}} {{amount}} ({{days}} days)
+- {{Fato mais importante, com número, ex.: "Saldo de caixa de USD 84k, queda de USD 6k na semana: dois pagamentos grandes a fornecedores compensaram."}}
+- {{Segundo mais importante, ex.: "USD 3,400 da Acme Corp estão com 47 dias de atraso, sem resposta desde 12 de março."}}
+- {{Terceiro, ex.: "Funil ponderado de USD 128k; duas negociações esfriaram nesta semana."}}
 
 ---
 
-## 📈 Revenue & Sales — {{🟢|🟡|🔴}}
+## 💰 Caixa e finanças — {{🟢|🟡|🔴}}
 
-- **7-day settlements**: {{CCY}} {{SETTLEMENTS}} ({{▲|▼|▬}} {{PCT}}% vs. prior 7 days)
-- **PayPal**: {{CCY}} {{PAYPAL_TOTAL}} | **Square**: {{CCY}} {{SQUARE_TOTAL}} {{omit if not connected}}
+- **Saldo de caixa**: {{CCY}} {{BALANCE}} ({{▲|▼|▬}} {{CCY}} {{DELTA}} na semana)
+- **Receita do mês até agora**: {{CCY}} {{MTD}} contra {{CCY}} {{PRIOR_MTD}} no mês passado ({{▲|▼|▬}} {{PCT}}%)
+- **Recebíveis em aberto**: {{CCY}} {{AR_TOTAL}} em {{N}} faturas abertas
 
-**Unusual transactions**
-- {{amount}} — {{counterparty}} — {{status: failed/pending/large}}
-- {{or "No unusual transactions this week."}}
+**Contas a receber por idade**
+- 0–30 dias: {{CCY}} {{AR_0_30}}
+- 31–60 dias: {{CCY}} {{AR_31_60}} {{🟡 se diferente de zero}}
+- 61+ dias: {{CCY}} {{AR_61}} {{🔴 se diferente de zero}}
 
----
-
-## 🔮 Pipeline — {{🟢|🟡|🔴}}
-
-- **Weighted pipeline**: {{CCY}} {{WEIGHTED}} ({{▲|▼|▬}} {{CCY}} {{DELTA}} WoW)
-- **Coverage vs. target**: {{RATIO}}x monthly target {{🟢|🟡|🔴}}
-- **Closed-won this week**: {{CCY}} {{CW}} across {{N}} deals
-- **New deals created**: {{N}} ({{CCY}} {{TOTAL}})
-
-**Deals needing attention**
-- {{deal name}} — {{stage}} — {{why: gone cold / slipped / stalled}}
-- {{or "No deals flagged this week."}}
+**Vencidas há > 30 dias**
+- {{cliente}} — {{CCY}} {{valor}} ({{dias}} dias de atraso)
+- {{cliente}} — {{CCY}} {{valor}} ({{dias}} dias)
 
 ---
 
-## 📅 This Week
+## 📈 Receita e vendas — {{🟢|🟡|🔴}}
 
-- {{Meeting/deadline — external party, why it matters}}
-- {{Meeting/deadline}}
-- {{Meeting/deadline}}
-{{3–5 items max. Omit internal-only calendar noise.}}
+- **Repasses de 7 dias**: {{CCY}} {{SETTLEMENTS}} ({{▲|▼|▬}} {{PCT}}% contra os 7 dias anteriores)
+- **PayPal**: {{CCY}} {{PAYPAL_TOTAL}} | **Square**: {{CCY}} {{SQUARE_TOTAL}} {{omita se não conectado}}
 
----
-
-## ✉️ Watch List
-
-- {{sender / source}} — {{one-line summary of what needs attention}}
-- {{sender / source}} — {{summary}}
-{{Or: "No urgent threads detected." — include this explicitly so the owner knows the check ran.}}
+**Transações incomuns**
+- {{valor}} — {{contraparte}} — {{situação: com falha/pendente/grande}}
+- {{ou "Nenhuma transação incomum nesta semana."}}
 
 ---
 
-## ⚠️ #1 Priority
+## 🔮 Funil — {{🟢|🟡|🔴}}
 
-{{One specific thing to act on today. Name amounts, people, deadlines.
-Not "review cash flow" — say "The USD 4,200 invoice from Acme Corp is 23 days
-overdue. Call Sarah Chen at 415-555-0192 today."}}
+- **Funil ponderado**: {{CCY}} {{WEIGHTED}} ({{▲|▼|▬}} {{CCY}} {{DELTA}} na semana)
+- **Cobertura contra a meta**: {{RATIO}}x a meta mensal {{🟢|🟡|🔴}}
+- **Ganhas nesta semana**: {{CCY}} {{CW}} em {{N}} negociações
+- **Novas negociações criadas**: {{N}} ({{CCY}} {{TOTAL}})
+
+**Negociações que precisam de atenção**
+- {{nome da negociação}} — {{fase}} — {{motivo: esfriou / atrasou / parou}}
+- {{ou "Nenhuma negociação apontada nesta semana."}}
 
 ---
 
-## Appendix
+## 📅 Esta semana
 
-**Window**: {{date range}}
+- {{Reunião/prazo — quem é de fora, por que importa}}
+- {{Reunião/prazo}}
+- {{Reunião/prazo}}
+{{3–5 itens no máximo. Omita ruído interno do calendário.}}
 
-**Sources pulled**: {{list of connectors that returned data}}
+---
 
-**Sources unavailable**: {{list with reason, e.g. "Gmail — auth error" or "Zoho Desk — not connected"}}
+## ✉️ Lista de atenção
 
-**Thresholds used**: {{note any TODO thresholds that are still defaults}}
+- {{remetente / fonte}} — {{resumo em uma linha do que precisa de atenção}}
+- {{remetente / fonte}} — {{resumo}}
+{{Ou: "Nenhuma conversa urgente detectada." — inclua isto explicitamente para o dono saber que a checagem rodou.}}
+
+---
+
+## ⚠️ Prioridade nº 1
+
+{{Uma coisa específica para agir hoje. Cite valores, pessoas, prazos.
+Não "reveja o fluxo de caixa": diga "A fatura de USD 4,200 da Acme Corp está com 23 dias
+de atraso. Ligue hoje para Sarah Chen no 415-555-0192."}}
+
+---
+
+## Apêndice
+
+**Janela**: {{intervalo de datas}}
+
+**Fontes consultadas**: {{lista de conectores que retornaram dados}}
+
+**Fontes indisponíveis**: {{lista com o motivo, ex.: "Gmail — erro de autenticação" ou "Zoho Desk — não conectado"}}
+
+**Limites usados**: {{registre os limites TODO que ainda estão no padrão}}
 ```
 
 ---
 
-## Formatting rules
+## Regras de formatação
 
-1. **Amounts**: the business's currency code, then the figure — `AUD 43k` for thousands, `GBP 1.2m` for millions. No unnecessary decimals, never a bare symbol.
-2. **Percentages**: one decimal for trends (e.g. "▲ 8.3%"), integers elsewhere.
-3. **Dates**: human-readable in prose, in the owner's country convention ("14 Apr" for most countries, "Apr 14" for the US — `../../../compartilhado/moeda-e-pais.md`); ISO in metadata ("2026-04-14").
-4. **Arrow spacing**: `▲ USD 2k` not `▲USD 2k`.
-5. **Length**: aim for one page. Two pages max. If a section balloons, tighten prose.
+1. **Valores**: o código da moeda do negócio e depois o número: `AUD 43k` para milhares, `GBP 1.2m` para milhões. Sem decimais desnecessários, nunca um símbolo sozinho.
+2. **Percentuais**: uma decimal para tendências (ex.: "▲ 8.3%"), inteiros no resto.
+3. **Datas**: legíveis no texto, na convenção do país do dono ("14 abr" na maioria dos países, "Apr 14" nos EUA — `../../../compartilhado/moeda-e-pais.md`); ISO em metadados ("2026-04-14").
+4. **Espaço depois da seta**: `▲ USD 2k`, não `▲USD 2k`.
+5. **Tamanho**: mire em uma página. Duas no máximo. Se uma seção inchar, enxugue o texto.

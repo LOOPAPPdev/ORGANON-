@@ -1,53 +1,53 @@
-# Worked example — prever-fluxo-de-caixa
+# Exemplo resolvido — prever-fluxo-de-caixa
 
-**Scenario:** Small services business. QuickBooks + PayPal connected. Three
-active customers, monthly payroll, office rent.
+**Situação:** pequeno negócio de serviços. QuickBooks + PayPal conectados. Três
+clientes ativos, folha mensal, aluguel do escritório.
 
 ---
 
-## Input data (pulled from connectors)
+## Dados de entrada (puxados dos conectores)
 
-**AR aging (QuickBooks):**
+**Contas a receber por idade (QuickBooks):**
 
-| Customer       | Invoice | Amount   | Due Date   | Days Outstanding |
+| Cliente        | Fatura  | Valor       | Vencimento | Dias em aberto   |
 |----------------|---------|----------|------------|------------------|
-| Acme Corp      | INV-112 | USD 8,400   | Apr 10     | 12               |
-| BlueSky LLC    | INV-108 | USD 14,200  | Apr 22     | 0                |
-| Crestwood Inc  | INV-115 | USD 6,000   | May 5      | —                |
+| Acme Corp      | INV-112 | USD 8,400   | 10 abr     | 12               |
+| BlueSky LLC    | INV-108 | USD 14,200  | 22 abr     | 0                |
+| Crestwood Inc  | INV-115 | USD 6,000   | 5 mai      | —                |
 
-**Historical payment lag (from PayPal settlements):**
+**Atraso histórico de pagamento (dos repasses do PayPal):**
 
-| Customer       | Mean Lag | Std Dev | Payments on Record |
+| Cliente        | Atraso médio | Desvio padrão | Pagamentos registrados |
 |----------------|----------|---------|--------------------|
-| Acme Corp      | 18 days  | 4 days  | 11                 |
-| BlueSky LLC    | 7 days   | 2 days  | 8                  |
-| Crestwood Inc  | 12 days  | 5 days  | 6                  |
+| Acme Corp      | 18 dias  | 4 dias  | 11                 |
+| BlueSky LLC    | 7 dias   | 2 dias  | 8                  |
+| Crestwood Inc  | 12 dias  | 5 dias  | 6                  |
 
-**Fixed costs (QuickBooks recurring AP):**
-- Payroll: USD 22,000 — hits April 15
-- Rent: USD 3,200 — hits May 1
-- Software subscriptions: USD 480 — hits May 1
+**Custos fixos (contas a pagar recorrentes do QuickBooks):**
+- Folha: USD 22,000 — cai em 15 de abril
+- Aluguel: USD 3,200 — cai em 1º de maio
+- Assinaturas de software: USD 480 — caem em 1º de maio
 
 ---
 
-## Step 3 output — adjusted inflow dates
+## Saída da Etapa 3 — datas de entrada ajustadas
 
-| Customer       | Invoice Amount | Adj. Receipt Date | Notes                             |
+| Cliente        | Valor da fatura | Data ajustada de recebimento | Observações              |
 |----------------|---------------|-------------------|-----------------------------------|
-| Acme Corp      | USD 8,400        | Apr 28            | Due Apr 10 + 18-day mean lag      |
-| BlueSky LLC    | USD 14,200       | Apr 29            | Due Apr 22 + 7-day mean lag       |
-| Crestwood Inc  | USD 6,000        | May 17            | Due May 5 + 12-day mean lag       |
+| Acme Corp      | USD 8,400        | 28 abr            | Vence 10 abr + atraso médio de 18 dias |
+| BlueSky LLC    | USD 14,200       | 29 abr            | Vence 22 abr + atraso médio de 7 dias |
+| Crestwood Inc  | USD 6,000        | 17 mai            | Vence 5 mai + atraso médio de 12 dias |
 
 ---
 
-## Step 4 output — 30/60/90 forecast
+## Saída da Etapa 4 — previsão de 30/60/90
 
-Confidence band calculation:
-- Weighted avg stddev: 3.6 days
-- Weighted avg mean lag: 12.7 days
+Cálculo da faixa de confiança:
+- Desvio padrão médio ponderado: 3.6 dias
+- Atraso médio ponderado: 12.7 dias
 - band_pct = 3.6 / 12.7 = **28.3%**
 
-| Window  | Expected Inflows | Expected Outflows | Net      | Low (−28%) | High (+28%) |
+| Janela  | Entradas esperadas | Saídas esperadas | Líquido  | Baixo (−28%) | Alto (+28%) |
 |---------|-----------------|-------------------|----------|------------|-------------|
 | 0–30d   | USD 22,600         | USD 22,000           | +USD 600    | −USD 5,928    | +USD 7,128     |
 | 31–60d  | USD 6,000          | USD 3,680            | +USD 2,320  | +USD 1,670    | +USD 2,970     |
@@ -55,38 +55,38 @@ Confidence band calculation:
 
 ---
 
-## Step 5 output — risks flagged
+## Saída da Etapa 5 — riscos apontados
 
-1. **Payroll crunch:** Payroll (USD 22,000) hits April 15. Low-band inflows through
-   April 14: USD 0 (both AR receipts fall April 28–29). Shortfall risk: up to USD 22,000.
-   *Recommend: confirm receivables timing with Acme and BlueSky before April 14.*
+1. **Aperto na folha:** a folha (USD 22,000) cai em 15 de abril. Entradas da faixa baixa até
+   14 de abril: USD 0 (os dois recebimentos caem em 28–29 de abril). Risco de falta: até USD 22,000.
+   *Recomendação: confirme o prazo dos recebíveis com Acme e BlueSky antes de 14 de abril.*
 
-2. **Late-payer risk:** Acme Corp historically pays 18 days late. Their USD 8,400
-   invoice (due Apr 10) shifts to April 28 — after payroll.
+2. **Risco de cliente que atrasa:** a Acme Corp costuma pagar com 18 dias de atraso. A fatura de USD 8,400
+   dela (vence 10 abr) passa para 28 de abril, depois da folha.
 
 ---
 
-## Step 6 output — chat summary
+## Saída da Etapa 6 — resumo na conversa
 
 ```
-Cash Flow Snapshot — Apr 23 → Jul 21, 2026
-Sources: QuickBooks, PayPal
+Previsão de fluxo de caixa — 23 abr → 21 jul 2026
+Fontes: QuickBooks, PayPal
 
-              Expected    Low        High
-30-day net:   +USD 600      −USD 5,928    +USD 7,128
-60-day net:   +USD 2,320    +USD 1,670    +USD 2,970
-90-day net:   USD 0         —          —
+                 Esperado    Baixo       Alto
+Líquido 30 dias: +USD 600      −USD 5,928    +USD 7,128
+Líquido 60 dias: +USD 2,320    +USD 1,670    +USD 2,970
+Líquido 90 dias: USD 0         —          —
 
-⚠ 2 risks flagged:
-  • Payroll crunch: USD 22K payroll hits Apr 15; AR receipts don't clear until
-    Apr 28–29. Low-band shortfall risk: up to USD 22,000.
-  • Late-payer: Acme Corp (mean 18-day lag) shifts USD 8,400 past payroll date.
+⚠ 2 riscos apontados:
+  • Aperto na folha: a folha de USD 22K cai em 15 abr; os recebimentos só entram em
+    28–29 abr. Risco de falta na faixa baixa: até USD 22,000.
+  • Cliente que atrasa: Acme Corp (atraso médio de 18 dias) leva USD 8,400 para depois da folha.
 
-Confidence band: ±28% (based on historical payment variance across 3 customers).
+Faixa de confiança: ±28% (com base na variação histórica de pagamento de 3 clientes).
 
-This forecast is based on QuickBooks AR/AP and PayPal settlement history.
-It is not a substitute for accounting advice — verify with your bookkeeper
-before making financing decisions.
+Esta previsão se baseia nas contas a receber/pagar do QuickBooks e no histórico de repasses
+do PayPal. Ela não substitui orientação contábil: confirme com seu contador
+antes de tomar decisões de financiamento.
 ```
 
-**XLSX:** `cash-flow-snapshot-2026-04-23.xlsx` — Summary / Detail / Risks sheets.
+**XLSX:** `cash-flow-snapshot-2026-04-23.xlsx` — abas Resumo / Detalhe / Riscos.

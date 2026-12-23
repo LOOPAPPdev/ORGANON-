@@ -1,44 +1,44 @@
-# Tone Matching
+# Ajuste de tom
 
-Scoring logic and email tone guidelines for cobrar-faturas.
+Lógica de pontuação e orientações de tom dos e-mails de cobrar-faturas.
 
-## Scoring
+## Pontuação
 
-Score each customer using QuickBooks payment history for the last 12 months. Require a minimum of 3 invoices to score; fewer than 3 defaults to `occasionally-late`.
+Pontue cada cliente com o histórico de pagamentos do QuickBooks dos últimos 12 meses. Exija no mínimo 3 faturas para pontuar; com menos de 3, o padrão é `occasionally-late`.
 
-| Score | Criteria |
+| Pontuação | Critério |
 |---|---|
-| `good-payer` | Paid on time or early in ≥ 75% of invoices |
-| `occasionally-late` | Paid late in 25–50% of invoices, or fewer than 3 invoices on record |
-| `repeat-late` | Paid late in > 50% of invoices |
+| `good-payer` | Pagou no prazo ou antes em ≥ 75% das faturas |
+| `occasionally-late` | Pagou com atraso em 25–50% das faturas, ou menos de 3 faturas registradas |
+| `repeat-late` | Pagou com atraso em > 50% das faturas |
 
-"On time" means payment received on or before the invoice due date.
+"No prazo" significa pagamento recebido até a data de vencimento da fatura.
 
-## Tone by score
+## Tom por pontuação
 
-| Score | Tone | Character |
+| Pontuação | Tom | Caráter |
 |---|---|---|
-| `good-payer` | Gentle | Friendly, assumes oversight. Opens with grace. |
-| `occasionally-late` | Neutral | Professional, no judgment. Factual follow-up. |
-| `repeat-late` | Firm | Direct, states a deadline. No warmth, no accusation. |
+| `good-payer` | Gentil | Amigável, supõe esquecimento. Abre com compreensão. |
+| `occasionally-late` | Neutro | Profissional, sem julgamento. Acompanhamento factual. |
+| `repeat-late` | Firme | Direto, dá um prazo. Sem calor, sem acusação. |
 
-## Subject lines
+## Linhas de assunto
 
-- Gentle: `Quick reminder: Invoice #[N] for $[amount]`
-- Neutral: `Following up: Invoice #[N] — $[amount] past due`
-- Firm: `Past due notice: Invoice #[N] — $[amount] ([X] days overdue)`
+- Gentil: `Lembrete rápido: fatura nº [N], no valor de $[valor]`
+- Neutro: `Acompanhamento: fatura nº [N] — $[valor] em atraso`
+- Firme: `Aviso de atraso: fatura nº [N] — $[valor] ([X] dias de atraso)`
 
-## Body structure (all tones)
+## Estrutura do corpo (todos os tons)
 
-Every reminder includes: invoice number(s), total amount due, original due date, days overdue, and payment link or instructions.
+Todo lembrete inclui: número(s) da fatura, valor total devido, vencimento original, dias de atraso e link ou instruções de pagamento.
 
-Tone-specific additions:
-- **Gentle**: one acknowledgment sentence ("I know things get busy")
-- **Neutral**: none — facts only
-- **Firm**: one deadline sentence ("Please remit by [date]")
+Acréscimos por tom:
+- **Gentil**: uma frase de reconhecimento ("Sei que a correria é grande")
+- **Neutro**: nenhum; só fatos
+- **Firme**: uma frase de prazo ("Por favor, pague até [data]")
 
-One call to action per email. Never two.
+Uma chamada para ação por e-mail. Nunca duas.
 
-## Consolidation rule
+## Regra de consolidação
 
-If a customer has multiple overdue invoices, combine into one email. List each invoice (number, amount, due date), then state the combined total. Use the customer's score, not the most overdue invoice's score.
+Se um cliente tem várias faturas vencidas, junte-as em um só e-mail. Liste cada fatura (número, valor, vencimento) e depois diga o total somado. Use a pontuação do cliente, não a da fatura mais atrasada.

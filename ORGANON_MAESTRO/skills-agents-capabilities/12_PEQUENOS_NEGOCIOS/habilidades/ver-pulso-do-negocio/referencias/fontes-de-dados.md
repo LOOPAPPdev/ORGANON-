@@ -1,173 +1,173 @@
-# Data Sources
+# Fontes de dados
 
-Exact mapping from each pulse section to the MCP tool that produces it. **Dispatch all calls in a single parallel batch** — do not pull serially.
+Correspondência exata entre cada seção do pulso e a ferramenta MCP que a produz. **Dispare todas as chamadas em um só lote paralelo**; não puxe em série.
 
-## Cash & Finance (the ledger)
+## Caixa e finanças (o sistema contábil)
 
-Whichever ledger is connected feeds this section — MYOB, NetSuite, QuickBooks, Xero, or Zoho Books, as peers (`../../../compartilhado/neutralidade-de-conectores.md`). The QuickBooks table is first only because it is the longest; the Xero, NetSuite, MYOB, and Zoho Books tables below map the same metrics. Amounts carry the business's currency code (`../../../compartilhado/moeda-e-pais.md`); thresholds are in that currency.
+O sistema contábil que estiver conectado alimenta esta seção: MYOB, NetSuite, QuickBooks, Xero ou Zoho Books, como equivalentes (`../../../compartilhado/neutralidade-de-conectores.md`). A tabela do QuickBooks vem primeiro só por ser a mais longa; as de Xero, NetSuite, MYOB e Zoho Books, abaixo, cobrem as mesmas métricas. Os valores levam o código da moeda do negócio (`../../../compartilhado/moeda-e-pais.md`); os limites estão nessa moeda.
 
 ### QuickBooks
 
-| Metric | Tool | Notes |
+| Métrica | Ferramenta | Observações |
 |---|---|---|
-| Cash / bank balance | `cash_flow_quickbooks_account` | Current balance; show delta vs. prior week if available |
-| MTD revenue | `profit_loss_quickbooks_account` | Current month vs. prior month. Read income and expenses from the report rows or `monthlyBreakdown`; the response's top-level `totalExpenses`, `grossProfit`, and `grossProfitMargin` report 0 / 100% against real rows (a defect in the response shape), so never read them |
-| Outstanding receivables | QuickBooks invoice list | Filter to open/unpaid |
-| AR aging | QuickBooks invoice list | Group by days since due: 0–30, 31–60, 61+ |
-| Overdue invoices | QuickBooks invoice list | Filter to due_date > 30 days past; name customer + amount + days overdue |
+| Saldo de caixa / banco | `cash_flow_quickbooks_account` | Saldo atual; mostre a variação contra a semana anterior, se houver |
+| Receita do mês até agora | `profit_loss_quickbooks_account` | Mês atual contra o anterior. Leia receita e despesas das linhas do relatório ou de `monthlyBreakdown`; os campos de topo `totalExpenses`, `grossProfit` e `grossProfitMargin` da resposta informam 0 / 100% contra linhas reais (um defeito no formato da resposta), então nunca os leia |
+| Recebíveis em aberto | Lista de faturas do QuickBooks | Filtre por abertas/não pagas |
+| Contas a receber por idade | Lista de faturas do QuickBooks | Agrupe por dias desde o vencimento: 0–30, 31–60, 61+ |
+| Faturas vencidas | Lista de faturas do QuickBooks | Filtre por due_date há > 30 dias; cite cliente + valor + dias de atraso |
 
-**Ledger state handling**: if the ledger's cash read returns an error, empty response, or "not connected" state, mark the entire Cash section as "n/a — ledger unavailable" (naming which) and continue. Do not retry.
+**Tratamento do estado do sistema contábil**: se a leitura de caixa retornar um erro, uma resposta vazia ou um estado "não conectado", marque toda a seção Caixa como "n/d — sistema contábil indisponível" (dizendo qual) e continue. Não tente de novo.
 
 ### Xero
 
-| Metric | Tool | Notes |
+| Métrica | Ferramenta | Observações |
 |---|---|---|
-| Cash / bank balance | `get_cash_position` | Same role as the QuickBooks cash read |
-| MTD revenue, P&L trend | `get_profit_and_loss` | Current month vs. prior |
-| Receivables, AR aging, overdue | `get_aged_receivables` | Name customer + amount + days overdue. (`get_contacts_and_receivables` is deprecated in the Xero server; do not call it) |
+| Saldo de caixa / banco | `get_cash_position` | O mesmo papel da leitura de caixa do QuickBooks |
+| Receita do mês até agora, tendência do resultado | `get_profit_and_loss` | Mês atual contra o anterior |
+| Recebíveis, contas a receber por idade, vencidas | `get_aged_receivables` | Cite cliente + valor + dias de atraso. (`get_contacts_and_receivables` está obsoleta no servidor do Xero; não a chame) |
 
 ### NetSuite
 
-| Metric | Tool | Notes |
+| Métrica | Ferramenta | Observações |
 |---|---|---|
-| Cash, receivables, P&L | `ns_runReport` / `ns_runCustomSuiteQL` | Same metrics, same section |
+| Caixa, recebíveis, resultado | `ns_runReport` / `ns_runCustomSuiteQL` | As mesmas métricas, a mesma seção |
 
 ### MYOB
 
-| Metric | Tool | Notes |
+| Métrica | Ferramenta | Observações |
 |---|---|---|
-| MTD revenue, P&L trend | `myob_get_profit_loss` | Resolve the financial year first with `myob_get_financial_year_dates` |
-| Receivables, overdue | `myob_get_outstanding_customer_balances` | No cash balance exists in MYOB; leave the cash line as "not available from MYOB" |
+| Receita do mês até agora, tendência do resultado | `myob_get_profit_loss` | Resolva primeiro o ano fiscal com `myob_get_financial_year_dates` |
+| Recebíveis, vencidos | `myob_get_outstanding_customer_balances` | Não existe saldo de caixa no MYOB; deixe a linha de caixa como "não disponível no MYOB" |
 
 ### Zoho Books
 
-Every call takes `organization_id` from `list_organizations`.
+Toda chamada recebe `organization_id` de `list_organizations`.
 
-| Metric | Tool | Notes |
+| Métrica | Ferramenta | Observações |
 |---|---|---|
-| Cash / bank balance | `list_bank_accounts` with `filter_by=Status.Active` | Sum `current_balance` across bank and cash accounts (`bcy_balance` is the same figure in base currency). No history endpoint, so the WoW delta needs the prior pulse's stored figure or is omitted |
-| MTD revenue | `list_invoices` with `date_start`/`date_end` for the month and `response_option=3` | Returns the count and the summed `total`; invoiced revenue, not a P&L — say so. Zoho Books exposes no P&L report endpoint |
-| Outstanding receivables | `list_invoices` with `status=unpaid` and `response_option=3` | Summed `balance` |
-| AR aging, overdue invoices | `list_invoices` with `status=overdue`, sorted by `due_date` | Each carries `due_days` ("Overdue by 323 days"), `customer_name`, `balance`, `email`; bucket by due date yourself |
+| Saldo de caixa / banco | `list_bank_accounts` com `filter_by=Status.Active` | Some `current_balance` das contas de banco e caixa (`bcy_balance` é o mesmo valor na moeda-base). Não há endpoint de histórico, então a variação semanal precisa do valor salvo do pulso anterior ou é omitida |
+| Receita do mês até agora | `list_invoices` com `date_start`/`date_end` do mês e `response_option=3` | Retorna a contagem e o `total` somado; é receita faturada, não resultado: diga isso. O Zoho Books não expõe endpoint de relatório de resultado |
+| Recebíveis em aberto | `list_invoices` com `status=unpaid` e `response_option=3` | `balance` somado |
+| Contas a receber por idade, faturas vencidas | `list_invoices` com `status=overdue`, ordenado por `due_date` | Cada uma traz `due_days` ("Overdue by 323 days"), `customer_name`, `balance`, `email`; distribua você mesmo em faixas pelo vencimento |
 
-Zoho Desk is a separate connector and a separate organisation ID; it feeds the support section below, not this one.
+O Zoho Desk é um conector separado, com outro ID de organização; ele alimenta a seção de atendimento abaixo, não esta.
 
-## Revenue & Sales (PayPal / Square / Stripe)
+## Receita e vendas (PayPal / Square / Stripe)
 
-| Metric | Tool | Notes |
+| Métrica | Ferramenta | Observações |
 |---|---|---|
-| 7-day settlement total | PayPal transactions | Sum completed settlements in window |
-| Sales trend | PayPal transactions | This 7 days vs. prior 7 days; compute delta |
-| Failed / pending transactions | PayPal transactions | Flag any > 200 (business currency; `limites.md`) |
-| Square settlements | Square (if connected) | Same as PayPal — sum + trend |
-| Stripe revenue | Stripe `list_invoices` (if connected) | Paid invoices in window |
-| Stripe failed payments | Stripe API read — charges/payment intents (if connected) | Failed charges in window; flag any > 200 (business currency) |
-| Stripe disputes | Stripe API read — disputes (if connected) | Any dispute opened in window goes to the watch list, named |
+| Total de repasses em 7 dias | Transações do PayPal | Some os repasses concluídos na janela |
+| Tendência de vendas | Transações do PayPal | Estes 7 dias contra os 7 anteriores; calcule a variação |
+| Transações com falha / pendentes | Transações do PayPal | Aponte toda > 200 (moeda do negócio; `limites.md`) |
+| Repasses do Square | Square (se conectado) | Igual ao PayPal: soma + tendência |
+| Receita do Stripe | `list_invoices` do Stripe (se conectado) | Faturas pagas na janela |
+| Pagamentos com falha no Stripe | Leitura da API do Stripe — charges/payment intents (se conectado) | Cobranças com falha na janela; aponte toda > 200 (moeda do negócio) |
+| Contestações do Stripe | Leitura da API do Stripe — disputes (se conectado) | Toda contestação aberta na janela vai para a lista de atenção, pelo nome |
 
-Use whichever payment connectors are available. If both PayPal and Square are connected, report combined and per-source.
+Use os conectores de pagamento disponíveis. Se PayPal e Square estiverem conectados, relate o total e o valor por fonte.
 
-## Pipeline (HubSpot)
+## Funil (HubSpot)
 
-| Metric | Tool | Notes |
+| Métrica | Ferramenta | Observações |
 |---|---|---|
-| Pipeline by stage | `search_crm_objects` type=deals (`get_crm_objects` needs explicit IDs; see `../../../compartilhado/formatos-de-chamada.md`) | Group by deal stage; sum amount |
-| Deals closed this week | `search_crm_objects` | Filter closedate in window, stage = closed-won |
-| Deals gone cold | `search_crm_objects` | Filter `notes_last_updated` > 7 days ago, open stage. That is HubSpot's "Last Activity Date" on deals — there is no `hs_last_activity_date` or `hs_lastactivitydate` property |
-| New leads this week | `search_crm_objects` | Filter createdate in window |
-| Stalled/slipped deals | `search_crm_objects` | Open deals where closedate < today |
+| Funil por fase | `search_crm_objects` type=deals (`get_crm_objects` precisa de IDs explícitos; veja `../../../compartilhado/formatos-de-chamada.md`) | Agrupe por fase; some o valor |
+| Negociações fechadas na semana | `search_crm_objects` | Filtre closedate na janela, fase = closed-won |
+| Negociações que esfriaram | `search_crm_objects` | Filtre `notes_last_updated` > 7 dias atrás, fase aberta. É a "Last Activity Date" do HubSpot em negociações; não existe propriedade `hs_last_activity_date` nem `hs_lastactivitydate` |
+| Novos contatos da semana | `search_crm_objects` | Filtre createdate na janela |
+| Negociações paradas/atrasadas | `search_crm_objects` | Negociações abertas com closedate < hoje |
 
-## Commitments (Google Calendar)
+## Compromissos (Google Calendar)
 
-| Metric | Tool | Notes |
+| Métrica | Ferramenta | Observações |
 |---|---|---|
-| This week's key items | `list_events` | Filter to current week; surface meetings with customers, deadlines, important holds |
-| Next 7 days | `list_events` | Forward-looking view; highlight anything with external parties |
+| Itens principais da semana | `list_events` | Filtre pela semana atual; mostre reuniões com clientes, prazos, reservas importantes |
+| Próximos 7 dias | `list_events` | Visão para a frente; destaque tudo que envolva gente de fora |
 
-## Watch List (Gmail or Microsoft 365)
+## Lista de atenção (Gmail ou Microsoft 365)
 
-| Metric | Tool | Notes |
+| Métrica | Ferramenta | Observações |
 |---|---|---|
-| Urgent threads | `search_threads` | Query: `is:important OR is:starred` in last 7 days |
-| Customer escalations | `search_threads` | Query: terms like "escalation," "complaint," "cancel," "refund," "urgent" in last 7 days |
-| Time-sensitive requests | `search_threads` | Query: `is:unread` + keywords like "deadline," "ASAP," "today" |
+| Conversas urgentes | `search_threads` | Consulta: `is:important OR is:starred` nos últimos 7 dias |
+| Escalonamentos de clientes | `search_threads` | Consulta: termos como "reclamação", "cancelar", "reembolso", "urgente" e, em inglês, "escalation," "complaint," "cancel," "refund," "urgent" nos últimos 7 dias |
+| Pedidos com prazo | `search_threads` | Consulta: `is:unread` + palavras como "prazo", "hoje" e, em inglês, "deadline," "ASAP," "today" |
 
-**Gmail fallback**: if the Gmail call errors (auth flaky), skip Watch List silently and add "Gmail unavailable" to the appendix. Do not surface the error in the pulse body.
+**Alternativa do Gmail**: se a chamada do Gmail der erro (autenticação instável), pule a Lista de atenção em silêncio e acrescente "Gmail indisponível" ao apêndice. Não mostre o erro no corpo do pulso.
 
-## Internal Signals (Slack / Teams)
+## Sinais internos (Slack / Teams)
 
-| Metric | Tool | Notes |
+| Métrica | Ferramenta | Observações |
 |---|---|---|
-| Urgent threads | Slack search (if connected) | Threads with @mentions or urgency signals in owner-relevant channels |
-| Action items | Slack search | Messages directed at the owner or tagged for follow-up |
+| Conversas urgentes | Busca do Slack (se conectado) | Conversas com @menções ou sinais de urgência em canais relevantes para o dono |
+| Itens de ação | Busca do Slack | Mensagens dirigidas ao dono ou marcadas para acompanhamento |
 
-Every section below this point follows the same rule: include only if the connector is available; omit the section entirely if not.
+Toda seção daqui para baixo segue a mesma regra: inclua só se o conector estiver disponível; omita a seção inteira se não estiver.
 
-## Commerce (Shopify, if connected)
+## Comércio (Shopify, se conectado)
 
-| Metric | Tool | Notes |
+| Métrica | Ferramenta | Observações |
 |---|---|---|
-| Orders, revenue, sales trend | `list-orders`, `run-analytics-query` | This 7 days vs. prior 7 |
-| Fulfillment issues | `list-orders` filtered to unfulfilled past promise | Named orders to the watch list |
+| Pedidos, receita, tendência de vendas | `list-orders`, `run-analytics-query` | Estes 7 dias contra os 7 anteriores |
+| Problemas de entrega | `list-orders` filtrado por não enviados além do prazo | Pedidos citados na lista de atenção |
 
-## Fulfillment (Square, if connected)
+## Entregas (Square, se conectado)
 
-| Metric | Tool | Notes |
+| Métrica | Ferramenta | Observações |
 |---|---|---|
-| Fulfillment issues | Square orders API via `make_api_request` | Same watch-list treatment as Shopify |
+| Problemas de entrega | API de pedidos do Square por `make_api_request` | O mesmo tratamento de lista de atenção do Shopify |
 
-## Payroll (Gusto, if connected)
+## Folha de pagamento (Gusto, se conectado)
 
-| Metric | Tool | Notes |
+| Métrica | Ferramenta | Observações |
 |---|---|---|
-| Next payroll run | `list_payrolls` / `list_pay_periods` | Date and expected amount — the week's biggest cash commitment |
+| Próxima folha | `list_payrolls` / `list_pay_periods` | Data e valor esperado: o maior compromisso de caixa da semana |
 
-## Ads (TikTok Ads, if connected)
+## Anúncios (TikTok Ads, se conectado)
 
-| Metric | Tool | Notes |
+| Métrica | Ferramenta | Observações |
 |---|---|---|
-| Ad spend, results, cost per result | TikTok reporting (`report_integrated_get`) | Last 7 days vs. prior 7; sits beside the sales trend |
+| Gasto com anúncios, resultados, custo por resultado | Relatórios do TikTok (`report_integrated_get`) | Últimos 7 dias contra os 7 anteriores; fica ao lado da tendência de vendas |
 
-## Card spend (Ramp / Expensify, if connected)
+## Gasto de cartão (Ramp / Expensify, se conectados)
 
-| Metric | Tool | Notes |
+| Métrica | Ferramenta | Observações |
 |---|---|---|
-| Week's card spend | Ramp `ramp_get_transactions` | Sum for window; call out any single transaction > 500 (business currency) |
-| Account balance | Ramp `ramp_get_ramp_business_account_balance` | Read-only |
-| Card spend + missing receipts | Expensify `Search` | Read-only; count expenses without receipts |
+| Gasto de cartão da semana | Ramp `ramp_get_transactions` | Some na janela; destaque toda transação individual > 500 (moeda do negócio) |
+| Saldo da conta | Ramp `ramp_get_ramp_business_account_balance` | Só leitura |
+| Gasto de cartão + comprovantes faltantes | Expensify `Search` | Só leitura; conte despesas sem comprovante |
 
-## Signatures (DocuSign, if connected)
+## Assinaturas (DocuSign, se conectado)
 
-| Metric | Tool | Notes |
+| Métrica | Ferramenta | Observações |
 |---|---|---|
-| Unsigned envelopes | `getEnvelopes` filtered to sent status | Flag any sitting unsigned > 3 days, named |
+| Envelopes não assinados | `getEnvelopes` filtrado pela situação enviado | Aponte todo envelope sem assinatura há > 3 dias, pelo nome |
 
-## Internal signals (RingEx Chat, if connected)
+## Sinais internos (RingEx Chat, se conectado)
 
-| Metric | Tool | Notes |
+| Métrica | Ferramenta | Observações |
 |---|---|---|
-| Urgent team-chat posts | `read_team_chat` | Same role as Slack: escalation keywords, threads needing the owner. Chat only — no call data exists here |
+| Mensagens urgentes da equipe | `read_team_chat` | O mesmo papel do Slack: palavras de escalonamento, conversas que precisam do dono. Só chat: não há dados de ligações aqui |
 
-## Customer Support (Zoho Desk, if connected)
+## Atendimento ao cliente (Zoho Desk, se conectado)
 
-| Metric | Tool | Notes |
+| Métrica | Ferramenta | Observações |
 |---|---|---|
-| Open tickets, escalations | `getTickets` (`status`, `priority`, `sortBy=recentThread`) / `getTicketsMetrics` | Count open; flag any > 48h unresolved and any priority High, named. `getTickets` rejects an `include` parameter — request extra fields with `fields` |
+| Chamados abertos, escalonamentos | `getTickets` (`status`, `priority`, `sortBy=recentThread`) / `getTicketsMetrics` | Conte os abertos; aponte todo chamado > 48h sem solução e toda prioridade High, pelo nome. `getTickets` rejeita um parâmetro `include`; peça campos extras com `fields` |
 
-## Risks scan
+## Varredura de riscos
 
-Run these alongside the metric pulls — don't wait for metrics to finish first.
+Rode estas junto com as buscas de métricas; não espere as métricas terminarem primeiro.
 
-| Risk | Source | Trigger condition |
+| Risco | Fonte | Condição de disparo |
 |---|---|---|
-| Overdue AR | Ledger invoices / aged receivables | due_date > 30 days past, unpaid |
-| Stalled deals | HubSpot | Open deal, no activity 7+ days |
-| Slipped deals | HubSpot | Open deal, closedate in past |
-| Urgent mail threads | Gmail or Microsoft 365 | `is:important` or escalation keywords |
-| Failed payments | PayPal / Square / Stripe | Failed or pending > 200 (business currency) |
-| New dispute | Stripe / PayPal | Any dispute opened in window — always a watch-list item |
-| Stale unsigned envelope | DocuSign | Sent envelope unsigned > 3 days |
-| Missing receipts piling up | Expensify | 5+ expenses without receipts in window |
+| Recebíveis vencidos | Faturas do sistema contábil / recebíveis por idade | due_date há > 30 dias, não paga |
+| Negociações paradas | HubSpot | Negociação aberta, sem atividade há 7+ dias |
+| Negociações atrasadas | HubSpot | Negociação aberta, closedate no passado |
+| Conversas de e-mail urgentes | Gmail ou Microsoft 365 | `is:important` ou palavras de escalonamento |
+| Pagamentos com falha | PayPal / Square / Stripe | Com falha ou pendente > 200 (moeda do negócio) |
+| Nova contestação | Stripe / PayPal | Toda contestação aberta na janela: sempre um item da lista de atenção |
+| Envelope antigo sem assinatura | DocuSign | Envelope enviado e sem assinatura há > 3 dias |
+| Comprovantes faltantes se acumulando | Expensify | 5+ despesas sem comprovante na janela |
 
-## Parallelization
+## Paralelismo
 
-All of the above should fire in a single tool-call batch. A complete pulse is typically 8–15 parallel calls. If one errors, the rest proceed normally and the failed source appears in "Sources unavailable" at the bottom of the pulse.
+Tudo acima deve disparar em um só lote de chamadas. Um pulso completo costuma ter 8–15 chamadas paralelas. Se uma der erro, as demais seguem normalmente e a fonte que falhou aparece em "Fontes indisponíveis" no fim do pulso.

@@ -12,239 +12,234 @@ description: >
 compatibility: "Exige um ou mais destes: MCP de sistema contábil (MYOB, NetSuite, QuickBooks, Xero, Zoho Books), MCP do PayPal, MCP do Shopify, MCP do Square, MCP do Stripe, envio de arquivo (CSV como alternativa). A saída usa a skill xlsx."
 ---
 
-# Cash Flow Snapshot
+# Previsão de fluxo de caixa
 
-Produces a 30/60/90-day cash flow forecast with percentage-variance confidence
-bands and named risk flags. Delivers a two-part output: a concise chat summary
-and a downloadable XLSX workbook.
+Produz uma previsão de fluxo de caixa de 30/60/90 dias, com faixas de confiança em
+variação percentual e alertas de risco nomeados. Entrega duas partes: um resumo conciso na conversa
+e uma planilha XLSX para baixar.
 
-**Quick start**
+**Começo rápido**
 
-> "Will I make payroll next month?"
+> "Vou conseguir pagar a folha no mês que vem?"
 
-Claude pulls the current bank balance, AR/AP, and fixed costs from connected
-sources, calculates expected inflows and outflows across 30, 60, and 90-day
-windows, applies confidence bands from each customer's payment variance, and
-flags specific risks by name.
+O Claude puxa o saldo bancário atual, contas a receber e a pagar e custos fixos das fontes
+conectadas, calcula as entradas e saídas esperadas em janelas de 30, 60 e 90
+dias, aplica faixas de confiança com base na variação de pagamento de cada cliente e
+aponta riscos específicos pelo nome.
 
 ---
 
-## Workflow
+## Fluxo de trabalho
 
-### Step 1 — Identify available data sources
+### Etapa 1 — Identificar as fontes de dados disponíveis
 
-Check which connectors are live. Pull from every one that is, in one batch:
+Verifique quais conectores estão ativos. Puxe de todos os que estiverem, em um só lote:
 
-1. The ledger — MYOB, NetSuite, QuickBooks, Xero, or Zoho Books, whichever is connected — for AR aging, AP, fixed costs, and the cash balance. Ledgers are peers (`../../compartilhado/neutralidade-de-conectores.md`); if two are connected, ask which is the source of record and take totals from that one only
-2. PayPal — transaction history and settlement timing
-3. Square — sales and payout history
-4. Stripe — charge and payout history
-5. Shopify — orders (`list-orders`) as the inflow, plus payout timing. Shopify on its own is enough to run: for a commerce business it is often the largest inflow. The payout read may fail because the connector's scopes exclude Shopify Payments — then ask the owner for their payout schedule and model from that; never infer a lag (`referencias/fontes-v2.md`)
-6. CSV upload — when no connector is connected
+1. O sistema contábil — MYOB, NetSuite, QuickBooks, Xero ou Zoho Books, o que estiver conectado — para contas a receber por idade, contas a pagar, custos fixos e saldo de caixa. Sistemas contábeis são equivalentes (`../../compartilhado/neutralidade-de-conectores.md`); se houver dois conectados, pergunte qual é a fonte oficial e tire os totais só dele
+2. PayPal — histórico de transações e prazos de repasse
+3. Square — histórico de vendas e repasses
+4. Stripe — histórico de cobranças e repasses
+5. Shopify — pedidos (`list-orders`) como entrada, mais o prazo de repasse. O Shopify sozinho basta para rodar: em um comércio, ele costuma ser a maior entrada. A leitura de repasses pode falhar porque as permissões do conector excluem o Shopify Payments; nesse caso, peça ao dono o calendário de repasses e modele com isso; nunca deduza um atraso (`referencias/fontes-v2.md`)
+6. Envio de CSV — quando nenhum conector está conectado
 
-If no connector is live and no file is attached, ask the user to either connect
-a source or upload a CSV (income/expense tabular data, any reasonable format).
-Note which sources were used in the output — this affects confidence band width.
+Se nenhum conector estiver ativo e nenhum arquivo estiver anexado, peça ao usuário para conectar
+uma fonte ou enviar um CSV (dados tabulares de receitas/despesas, em qualquer formato razoável).
+Registre na saída quais fontes foram usadas; isso afeta a largura da faixa de confiança.
 
-**Always establish the starting cash balance** — "will I make payroll" is a
-question about the balance, not the net. Pull it in Step 2, or ask: "What's in
-the business account right now, and as of what date?" **Never assume one.** If
-nobody knows, head the output "no opening balance — net change only" and drop
-cash-on-hand from the risk flags.
+**Sempre estabeleça o saldo inicial de caixa**: "vou conseguir pagar a folha?" é uma
+pergunta sobre o saldo, não sobre o líquido. Puxe-o na Etapa 2, ou pergunte: "Quanto há
+na conta da empresa agora, e em que data?" **Nunca suponha um.** Se
+ninguém souber, abra a saída com "sem saldo inicial — só variação líquida" e retire
+o dinheiro em caixa dos alertas de risco.
 
-### Step 2 — Pull the data
+### Etapa 2 — Puxar os dados
 
-**From the ledger:**
-- Balance sheet: bank and cash balances with the as-of date — the opening balance
-  (MYOB holds none; see `referencias/fontes-v2.md`)
-- AR aging report: customer name, invoice amount, invoice date, due date, days outstanding
-- AP: vendor name, amount due, due date
-- Recurring fixed costs: rent, payroll, subscriptions (look for recurring transactions)
+**Do sistema contábil:**
+- Balanço: saldos de banco e caixa com a data de referência, que são o saldo inicial
+  (o MYOB não guarda nenhum; veja `referencias/fontes-v2.md`)
+- Relatório de contas a receber por idade: nome do cliente, valor da fatura, data da fatura, vencimento, dias em aberto
+- Contas a pagar: nome do fornecedor, valor devido, vencimento
+- Custos fixos recorrentes: aluguel, folha, assinaturas (procure transações recorrentes)
 
-**From Gusto, when connected:**
-- The next payroll run's date and expected amount, and the regular pay-schedule
-  cadence — the real numbers for the biggest fixed cost, instead of inferring
-  payroll from recurring transactions. When Gusto and the ledger disagree on
-  payroll, trust Gusto for timing and amount and say so in the output
+**Do Gusto, quando conectado:**
+- A data e o valor esperado da próxima folha e a frequência do calendário regular de
+  pagamento: os números reais do maior custo fixo, em vez de deduzir a
+  folha por transações recorrentes. Quando o Gusto e o sistema contábil discordarem sobre a
+  folha, confie no Gusto para data e valor e diga isso na saída
 
-**From PayPal / Stripe / Square:**
-- Settlement history: transaction date, amount, settlement date
-- Use settlement lag (transaction date → payout date) to compute each source's
-  average and variance payment delay
+**Do PayPal / Stripe / Square:**
+- Histórico de repasses: data da transação, valor, data do repasse
+- Use o atraso do repasse (data da transação → data do pagamento) para calcular a
+  média e a variação do atraso de pagamento de cada fonte
 
-**From CSV upload:**
-- Parse as income/expense tabular data
-- Required columns (flexible naming): date, amount, type (income or expense), description
-- If columns are ambiguous, show the header row and ask the user to confirm mapping
+**Do CSV enviado:**
+- Interprete como dados tabulares de receitas/despesas
+- Colunas obrigatórias (nomes flexíveis): data, valor, tipo (receita ou despesa), descrição
+- Se as colunas forem ambíguas, mostre a linha de cabeçalho e peça ao usuário para confirmar a correspondência
 
-### Step 3 — Compute historical payment timing
+### Etapa 3 — Calcular o histórico de prazos de pagamento
 
-For each AR customer (or income source from CSV), calculate:
-- **Mean payment lag** — average days from invoice/transaction date to receipt
-- **Payment variance** — standard deviation of payment lag across last 6–12 payments
-- Use variance to set confidence band width (see Step 4)
+Para cada cliente com contas a receber (ou fonte de receita do CSV), calcule:
+- **Atraso médio de pagamento** — média de dias entre a data da fatura/transação e o recebimento
+- **Variação do pagamento** — desvio padrão do atraso nos últimos 6–12 pagamentos
+- Use a variação para definir a largura da faixa de confiança (veja a Etapa 4)
 
-If fewer than 3 payments exist for a customer, use the population mean as the
-point estimate and apply a ±30% variance band as the default. When running on
-CSV data with sufficient history (≥3 payments per source), compute the band
-from the actual payment variance — do not assume ±30%.
+Se houver menos de 3 pagamentos de um cliente, use a média da população como
+estimativa pontual e aplique uma faixa de variação de ±30% como padrão. Ao rodar com
+dados CSV com histórico suficiente (≥3 pagamentos por fonte), calcule a faixa
+pela variação real dos pagamentos; não suponha ±30%.
 
-### Step 4 — Build the 30/60/90-day forecast
+### Etapa 4 — Montar a previsão de 30/60/90 dias
 
-Produce three time windows: 0–30 days, 31–60 days, 61–90 days.
+Produza três janelas de tempo: 0–30 dias, 31–60 dias, 61–90 dias.
 
-For each window, compute:
+Para cada janela, calcule:
 
-| Line | Method |
+| Linha | Método |
 |---|---|
-| Expected inflows | AR due in window, adjusted for mean payment lag |
-| Expected outflows | AP due in window + fixed costs falling in window |
-| Net cash position | Inflows − Outflows |
-| Confidence band | ± weighted average payment variance as a % of expected inflows |
+| Entradas esperadas | Contas a receber que vencem na janela, ajustadas pelo atraso médio de pagamento |
+| Saídas esperadas | Contas a pagar que vencem na janela + custos fixos que caem na janela |
+| Posição líquida de caixa | Entradas − Saídas |
+| Faixa de confiança | ± variação média ponderada de pagamento como % das entradas esperadas |
 
-Confidence band formula:
+Fórmula da faixa de confiança:
 ```
 band_pct = weighted_avg_stddev_days / avg_payment_lag_days
 low  = net_cash × (1 − band_pct)
 high = net_cash × (1 + band_pct)
 ```
 
-Round band_pct to one decimal place. Cap at ±50% — higher variance means the
-data is too thin to model; flag it instead (see Step 5).
+Arredonde band_pct para uma casa decimal. Limite a ±50%: uma variação maior significa que os
+dados são escassos demais para modelar; aponte isso no lugar (veja a Etapa 5).
 
-### Step 5 — Flag named risks
+### Etapa 5 — Apontar riscos nomeados
 
-Scan for conditions that push the low-band estimate negative or create a
-liquidity crunch. For each risk found, produce a one-line flag:
+Procure condições que levem a estimativa da faixa baixa a ficar negativa ou criem um
+aperto de liquidez. Para cada risco achado, produza um alerta de uma linha:
 
-- **Late-payer risk:** "Customer X historically pays 18 days late; that shifts
-  their USD 8,400 invoice out of the 30-day window into day 48."
-- **Payroll crunch:** "Payroll (USD 22,000) hits April 15. Opening balance USD 31,000
-  on April 1, plus inflows, minus outflows, puts low-band cash on hand April 14
-  at USD 19,200. Shortfall risk: USD 2,800." Needs a sourced balance.
-- **Thin data warning:** "Only 2 payments on record for Customer Y — confidence
-  band set to default ±30%."
-- **No-connector warning:** "Running on CSV data only — no real-time AP or
-  recurring cost data. Confidence bands are wider than normal."
+- **Risco de cliente que atrasa:** "O cliente X costuma pagar com 18 dias de atraso; isso tira
+  a fatura de USD 8,400 dele da janela de 30 dias e a leva para o dia 48."
+- **Aperto na folha:** "A folha (USD 22,000) cai em 15 de abril. O saldo inicial de USD 31,000
+  em 1º de abril, mais entradas, menos saídas, deixa o caixa da faixa baixa em 14 de abril
+  em USD 19,200. Risco de falta: USD 2,800." Precisa de um saldo com fonte.
+- **Aviso de poucos dados:** "Só 2 pagamentos registrados do cliente Y; faixa de
+  confiança definida no padrão de ±30%."
+- **Aviso de falta de conector:** "Rodando só com dados CSV, sem contas a pagar nem
+  custos recorrentes em tempo real. As faixas de confiança estão mais largas que o normal."
 
-Limit to the top 5 risks by severity (largest dollar impact first).
+Limite aos 5 maiores riscos por gravidade (maior impacto em dinheiro primeiro).
 
-### Step 6 — Deliver outputs
+### Etapa 6 — Entregar as saídas
 
-**Chat summary** (always). Use a markdown table for the forecast, not a fenced
-code block — the chat surface renders markdown tables; a fenced block shows up
-as raw monospace text. Shape:
+**Resumo na conversa** (sempre). Use uma tabela markdown para a previsão, não um bloco
+de código cercado: a conversa apresenta tabelas markdown; um bloco cercado aparece
+como texto monoespaçado cru. Formato:
 
-- Title line: Cash Flow Snapshot — <date range>
-- Source(s): <connectors used>
-- Opening balance: AUD X,XXX as of <date> (or: none on file — net change only)
+- Linha de título: Previsão de fluxo de caixa — <intervalo de datas>
+- Fonte(s): <conectores usados>
+- Saldo inicial: AUD X,XXX em <data> (ou: nenhum registrado — só variação líquida)
 
-Then the forecast as a markdown table, amounts carrying the business's currency
-code (`../../compartilhado/moeda-e-pais.md`), never a bare symbol:
+Depois a previsão como tabela markdown, com valores no código da moeda do negócio
+(`../../compartilhado/moeda-e-pais.md`), nunca um símbolo sozinho:
 
-| Window | Expected | Low | High |
+| Janela | Esperado | Baixo | Alto |
 |---|---|---|---|
-| 30-day net | AUD X,XXX | AUD X,XXX | AUD X,XXX |
-| 60-day net | AUD X,XXX | AUD X,XXX | AUD X,XXX |
-| 90-day net | AUD X,XXX | AUD X,XXX | AUD X,XXX |
+| Líquido 30 dias | AUD X,XXX | AUD X,XXX | AUD X,XXX |
+| Líquido 60 dias | AUD X,XXX | AUD X,XXX | AUD X,XXX |
+| Líquido 90 dias | AUD X,XXX | AUD X,XXX | AUD X,XXX |
 
-Then risks as a short bulleted list under "⚠ Risks flagged: <count>".
+Depois os riscos em uma lista curta sob "⚠ Riscos apontados: <quantidade>".
 
-**XLSX workbook** (always): read `xlsx/SKILL.md` first, then produce three sheets:
+**Planilha XLSX** (sempre): leia primeiro `xlsx/SKILL.md` e depois produza três abas:
 
-1. **Summary** — the 30/60/90 forecast table with confidence bands. Beneath
-   each window row, expand inline sub-rows showing the individual transactions
-   that make up its inflows (green) and outflows (red). This makes the estimates
-   auditable without leaving the Summary sheet.
+1. **Resumo** — a tabela da previsão de 30/60/90 com faixas de confiança. Abaixo de
+   cada linha de janela, abra sublinhas com as transações individuais
+   que formam as entradas (verde) e as saídas (vermelho). Isso torna as estimativas
+   verificáveis sem sair da aba Resumo.
 
-2. **Detail** — all transactions grouped by window, sorted by date within each
-   group. Include a running net column (cumulative inflows minus outflows within
-   the window) and a subtotal row at the bottom of each window showing total
-   inflows, total outflows, and net. Grey out past transactions in a separate
-   section at the bottom for reference. Ensure all three windows have rows even
-   if one is empty — show a "No transactions in this window" placeholder row.
+2. **Detalhe** — todas as transações agrupadas por janela, em ordem de data dentro de cada
+   grupo. Inclua uma coluna de líquido acumulado (entradas acumuladas menos saídas dentro
+   da janela) e uma linha de subtotal no fim de cada janela com total de
+   entradas, total de saídas e líquido. Deixe em cinza as transações passadas, em uma
+   seção separada no fim, para referência. Garanta que as três janelas tenham linhas mesmo
+   que uma esteja vazia: mostre uma linha "Nenhuma transação nesta janela".
 
-3. **Risks** — the flagged risks with dollar impact and affected window.
+3. **Riscos** — os riscos apontados, com impacto em dinheiro e janela afetada.
 
-Save as `cash-flow-snapshot-[YYYY-MM-DD].xlsx`.
+Salve como `cash-flow-snapshot-[YYYY-MM-DD].xlsx`.
 
-**The forecast page** (always, alongside the chat summary — never instead of
-it), delivered per the owner's stored output preference — never default to a
-markdown file. Check the `## Business context` block's `Output preference`
-(shared style guide rule, `../../compartilhado/estilo-do-artefato.md`):
+**A página da previsão** (sempre, junto com o resumo na conversa, nunca no lugar
+dele), entregue conforme a preferência de saída salva do dono; nunca use um
+arquivo markdown como padrão. Verifique o `Output preference` do bloco `## Business context`
+(regra do guia de estilo compartilhado, `../../compartilhado/estilo-do-artefato.md`):
 
-- **Visual artifact (the default):** render the full forecast as an HTML page
-  in the house style. The 30/60/90-day nets are stat tiles with the confidence
-  range as each tile's context line; the transaction detail is a table with
-  right-aligned tabular-nums amounts; each risk flag carries a status pill —
-  critical for a projected shortfall, warn for late-payer and thin-data flags;
-  sources and opening balance sit in a small header panel.
-- **docx / md / notion / canva preference:** deliver the same content in that
-  form — a DOCX or markdown file, a Notion page created via the connector
-  (named destination, never overwriting), or a Canva Doc created via the Canva
-  connector (a new design each run, named with the date; tables become
-  lists); fall back to the visual artifact if Notion or Canva is not
-  connected — and say that is why. The XLSX still ships alongside.
-- **Best for skill:** use the visual artifact — a forecast is read at a glance
-  and re-run often.
+- **Artefato visual (o padrão):** apresente a previsão completa como página HTML
+  no estilo da casa. Os líquidos de 30/60/90 dias são blocos de número, com a faixa de
+  confiança como linha de contexto de cada um; o detalhe das transações é uma tabela com
+  valores em tabular-nums alinhados à direita; cada alerta de risco leva uma etiqueta de situação:
+  critical para falta projetada, warn para cliente que atrasa e poucos dados;
+  fontes e saldo inicial ficam em um pequeno painel no topo.
+- **Preferência docx / md / notion / canva:** entregue o mesmo conteúdo nessa forma: um arquivo DOCX ou markdown, uma página do Notion criada pelo conector (destino indicado, sem nunca sobrescrever) ou um Canva Doc criado pelo conector do Canva (um design novo a cada execução, com a data no nome; tabelas viram listas); se o Notion ou o Canva não estiver conectado, use o artefato visual e diga que o motivo é esse. O XLSX ainda acompanha.
+- **O melhor para a habilidade:** use o artefato visual; uma previsão é lida de relance
+  e refeita com frequência.
 
 ---
 
-## After the run
+## Depois da execução
 
-One line on what just happened: the forecast is built and the risks are named.
-Then offer the single most relevant next step, plus at most two others nearby:
+Uma linha sobre o que acabou de acontecer: a previsão está pronta e os riscos têm nome.
+Depois ofereça o próximo passo mais relevante, com no máximo outros dois próximos:
 
-- If a payroll crunch was flagged: "can I make payroll" runs `/planejar-folha`.
-- "Who owes me money?" runs `cobrar-faturas` to pull collections forward.
-- "Close the month" runs `/fechar-o-mes` so next forecast runs on clean books.
+- Se foi apontado aperto na folha: "consigo pagar a folha?" roda `/planejar-folha`.
+- "Quem me deve dinheiro?" roda `cobrar-faturas` para antecipar recebimentos.
+- "Feche o mês" roda `/fechar-o-mes`, para que a próxima previsão use contabilidade limpa.
 
-Max three offers, and never repeat an offer the owner declined this session.
+No máximo três ofertas, e nunca repita uma oferta que o dono recusou nesta sessão.
 
-## Approval gates
+## Pontos de aprovação
 
-This skill is read-only — no approval gate before generating the forecast.
+Esta habilidade só lê: não há aprovação antes de gerar a previsão.
 
-Remind the user after delivery:
-> "This forecast is based on [sources listed]. It is not a substitute for
-> accounting advice — verify with your bookkeeper before making financing decisions."
+Lembre o usuário depois da entrega:
+> "Esta previsão se baseia em [fontes listadas]. Ela não substitui orientação
+> contábil: confirme com seu contador antes de tomar decisões de financiamento."
 
 ---
 
-## More sources, and a schedule
+## Mais fontes e um agendamento
 
-Read `referencias/fontes-v2.md` for the full mapping:
+Leia `referencias/fontes-v2.md` para a correspondência completa:
 
-- **Shopify** — payments inflow timing, which is often the largest single inflow for a commerce business and settles on a delay worth modeling
-- **NetSuite** — a ledger of record, common at the larger end of the segment: AR, AP, fixed costs, and the cash balance via reports and SuiteQL
-- **Xero** — a ledger of record: aged receivables, bills, bank balances, and the organisation's currency and financial year
-- **Ramp** — card spend that hasn't hit the books yet, which is the most common reason a forecast is quietly optimistic
-- **Ramp balances** — real business and treasury account balances with history. When the owner banks with Ramp this is a sourced opening balance rather than a number they had to remember
-- **MYOB** — AR and AP legs for MYOB shops. Read-only, and it holds **no bank or cash balances at all** — never source an opening balance from it
+- **Shopify** — prazo de entrada dos pagamentos, que costuma ser a maior entrada individual de um comércio e é repassado com um atraso que vale modelar
+- **NetSuite** — um sistema contábil oficial, comum na ponta maior do segmento: contas a receber, contas a pagar, custos fixos e saldo de caixa por relatórios e SuiteQL
+- **Xero** — um sistema contábil oficial: recebíveis por idade, contas, saldos bancários e a moeda e o ano fiscal da organização
+- **Ramp** — gasto de cartão que ainda não chegou à contabilidade, o motivo mais comum de uma previsão ser otimista sem avisar
+- **Saldos do Ramp** — saldos reais das contas empresarial e de tesouraria, com histórico. Quando o dono usa o Ramp como banco, este é um saldo inicial com fonte, e não um número que ele precisou lembrar
+- **MYOB** — as partes de contas a receber e a pagar para quem usa MYOB. Só leitura, e não guarda **nenhum saldo de banco ou caixa**: nunca tire dele um saldo inicial
 
-Nothing about the forecast logic changes. These are additional legs into the same model.
+Nada muda na lógica da previsão. São partes adicionais do mesmo modelo.
 
-### Running on a schedule
+### Rodar com agendamento
 
-This skill is schedulable. The monthly preset is a cash heads-up before the month turns.
+Esta habilidade pode ser agendada. A predefinição mensal é um aviso de caixa antes da virada do mês.
 
-Offer it once, after a forecast the owner found useful:
+Ofereça uma vez, depois de uma previsão que o dono achou útil:
 
 ```
-Want this monthly, a few days before month end? That's when it's most useful,
-and it's the same forecast you just got.
+Quer isto todo mês, alguns dias antes do fim do mês? É quando é mais útil,
+e é a mesma previsão que você acabou de receber.
 ```
 
-Scheduling is a property of this skill. There is no separate command for it.
+O agendamento é uma propriedade desta habilidade. Não há comando separado para isso.
 
-**QuickBooks summary fields lie.** Read `../../compartilhado/armadilhas-de-relatorios-quickbooks.md` before quoting any total from a QuickBooks summary object: the AP aging summary nets vendor credits into its buckets and can show a negative overdue figure, and the P&L summary can report expenses as zero against real rows. Total the rows, or use the detail call.
+**Os campos de resumo do QuickBooks mentem.** Leia `../../compartilhado/armadilhas-de-relatorios-quickbooks.md` antes de citar qualquer total de um objeto de resumo do QuickBooks: o resumo de contas a pagar por idade abate créditos de fornecedores nas faixas e pode mostrar um valor vencido negativo, e o resumo do resultado pode informar despesas zero contra linhas reais. Some as linhas ou use a chamada de detalhe.
 
-## Reference files
+## Arquivos de referência
 
-| File | Load when |
+| Arquivo | Carregue quando |
 |---|---|
-| `referencias/armadilhas.md` | When a connector returns unexpected data or variance is extreme |
-| `referencias/exemplos/exemplo-resolvido.md` | When modeling the output format for a new data shape |
+| `referencias/armadilhas.md` | Um conector retornar dados inesperados ou a variação for extrema |
+| `referencias/exemplos/exemplo-resolvido.md` | For modelar o formato de saída para um novo formato de dados |
 
 ## Usar uma ferramenta que não está na lista
 

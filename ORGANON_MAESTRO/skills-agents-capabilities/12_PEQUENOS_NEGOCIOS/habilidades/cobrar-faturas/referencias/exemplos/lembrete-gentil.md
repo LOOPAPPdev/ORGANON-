@@ -1,27 +1,27 @@
-# Gentle Reminder — Good Customer Example
+# Lembrete gentil — exemplo de bom cliente
 
-**Scenario:** Acme Corp, USD 1,200 invoice, 18 days past due. Paid on time in 5 of 5 prior invoices.
+**Situação:** Acme Corp, fatura de USD 1,200, 18 dias de atraso. Pagou no prazo 5 de 5 faturas anteriores.
 
-**Score:** `good-payer` · **Tone:** Gentle
-
----
-
-**Subject:** Quick reminder: Invoice #1042 for USD 1,200
-
-Hi Sarah,
-
-Just a quick note — Invoice #1042 for USD 1,200 was due on April 9 and I haven't seen payment come through yet.
-
-I know things get busy — if it's already on its way, please disregard! If not, here's the link to pay online: [Pay Invoice #1042 — USD 1,200]
-
-Thanks so much, and let me know if anything looks off on the invoice.
-
-[Owner name]
+**Pontuação:** `good-payer` · **Tom:** Gentil
 
 ---
 
-**Why this works:**
-- Opens with assumption of oversight, not accusation
-- Gives an easy out ("if it's already on its way")
-- Single call to action — one payment link
-- Short. No lecture, no policy statement.
+**Assunto:** Lembrete rápido: fatura nº 1042, no valor de USD 1,200
+
+Oi, Sarah,
+
+Só um recado rápido: a fatura nº 1042, no valor de USD 1,200, venceu em 9 de abril e ainda não vi o pagamento entrar.
+
+Sei que a correria é grande. Se já estiver a caminho, pode ignorar! Se não, aqui está o link para pagar online: [Pagar fatura nº 1042 — USD 1,200]
+
+Muito obrigado, e me avise se algo na fatura parecer errado.
+
+[Nome do dono]
+
+---
+
+**Por que funciona:**
+- Abre supondo esquecimento, não com acusação
+- Dá uma saída fácil ("se já estiver a caminho")
+- Uma só chamada para ação: um link de pagamento
+- Curto. Sem sermão, sem citar políticas.

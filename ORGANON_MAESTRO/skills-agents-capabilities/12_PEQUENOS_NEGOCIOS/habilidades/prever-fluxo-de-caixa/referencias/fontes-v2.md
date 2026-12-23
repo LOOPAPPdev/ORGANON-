@@ -1,84 +1,84 @@
-# More sources
+# Mais fontes
 
-Additional data legs into the same forecast model. The logic is unchanged — these widen what it can see.
+Partes adicionais de dados no mesmo modelo de previsão. A lógica não muda; estas ampliam o que ela consegue ver.
 
-Pull everything in one parallel batch. A forecast that touches five systems serially is a forecast the owner stops waiting for.
+Puxe tudo em um só lote paralelo. Uma previsão que consulta cinco sistemas em série é uma previsão que o dono deixa de esperar.
 
 ---
 
-## Ledger sources — whichever is connected
+## Fontes contábeis — a que estiver conectada
 
-Ledgers are peers (`../../../compartilhado/neutralidade-de-conectores.md`). Whichever is connected supplies the ledger legs.
+Sistemas contábeis são equivalentes (`../../../compartilhado/neutralidade-de-conectores.md`). O que estiver conectado fornece as partes contábeis.
 
-| Source | What it supplies |
+| Fonte | O que fornece |
 |---|---|
-| MYOB | **AR and AP legs only** — read-only, no bank or cash balances, and reporting reaches back three financial years |
-| NetSuite | AR, AP, fixed costs, and the cash balance, via reports and SuiteQL |
-| QuickBooks | AR aging, AP in two calls: the balance sheet's A/P line for the total, and `qbo_accounting_get_ap_aging_detail` with `due_before` set to the forecast horizon for the timing of what leaves (rows bucketed by due date, credits kept apart); the AP aging summary nets vendor credits and goes negative, so it is never the source, and an unconstrained detail call overflows (Armadilha 1). Plus recurring costs and the balance sheet |
-| Xero | Aged receivables, bills, bank account balances, and the organisation record (currency, financial year) |
-| Zoho Books | Cash from `list_bank_accounts` (`current_balance`, summed across active accounts); AR from `list_invoices` `status=unpaid` with `due_date` per invoice (`response_option=1` for the summed balance); AP from open `list_purchase_orders` plus `list_expenses` `status=unbilled`; the organisation record via `get_organization`. **No bill object and no cash-flow report:** recurring fixed costs come from the owner or from recurring expenses, and the forecast is built from invoice due dates and purchase-order expected dates, not from a ledger projection — say so in the sources line |
+| MYOB | **Só as partes de contas a receber e a pagar**: só leitura, sem saldos de banco ou caixa, e os relatórios alcançam três anos fiscais |
+| NetSuite | Contas a receber, contas a pagar, custos fixos e saldo de caixa, por relatórios e SuiteQL |
+| QuickBooks | Contas a receber por idade; contas a pagar em duas chamadas: a linha de contas a pagar do balanço para o total e `qbo_accounting_get_ap_aging_detail` com `due_before` no horizonte da previsão para o momento das saídas (linhas em faixas por vencimento, créditos separados); o resumo de contas a pagar por idade abate créditos de fornecedores e fica negativo, então nunca é a fonte, e uma chamada de detalhe sem limite estoura (Armadilha 1). Mais custos recorrentes e o balanço |
+| Xero | Recebíveis por idade, contas, saldos de contas bancárias e o registro da organização (moeda, ano fiscal) |
+| Zoho Books | Caixa de `list_bank_accounts` (`current_balance`, somado nas contas ativas); contas a receber de `list_invoices` `status=unpaid` com `due_date` por fatura (`response_option=1` para o saldo somado); contas a pagar de `list_purchase_orders` abertos mais `list_expenses` `status=unbilled`; o registro da organização por `get_organization`. **Sem objeto de conta a pagar e sem relatório de fluxo de caixa:** os custos fixos recorrentes vêm do dono ou de despesas recorrentes, e a previsão é montada com vencimentos de faturas e datas previstas de pedidos de compra, não com uma projeção contábil: diga isso na linha de fontes |
 
-**Two ledgers connected: read both, total from one.** Ask which is the source of record, say which in the output, and take every total (opening balance, AR, AP) from that one. Read the other only for detail it uniquely holds. Never sum the same figure across two ledgers.
+**Dois sistemas contábeis conectados: leia os dois, totalize por um.** Pergunte qual é a fonte oficial, diga qual na saída e tire dele todos os totais (saldo inicial, contas a receber, contas a pagar). Leia o outro só para o detalhe que apenas ele guarda. Nunca some o mesmo número de dois sistemas contábeis.
 
-**MYOB is the one ledger that cannot give you the opening balance.** Pull AR aging, payables, sales totals, and standard payment terms from it, then ask the owner for the bank balance or take it from a processor. Heading the forecast "no opening balance — net change only" is the honest outcome when nobody can supply one.
+**O MYOB é o único sistema contábil que não consegue dar o saldo inicial.** Puxe dele contas a receber por idade, contas a pagar, totais de vendas e prazos padrão de pagamento; depois peça ao dono o saldo bancário ou tire-o de um processador. Abrir a previsão com "sem saldo inicial — só variação líquida" é o resultado honesto quando ninguém pode fornecer um.
 
-From the ledger: AR aging with due dates, AP with due dates, recurring fixed costs, and the cash balance.
-
----
-
-## Shopify — inflow timing
-
-For a commerce business this is often the largest single inflow, and it does not arrive when the order does.
-
-Pull orders, payouts, and the payout schedule. The gap between order date and payout date is the thing that matters — a business with USD 40,000 in orders this week and a two-day payout delay has a very different 30-day picture than one on a weekly settlement cycle.
-
-Model the payout dates, not the order dates. Using order dates makes a forecast that is optimistic by exactly the settlement lag, every time.
-
-**Payouts may not be readable.** The Shopify connector's scopes exclude Shopify Payments, so payout reads fail while orders succeed. When that happens, ask the owner for their payout schedule (daily, weekly, the lag in days) and model from that, and say in the Sources line that the timing came from the owner. Never infer a settlement lag from order dates or from another store's norm.
+Do sistema contábil: contas a receber por idade com vencimentos, contas a pagar com vencimentos, custos fixos recorrentes e o saldo de caixa.
 
 ---
 
-## Ramp — the spend that hasn't landed
+## Shopify — prazo das entradas
 
-The most common reason a cash forecast is quietly wrong: card spend that has been made but not yet coded into the books.
+Para um comércio, esta costuma ser a maior entrada individual, e ela não chega quando o pedido chega.
 
-Pull outstanding card transactions and unsubmitted expenses. Add them as a known outflow even where they have no ledger entry yet.
+Puxe pedidos, repasses e o calendário de repasses. O intervalo entre a data do pedido e a do repasse é o que importa: um negócio com USD 40,000 em pedidos nesta semana e dois dias de atraso no repasse tem um quadro de 30 dias muito diferente de outro com ciclo semanal.
 
-**Ramp also answers the opening-balance question.** It exposes business and treasury account balances with history. For an owner banking on Ramp that turns "what's in the account right now" from a question into a sourced figure — which is the difference between a payroll answer and a payroll guess.
+Modele as datas dos repasses, não as dos pedidos. Usar as datas dos pedidos faz uma previsão otimista exatamente pelo atraso do repasse, todas as vezes.
 
-Reimbursements pulled from Ramp may also live in the owner's expense tool (Expensify). Count them once.
-
-Say what was added and where it came from:
-
-```
-Outflows include USD 4,180 in card spend from Ramp that hasn't hit QuickBooks
-yet. Without it this forecast would be about USD 4k optimistic.
-```
-
-That sentence is often the single most useful line in the output.
+**Os repasses podem não ser legíveis.** As permissões do conector do Shopify excluem o Shopify Payments, então as leituras de repasses falham enquanto as de pedidos funcionam. Quando isso acontecer, peça ao dono o calendário de repasses (diário, semanal, o atraso em dias), modele com isso e diga na linha de Fontes que o prazo veio do dono. Nunca deduza um atraso de repasse das datas dos pedidos nem do costume de outra loja.
 
 ---
 
-## What doesn't change
+## Ramp — o gasto que ainda não chegou
 
-- Confidence bands still come from each customer's historical payment variance
-- Risk flags still name the specific customer, amount, and days overdue
-- The CSV path is still fully supported and still produces the same forecast
-- Never invent a number. A source that returned nothing is reported by name as unavailable
+O motivo mais comum de uma previsão de caixa estar errada sem avisar: gasto de cartão já feito, mas ainda não classificado na contabilidade.
+
+Puxe as transações de cartão em aberto e as despesas não enviadas. Acrescente-as como saída conhecida mesmo quando ainda não têm lançamento contábil.
+
+**O Ramp também responde à pergunta do saldo inicial.** Ele expõe os saldos das contas empresarial e de tesouraria, com histórico. Para um dono que usa o Ramp como banco, isso transforma "quanto há na conta agora" de uma pergunta em um número com fonte, que é a diferença entre uma resposta sobre a folha e um palpite sobre a folha.
+
+Reembolsos puxados do Ramp também podem estar na ferramenta de despesas do dono (Expensify). Conte-os uma vez.
+
+Diga o que foi acrescentado e de onde veio:
+
+```
+As saídas incluem USD 4,180 de gasto de cartão do Ramp que ainda não chegaram ao
+QuickBooks. Sem eles, esta previsão estaria otimista em cerca de USD 4k.
+```
+
+Essa frase costuma ser a linha mais útil da saída.
 
 ---
 
-## Reporting sources
+## O que não muda
 
-Always say what the forecast was built from. Owners take these to lenders, and "based on QuickBooks and Shopify payouts through Jul 27" is what makes it defensible.
+- As faixas de confiança ainda vêm da variação histórica de pagamento de cada cliente
+- Os alertas de risco ainda citam o cliente específico, o valor e os dias de atraso
+- O caminho por CSV continua plenamente aceito e produz a mesma previsão
+- Nunca invente um número. Uma fonte que não retornou nada é relatada pelo nome como indisponível
 
-List anything unavailable too:
+---
+
+## Como relatar as fontes
+
+Diga sempre com o que a previsão foi feita. Os donos levam isto a credores, e "baseada no QuickBooks e nos repasses do Shopify até 27 de julho" é o que a torna defensável.
+
+Liste também o que não estava disponível:
 
 ```
-Built from: QuickBooks (AR, AP, fixed costs), Shopify (payout timing), Ramp
-(uncoded card spend).
-Not available this run: Stripe — auth expired. Any Stripe revenue is missing
-from these inflows.
+Feita com: QuickBooks (contas a receber, contas a pagar, custos fixos), Shopify (prazo dos
+repasses), Ramp (gasto de cartão não classificado).
+Não disponível nesta execução: Stripe — autenticação expirada. Qualquer receita do Stripe
+está faltando nestas entradas.
 ```
 
-The second half matters more than the first. An owner who knows what's missing can judge the number. One who doesn't will trust it completely.
+A segunda metade importa mais que a primeira. Um dono que sabe o que falta pode julgar o número. Um que não sabe vai confiar nele por completo.

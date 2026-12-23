@@ -1,62 +1,62 @@
-# Gotchas — prever-fluxo-de-caixa
+# Armadilhas — prever-fluxo-de-caixa
 
-Known edge cases and connector failure modes.
-
----
-
-## 1. QuickBooks AR aging includes invoices already collected
-
-**Bad:** Including fully-paid invoices from the AR aging report inflates inflow
-projections. QuickBooks sometimes shows USD 0-balance invoices in aging exports.
-
-**Good:** Filter AR rows to `balance_due > 0` before computing inflows. If the
-connector doesn't expose balance_due, subtract known PayPal/Stripe settlements
-from the invoice total before including it.
+Casos-limite e modos de falha de conectores conhecidos.
 
 ---
 
-## 2. PayPal settlement lag varies by transaction type
+## 1. As contas a receber por idade do QuickBooks incluem faturas já recebidas
 
-**Bad:** Assuming all PayPal receipts settle in 1–2 business days. PayPal holds
-funds differently for disputes, new sellers, and high-value transactions — using
-a flat settlement assumption produces overconfident inflow timing.
+**Errado:** incluir faturas totalmente pagas do relatório de contas a receber por idade infla as
+projeções de entrada. O QuickBooks às vezes mostra faturas com saldo de USD 0 nas exportações por idade.
 
-**Good:** Compute settlement lag from actual `transaction_date` → `completed_date`
-pairs in the PayPal transaction history. Use the computed mean and stddev per
-customer or transaction type.
-
----
-
-## 3. CSV column names are inconsistent across accounting exports
-
-**Bad:** Requiring exact column names like "Date", "Amount", "Type". QuickBooks
-CSV exports use "Transaction Date", "Amount", "Transaction Type". Wave uses
-"Date", "Amount", "Account Type". Rigid parsing fails silently.
-
-**Good:** Fuzzy-match column headers (date → transaction date → txn date;
-amount → debit/credit; type → category → account type). Show the header row
-to the user and confirm mapping before computing — one question beats a silent
-wrong forecast.
+**Certo:** filtre as linhas por `balance_due > 0` antes de calcular as entradas. Se o
+conector não expuser balance_due, subtraia do total da fatura as liquidações conhecidas de
+PayPal/Stripe antes de incluí-la.
 
 ---
 
-## 4. Fixed costs hidden in one-off AP entries
+## 2. O atraso do repasse do PayPal varia por tipo de transação
 
-**Bad:** Only pulling recurring line items labeled as "recurring" in QuickBooks.
-Many SMBs don't tag fixed costs consistently — rent may appear as a one-off
-vendor bill each month.
+**Errado:** supor que todo recebimento do PayPal é repassado em 1–2 dias úteis. O PayPal retém
+valores de forma diferente em contestações, vendedores novos e transações de alto valor; usar
+uma suposição fixa de repasse produz prazos de entrada confiantes demais.
 
-**Good:** Look for AP entries that appear in 3+ consecutive months with the same
-vendor and similar amount (±10%). Treat these as recurring fixed costs in the
-forecast. Surface the list to the user: "I'm treating these as fixed monthly
-costs — does that look right?"
+**Certo:** calcule o atraso do repasse com pares reais de `transaction_date` → `completed_date`
+do histórico de transações do PayPal. Use a média e o desvio padrão calculados por
+cliente ou por tipo de transação.
 
 ---
 
-## 5. Confidence band formula breaks when mean payment lag is zero
+## 3. Os nomes das colunas de CSV variam entre exportações contábeis
 
-**Bad:** Dividing stddev by a mean lag of 0 (e.g. immediate payment customers
-like Square POS) produces a divide-by-zero error or an infinite band.
+**Errado:** exigir nomes exatos de colunas, como "Date", "Amount", "Type". As exportações CSV do
+QuickBooks usam "Transaction Date", "Amount", "Transaction Type". O Wave usa
+"Date", "Amount", "Account Type". Uma leitura rígida falha em silêncio.
 
-**Good:** If mean lag ≤ 1 day, set band_pct to 5% (low variance, near-immediate
-settlement). Don't attempt the division.
+**Certo:** associe os cabeçalhos por semelhança (date → transaction date → txn date;
+amount → debit/credit; type → category → account type). Mostre a linha de cabeçalho
+ao usuário e confirme a correspondência antes de calcular: uma pergunta vale mais que uma
+previsão errada em silêncio.
+
+---
+
+## 4. Custos fixos escondidos em lançamentos avulsos de contas a pagar
+
+**Errado:** puxar só os itens marcados como "recorrentes" no QuickBooks.
+Muitas pequenas e médias empresas não marcam custos fixos com consistência: o aluguel pode aparecer como uma conta
+avulsa de fornecedor a cada mês.
+
+**Certo:** procure lançamentos de contas a pagar que apareçam em 3+ meses seguidos com o mesmo
+fornecedor e valor parecido (±10%). Trate-os como custos fixos recorrentes na
+previsão. Mostre a lista ao usuário: "Estou tratando estes como custos fixos
+mensais. Está certo?"
+
+---
+
+## 5. A fórmula da faixa de confiança quebra quando o atraso médio é zero
+
+**Errado:** dividir o desvio padrão por um atraso médio de 0 (ex.: clientes de pagamento imediato,
+como no ponto de venda do Square) produz um erro de divisão por zero ou uma faixa infinita.
+
+**Certo:** se o atraso médio for ≤ 1 dia, defina band_pct em 5% (variação baixa, repasse
+quase imediato). Não tente a divisão.

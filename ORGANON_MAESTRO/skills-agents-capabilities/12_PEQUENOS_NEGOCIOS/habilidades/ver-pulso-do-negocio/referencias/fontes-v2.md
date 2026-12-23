@@ -1,63 +1,63 @@
-# More sources
+# Mais fontes
 
-Two more legs into the same pulse. The pulse still builds from whatever is connected and degrades gracefully.
+Mais duas partes do mesmo pulso. O pulso ainda se monta com o que estiver conectado e se reduz sem quebrar.
 
 ---
 
 ## Shopify
 
-For a commerce business this is the difference between a pulse that describes their day and one that doesn't.
+Para um comércio, esta é a diferença entre um pulso que descreve o dia dele e um que não descreve.
 
-| Pull | Section it feeds |
+| Puxe | Seção que alimenta |
 |---|---|
-| Orders and revenue, today and trailing 7 days | Revenue & Sales |
-| Fulfillment status | Watch List — unfulfilled past SLA is the most actionable thing in the pulse |
-| Refunds and returns | Watch List |
-| Low-stock alerts on moving products | Watch List |
+| Pedidos e receita, hoje e nos últimos 7 dias | Receita e vendas |
+| Situação das entregas | Lista de atenção: pedido não enviado além do prazo é o item mais acionável do pulso |
+| Reembolsos e devoluções | Lista de atenção |
+| Alertas de estoque baixo em produtos que giram | Lista de atenção |
 
-Unfulfilled orders past their promised window belong near the top. They are time-sensitive, they turn into complaints, and no other section surfaces them.
-
----
-
-## The ledger — MYOB, NetSuite, QuickBooks, Xero, or Zoho Books
-
-Whichever is connected is the system of record for cash, revenue, and AR, and the pulse reports the number the owner's bookkeeper or controller sees. Ledgers are peers (`../../../compartilhado/neutralidade-de-conectores.md`): none takes precedence over another. Same metrics, same sections; only the tool names change (`fontes-de-dados.md`).
-
-**Two ledgers connected: read both, total from one.** Ask which is the source of record, say which in the Appendix, and take cash, revenue, and AR totals from that one. The other supplies only what it uniquely holds.
+Pedidos não enviados além do prazo prometido ficam perto do topo. Eles têm urgência, viram reclamações, e nenhuma outra seção os mostra.
 
 ---
 
-## The double-count rule
+## O sistema contábil — MYOB, NetSuite, QuickBooks, Xero ou Zoho Books
 
-The pulse potentially sees revenue in four places: the ledger, a processor, a storefront, and a POS.
+O que estiver conectado é o registro oficial de caixa, receita e contas a receber, e o pulso relata o número que o contador ou controlador do dono vê. Sistemas contábeis são equivalentes (`../../../compartilhado/neutralidade-de-conectores.md`): nenhum tem precedência sobre outro. As mesmas métricas, as mesmas seções; só mudam os nomes das ferramentas (`fontes-de-dados.md`).
 
-**Pick one revenue source and say which.** Summing them inflates the number, sometimes by more than double, and an owner who spots that stops trusting the whole pulse.
+**Dois sistemas contábeis conectados: leia os dois, totalize por um.** Pergunte qual é a fonte oficial, diga qual no Apêndice e tire dele os totais de caixa, receita e contas a receber. O outro fornece só o que apenas ele guarda.
 
-Order: the ledger first (whichever is connected; if two, the owner's named source of record), then the processor, then the storefront. Everything below the chosen source supplies detail — channel splits, product splits, settlement timing — not totals.
+---
+
+## A regra da contagem em dobro
+
+O pulso pode ver a receita em quatro lugares: o sistema contábil, um processador, uma loja e um ponto de venda.
+
+**Escolha uma fonte de receita e diga qual.** Somá-las infla o número, às vezes em mais que o dobro, e um dono que percebe isso deixa de confiar no pulso inteiro.
+
+Ordem: primeiro o sistema contábil (o que estiver conectado; se dois, a fonte oficial nomeada pelo dono), depois o processador, depois a loja. Tudo abaixo da fonte escolhida fornece detalhe (divisão por canal, por produto, prazos de repasse), não totais.
 
 ```
-Revenue — AUD 43,200 MTD (source: Xero; Shopify used for product mix)
+Receita — AUD 43,200 no mês até agora (fonte: Xero; Shopify usado para a divisão por produto)
 ```
 
-### One source double-counts too
+### Uma única fonte também conta em dobro
 
-Picking a single source is not enough. QuickBooks own sales-by-customer summary returns two rows for any customer that has sub-customers or jobs beneath it: a summary row for the parent, and a separate total row carrying the identical figure. The report's built-in top-customer list includes both.
+Escolher uma só fonte não basta. O resumo de vendas por cliente do próprio QuickBooks retorna duas linhas para todo cliente que tem subclientes ou serviços abaixo dele: uma linha de resumo do cliente principal e uma linha de total separada com o mesmo valor. A lista de maiores clientes embutida no relatório inclui as duas.
 
-So a customer appears twice in any ranking built straight off those rows — once under its own name, once as "Total for" that name — and every concentration figure computed from them is overstated.
+Assim, um cliente aparece duas vezes em qualquer ordem montada direto dessas linhas (uma com o próprio nome, outra como "Total for" esse nome), e todo número de concentração calculado com elas fica inflado.
 
-Drop rows whose metadata type marks them as a total before ranking or summing. Keep the parent summary row. This is a guaranteed error on any book that uses jobs or sub-customers, which in the trades is most of them.
+Descarte as linhas cujo tipo nos metadados as marca como total antes de ordenar ou somar. Mantenha a linha de resumo do cliente principal. Este erro é garantido em toda contabilidade que usa serviços ou subclientes, o que, em empresas de serviços técnicos, é a maioria.
 
 ---
 
-## Scheduled presets
+## Predefinições agendadas
 
-| Preset | When | Shape |
+| Predefinição | Quando | Formato |
 |---|---|---|
-| Monday | Start of week | Full pulse, forward-looking. What's coming, what needs attention |
-| Friday | End of week | Recap. What moved, what closed, what slipped |
+| Segunda-feira | Começo da semana | Pulso completo, olhando para a frente. O que vem, o que precisa de atenção |
+| Sexta-feira | Fim da semana | Balanço. O que andou, o que fechou, o que atrasou |
 
-Same skill, different framing.
+A mesma habilidade, outro enquadramento.
 
-**The two are genuinely different documents.** Monday should lead with the week's commitments and the single most important thing to act on. Friday should lead with what actually happened against what was expected. A Friday recap that reads like a Monday brief is a Monday brief sent on the wrong day.
+**Os dois são documentos realmente diferentes.** O de segunda deve abrir com os compromissos da semana e a coisa mais importante para agir. O de sexta deve abrir com o que de fato aconteceu contra o que se esperava. Um balanço de sexta que parece um resumo de segunda é um resumo de segunda enviado no dia errado.
 
-Offer a cadence once, after a pulse the owner found useful. Don't ask twice.
+Ofereça uma recorrência uma vez, depois de um pulso que o dono achou útil. Não pergunte duas vezes.

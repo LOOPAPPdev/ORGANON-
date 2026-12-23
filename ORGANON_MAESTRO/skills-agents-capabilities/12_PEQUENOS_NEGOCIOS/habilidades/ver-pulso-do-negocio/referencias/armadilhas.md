@@ -1,103 +1,103 @@
-# Gotchas
+# Armadilhas
 
-Known failure modes for the ver-pulso-do-negocio skill. Good / Bad pairs.
-
----
-
-## Gotcha: QuickBooks returns unexpected state
-
-**Why it matters:** QuickBooks can return empty results, a sync-in-progress state, or an auth error without throwing a hard exception. Treating silence as "no data" causes the pulse to skip Cash entirely without telling the owner — they assume their business has no QuickBooks data.
-
-### ✗ Bad
-
-```
-Claude: [QuickBooks returns empty response]
-        → skips Cash section silently
-        → pulse presents no cash data; owner assumes QB isn't connected
-```
-
-The owner spends 10 minutes reconnecting QuickBooks before realizing it was always connected — just in a transient state.
-
-### ✓ Good
-
-```
-Claude: [QuickBooks returns empty response or error]
-        → Cash section header present with: "n/a — QuickBooks unavailable (sync error or auth required)"
-        → "Sources unavailable: QuickBooks — returned empty response" in appendix
-```
-
-The owner sees the gap explicitly and can decide whether to reconnect or proceed with a partial pulse.
+Modos de falha conhecidos da habilidade ver-pulso-do-negocio. Pares de certo e errado.
 
 ---
 
-## Gotcha: Gmail auth failure mid-pulse
+## Armadilha: o QuickBooks retorna um estado inesperado
 
-**Why it matters:** Gmail auth is intermittently flaky. Surfacing a raw auth error in the middle of the pulse looks broken and breaks the owner's trust in the skill.
+**Por que importa:** o QuickBooks pode retornar resultados vazios, um estado de sincronização em andamento ou um erro de autenticação sem lançar uma exceção clara. Tratar o silêncio como "sem dados" faz o pulso pular o Caixa inteiro sem avisar o dono, que supõe que o negócio não tem dados no QuickBooks.
 
-### ✗ Bad
+### ✗ Errado
 
 ```
-Claude: [Gmail auth error mid-composition]
+Claude: [o QuickBooks retorna resposta vazia]
+        → pula a seção Caixa em silêncio
+        → o pulso não apresenta dados de caixa; o dono supõe que o QB não está conectado
+```
+
+O dono gasta 10 minutos reconectando o QuickBooks antes de perceber que ele sempre esteve conectado, só em um estado passageiro.
+
+### ✓ Certo
+
+```
+Claude: [o QuickBooks retorna resposta vazia ou erro]
+        → título da seção Caixa presente com: "n/d — QuickBooks indisponível (erro de sincronização ou autenticação necessária)"
+        → "Fontes indisponíveis: QuickBooks — retornou resposta vazia" no apêndice
+```
+
+O dono vê a lacuna explicitamente e pode decidir se reconecta ou segue com um pulso parcial.
+
+---
+
+## Armadilha: falha de autenticação do Gmail no meio do pulso
+
+**Por que importa:** a autenticação do Gmail falha de vez em quando. Mostrar um erro cru de autenticação no meio do pulso parece defeito e quebra a confiança do dono na habilidade.
+
+### ✗ Errado
+
+```
+Claude: [erro de autenticação do Gmail durante a montagem]
         → "Error: Gmail authentication failed. Please re-authenticate."
-        → pulse output stops or shows raw error in Watch List section
+        → a saída do pulso para ou mostra o erro cru na seção Lista de atenção
 ```
 
-The owner sees a broken tool, not a useful briefing.
+O dono vê uma ferramenta quebrada, não um resumo útil.
 
-### ✓ Good
+### ✓ Certo
 
 ```
-Claude: [Gmail auth error]
-        → continues pulse without Watch List section
-        → appendix: "Gmail — auth error; Watch List unavailable this run"
-        → all other sections unaffected
+Claude: [erro de autenticação do Gmail]
+        → continua o pulso sem a seção Lista de atenção
+        → apêndice: "Gmail — erro de autenticação; Lista de atenção indisponível nesta execução"
+        → todas as outras seções seguem normais
 ```
 
-The pulse still delivers value. The owner is informed, not alarmed.
+O pulso ainda entrega valor. O dono fica informado, não alarmado.
 
 ---
 
-## Gotcha: Asking permission before pulling data
+## Armadilha: pedir permissão antes de puxar dados
 
-**Why it matters:** The skill's core value is doing the work without prompting. An owner who invoked the pulse already implicitly approved the data pull. Asking "should I check QuickBooks?" or "can I read your emails?" defeats the purpose and erodes trust in the skill as an autonomous assistant.
+**Por que importa:** o valor central da habilidade é fazer o trabalho sem perguntar. Um dono que acionou o pulso já aprovou implicitamente a busca de dados. Perguntar "devo verificar o QuickBooks?" ou "posso ler seus e-mails?" anula o propósito e desgasta a confiança na habilidade como assistente autônomo.
 
-### ✗ Bad
-
-```
-Owner: "catch me up on the business"
-Claude: "Should I check QuickBooks for your cash balance? And is it okay to look at your HubSpot pipeline?"
-```
-
-Three more round trips before anything useful is delivered.
-
-### ✓ Good
+### ✗ Errado
 
 ```
-Owner: "catch me up on the business"
-Claude: [immediately dispatches all parallel tool calls]
-        → presents pulse in one response
+Dono: "me atualize sobre o negócio"
+Claude: "Devo verificar o QuickBooks para ver seu saldo de caixa? E posso olhar seu funil no HubSpot?"
+```
+
+Mais três idas e voltas antes de entregar algo útil.
+
+### ✓ Certo
+
+```
+Dono: "me atualize sobre o negócio"
+Claude: [dispara imediatamente todas as chamadas de ferramentas em paralelo]
+        → apresenta o pulso em uma só resposta
 ```
 
 ---
 
-## Gotcha: Slack write requires explicit confirmation
+## Armadilha: gravar no Slack exige confirmação explícita
 
-**Why it matters:** Slack write posts to channels other people can see. Auto-posting without confirmation could embarrass the owner or spam a team.
+**Por que importa:** gravar no Slack publica em canais que outras pessoas veem. Publicar sem confirmação pode constranger o dono ou encher a equipe de mensagens.
 
-### ✗ Bad
-
-```
-Claude: [at end of pulse]
-        "I've posted this to #general."
-```
-
-Owner never asked for a Slack post; now the whole team has the financial data.
-
-### ✓ Good
+### ✗ Errado
 
 ```
-Claude: [at end of pulse]
-        "Want me to post this to Slack? If so, which channel?"
+Claude: [no fim do pulso]
+        "Publiquei isto em #general."
 ```
 
-Slack write only happens with a specific "yes + channel name" from the owner. Never assume.
+O dono nunca pediu uma publicação no Slack; agora a equipe inteira tem os dados financeiros.
+
+### ✓ Certo
+
+```
+Claude: [no fim do pulso]
+        "Quer que eu publique isto no Slack? Se sim, em qual canal?"
+```
+
+A gravação no Slack só acontece com um "sim + nome do canal" específico do dono. Nunca suponha.

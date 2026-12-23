@@ -1,75 +1,75 @@
-# Gotchas
+# Armadilhas
 
-Known failure modes for cobrar-faturas.
-
----
-
-**Customer paid via check or bank transfer — not visible in PayPal.**
-
-The PayPal cross-reference only catches PayPal payments. A customer who paid by check or ACH may still appear as overdue in AR. Note this in the summary: "PayPal history only — check/ACH payments not verified." Let the owner confirm before sending.
+Modos de falha conhecidos de cobrar-faturas.
 
 ---
 
-**QuickBooks AR includes internal or test accounts.**
+**O cliente pagou por cheque ou transferência bancária, o que não aparece no PayPal.**
 
-Some setups include internal billing accounts or test records in AR. Before drafting, filter out customers whose email domain matches the owner's domain, and flag any customer name containing "Test," "Internal," or "Demo."
-
----
-
-**Multiple overdue invoices from the same customer — send one email only.**
-
-Never draft two separate reminders to the same customer in one batch. Consolidate all overdue invoices into one email with a total amount and a list of invoice numbers. Two emails to the same person in one batch looks disorganized and may trigger a spam filter.
+O cruzamento com o PayPal só pega pagamentos do PayPal. Um cliente que pagou por cheque ou ACH ainda pode aparecer em atraso nas contas a receber. Registre isso no resumo: "Só histórico do PayPal; pagamentos por cheque/ACH não verificados." Deixe o dono confirmar antes de enviar.
 
 ---
 
-**PayPal reminder send fails for customers without a PayPal account.**
+**As contas a receber do QuickBooks incluem contas internas ou de teste.**
 
-PayPal reminders only work if the customer has an active PayPal account. If PayPal returns a send error, fall back to queuing a mail draft and report the fallback: "PayPal send failed for [customer] — queued as [mail app] draft instead." Do not silently drop the reminder.
-
----
-
-**Stripe and QuickBooks may both carry the same invoice.**
-
-If Stripe is enabled and a customer appears in both QuickBooks AR and Stripe overdue, it may be the same invoice in two systems. Match on invoice number first; if no number match, match on amount + due date. When uncertain, flag to the owner and send only one reminder rather than two.
+Algumas configurações incluem contas internas de cobrança ou registros de teste nas contas a receber. Antes de redigir, filtre clientes cujo domínio de e-mail seja o do dono e aponte todo nome de cliente que contenha "Test", "Internal" ou "Demo" (ou "Teste", "Interno").
 
 ---
 
-**PayPal API returns 429 rate limit errors.**
+**Várias faturas vencidas do mesmo cliente: envie só um e-mail.**
 
-PayPal's MCP connector rate-limits aggressively when the requested date window is wide. The most common cause is querying 14–30 days of transactions in a single call.
-
-*Fix:* Always query with `transaction_status: S` (settled only) and a **7-day window** ending today. This is the default in the workflow.
-
-*Retry pattern:* If a 7-day query returns 429, retry immediately with a **3-day window**. A narrower window reduces the response payload and usually succeeds.
-
-*Fallback:* If the 3-day retry also returns 429, skip the PayPal cross-reference for this run entirely. Flag every customer in the batch as "PayPal unavailable — verify manually" in the summary table. Proceed with QuickBooks-only scoring. Do not silently drop the caveat — the owner needs to know the cross-reference was skipped before approving any sends.
+Nunca redija dois lembretes separados para o mesmo cliente em um lote. Junte todas as faturas vencidas em um e-mail com o valor total e a lista de números das faturas. Dois e-mails para a mesma pessoa em um lote parecem desorganização e podem acionar um filtro de spam.
 
 ---
 
-**Airwallex invoice numbers match nothing in the ledger.**
+**O envio de lembrete pelo PayPal falha para clientes sem conta no PayPal.**
 
-Airwallex numbers its invoices itself (`INV-XXXX-0002` style). Its numbers do not match a ledger invoice, while the ledger invoice number stored in each invoice's `metadata` does. Match on `metadata` first. When an invoice has no `metadata` (subscription-generated invoices often do not), resolve `billing_customer_id` with `retrieve_billing_customer` and match on customer plus amount plus due date. Never put Airwallex's own number in a reminder as the invoice number; the customer's copy carries the ledger number.
-
----
-
-**Airwallex voided invoices still report `payment_status: UNPAID`.**
-
-A voided invoice keeps `payment_status: UNPAID`, so a list filtered on payment status alone includes invoices nobody owes. Always pass `status: FINALIZED` too (or drop any row whose `status` is `VOIDED`).
+Lembretes do PayPal só funcionam se o cliente tiver uma conta ativa no PayPal. Se o PayPal retornar um erro de envio, passe a colocar um rascunho de e-mail na fila e relate a troca: "O envio pelo PayPal falhou para [cliente]; colocado como rascunho no [aplicativo de e-mail]." Não descarte o lembrete em silêncio.
 
 ---
 
-**Airwallex account name may not match the business name.**
+**Stripe e QuickBooks podem ter a mesma fatura.**
 
-`get_account_details` can return a legal name that does not match the owner's business while the account nickname does. Confirm the account by the nickname or identifiers before treating it as the wrong account; do not stop the run on the legal name alone.
-
----
-
-**Airwallex cannot send a reminder.**
-
-There is no send-reminder or notify tool on an invoice; Airwallex's own billing skill says the same ("no API to email invoices directly"). Every Airwallex-sourced reminder goes out through the owner's mail connector, or comes back as copy, with the invoice's `hosted_url` as the pay link. `hosted_url` only exists when `collection_method` is `CHARGE_ON_CHECKOUT`; an `OUT_OF_BAND` invoice may have only `pdf_url` — link that and tell the owner the customer will pay by bank transfer. `create_payment_link` does take a `shopper_email` that emails the link from Airwallex — do not use it here; the reminder is the owner's message, in the owner's voice, from the owner's mailbox.
+Se o Stripe estiver ativo e um cliente aparecer tanto nas contas a receber do QuickBooks quanto nas vencidas do Stripe, pode ser a mesma fatura em dois sistemas. Associe primeiro pelo número da fatura; se não houver número igual, associe por valor + vencimento. Na dúvida, aponte ao dono e envie só um lembrete em vez de dois.
 
 ---
 
-**Two Airwallex connectors exist; the owner wants the production one.**
+**A API do PayPal retorna erros 429 de limite de requisições.**
 
-There are two: **airwallex** (production account, `mcp.airwallex.com/mcp`) and **airwallex-developer** (sandbox plus docs). The plugin declares the production one. Airwallex's own guidance is to take tool names from the connected server's tool list rather than assume them, so on first use confirm `list_billing_invoices`, `retrieve_billing_customer`, and `create_payment_link` exist by name and adapt if the production server names them differently. If the owner connected the developer connector by mistake, every figure is sandbox data: say so and stop.
+O conector MCP do PayPal limita requisições com rigor quando a janela de datas pedida é larga. A causa mais comum é consultar 14–30 dias de transações em uma só chamada.
+
+*Correção:* consulte sempre com `transaction_status: S` (só liquidadas) e uma **janela de 7 dias** até hoje. Este é o padrão do fluxo.
+
+*Nova tentativa:* se uma consulta de 7 dias retornar 429, tente de novo imediatamente com uma **janela de 3 dias**. Uma janela menor reduz a resposta e costuma funcionar.
+
+*Alternativa:* se a tentativa de 3 dias também retornar 429, pule todo o cruzamento com o PayPal nesta execução. Marque todo cliente do lote como "PayPal indisponível — verificar manualmente" na tabela-resumo. Siga com a pontuação só pelo QuickBooks. Não omita o aviso em silêncio: o dono precisa saber que o cruzamento foi pulado antes de aprovar qualquer envio.
+
+---
+
+**Os números de fatura do Airwallex não correspondem a nada no sistema contábil.**
+
+O próprio Airwallex numera suas faturas (no estilo `INV-XXXX-0002`). Os números dele não correspondem a uma fatura contábil, mas o número da fatura contábil guardado no `metadata` de cada uma corresponde. Associe primeiro por `metadata`. Quando uma fatura não tem `metadata` (faturas geradas por assinatura muitas vezes não têm), resolva `billing_customer_id` com `retrieve_billing_customer` e associe por cliente mais valor mais vencimento. Nunca coloque o número do próprio Airwallex em um lembrete como número da fatura; a cópia do cliente traz o número contábil.
+
+---
+
+**Faturas anuladas do Airwallex ainda informam `payment_status: UNPAID`.**
+
+Uma fatura anulada mantém `payment_status: UNPAID`, então uma lista filtrada só pela situação de pagamento inclui faturas que ninguém deve. Passe sempre `status: FINALIZED` também (ou descarte toda linha cujo `status` seja `VOIDED`).
+
+---
+
+**O nome da conta no Airwallex pode não corresponder ao nome do negócio.**
+
+`get_account_details` pode retornar uma razão social que não corresponde ao negócio do dono, enquanto o apelido da conta corresponde. Confirme a conta pelo apelido ou pelos identificadores antes de tratá-la como a conta errada; não pare a execução só por causa da razão social.
+
+---
+
+**O Airwallex não consegue enviar um lembrete.**
+
+Não há ferramenta de lembrete ou aviso em uma fatura; a própria habilidade de cobrança do Airwallex diz o mesmo ("no API to email invoices directly"). Todo lembrete com origem no Airwallex sai pelo conector de e-mail do dono, ou volta como texto, com a `hosted_url` da fatura como link de pagamento. A `hosted_url` só existe quando `collection_method` é `CHARGE_ON_CHECKOUT`; uma fatura `OUT_OF_BAND` pode ter só `pdf_url`: use esse link e diga ao dono que o cliente vai pagar por transferência bancária. `create_payment_link` aceita um `shopper_email` que envia o link pelo Airwallex; não o use aqui. O lembrete é a mensagem do dono, na voz do dono, da caixa de e-mail do dono.
+
+---
+
+**Existem dois conectores Airwallex; o dono quer o de produção.**
+
+São dois: **airwallex** (conta de produção, `mcp.airwallex.com/mcp`) e **airwallex-developer** (ambiente de testes mais documentação). O plugin declara o de produção. A orientação do próprio Airwallex é pegar os nomes das ferramentas na lista do servidor conectado em vez de supô-los; então, no primeiro uso, confirme que `list_billing_invoices`, `retrieve_billing_customer` e `create_payment_link` existem com esses nomes e adapte se o servidor de produção os chamar de outra forma. Se o dono conectou o conector de desenvolvedor por engano, todo número é dado de teste: diga isso e pare.
