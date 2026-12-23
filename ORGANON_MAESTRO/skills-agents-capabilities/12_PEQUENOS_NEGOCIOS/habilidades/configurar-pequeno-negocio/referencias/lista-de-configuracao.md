@@ -1,99 +1,99 @@
-# Onboard checklist
+# Lista de configuração
 
-## The seven interview questions
+## As sete perguntas da entrevista
 
-Ask one at a time. Wait for the full answer before moving on. One follow-up is fine if an answer is vague; do not drill further.
+Faça uma por vez. Espere a resposta completa antes de seguir. Um complemento é aceitável se a resposta for vaga; não aprofunde além disso.
 
-1. **Industry and business type.** "What kind of business do you run? Give me the one-liner."
-2. **Team size.** "How many people work with you, including yourself?"
-3. **Top three headaches.** "What are your three biggest headaches right now — the things that eat your time or keep you up at night?"
-4. **Tools already in use.** "Which tools do you already use day-to-day? Your bookkeeping software, email, online store or point of sale, a CRM, team chat…" Ask by category, never by product name. The owner names the vendors.
-5. **Preferred cadence.** "How would you like me to check in — daily, weekly, or only when you ask?"
-6. **Website and brand look.** Run the `definir-estilo-da-marca` skill's capture-and-preview flow (Steps 2–3 there): a pasted website link auto-pulls logo, colors, and tagline; with no site, a plain-words description ("forest green and cream") is translated to colors. Never hex codes, pickers, or uploads. The welcome page in Step 6 doubles as the live preview.
-7. **Output format.** Run `definir-estilo-da-marca` Step 4 — the six-way multiple choice: visual artifacts (default) / Word docs / markdown / Notion pages / Canva Docs / best for the skill. Store the answer verbatim as one of: `visual artifacts`, `docx`, `md`, `notion`, `canva`, `best for skill`.
+1. **Setor e tipo de negócio.** "Que tipo de negócio você tem? Me diga em uma frase."
+2. **Tamanho da equipe.** "Quantas pessoas trabalham com você, contando você?"
+3. **Três maiores dores de cabeça.** "Quais são suas três maiores dores de cabeça agora: aquilo que come seu tempo ou tira seu sono?"
+4. **Ferramentas já em uso.** "Que ferramentas você já usa no dia a dia? Seu programa de contabilidade, e-mail, loja online ou ponto de venda, um CRM, o chat da equipe…" Pergunte por categoria, nunca pelo nome do produto. Quem cita os fornecedores é o dono.
+5. **Ritmo preferido.** "Como você quer meu acompanhamento: todo dia, toda semana ou só quando pedir?"
+6. **Site e visual da marca.** Rode o fluxo de captura e prévia da habilidade `definir-estilo-da-marca` (Etapas 2–3 de lá): um link colado do site puxa sozinho logotipo, cores e slogan; sem site, uma descrição em palavras simples ("verde-floresta e creme") é traduzida em cores. Nunca códigos hexadecimais, seletores nem envio de arquivos. A página de boas-vindas da Etapa 6 serve também como prévia ao vivo.
+7. **Formato de saída.** Rode a Etapa 4 de `definir-estilo-da-marca`, a múltipla escolha de seis opções: artefatos visuais (padrão) / documentos do Word / markdown / páginas do Notion / Canva Docs / o melhor para a habilidade. Guarde a resposta literalmente como um destes: `visual artifacts`, `docx`, `md`, `notion`, `canva`, `best for skill`.
 
-If the owner is short on time, compress to questions 1, 3, and 4 — those three feed the most downstream skills. Skipped questions keep their defaults (visual pages for output).
+Se o dono tiver pouco tempo, reduza às perguntas 1, 3 e 4: são as três que alimentam mais habilidades adiante. As perguntas puladas ficam com o padrão (páginas visuais para a saída).
 
 ---
 
-## Connector priority matrix
+## Matriz de prioridade de conectores
 
-Map the owner's stated headache to the two **categories** of tool to link first. The plugin never recommends a vendor inside a category (`../../../compartilhado/neutralidade-de-conectores.md`): it asks what the owner already uses, and connects that.
+Leve a dor de cabeça citada pelo dono às duas **categorias** de ferramenta que devem ser ligadas primeiro. O plugin nunca recomenda um fornecedor dentro de uma categoria (`../../../compartilhado/neutralidade-de-conectores.md`): pergunta o que o dono já usa e conecta isso.
 
-| Primary headache | First category | Second category | Prove-value recipe |
+| Principal dor de cabeça | Primeira categoria | Segunda categoria | Receita que prova valor |
 |---|---|---|---|
-| Cash flow / invoicing | Accounting ledger | Payments or point of sale | `prever-fluxo-de-caixa` |
-| Customer follow-up | CRM | Mail | `priorizar-contatos` — the growth quick-win, ranks who to call back first |
-| Hiring / job posts | Mail | Calendar | `criar-vaga` |
-| Staying organized | Desktop (folder setup) | Mail | Desktop folder structure demo |
-| Scheduling overload | Calendar | Mail | `ver-pulso-do-negocio` |
-| Selling online / stock | Storefront or point of sale (holds orders and stock) | Accounting ledger | `planejar-estoque` |
-| General / unsure | Mail | Accounting ledger | `prever-fluxo-de-caixa` |
+| Fluxo de caixa / faturamento | Sistema contábil | Pagamentos ou ponto de venda | `prever-fluxo-de-caixa` |
+| Acompanhamento de clientes | CRM | E-mail | `priorizar-contatos` — o ganho rápido de crescimento, ordena a quem retornar primeiro |
+| Contratação / anúncios de vaga | E-mail | Calendário | `criar-vaga` |
+| Manter a organização | Área de trabalho (configuração de pastas) | E-mail | Demonstração da estrutura de pastas na área de trabalho |
+| Agenda sobrecarregada | Calendário | E-mail | `ver-pulso-do-negocio` |
+| Vender online / estoque | Loja ou ponto de venda (guarda pedidos e estoque) | Sistema contábil | `planejar-estoque` |
+| Geral / não sabe | E-mail | Sistema contábil | `prever-fluxo-de-caixa` |
 
-One optional third category for the customer follow-up row: **lead data and enrichment**, which fills in company size and industry when the CRM's leads carry no company record. It is metered (credits per row), so it is never the first ask and never named by vendor here — if the owner already has one, connect it after the CRM and `priorizar-contatos` uses it; if not, the recipe runs without it.
+Uma terceira categoria opcional para a linha de acompanhamento de clientes: **dados de contatos e enriquecimento**, que preenche o porte e o setor da empresa quando os contatos do CRM não trazem um registro de empresa. É medida (créditos por linha), então nunca é o primeiro pedido e nunca é citada aqui por fornecedor. Se o dono já tiver uma, conecte-a depois do CRM e `priorizar-contatos` a usa; se não, a receita roda sem ela.
 
-**How to fill a category.** Ask what the owner uses for it: *"What do you use for bookkeeping?"* Then one of three, in this order, said once with the trade-off in one line:
+**Como preencher uma categoria.** Pergunte o que o dono usa nela: *"O que você usa para a contabilidade?"* Depois um destes três, nesta ordem, dito uma vez com a troca em uma linha:
 
-1. **We have the connector** (see the category table in `../../../compartilhado/neutralidade-de-conectores.md`) — guide the connection.
-2. **We do not** — offer `criar-conector`, which checks the connector directory and connects through Zapier otherwise. Say what the connection unlocks and what it costs them in setup time.
-3. **They do not want the Zapier connection, or have no tool in that category** — run the recipe's zero-connector path (CSV, pasted text) and move to the next category. Name the category, not a product, when saying what would make it deeper.
+1. **Temos o conector** (veja a tabela de categorias em `../../../compartilhado/neutralidade-de-conectores.md`): oriente a conexão.
+2. **Não temos**: ofereça `criar-conector`, que consulta o diretório de conectores e, se não houver, conecta pelo Zapier. Diga o que a conexão libera e quanto custa em tempo de configuração.
+3. **O dono não quer a conexão pelo Zapier ou não tem ferramenta nessa categoria**: rode o caminho sem conectores da receita (CSV, texto colado) e passe à próxima categoria. Cite a categoria, não um produto, ao dizer o que a aprofundaria.
 
-Never suggest the owner switch to a tool we support. If they ask "which one should I get?", that is an explicit invitation: describe what each connector in the category unlocks, in the same number of words each, alphabetically, and leave the choice with them.
-
----
-
-## Recipe selection
-
-Run the prove-value recipe immediately after the **first** connector is live — do not wait for the second. If connectors are already active at session start, run the matched recipe for the owner's primary headache before beginning the interview. Keyed by category, whichever connector fills it:
-
-1. Any accounting ledger, or any payments / point-of-sale connector → `prever-fluxo-de-caixa`
-2. Any CRM → `priorizar-contatos` (rank the open leads, recommend today's callbacks — nothing is written back)
-3. Any storefront or point-of-sale connector that holds orders and stock → `planejar-estoque` (a payments-only connector with no stock data belongs under rung 1)
-4. Any mail connector → search for unread invoice-related emails, surface top 3
-5. Calendar → `ver-pulso-do-negocio`
-6. Desktop only → walk Desktop folder setup, create recommended structure
-
-### Connector-specific setup notes
-
-These are technical steps one connector needs before its recipe can run. They are not preferences.
-
-- **QuickBooks `profile_info_required`:** if QuickBooks returns this status (missing business_name or industry), use the `quickbooks-profile-info-update` tool with the owner's business name from interview question 1 before running `prever-fluxo-de-caixa`. Do not skip the recipe — collect the missing info first.
-- **HubSpot portal readiness:** before running `priorizar-contatos` as the recipe, count contacts with one `search_crm_objects` call (limit 1; read `total`). Zero means the recipe would rank an empty list: say so in one line, offer `manage_onboarding` (action `SET_GOAL`) to start HubSpot's own setup, and run the recipe only once contacts exist — or on a pasted lead list if the owner prefers. `get_user_details` also returns an `onboarded` flag; treat it as a hint about HubSpot's guided setup, not as the test, because a portal with hundreds of contacts can still report `onboarded: false`. This is a technical readiness step for one connector, not a preference.
-
-### Country, currency, and financial year — read from the ledger first, then the storefront
-
-Once the first ledger connector is live, read the organisation record before the recipe runs and fill the three locale fields in the profile without asking: QuickBooks `company_info`; Xero `get_organisation_info` and `get_organisation_financial_year`; MYOB `myob_get_financial_year_dates`; NetSuite `ns_getSubsidiaries` (country and currency; ask for the year end if the connector does not expose it); Zoho Books `get_organization` (`country_code`, `currency_code`, and `fiscal_year_start_month`, a zero-based month index — the year end is the last day of the month before it). Take what the connector exposes.
-
-If no ledger is connected but a storefront or point-of-sale connector is, read its shop record instead — Shopify `get-shop-info` (country and currency); Square the merchant record via `make_api_request` (`country`, `currency`). Neither holds a financial year end, so ask that one field alone during the interview: *"When does your financial year end?"* — do not re-ask country or currency. Storefronts are peers here as everywhere (`../../../compartilhado/neutralidade-de-conectores.md`): read whichever is connected.
-
-If neither a ledger nor a storefront is connected, or the record is missing a field, ask one question during the interview: *"Which country is the business in, and what currency do you invoice in?"* Financial year end defaults to the country's common convention only after the owner confirms it. The rule and the field formats are in `../../../compartilhado/moeda-e-pais.md`.
+Nunca sugira que o dono mude para uma ferramenta que temos. Se ele perguntar "qual devo escolher?", isso é um convite explícito: descreva o que cada conector da categoria libera, com o mesmo número de palavras para cada um, em ordem alfabética, e deixe a escolha com ele.
 
 ---
 
-## Owner profile — storage format
+## Escolha da receita
 
-Write this block to the Cowork session memory directory under the heading `## Business context`. Every other skill reads this section by heading match. Do not rename the heading or change the field names.
+Rode a receita que prova valor logo depois que o **primeiro** conector estiver ativo; não espere o segundo. Se já houver conectores ativos no início da sessão, rode a receita correspondente à principal dor de cabeça do dono antes de começar a entrevista. Organizado por categoria, seja qual for o conector que a preenche:
+
+1. Qualquer sistema contábil, ou qualquer conector de pagamentos ou ponto de venda → `prever-fluxo-de-caixa`
+2. Qualquer CRM → `priorizar-contatos` (ordena os contatos abertos, recomenda os retornos de hoje; nada é gravado de volta)
+3. Qualquer conector de loja ou ponto de venda que guarde pedidos e estoque → `planejar-estoque` (um conector só de pagamentos, sem dados de estoque, pertence ao degrau 1)
+4. Qualquer conector de e-mail → procure e-mails não lidos ligados a faturas, mostre os 3 principais
+5. Calendário → `ver-pulso-do-negocio`
+6. Só a área de trabalho → conduza a configuração de pastas na área de trabalho, crie a estrutura recomendada
+
+### Notas de configuração específicas de conectores
+
+São passos técnicos de que um conector precisa antes de a receita dele rodar. Não são preferências.
+
+- **`profile_info_required` do QuickBooks:** se o QuickBooks retornar este estado (falta business_name ou industry), use a ferramenta `quickbooks-profile-info-update` com o nome do negócio, da pergunta 1 da entrevista, antes de rodar `prever-fluxo-de-caixa`. Não pule a receita: reúna antes a informação que falta.
+- **Prontidão do portal do HubSpot:** antes de rodar `priorizar-contatos` como receita, conte os contatos com uma chamada `search_crm_objects` (limite 1; leia `total`). Zero significa que a receita ordenaria uma lista vazia: diga isso em uma linha, ofereça `manage_onboarding` (ação `SET_GOAL`) para iniciar a configuração do próprio HubSpot e só rode a receita quando houver contatos, ou com uma lista de contatos colada, se o dono preferir. `get_user_details` também retorna um indicador `onboarded`; trate-o como uma pista sobre a configuração guiada do HubSpot, não como o teste, porque um portal com centenas de contatos ainda pode informar `onboarded: false`. É um passo técnico de prontidão de um conector, não uma preferência.
+
+### País, moeda e ano fiscal: leia primeiro do sistema contábil, depois da loja
+
+Quando o primeiro conector contábil estiver ativo, leia o cadastro da organização antes de a receita rodar e preencha os três campos de localidade do perfil sem perguntar: QuickBooks `company_info`; Xero `get_organisation_info` e `get_organisation_financial_year`; MYOB `myob_get_financial_year_dates`; NetSuite `ns_getSubsidiaries` (país e moeda; pergunte o fim do ano fiscal se o conector não o expuser); Zoho Books `get_organization` (`country_code`, `currency_code` e `fiscal_year_start_month`, um índice de mês que começa em zero; o fim do ano fiscal é o último dia do mês anterior a ele). Use o que o conector expuser.
+
+Se nenhum sistema contábil estiver conectado, mas houver um conector de loja ou ponto de venda, leia o cadastro da loja: Shopify `get-shop-info` (país e moeda); Square, o cadastro do lojista por `make_api_request` (`country`, `currency`). Nenhum dos dois guarda o fim do ano fiscal, então pergunte só esse campo durante a entrevista: *"Quando termina seu ano fiscal?"* Não pergunte de novo país nem moeda. As lojas são equivalentes aqui, como em todo lugar (`../../../compartilhado/neutralidade-de-conectores.md`): leia a que estiver conectada.
+
+Se não houver nem sistema contábil nem loja conectados, ou se faltar um campo no cadastro, faça uma pergunta durante a entrevista: *"Em que país fica o negócio e em que moeda você fatura?"* O fim do ano fiscal só assume a convenção comum do país depois que o dono confirmar. A regra e os formatos dos campos estão em `../../../compartilhado/moeda-e-pais.md`.
+
+---
+
+## Perfil do dono — formato de gravação
+
+Grave este bloco no diretório de memória da sessão do Cowork sob o título `## Business context`. Todas as outras habilidades leem esta seção pelo título. Não renomeie o título nem mude os nomes dos campos.
 
 ```markdown
 ## Business context
 
-- **Business:** <one-liner — industry, product/service>
-- **Size:** <number of people, including owner>
-- **Top headaches:** <headache 1> · <headache 2> · <headache 3>
-- **Connected tools:** <comma-separated list of active connectors, by product name — "Trello", never a registration name like "pequenos-negocios:trello">
-- **Country:** <ISO 3166 two-letter code, e.g. GB, AU, NZ, US, CA>
-- **Currency:** <ISO 4217 code the business invoices in, e.g. GBP, AUD, USD>
-- **Financial year end:** <day and month, e.g. 30 June, 31 March, 31 December>
-- **Weekly cadence:** <trigger phrase and day, e.g. "weekly check-in every Monday">
-- **Website:** <URL, if any>
-- **Brand colors:** <primary and secondary colors, from the website or the owner's plain-words description, if any>
-- **Logo:** <logo image URL pulled from the website, if any>
-- **Output preference:** <"visual artifacts" (default), "docx", "md", "notion", "canva", or "best for skill">
-- **Notion destination:** <the parent page or database the owner named for skill output, if the preference is "notion"; asked once, the first time a skill needs it>
-- **Canva brand kit:** <the name and id of the Canva brand kit the owner chose for skill output, or "none", if the preference is "canva"; asked once, by definir-estilo-da-marca Step 4 or the first time a skill needs it>
+- **Business:** <uma frase: setor, produto/serviço>
+- **Size:** <número de pessoas, incluindo o dono>
+- **Top headaches:** <dor de cabeça 1> · <dor de cabeça 2> · <dor de cabeça 3>
+- **Connected tools:** <lista dos conectores ativos separada por vírgulas, pelo nome do produto: "Trello", nunca um nome de registro como "pequenos-negocios:trello">
+- **Country:** <código ISO 3166 de duas letras, ex.: GB, AU, NZ, US, CA>
+- **Currency:** <código ISO 4217 em que o negócio fatura, ex.: GBP, AUD, USD>
+- **Financial year end:** <dia e mês, ex.: 30 June, 31 March, 31 December>
+- **Weekly cadence:** <frase-gatilho e dia, ex.: "acompanhamento semanal toda segunda-feira">
+- **Website:** <URL, se houver>
+- **Brand colors:** <cores primária e secundária, do site ou da descrição do dono em palavras simples, se houver>
+- **Logo:** <URL da imagem do logotipo puxada do site, se houver>
+- **Output preference:** <"visual artifacts" (padrão), "docx", "md", "notion", "canva" ou "best for skill">
+- **Notion destination:** <a página-mãe ou o banco de dados que o dono indicou para a saída das habilidades, se a preferência for "notion"; perguntado uma vez, na primeira vez em que uma habilidade precisar>
+- **Canva brand kit:** <o nome e o id do kit de marca do Canva que o dono escolheu para a saída das habilidades, ou "none", se a preferência for "canva"; perguntado uma vez, na Etapa 4 de definir-estilo-da-marca ou na primeira vez em que uma habilidade precisar>
 - **Onboarded:** <YYYY-MM-DD>
 ```
 
-If a memory file already exists, append or update only the `## Business context` section. Do not touch other content.
+Se já existir um arquivo de memória, acrescente ou atualize só a seção `## Business context`. Não toque no resto.
 
-**Return sessions with an older profile.** If the block exists but has no Country, Currency, or Financial year end line (profiles written before these fields existed), read them from the ledger if one is connected, otherwise ask the one locale question, and update only those three fields. Do not re-interview.
+**Sessões de retorno com um perfil antigo.** Se o bloco existir, mas não tiver as linhas Country, Currency ou Financial year end (perfis gravados antes de esses campos existirem), leia-as do sistema contábil, se houver um conectado; senão, faça a única pergunta de localidade e atualize só esses três campos. Não refaça a entrevista.

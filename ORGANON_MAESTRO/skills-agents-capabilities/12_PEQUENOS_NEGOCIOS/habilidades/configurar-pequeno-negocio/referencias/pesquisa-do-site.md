@@ -1,82 +1,82 @@
-# Website research
+# Pesquisa do site
 
-Read this before fetching the owner's site. The goal is to replace interview
-questions the site already answers, not to add a research phase on top of the
-interview — onboarding should still finish in 15–20 minutes.
+Leia isto antes de buscar o site do dono. O objetivo é substituir perguntas
+da entrevista que o site já responde, não acrescentar uma fase de pesquisa à
+entrevista: a configuração ainda deve terminar em 15–20 minutos.
 
 ---
 
-## What to fetch
+## O que buscar
 
-The homepage plus whichever of these exist and are linked from it: about,
-services or products, pricing, locations, contact. Three or four pages total
-is enough — this is not a full site crawl.
+A página inicial mais as que existirem e tiverem link nela: sobre,
+serviços ou produtos, preços, unidades, contato. Três ou quatro páginas no total
+bastam; isto não é uma varredura do site inteiro.
 
-## What to extract
+## O que extrair
 
-| Field | What it feeds |
+| Campo | O que alimenta |
 |---|---|
-| What they actually sell | Business context; sharper than a one-line owner description alone |
-| Who they sell to (consumer, business, both; specific niche) | Every skill that drafts customer-facing copy |
-| Service area or locations | Local-service and retail skills |
-| Team size signals (staff photos, "our team," locations count) | A cross-check on the interview answer, never a replacement for it |
-| Price positioning (premium, budget, mid-market — inferred, not guessed as a number) | Proposal and marketing skills |
-| The words they use for their own work | Feeds `compartilhado/perfil-de-voz.md` directly — this is real copy in the owner's own hand, even before any email is read |
-| Brand colors (dominant background/accent from the site's own CSS) | The welcome artifact and every artifact after it, per `compartilhado/estilo-do-artefato.md` |
-| A declared font-family, if one is easy to find | Same — applied only if it resolves on Google Fonts; otherwise skip it, never fight the CSP |
+| O que de fato vendem | Contexto do negócio; mais preciso do que só a frase do dono |
+| Para quem vendem (consumidor, empresa, ambos; nicho específico) | Toda habilidade que redige textos para clientes |
+| Área de atendimento ou unidades | Habilidades de serviço local e varejo |
+| Sinais do tamanho da equipe (fotos, "nossa equipe", número de unidades) | Uma conferência da resposta da entrevista, nunca um substituto |
+| Posicionamento de preço (premium, econômico, intermediário; deduzido, não chutado como número) | Habilidades de proposta e marketing |
+| As palavras que usam para o próprio trabalho | Alimenta direto `compartilhado/perfil-de-voz.md`: é texto real, escrito pelo próprio dono, antes mesmo de ler qualquer e-mail |
+| Cores da marca (fundo e destaque dominantes no CSS do próprio site) | O artefato de boas-vindas e todos os seguintes, conforme `compartilhado/estilo-do-artefato.md` |
+| Uma font-family declarada, se for fácil de achar | O mesmo; aplicada só se existir no Google Fonts; senão, pule, nunca brigue com a CSP |
 
-**Do not infer anything the site doesn't actually say.** "Looks premium" from
-a photo is a guess; "prices start at USD 200" printed on a pricing page is a
-fact. Keep the two separate in what gets shown back — say when something is
-inferred rather than read.
-
----
-
-## Showing what was found
-
-Always show it before storing anything, and keep it short — a wall of
-extracted facts is worse than the interview it was meant to replace.
-
-```
-Read your site. Looks like: commercial HVAC repair and maintenance, Denver
-metro, same-day service is a big deal to you — it's on every page. Found a
-deep green and a slab serif in your branding.
-
-Anything off, or should I use that for your reports too?
-```
-
-**Treat a correction as expected, not a failure.** Sites go stale, and an
-owner catching one wrong detail in ten seconds is the whole point of showing
-the draft rather than silently storing it.
+**Não deduza nada que o site não diga de fato.** "Parece premium" por causa de
+uma foto é um palpite; "preços a partir de USD 200" impresso em uma página de preços é um
+fato. Mantenha os dois separados no que for mostrado: diga quando algo foi
+deduzido, não lido.
 
 ---
 
-## Brand token extraction
+## Mostrar o que foi achado
 
-Pull the two or three colors that actually recur across the site — usually
-visible in a header, a button, or a logo background — and any font-family
-declared in the page's own stylesheet. Do not invent a palette from a single
-photo; only extract what's structurally present in the site's own CSS or
-repeated markup.
+Mostre sempre antes de guardar qualquer coisa, e seja breve: uma parede de
+fatos extraídos é pior do que a entrevista que ela deveria substituir.
 
-**Apply only on a yes.** Show the finding in the same message as the business
-summary (see above), and only wire the colors and font into the welcome
-artifact's tokens (`compartilhado/estilo-do-artefato.md`) if the owner confirms. If the
-site's declared font doesn't resolve on Google Fonts, keep the house default
-silently — never show a broken font as if it worked.
+```
+Li o seu site. Parece ser: conserto e manutenção de climatização comercial, região
+metropolitana de Denver; atendimento no mesmo dia é importante para você, está em todas as
+páginas. Achei um verde-escuro e uma fonte serifada grossa na sua marca.
 
-Store the resolved values — not the raw scrape — in the `## Business context`
-block's Brand colors and Logo fields (format in [lista-de-configuracao.md](lista-de-configuracao.md)), so
-every later skill's artifact reads the same finished tokens without
-re-deriving them.
+Algo errado, ou uso isso também nos seus relatórios?
+```
+
+**Trate uma correção como esperada, não como falha.** Sites ficam velhos, e um
+dono pegar um detalhe errado em dez segundos é todo o sentido de mostrar
+o rascunho em vez de guardá-lo em silêncio.
 
 ---
 
-## When there is no website, or the owner skips it
+## Extração dos elementos da marca
 
-Say nothing lost — move straight to the interview. This step is a shortcut
-when it exists, never a requirement:
+Puxe as duas ou três cores que de fato se repetem no site (em geral
+visíveis em um cabeçalho, um botão ou o fundo de um logotipo) e qualquer font-family
+declarada na folha de estilo da própria página. Não invente uma paleta a partir de uma única
+foto; extraia só o que está estruturalmente presente no CSS do próprio site ou
+em marcação repetida.
+
+**Aplique só com um sim.** Mostre o achado na mesma mensagem do resumo do
+negócio (veja acima) e só ligue as cores e a fonte aos elementos do artefato de
+boas-vindas (`compartilhado/estilo-do-artefato.md`) se o dono confirmar. Se a
+fonte declarada no site não existir no Google Fonts, mantenha a padrão da casa
+em silêncio; nunca mostre uma fonte quebrada como se funcionasse.
+
+Guarde os valores finais, não a extração bruta, nos campos Brand colors e Logo do
+bloco `## Business context` (formato em [lista-de-configuracao.md](lista-de-configuracao.md)), para que
+os artefatos de toda habilidade seguinte leiam os mesmos elementos prontos sem
+extraí-los de novo.
+
+---
+
+## Quando não há site, ou o dono pula
+
+Não diga que algo se perdeu; vá direto para a entrevista. Esta etapa é um atalho
+quando existe, nunca uma exigência:
 
 ```
-No problem — I'll just ask a few questions instead.
+Sem problema; vou só fazer algumas perguntas.
 ```

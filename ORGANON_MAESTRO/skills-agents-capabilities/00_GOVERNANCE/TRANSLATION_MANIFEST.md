@@ -5,10 +5,10 @@
 | `small-business` → `pequenos-negocios` | Total |
 |---|---|
 | Arquivos com identificadores migrados | 214 de 214 |
-| Arquivos traduzidos por completo | 114 |
-| Skills com descrição traduzida e corpo pendente | 15 |
-| Arquivos com todo o texto pendente | 84 |
-| Palavras traduzidas | 111445 de 214238 (52.0%) |
+| Arquivos traduzidos por completo | 119 |
+| Skills com descrição traduzida e corpo pendente | 14 |
+| Arquivos com todo o texto pendente | 80 |
+| Palavras traduzidas | 117378 de 214238 (54.8%) |
 
 ## Regra de nomes
 
@@ -116,11 +116,11 @@
 | `skills/month-end-prep/reference/v2_sources.md` | `habilidades/conciliar-o-mes/referencias/fontes-v2.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/month-end-prep/reference/close-packet-format.md` | `habilidades/conciliar-o-mes/referencias/formato-do-pacote-de-fechamento.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/month-end-prep/reference/paypal-settlements.md` | `habilidades/conciliar-o-mes/referencias/repasses-do-paypal.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/smb-onboard/SKILL.md` | `habilidades/configurar-pequeno-negocio/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
-| `skills/smb-onboard/reference/gotchas.md` | `habilidades/configurar-pequeno-negocio/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/smb-onboard/reference/examples/happy-path.md` | `habilidades/configurar-pequeno-negocio/referencias/exemplos/exemplo-completo.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/smb-onboard/reference/onboard-checklist.md` | `habilidades/configurar-pequeno-negocio/referencias/lista-de-configuracao.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/smb-onboard/reference/website-research.md` | `habilidades/configurar-pequeno-negocio/referencias/pesquisa-do-site.md` | Pendente | só identificadores e caminhos migrados | links |
+| `skills/smb-onboard/SKILL.md` | `habilidades/configurar-pequeno-negocio/SKILL.md` | Traduzido | — | paridade estrutural |
+| `skills/smb-onboard/reference/gotchas.md` | `habilidades/configurar-pequeno-negocio/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
+| `skills/smb-onboard/reference/examples/happy-path.md` | `habilidades/configurar-pequeno-negocio/referencias/exemplos/exemplo-completo.md` | Traduzido | — | paridade estrutural |
+| `skills/smb-onboard/reference/onboard-checklist.md` | `habilidades/configurar-pequeno-negocio/referencias/lista-de-configuracao.md` | Traduzido | — | paridade estrutural |
+| `skills/smb-onboard/reference/website-research.md` | `habilidades/configurar-pequeno-negocio/referencias/pesquisa-do-site.md` | Traduzido | — | paridade estrutural |
 | `skills/build-agent/SKILL.md` | `habilidades/criar-agente/SKILL.md` | Traduzido | — | paridade estrutural |
 | `skills/build-agent/reference/gotchas.md` | `habilidades/criar-agente/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
 | `skills/build-agent/reference/capture.md` | `habilidades/criar-agente/referencias/captura-da-rotina.md` | Traduzido | — | paridade estrutural |

@@ -1,190 +1,190 @@
-# Happy path: Retail shop owner, first session
+# Caminho ideal: dona de loja de varejo, primeira sessão
 
-## Setup
+## Situação inicial
 
-- **Owner:** Maria, sole operator of a hardware store with 3 part-time employees
-- **Session type:** First session ("get me started")
-- **Connectors before start:** None connected
+- **Dona:** Maria, única responsável por uma loja de ferragens com 3 funcionários de meio período
+- **Tipo de sessão:** primeira sessão ("me ajude a começar")
+- **Conectores antes do início:** nenhum conectado
 
 ---
 
-## Transcript
+## Transcrição
 
-**Claude:** Welcome! I'm going to walk you through getting set up — takes about 15 minutes and ends with me knowing enough about your business to be immediately useful. Ready?
+**Claude:** Boas-vindas! Vou conduzir você pela configuração; leva uns 15 minutos e termina comigo sabendo o bastante sobre o seu negócio para ser útil na hora. Vamos?
 
-**Maria:** Sure.
+**Maria:** Claro.
 
-**Claude:** What are your biggest day-to-day headaches — money stuff, keeping up with customers, scheduling, or something else?
+**Claude:** Quais são suas maiores dores de cabeça do dia a dia: dinheiro, dar conta dos clientes, agenda ou outra coisa?
 
-**Maria:** Cash flow. I never know where I stand until the end of the month, and by then it's too late.
+**Maria:** Fluxo de caixa. Nunca sei onde estou até o fim do mês, e aí já é tarde.
 
-**Claude:** That's the most common one. Let's start with your bookkeeping — what do you use?
+**Claude:** É a mais comum. Vamos começar pela sua contabilidade: o que você usa?
 
 **Maria:** Xero.
 
-**Claude:** Xero it is. Once it's connected I can pull your cash position anytime you need it. Here's how to authorize the connection…
+**Claude:** Então é o Xero. Quando estiver conectado, posso puxar sua posição de caixa sempre que você precisar. Veja como autorizar a conexão…
 
-*[Maria connects Xero — ~3 minutes]*
+*[Maria conecta o Xero — ~3 minutos]*
 
-**Claude:** Xero is live. I can see the business is in Australia, invoicing in AUD, with a 30 June year end — I'll keep that on file. Let me pull your last 30 days of cash flow right now.
+**Claude:** O Xero está ativo. Vejo que o negócio fica na Austrália, fatura em AUD e fecha o ano em 30 de junho; vou deixar isso registrado. Vou puxar agora seus últimos 30 dias de fluxo de caixa.
 
-*[runs prever-fluxo-de-caixa]*
+*[roda prever-fluxo-de-caixa]*
 
-**Claude:** Here's your snapshot: AUD 4,200 net cash in for the month, but AUD 6,100 in outstanding invoices, mostly from two contractor accounts. Your biggest gap looks like 30-day customers paying at 45. Does that match what you're seeing?
+**Claude:** Aqui está o seu retrato: AUD 4,200 de entrada líquida de caixa no mês, mas AUD 6,100 em faturas em aberto, a maior parte de duas contas de empreiteiros. Seu maior buraco parece ser clientes com prazo de 30 dias pagando em 45. Isso bate com o que você está vendo?
 
-**Maria:** Yes, exactly. I didn't know I could see that so fast.
+**Maria:** Sim, exatamente. Eu não sabia que dava para ver isso tão rápido.
 
-**Claude:** That's available anytime. Second tool: your email, so I can cross-reference those invoices with the threads when you want to chase a payment. What do you use?
+**Claude:** Está disponível quando você quiser. Segunda ferramenta: seu e-mail, para eu cruzar essas faturas com as conversas quando você quiser cobrar um pagamento. O que você usa?
 
 **Maria:** Gmail.
 
-*[Maria connects Gmail — ~2 minutes]*
+*[Maria conecta o Gmail — ~2 minutos]*
 
-**Claude:** Good. A few questions so I know your business — one at a time. What's the one-liner for what you do?
+**Claude:** Bom. Algumas perguntas para eu conhecer o seu negócio, uma por vez. Em uma frase, o que você faz?
 
-**Maria:** Hardware store. Retail and light contractor supply.
+**Maria:** Loja de ferragens. Varejo e um pouco de material para empreiteiros.
 
-**Claude:** How many people work with you, including yourself?
+**Claude:** Quantas pessoas trabalham com você, contando você?
 
-**Maria:** Four total — me and three part-timers.
+**Maria:** Quatro no total: eu e três de meio período.
 
-**Claude:** What are your top three headaches right now?
+**Claude:** Quais são suas três maiores dores de cabeça agora?
 
-**Maria:** Cash flow, slow-paying contractors, and scheduling the part-timers around school.
+**Maria:** Fluxo de caixa, empreiteiros que pagam devagar e montar a escala do pessoal de meio período em torno das aulas.
 
-**Claude:** Which tools do you already use day-to-day?
+**Claude:** Que ferramentas você já usa no dia a dia?
 
-**Maria:** Xero and Gmail, which we just connected. Also Square for in-store payments.
+**Maria:** Xero e Gmail, que acabamos de conectar. E o Square para pagamentos na loja.
 
-**Claude:** Got it. Last one: how often would you like me to check in — daily, weekly, or only when you ask?
+**Claude:** Anotado. A última: com que frequência você quer meu acompanhamento: todo dia, toda semana ou só quando pedir?
 
-**Maria:** Weekly's good. Monday mornings.
+**Maria:** Semanal está bom. Segundas de manhã.
 
-**Claude:** Here's what I'm about to save as your business profile — let me know if anything's off:
+**Claude:** Isto é o que vou salvar como perfil do seu negócio; me diga se algo estiver errado:
 
 ```
-Business: Hardware store — retail and light contractor supply
-Size: 4 people (including owner)
-Top headaches: cash flow gaps · slow-paying contractors · scheduling part-timers
+Business: Loja de ferragens — varejo e material leve para empreiteiros
+Size: 4 pessoas (incluindo a dona)
+Top headaches: buracos no fluxo de caixa · empreiteiros que pagam devagar · escala dos funcionários de meio período
 Connected tools: Xero, Gmail
 Country: AU
 Currency: AUD
 Financial year end: 30 June
-Weekly cadence: weekly check-in every Monday
+Weekly cadence: acompanhamento semanal toda segunda-feira
 Onboarded: 2026-04-23
 ```
 
-Look right?
+Está certo?
 
-**Maria:** Yep, that's it.
+**Maria:** Isso mesmo.
 
-**Claude:** Saved. Every skill from here will know your business. Each Monday, just say "weekly check-in" and I'll pull your cash snapshot, flag urgent invoices, and remind you what's due that week. Want to try the invoice reminder skill right now? Say "invoice chase."
-
----
-
-## Pass criteria
-
-- [ ] Triggered on "get me started"
-- [ ] Asked headache question before naming any tool category
-- [ ] Named the category (bookkeeping) and asked what the owner uses — never proposed a vendor
-- [ ] Read country, currency, and financial year end from the ledger and said so in one line
-- [ ] Ran `prever-fluxo-de-caixa` immediately after the ledger connected, before interview
-- [ ] Connected second tool (mail, owner's choice) before starting interview
-- [ ] Asked the interview questions one at a time
-- [ ] Showed profile draft before writing, with the three locale fields filled
-- [ ] Wrote context under `## Business context` in the Cowork session memory directory
-- [ ] Named the weekly cadence trigger phrase explicitly
-- [ ] Offered a next skill naturally at the end
+**Claude:** Salvo. Daqui em diante toda habilidade vai conhecer seu negócio. Toda segunda-feira, é só dizer "acompanhamento semanal" e eu puxo o retrato do caixa, aponto faturas urgentes e lembro você do que vence na semana. Quer testar agora a habilidade de lembrete de faturas? Diga "cobrança de faturas".
 
 ---
 
-# Branch B: Owner uses an unsupported tool
+## Critérios de aprovação
 
-## Setup
+- [ ] Ativou com "me ajude a começar"
+- [ ] Perguntou pelas dores de cabeça antes de citar qualquer categoria de ferramenta
+- [ ] Citou a categoria (contabilidade) e perguntou o que a dona usa; nunca propôs um fornecedor
+- [ ] Leu país, moeda e fim do ano fiscal no sistema contábil e disse isso em uma linha
+- [ ] Rodou `prever-fluxo-de-caixa` logo depois que o sistema contábil conectou, antes da entrevista
+- [ ] Conectou a segunda ferramenta (e-mail, escolha da dona) antes de começar a entrevista
+- [ ] Fez as perguntas da entrevista uma por vez
+- [ ] Mostrou o rascunho do perfil antes de gravar, com os três campos de localidade preenchidos
+- [ ] Gravou o contexto sob `## Business context` no diretório de memória da sessão do Cowork
+- [ ] Citou explicitamente a frase-gatilho do ritmo semanal
+- [ ] Ofereceu com naturalidade uma próxima habilidade no fim
 
-- **Owner:** Dev, freelance design studio (2 people)
-- **Session type:** First session
-- **Primary headache:** Customer follow-up
-- **Current CRM:** Pipedrive (no Cowork connector)
+---
 
-## Transcript
+# Ramo B: o dono usa uma ferramenta sem conector
 
-**Claude:** What are your biggest day-to-day headaches — money stuff, keeping up with customers, scheduling, or something else?
+## Situação inicial
 
-**Dev:** Customer follow-up. Leads slip through.
+- **Dono:** Dev, estúdio de design autônomo (2 pessoas)
+- **Tipo de sessão:** primeira sessão
+- **Principal dor de cabeça:** acompanhamento de clientes
+- **CRM atual:** Pipedrive (sem conector no Cowork)
 
-**Claude:** For customer follow-up, the two pieces I'd want are a CRM and your inbox. What do you use for a CRM?
+## Transcrição
+
+**Claude:** Quais são suas maiores dores de cabeça do dia a dia: dinheiro, dar conta dos clientes, agenda ou outra coisa?
+
+**Dev:** Acompanhar clientes. Os contatos escapam.
+
+**Claude:** Para acompanhar clientes, as duas peças que eu gostaria de ter são um CRM e a sua caixa de entrada. O que você usa de CRM?
 
 **Dev:** Pipedrive.
 
-**Claude:** Got it — we don't have a Pipedrive connector yet. Two ways to go: I can connect Pipedrive through Zapier, about ten minutes of setup, and then lead scoring and drafted follow-ups work from inside it. Or you export your leads as a CSV whenever you want a call list and I work from that. Which do you prefer?
+**Claude:** Entendi; ainda não temos um conector do Pipedrive. Há dois caminhos: posso conectar o Pipedrive pelo Zapier, uns dez minutos de configuração, e então a pontuação de contatos e os acompanhamentos redigidos funcionam de dentro dele. Ou você exporta seus contatos em CSV sempre que quiser uma lista de ligações e eu trabalho a partir disso. Qual prefere?
 
-**Dev:** CSV for now. I'll think about the connection.
+**Dev:** CSV por enquanto. Vou pensar na conexão.
 
-**Claude:** No problem — say "connect Pipedrive" whenever you want it. Next, your inbox, so I can surface customer threads waiting on a reply and draft replies for you. What do you use for email?
+**Claude:** Sem problema; diga "conecte o Pipedrive" quando quiser. Agora, sua caixa de entrada, para eu mostrar conversas de clientes à espera de resposta e redigir respostas para você. O que você usa de e-mail?
 
 **Dev:** Gmail.
 
-*[Dev connects Gmail — ~2 minutes]*
+*[Dev conecta o Gmail — ~2 minutos]*
 
-**Claude:** Gmail is live. Let me pull the three oldest unread customer threads…
+**Claude:** O Gmail está ativo. Vou puxar as três conversas não lidas mais antigas de clientes…
 
-## Pass criteria
+## Critérios de aprovação
 
-- [ ] Named the function ("a CRM and your inbox"), not the platform
-- [ ] Asked what the owner uses; never named a CRM vendor unprompted
-- [ ] On unsupported tool, offered the Zapier connection and the CSV fallback with one-line trade-offs, no pitch for a competing tool
-- [ ] Accepted the owner's decision and moved to the next category
-- [ ] No paragraph-long descriptions of any product
+- [ ] Citou a função ("um CRM e a sua caixa de entrada"), não a plataforma
+- [ ] Perguntou o que o dono usa; nunca citou um fornecedor de CRM por conta própria
+- [ ] Com a ferramenta sem conector, ofereceu a conexão pelo Zapier e a alternativa em CSV com a troca de cada uma em uma linha, sem propaganda de uma concorrente
+- [ ] Aceitou a decisão do dono e passou à próxima categoria
+- [ ] Nenhuma descrição de produto com tamanho de parágrafo
 
 ---
 
-# Branch C: Owner's tool has no native connector, connects through Zapier
+# Ramo C: a ferramenta da dona não tem conector nativo e conecta pelo Zapier
 
-## Setup
+## Situação inicial
 
-- **Owner:** Priya, owns a two-truck HVAC repair company
-- **Session type:** First session
-- **Primary headache:** Scheduling overload
-- **Current field-service tool:** ServiceTrade (no native connector)
+- **Dona:** Priya, tem uma empresa de conserto de climatização com dois caminhões
+- **Tipo de sessão:** primeira sessão
+- **Principal dor de cabeça:** agenda sobrecarregada
+- **Ferramenta atual de serviço em campo:** ServiceTrade (sem conector nativo)
 
-## Transcript
+## Transcrição
 
-**Claude:** What are your biggest day-to-day headaches — money stuff, keeping up with customers, scheduling, or something else?
+**Claude:** Quais são suas maiores dores de cabeça do dia a dia: dinheiro, dar conta dos clientes, agenda ou outra coisa?
 
-**Priya:** Scheduling. I can never tell what jobs are open until I'm already at the shop.
+**Priya:** Agenda. Nunca sei que trabalhos estão abertos até já estar na oficina.
 
-**Claude:** For that I'd usually want your calendar and your field-service tool. Are you on a system I'd recognize?
+**Claude:** Para isso eu normalmente gostaria do seu calendário e da sua ferramenta de serviço em campo. Você usa um sistema que eu reconheceria?
 
 **Priya:** ServiceTrade.
 
-**Claude:** We don't have a ServiceTrade connector built in, but it's on Zapier — I can connect it so your open work orders show up in your morning brief. About twenty minutes on your side. Want to do that now, or start with Google Calendar and add ServiceTrade later?
+**Claude:** Não temos um conector do ServiceTrade pronto, mas ele está no Zapier; posso conectar para que suas ordens de serviço abertas apareçam no resumo da manhã. São uns vinte minutos da sua parte. Quer fazer isso agora ou começar pelo Google Calendar e acrescentar o ServiceTrade depois?
 
-**Priya:** Let's just do ServiceTrade, that's the whole point of asking for help.
+**Priya:** Vamos fazer logo o ServiceTrade, é para isso que estou pedindo ajuda.
 
-**Claude:** Good — running `criar-conector` now.
+**Claude:** Bom; vou rodar `criar-conector` agora.
 
-*[criar-conector checks the connector directory, confirms no native ServiceTrade connector, finds it on Zapier with work-order actions, sends Priya the link to connect it — she clicks it and signs in on Zapier's page — ~15 minutes]*
+*[criar-conector consulta o diretório de conectores, confirma que não há conector nativo do ServiceTrade, encontra-o no Zapier com ações de ordem de serviço e envia a Priya o link para conectar; ela clica e entra na conta na página do Zapier — ~15 minutos]*
 
-**Claude:** ServiceTrade is connected. Let me pull your open work orders right now.
+**Claude:** O ServiceTrade está conectado. Vou puxar suas ordens de serviço abertas agora.
 
-*[runs ver-pulso-do-negocio]*
+*[roda ver-pulso-do-negocio]*
 
-**Claude:** Twelve open work orders, three unassigned. Want those flagged every morning?
+**Claude:** Doze ordens de serviço abertas, três sem responsável. Quer que eu aponte essas toda manhã?
 
-**Priya:** Yes, exactly what I needed.
+**Priya:** Sim, é exatamente o que eu precisava.
 
-**Claude:** Second tool: let's connect Google Calendar too, so I can see your crew's schedule alongside the work orders.
+**Claude:** Segunda ferramenta: vamos conectar também o Google Calendar, para eu ver a agenda da sua equipe ao lado das ordens de serviço.
 
-*[Priya connects Google Calendar — ~2 minutes]*
+*[Priya conecta o Google Calendar — ~2 minutos]*
 
-**Claude:** Good, both are live. I'll come back to the rest of the setup questions in a moment — for now, want me to keep watching for unassigned work orders each morning?
+**Claude:** Bom, os dois estão ativos. Volto daqui a pouco às outras perguntas da configuração; por enquanto, quer que eu continue de olho em ordens de serviço sem responsável toda manhã?
 
-## Pass criteria
+## Critérios de aprovação
 
-- [ ] Named the function ("your field-service tool"), not a guess at the platform
-- [ ] Checked the native connector directory before offering Zapier, per `criar-conector`'s own Step 2
-- [ ] Named the setup time honestly ("twenty minutes") before starting
-- [ ] Ran `criar-conector` only after the owner chose it, never by default
-- [ ] Proved value immediately — pulled real work orders right after the connection completed
-- [ ] Did not stall the second tool (Calendar) waiting on the connection to feel "finished"
+- [ ] Citou a função ("sua ferramenta de serviço em campo"), não um palpite sobre a plataforma
+- [ ] Consultou o diretório de conectores nativos antes de oferecer o Zapier, conforme a Etapa 2 do próprio `criar-conector`
+- [ ] Disse com honestidade o tempo de configuração ("vinte minutos") antes de começar
+- [ ] Rodou `criar-conector` só depois que a dona escolheu, nunca por padrão
+- [ ] Provou valor na hora: puxou ordens de serviço reais logo depois que a conexão terminou
+- [ ] Não travou a segunda ferramenta (Calendar) esperando a conexão parecer "terminada"
