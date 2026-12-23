@@ -43,6 +43,7 @@ A versão anterior refez a apresentação CLEMA sobre `@organon/ui`. O resultado
 | Chip "info" do rastreio mais escuro; links no texto com sublinhado | protótipo | 1.4.3, 1.4.1 |
 | Mapas `role="img"` com controles dentro viram `region` | protótipo | 4.1.2 |
 | `role="main"`; tabela de permissões rolável pelo teclado | protótipo | landmark, 2.1.1 |
+| Etiqueta "AO VIVO" do clima: verde sobre verde claro, 3,6:1 → verde misturado à cor do texto (2026-12-23) | Protótipo (`/app`) | 1.4.3 |
 
 **Fato (axe, 2026-12-22, 1440 px e iPhone 14, estado inicial de cada página):** hub, guiada, roteiro e protótipo sem violações A/AA. No protótipo resta um aviso de boa prática: falta `<h1>`.
 **Correção de registro:** a versão anterior desta emenda citava uma "dívida de ARIA do motor de templates". Era falso: o `unpkg.com` estava bloqueado no ambiente de teste e o protótipo não tinha carregado. Com React, Babel e Leaflet das mesmas versões, essa falha não existe.
