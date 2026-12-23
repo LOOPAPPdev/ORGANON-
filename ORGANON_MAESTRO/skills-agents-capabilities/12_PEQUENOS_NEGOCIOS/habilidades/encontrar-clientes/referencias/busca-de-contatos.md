@@ -1,78 +1,78 @@
-# Sourcing Look-alikes
+# Como achar empresas parecidas
 
-Two paths. Apollo when it's connected, web research when it isn't. Both produce a real list.
-
----
-
-## With Apollo
-
-The primary path. Filter on the profile dimensions, then pull contacts and signals in the same pass.
-
-Useful filters, in rough order of value for this segment:
-
-- Industry and sub-industry
-- Employee count band
-- Location radius from the owner
-- Technologies in use, where it indicates fit
-- Recent hiring activity
-- Funding or ownership change
-
-Pull contacts by title rather than by name. For SMB targets the decision-maker titles worth searching are owner, president, general manager, operations manager, and facilities manager. Titles vary enormously by trade — check what the owner's existing contacts are called and search for those.
-
-**Clay** is a peer of Apollo (`../../../compartilhado/neutralidade-de-conectores.md`): whichever is connected runs the search. Same approach, different tool — `find-and-enrich-company` for the look-alike companies, `find-and-enrich-contacts-at-company` for the people. Both are metered; name the estimated credits before searching.
+Dois caminhos. Apollo quando está conectado, pesquisa na web quando não está. Os dois produzem uma lista real.
 
 ---
 
-## Without Apollo — web research
+## Com Apollo
 
-Slower, smaller, and often higher quality per row because each company was actually looked at. Do not treat this as degraded output.
+O caminho principal. Filtre pelas dimensões do perfil e puxe contatos e sinais na mesma passada.
 
-### General sources
+Filtros úteis, em ordem aproximada de valor para este segmento:
 
-- Industry association member directories — usually the single best source
-- State and county business registries and license lookups
-- Chamber of commerce member lists
-- Review platforms, filtered by category and geography
-- LinkedIn company search
-- Local news for expansions, openings, and awards
+- Setor e subsetor
+- Faixa de número de funcionários
+- Raio de distância do dono
+- Tecnologias em uso, quando indicam adequação
+- Contratações recentes
+- Aporte ou mudança de propriedade
 
-### By industry
+Puxe contatos por cargo, não por nome. Em alvos de pequeno porte, os cargos de decisão que vale procurar são dono, presidente, gerente geral, gerente de operações e gerente de instalações. Os cargos variam muito por ofício: veja como se chamam os contatos atuais do dono e procure por esses nomes.
 
-| Industry | Where the list lives |
+**Clay** é equivalente ao Apollo (`../../../compartilhado/neutralidade-de-conectores.md`): o que estiver conectado roda a busca. A mesma abordagem, outra ferramenta: `find-and-enrich-company` para as empresas parecidas, `find-and-enrich-contacts-at-company` para as pessoas. Ambos são cobrados por uso; cite os créditos estimados antes de procurar.
+
+---
+
+## Sem Apollo — pesquisa na web
+
+Mais lento, menor e muitas vezes de qualidade maior por linha, porque cada empresa foi de fato examinada. Não trate isto como uma saída reduzida.
+
+### Fontes gerais
+
+- Diretórios de membros de associações do setor, em geral a melhor fonte isolada
+- Registros estaduais e do condado de empresas e consultas de licenças
+- Listas de membros de câmaras de comércio
+- Plataformas de avaliações, filtradas por categoria e região
+- Busca de empresas no LinkedIn
+- Notícias locais sobre expansões, inaugurações e prêmios
+
+### Por setor
+
+| Setor | Onde está a lista |
 |---|---|
-| Trades and construction | Contractor license databases, permit filings, builder association rosters |
-| Healthcare | State provider directories, practice association lists, facility licensing records |
-| Restaurants and retail | Health inspection databases, delivery platform listings, mall and district directories |
-| Professional services | Bar and CPA association directories, industry award lists |
-| Manufacturing | Supplier directories, trade show exhibitor lists, industry registries |
-| Nonprofits | Grantmaker databases, state charity registries, foundation 990 filings |
-| Property management | Property records, apartment association rosters, listing sites |
+| Ofícios e construção | Bases de licenças de empreiteiros, pedidos de alvará, listas de associações de construtores |
+| Saúde | Diretórios estaduais de prestadores, listas de associações de clínicas, registros de licenciamento de estabelecimentos |
+| Restaurantes e varejo | Bases de inspeção sanitária, listagens de plataformas de entrega, diretórios de shoppings e distritos |
+| Serviços profissionais | Diretórios de associações de advogados e contadores, listas de prêmios do setor |
+| Indústria | Diretórios de fornecedores, listas de expositores de feiras, registros do setor |
+| Organizações sem fins lucrativos | Bases de financiadores, registros estaduais de entidades beneficentes, declarações 990 de fundações |
+| Administração de imóveis | Registros de imóveis, listas de associações de condomínios, sites de anúncios |
 
-**Permit and license filings are the most underrated source for trades.** They are public, dated, and a filing is itself a buying signal.
+**Pedidos de alvará e de licença são a fonte mais subestimada para ofícios.** São públicos, têm data, e um pedido é em si um sinal de compra.
 
-### Contact discovery without a data provider
+### Descoberta de contatos sem provedor de dados
 
-- Company website team and about pages
-- Public filings that name officers
-- Association member listings, which often include a named contact
-- Review responses, which are frequently signed by the owner
+- Páginas de equipe e "sobre" no site da empresa
+- Registros públicos que citam dirigentes
+- Listagens de membros de associações, que muitas vezes trazem um contato com nome
+- Respostas a avaliações, frequentemente assinadas pelo dono
 
-When a contact cannot be found, keep the company and mark the contact unknown. Do not drop a good-fit company because the name is missing — the owner may already know them.
-
----
-
-## How many rows
-
-Target 40 to 60 companies.
-
-A five-hundred-row scrape looks impressive and gets ignored, because the owner cannot tell which twenty to start with and the effort of finding out exceeds the effort of the original manual process. Forty researched rows with a reason attached each get worked.
-
-If the profile is genuinely narrow and only 12 companies exist, deliver 12 and say so. A short honest list is fine. Padding it with poor fits to hit a number destroys the ranking, which is the entire value of the deliverable.
+Quando não for possível achar um contato, mantenha a empresa e marque o contato como desconhecido. Não descarte uma empresa adequada porque falta o nome: o dono talvez já a conheça.
 
 ---
 
-## Verification
+## Quantas linhas
 
-Before a row goes on the list, confirm the company still exists and still matches. Directories go stale, businesses close, and a list with dead companies on it gets abandoned after the third bounce.
+Mire em 40 a 60 empresas.
 
-Check the website resolves and the business looks active. This is quick and it is the difference between a list that gets worked and one that gets deleted.
+Uma cópia de quinhentas linhas impressiona e é ignorada, porque o dono não sabe por quais vinte começar, e o esforço de descobrir supera o do processo manual original. Quarenta linhas pesquisadas, cada uma com um motivo, são trabalhadas.
+
+Se o perfil é realmente estreito e só existem 12 empresas, entregue 12 e diga isso. Uma lista curta e honesta é boa. Enchê-la com empresas inadequadas para atingir um número destrói a ordem, que é todo o valor da entrega.
+
+---
+
+## Verificação
+
+Antes de uma linha entrar na lista, confirme que a empresa ainda existe e ainda corresponde. Diretórios envelhecem, negócios fecham, e uma lista com empresas extintas é abandonada depois da terceira ligação perdida.
+
+Confira se o site abre e se o negócio parece ativo. É rápido, e é a diferença entre uma lista trabalhada e uma excluída.

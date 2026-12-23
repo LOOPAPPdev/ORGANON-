@@ -5,10 +5,10 @@
 | `small-business` → `pequenos-negocios` | Total |
 |---|---|
 | Arquivos com identificadores migrados | 214 de 214 |
-| Arquivos traduzidos por completo | 69 |
-| Skills com descrição traduzida e corpo pendente | 23 |
-| Arquivos com todo o texto pendente | 121 |
-| Palavras traduzidas | 69380 de 214238 (32.4%) |
+| Arquivos traduzidos por completo | 80 |
+| Skills com descrição traduzida e corpo pendente | 21 |
+| Arquivos com todo o texto pendente | 112 |
+| Palavras traduzidas | 78477 de 214238 (36.6%) |
 
 ## Regra de nomes
 
@@ -157,12 +157,12 @@
 | `skills/job-post-builder/reference/examples/worked-example.md` | `habilidades/criar-vaga/referencias/exemplos/exemplo-resolvido.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/job-post-builder/reference/offer-letter-template.md` | `habilidades/criar-vaga/referencias/modelo-de-carta-proposta.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/brand-style/SKILL.md` | `habilidades/definir-estilo-da-marca/SKILL.md` | Traduzido | — | paridade estrutural |
-| `skills/lead-finder/SKILL.md` | `habilidades/encontrar-clientes/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
-| `skills/lead-finder/reference/gotchas.md` | `habilidades/encontrar-clientes/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/lead-finder/reference/sourcing.md` | `habilidades/encontrar-clientes/referencias/busca-de-contatos.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/lead-finder/reference/icp_method.md` | `habilidades/encontrar-clientes/referencias/metodo-do-cliente-ideal.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/lead-finder/reference/output_template.md` | `habilidades/encontrar-clientes/referencias/modelo-de-saida.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/lead-finder/reference/scoring.md` | `habilidades/encontrar-clientes/referencias/pontuacao.md` | Pendente | só identificadores e caminhos migrados | links |
+| `skills/lead-finder/SKILL.md` | `habilidades/encontrar-clientes/SKILL.md` | Traduzido | — | paridade estrutural |
+| `skills/lead-finder/reference/gotchas.md` | `habilidades/encontrar-clientes/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
+| `skills/lead-finder/reference/sourcing.md` | `habilidades/encontrar-clientes/referencias/busca-de-contatos.md` | Traduzido | — | paridade estrutural |
+| `skills/lead-finder/reference/icp_method.md` | `habilidades/encontrar-clientes/referencias/metodo-do-cliente-ideal.md` | Traduzido | — | paridade estrutural |
+| `skills/lead-finder/reference/output_template.md` | `habilidades/encontrar-clientes/referencias/modelo-de-saida.md` | Traduzido | — | paridade estrutural |
+| `skills/lead-finder/reference/scoring.md` | `habilidades/encontrar-clientes/referencias/pontuacao.md` | Traduzido | — | paridade estrutural |
 | `skills/report-pack/SKILL.md` | `habilidades/entregar-relatorios/SKILL.md` | Traduzido | — | paridade estrutural |
 | `skills/outreach-composer/SKILL.md` | `habilidades/escrever-abordagem/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
 | `skills/outreach-composer/reference/gotchas.md` | `habilidades/escrever-abordagem/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
@@ -279,11 +279,11 @@
 | `skills/hiring-screener/reference/onboarding.md` | `habilidades/selecionar-candidatos/referencias/integracao-do-contratado.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/hiring-screener/reference/candidate_comms.md` | `habilidades/selecionar-candidatos/referencias/mensagens-aos-candidatos.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/hiring-screener/reference/fair_screening.md` | `habilidades/selecionar-candidatos/referencias/selecao-justa.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/growth-pulse/SKILL.md` | `habilidades/ver-pulso-do-crescimento/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
-| `skills/growth-pulse/reference/gotchas.md` | `habilidades/ver-pulso-do-crescimento/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/growth-pulse/reference/data_sources.md` | `habilidades/ver-pulso-do-crescimento/referencias/fontes-de-dados.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/growth-pulse/reference/thresholds.md` | `habilidades/ver-pulso-do-crescimento/referencias/limites.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/growth-pulse/reference/output_template.md` | `habilidades/ver-pulso-do-crescimento/referencias/modelo-de-saida.md` | Pendente | só identificadores e caminhos migrados | links |
+| `skills/growth-pulse/SKILL.md` | `habilidades/ver-pulso-do-crescimento/SKILL.md` | Traduzido | — | paridade estrutural |
+| `skills/growth-pulse/reference/gotchas.md` | `habilidades/ver-pulso-do-crescimento/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
+| `skills/growth-pulse/reference/data_sources.md` | `habilidades/ver-pulso-do-crescimento/referencias/fontes-de-dados.md` | Traduzido | — | paridade estrutural |
+| `skills/growth-pulse/reference/thresholds.md` | `habilidades/ver-pulso-do-crescimento/referencias/limites.md` | Traduzido | — | paridade estrutural |
+| `skills/growth-pulse/reference/output_template.md` | `habilidades/ver-pulso-do-crescimento/referencias/modelo-de-saida.md` | Traduzido | — | paridade estrutural |
 | `skills/business-pulse/SKILL.md` | `habilidades/ver-pulso-do-negocio/SKILL.md` | Traduzido | — | paridade estrutural |
 | `skills/business-pulse/reference/gotchas.md` | `habilidades/ver-pulso-do-negocio/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
 | `skills/business-pulse/reference/data_sources.md` | `habilidades/ver-pulso-do-negocio/referencias/fontes-de-dados.md` | Traduzido | — | paridade estrutural |

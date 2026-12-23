@@ -1,175 +1,175 @@
-# Gotchas
+# Armadilhas
 
-Failure modes that produce confidently wrong growth advice. Owners move real budget off this pulse, so a plausible-sounding mistake here costs money.
-
----
-
-## Gotcha: recommending more spend on a saturating channel
-
-**Why it matters:** Rising spend with rising cost per lead means the channel is running out of audience, not scaling. "It's working, spend more" is the single most expensive wrong call this skill can make.
-
-### Bad
-
-```
-Paid social drove 47 leads, up from 29. Recommend increasing budget 50%.
-```
-
-Spend went from USD 900 to USD 3,200 and cost per lead went from USD 31 to USD 68. Volume rose because spend rose. Efficiency collapsed.
-
-### Good
-
-```
-Paid-social volume is up but cost per lead rose from USD 31 to USD 68 as spend tripled.
-That's saturation, not scale. Hold budget flat and fix creative before adding
-more — another 50% of budget likely buys leads at USD 90.
-```
-
-Always check cost per lead against spend before recommending budget in either direction.
+Modos de falha que produzem conselhos de crescimento errados com confiança. Donos movem orçamento real com base neste pulso, então um erro que parece plausível aqui custa dinheiro.
 
 ---
 
-## Gotcha: reporting CRM deal value as revenue
+## Armadilha: recomendar mais gasto em um canal que está saturando
 
-**Why it matters:** Weighted pipeline is a forecast. Presenting it next to real revenue, in the same format, makes it read as money in the bank.
+**Por que importa:** gasto subindo com custo por contato subindo significa que o canal está ficando sem público, não ganhando escala. "Está funcionando, gaste mais" é o erro mais caro que esta habilidade pode cometer.
 
-### Bad
-
-```
-Revenue — USD 214,000
-```
-
-Where USD 86,000 is invoices and USD 128,000 is open pipeline.
-
-### Good
+### Errado
 
 ```
-Revenue — USD 86,400 (invoiced)
-Pipeline — USD 128,000 open, weighted USD 41,000 (forecast, not booked)
+A mídia paga trouxe 47 contatos, contra 29. Recomendo aumentar o orçamento em 50%.
 ```
 
-Label the forecast every time. Owners plan hiring off these numbers.
+O gasto foi de USD 900 para USD 3,200 e o custo por contato foi de USD 31 para USD 68. O volume subiu porque o gasto subiu. A eficiência desabou.
+
+### Certo
+
+```
+O volume da mídia paga subiu, mas o custo por contato foi de USD 31 para USD 68 enquanto o gasto triplicou.
+Isso é saturação, não escala. Mantenha o orçamento e corrija o criativo antes de
+acrescentar mais: outros 50% de orçamento provavelmente compram contatos a USD 90.
+```
+
+Confira sempre o custo por contato contra o gasto antes de recomendar orçamento em qualquer direção.
 
 ---
 
-## Gotcha: inventing attribution
+## Armadilha: relatar o valor de negociações do CRM como receita
 
-**Why it matters:** When a campaign's revenue can't be traced, assigning it on a guess produces a return figure that looks authoritative and is fiction. Budgets move on these numbers.
+**Por que importa:** funil ponderado é uma previsão. Apresentá-lo ao lado da receita real, no mesmo formato, faz com que pareça dinheiro no banco.
 
-### Bad
-
-```
-Paid social return: 3.4x
-```
-
-Derived by assuming every new customer that month came from paid social.
-
-### Good
+### Errado
 
 ```
-Paid social: USD 3,200 spend, 47 leads at USD 18 each. Revenue attribution unavailable —
-the CRM isn't capturing source on closed deals. Cost per lead is solid; whether
-those leads convert is the open question. Turning on source tracking would
-answer it next month.
+Receita — USD 214,000
 ```
 
-An honest gap with a fix is more useful than a confident fake number.
+Em que USD 86,000 são faturas e USD 128,000 são funil aberto.
+
+### Certo
+
+```
+Receita — USD 86,400 (faturada)
+Funil — USD 128,000 aberto, ponderado USD 41,000 (previsão, não registrado)
+```
+
+Rotule a previsão toda vez. Donos planejam contratações com esses números.
 
 ---
 
-## Gotcha: the platform's numbers and the CRM's numbers disagree
+## Armadilha: inventar atribuição
 
-**Why it matters:** The ad platform will claim 60 conversions while the CRM shows 41 leads. This is normal — different attribution windows, different definitions. Picking whichever is flattering misleads.
+**Por que importa:** quando a receita de uma campanha não pode ser rastreada, atribuí-la por palpite produz um retorno que parece confiável e é ficção. Orçamentos se movem com esses números.
 
-### Bad
-
-Report 60, because it's the bigger number and it came from the ad platform.
-
-### Good
+### Errado
 
 ```
-The ad platform reports 60 conversions; the CRM received 41 leads with it as the source.
-The 19-lead gap is normal attribution difference. Using the CRM number, since
-that's what your team actually worked.
+Retorno da mídia paga: 3.4x
 ```
 
-Report both, name the gap, and say which you used and why.
+Obtido supondo que todo cliente novo do mês veio da mídia paga.
+
+### Certo
+
+```
+Mídia paga: USD 3,200 gastos, 47 contatos a USD 18 cada. Atribuição de receita indisponível:
+o CRM não registra a origem nas negociações fechadas. O custo por contato é sólido; se
+esses contatos convertem é a pergunta em aberto. Ativar o registro de origem
+responderia isso no mês que vem.
+```
+
+Uma lacuna honesta com uma correção é mais útil do que um número falso e confiante.
 
 ---
 
-## Gotcha: one product carrying the entire trend
+## Armadilha: os números da plataforma e os do CRM discordam
 
-**Why it matters:** "Revenue up 12%" reads as broad health. If one SKU accounts for all of it and the other nine are flat or down, the business is more fragile than the headline suggests.
+**Por que importa:** a plataforma de anúncios vai alegar 60 conversões enquanto o CRM mostra 41 contatos. É normal: janelas de atribuição diferentes, definições diferentes. Escolher o mais favorável engana.
 
-### Bad
+### Errado
 
-```
-Revenue up 12%. Growth engine is healthy.
-```
+Relatar 60, porque é o número maior e veio da plataforma de anúncios.
 
-### Good
+### Certo
 
 ```
-Revenue up 12%, but entirely from one product — the summer bundle, up USD 9,800.
-Every other product is flat or down. The headline is real; the breadth isn't.
+A plataforma de anúncios informa 60 conversões; o CRM recebeu 41 contatos com ela como origem.
+A diferença de 19 contatos é diferença normal de atribuição. Uso o número do CRM, pois
+foi com ele que sua equipe trabalhou de fato.
 ```
 
-Always check whether the trend survives removing the top mover.
+Relate os dois, cite a diferença e diga qual usou e por quê.
 
 ---
 
-## Gotcha: burying the funnel drop-off
+## Armadilha: um produto carregando toda a tendência
 
-**Why it matters:** The stage where the funnel loses the most is usually the highest-value finding available, and it is almost always cheaper to fix than any new campaign. It gets buried because it isn't a headline number.
+**Por que importa:** "Receita sobe 12%" soa como saúde geral. Se um SKU responde por tudo e os outros nove estão estáveis ou em queda, o negócio é mais frágil do que a manchete sugere.
 
-### Bad
+### Errado
 
-Lead with revenue and channel mix. Mention stage conversion in a bullet halfway down.
+```
+Receita sobe 12%. O motor de crescimento está saudável.
+```
 
-### Good
+### Certo
 
-If one stage is losing more than 70% of what enters it, that is the headline sentence of the whole pulse, regardless of what revenue did.
+```
+Receita sobe 12%, mas inteiramente por um produto: o combo de verão, com mais USD 9,800.
+Todos os outros produtos estão estáveis ou em queda. A manchete é real; a amplitude não.
+```
+
+Verifique sempre se a tendência sobrevive sem o maior responsável por ela.
 
 ---
 
-## Gotcha: manufacturing three actions on a quiet month
+## Armadilha: esconder a perda do funil
 
-**Why it matters:** If every pulse produces three urgent actions, the owner learns the actions are filler and stops reading them. The credibility of the recommendation is the asset.
+**Por que importa:** a fase em que o funil mais perde costuma ser o achado de maior valor disponível, e quase sempre é mais barata de corrigir do que qualquer campanha nova. Ela fica escondida porque não é um número de manchete.
 
-### Bad
+### Errado
+
+Começar por receita e mistura de canais. Mencionar a conversão por fase em um item no meio da página.
+
+### Certo
+
+Se uma fase está perdendo mais de 70% do que entra nela, essa é a frase de abertura do pulso inteiro, não importa o que a receita fez.
+
+---
+
+## Armadilha: fabricar três ações em um mês calmo
+
+**Por que importa:** se todo pulso produz três ações urgentes, o dono aprende que as ações são enchimento e para de lê-las. A credibilidade da recomendação é o patrimônio.
+
+### Errado
 
 ```
-1. Consider testing a new ad channel.
-2. Review your pricing.
-3. Think about a referral program.
+1. Considere testar um novo canal de anúncios.
+2. Revise seus preços.
+3. Pense em um programa de indicações.
 ```
 
-Generic, unprompted by any number in the pulse.
+Genérico, sem base em nenhum número do pulso.
 
-### Good
+### Certo
 
 ```
-1. Nothing urgent this week. The engine is steady.
-   The one thing worth watching: referral share has grown three months running
-   with no effort behind it. Worth a deliberate test next month.
+1. Nada urgente nesta semana. O motor está estável.
+   A única coisa a observar: a parcela de indicações cresceu três meses seguidos
+   sem nenhum esforço por trás. Vale um teste planejado no mês que vem.
 ```
 
 ---
 
-## Gotcha: marketing vocabulary the owner doesn't use
+## Armadilha: vocabulário de marketing que o dono não usa
 
-**Why it matters:** This audience is owner-operators, often the entire marketing department. Funnel-speak makes the pulse feel like it was written for someone else.
+**Por que importa:** este público são donos que operam o negócio, muitas vezes o departamento de marketing inteiro. Jargão de funil faz o pulso parecer escrito para outra pessoa.
 
-### Bad
-
-```
-Top-of-funnel velocity improved while MQL-to-SQL conversion degraded.
-```
-
-### Good
+### Errado
 
 ```
-More new leads came in than last month, but fewer of them turned into real
-opportunities.
+A velocidade do topo do funil melhorou enquanto a conversão de MQL para SQL piorou.
 ```
 
-Same finding. One of them gets acted on.
+### Certo
+
+```
+Chegaram mais contatos novos que no mês passado, mas menos deles viraram
+oportunidades reais.
+```
+
+O mesmo achado. Só um deles leva a uma ação.

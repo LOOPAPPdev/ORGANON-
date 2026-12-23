@@ -1,113 +1,113 @@
-# Data Sources
+# Fontes de dados
 
-Which connector answers which part of the pulse. Pull in one parallel batch.
-
----
-
-## HubSpot — the funnel
-
-The spine of this skill. Without it, funnel conversion is unavailable and the pulse leans on revenue trend instead.
-
-| View | What to pull |
-|---|---|
-| Funnel conversion | Deals by stage, with create and close dates |
-| Lead volume | Contacts created in period, with source property |
-| Lead source mix | Contacts grouped by original source |
-| Win rate | Deals closed-won divided by deals resolved |
-| Cycle time | Median days from create to close, won deals only |
-| Stalled deals | Deals with no activity in 14+ days, or close date in the past and still open |
-| Response speed | Time from contact creation to first logged activity |
-
-**Careful with deal value.** It is a forecast, not revenue. Never present weighted pipeline as money earned.
-
-**Fallback:** a CRM deal export as CSV gives the same funnel views.
+Qual conector responde a qual parte do pulso. Puxe em um lote paralelo.
 
 ---
 
-## Revenue sources
+## HubSpot — o funil
 
-| Source | Best for |
+A espinha desta habilidade. Sem ele, a conversão do funil fica indisponível e o pulso se apoia na tendência de receita.
+
+| Visão | O que puxar |
 |---|---|
-| QuickBooks | Realized revenue — the number that ties to the books |
-| Stripe, PayPal | Settlement timing, fees, refunds, subscription revenue |
-| Square | In-person and per-location revenue |
-| Shopify | Order counts, SKU-level revenue, repeat purchase rate |
+| Conversão do funil | Negociações por fase, com datas de criação e fechamento |
+| Volume de contatos | Contatos criados no período, com a propriedade de origem |
+| Mistura de origens | Contatos agrupados pela origem original |
+| Taxa de ganho | Negociações ganhas divididas pelas resolvidas |
+| Tempo de ciclo | Mediana de dias da criação ao fechamento, só negociações ganhas |
+| Negociações paradas | Negociações sem atividade há 14+ dias, ou com data de fechamento no passado e ainda abertas |
+| Velocidade de resposta | Tempo da criação do contato até a primeira atividade registrada |
 
-**Pick one as the revenue source per pulse and say which.** When QuickBooks is connected, it wins — processors and storefronts then supply channel and product splits only. Summing across them double-counts, sometimes by more than double.
+**Cuidado com o valor das negociações.** É uma previsão, não receita. Nunca apresente funil ponderado como dinheiro ganho.
 
-**Then guard against double-counting inside that one source.** The QuickBooks sales-by-customer summary emits a parent summary row and a separate total row for the same customer whenever sub-customers or jobs exist. Both carry the same amount, and the report's own top-customer list contains both. Filter rows whose metadata type marks them as a total before ranking customers or computing concentration; otherwise one customer occupies two slots in the ranking and the concentration figure is inflated.
+**Alternativa:** uma exportação de negociações do CRM em CSV dá as mesmas visões do funil.
 
 ---
 
-## Ad platforms
+## Fontes de receita
 
-| Source | What to pull |
+| Fonte | Melhor para |
 |---|---|
-| TikTok Ads | Native connector. `report_integrated_get` at campaign level for the last 7 days and the prior 7: spend, impressions, clicks, results, cost per result. `advertiser_info_get` first to confirm the account. Same reads and traps as `gerenciar-anuncios` (`../../gerenciar-anuncios/SKILL.md`); read there before the first call |
-| Google Ads | Not wired into this skill — ask for a CSV export. The connector itself lives on `gerenciar-anuncios` |
+| QuickBooks | Receita realizada, o número que bate com a contabilidade |
+| Stripe, PayPal | Momento da liquidação, tarifas, reembolsos, receita de assinaturas |
+| Square | Receita presencial e por local |
+| Shopify | Número de pedidos, receita por SKU, taxa de recompra |
 
-**Attribution honesty.** Ad platforms report conversions they claim. The CRM reports leads it received. These rarely agree, and the gap is not a bug. Report both and name the gap rather than picking the flattering one.
+**Escolha uma como fonte de receita por pulso e diga qual.** Quando o QuickBooks está conectado, ele vence; processadores e lojas fornecem então só as divisões por canal e produto. Somar entre eles conta duas vezes, às vezes por mais do dobro.
+
+**Depois evite contar duas vezes dentro dessa única fonte.** O resumo de vendas por cliente do QuickBooks emite uma linha-resumo principal e uma linha de total separada para o mesmo cliente sempre que há subclientes ou trabalhos. As duas trazem o mesmo valor, e a própria lista de principais clientes do relatório contém ambas. Filtre as linhas cujo tipo nos metadados as marca como total antes de ordenar clientes ou calcular concentração; senão um cliente ocupa duas posições na ordem e a concentração fica inflada.
 
 ---
 
-## Mailchimp — email as a channel
+## Plataformas de anúncios
 
-| View | What to pull |
+| Fonte | O que puxar |
 |---|---|
-| Campaign return | Campaign analytics with revenue attribution — opens, clicks, and attributed revenue per campaign |
-| Channel trend | E-commerce analytics, for the email-attributed slice of revenue |
-| Lead volume | Audience-growth analytics — subscribers added and lost in the period |
+| TikTok Ads | Conector nativo. `report_integrated_get` no nível de campanha para os últimos 7 dias e os 7 anteriores: gasto, impressões, cliques, resultados, custo por resultado. Antes, `advertiser_info_get` para confirmar a conta. As mesmas leituras e armadilhas de `gerenciar-anuncios` (`../../gerenciar-anuncios/SKILL.md`); leia lá antes da primeira chamada |
+| Google Ads | Não ligado a esta habilidade; peça uma exportação CSV. O conector em si fica em `gerenciar-anuncios` |
 
-**Same attribution honesty applies.** Mailchimp's attributed revenue is Mailchimp's claim,
-sitting next to the ad platform's claim and the CRM's record. Report it as the email
-channel's own number and name the gap. Never fold it into a single blended figure.
+**Honestidade na atribuição.** As plataformas de anúncios informam as conversões que alegam. O CRM informa os contatos que recebeu. Raramente concordam, e a diferença não é um defeito. Relate os dois e cite a diferença em vez de escolher o mais favorável.
 
-**Mailchimp is read-and-draft only in this plugin.** It has no send path here, and its
-campaign planner will refuse a single-campaign request — it produces multi-channel plans
-only. Treat the audience list itself as unavailable for export unless a call actually
-returns it.
+---
 
-**An auth or login error is connector health, not missing data.** If Mailchimp calls fail
-with an expired login or authorization error, the appendix line should say "Mailchimp:
-connection needs to be re-authorized — reconnect it in Connectors and rerun," not "no
-email data." Name the fix, then continue the pulse without the email views. Before
-writing that line, check the error did not come from the plugin's own registration
-(`pequenos-negocios:intuit-mailchimp`, the manifest key) while the owner's Mailchimp entry is live — if the owner's
-entry works, use it and say nothing about reconnecting
+## Mailchimp — e-mail como canal
+
+| Visão | O que puxar |
+|---|---|
+| Retorno das campanhas | Análises de campanhas com atribuição de receita: aberturas, cliques e receita atribuída por campanha |
+| Tendência por canal | Análises de comércio eletrônico, para a fatia de receita atribuída ao e-mail |
+| Volume de contatos | Análises de crescimento de público: assinantes ganhos e perdidos no período |
+
+**A mesma honestidade na atribuição se aplica.** A receita atribuída do Mailchimp é a alegação do Mailchimp,
+ao lado da alegação da plataforma de anúncios e do registro do CRM. Relate-a como o número
+próprio do canal de e-mail e cite a diferença. Nunca a misture em um só valor combinado.
+
+**Neste plugin o Mailchimp só lê e redige.** Ele não tem caminho de envio aqui, e seu
+planejador de campanhas recusa um pedido de campanha única: só produz planos
+multicanal. Trate a lista de público em si como indisponível para exportação, a menos que uma chamada
+realmente a retorne.
+
+**Um erro de autenticação ou login é estado do conector, não falta de dados.** Se as chamadas ao Mailchimp falharem
+com erro de login expirado ou de autorização, a linha do apêndice deve dizer "Mailchimp:
+a conexão precisa ser reautorizada; reconecte em Conectores e rode de novo", não "sem
+dados de e-mail". Cite a correção e continue o pulso sem as visões de e-mail. Antes de
+escrever essa linha, confira se o erro não veio do registro do próprio plugin
+(`pequenos-negocios:intuit-mailchimp`, a chave do manifesto) enquanto a entrada do Mailchimp do dono está ativa; se a
+entrada do dono funciona, use-a e não diga nada sobre reconectar
 (`../../../compartilhado/neutralidade-de-conectores.md`, "Um conector, dois registros").
 
 ---
 
-## Sentiment
+## Percepção
 
-| Source | What to pull |
+| Fonte | O que puxar |
 |---|---|
-| Public reviews | Recent Google, Yelp, and industry-site reviews via web research |
-| PayPal, Stripe | Dispute and chargeback counts and reasons |
-| Gmail or Microsoft 365 | Inbound complaints, cancellation requests, refund asks |
-| HubSpot | Ticket volume and themes, if support runs through the CRM |
+| Avaliações públicas | Avaliações recentes no Google, Yelp e sites do setor, por pesquisa na web |
+| PayPal, Stripe | Número e motivos de contestações e estornos |
+| Gmail ou Microsoft 365 | Reclamações recebidas, pedidos de cancelamento, pedidos de reembolso |
+| HubSpot | Volume e temas dos chamados, se o atendimento roda no CRM |
 
-Sentiment is the leading indicator in this pulse. It moves before revenue does, which is exactly what makes it worth including.
-
----
-
-## The uploaded-file path
-
-A first-class mode, not a degraded one. Many owners in this segment have no clean connector on the growth side at all.
-
-What to ask for, in plain language:
-
-- "Export your deals from the CRM" — funnel conversion
-- "Export your sales report for the month" — channel and product performance
-- "Download the campaign performance CSV from Ads Manager" — campaign return
-- "Paste in your recent reviews" — sentiment
-
-Read the header row, map the columns, and build the identical pulse. If a needed column is absent, name it — "there's no source column, so I can't break leads out by channel" — rather than quietly dropping the view.
+A percepção é o indicador antecedente deste pulso. Ela se move antes da receita, e é exatamente isso que justifica incluí-la.
 
 ---
 
-## Parallel-pull rule
+## O caminho por arquivo enviado
 
-Every call goes out in one batch. This pulse routinely touches five or six systems.
+Um modo de primeira classe, não um reduzido. Muitos donos deste segmento não têm nenhum conector limpo do lado do crescimento.
 
-Record failures internally and list them once in the appendix. Never surface a connector error in the middle of the brief — the owner asked about growth, not about integrations.
+O que pedir, em linguagem simples:
+
+- "Exporte suas negociações do CRM" — conversão do funil
+- "Exporte seu relatório de vendas do mês" — desempenho por canal e produto
+- "Baixe o CSV de desempenho das campanhas no Ads Manager" — retorno das campanhas
+- "Cole suas avaliações recentes" — percepção
+
+Leia a linha de cabeçalho, mapeie as colunas e monte o pulso idêntico. Se faltar uma coluna necessária, cite-a ("não há coluna de origem, então não consigo separar os contatos por canal") em vez de descartar a visão em silêncio.
+
+---
+
+## Regra da busca em paralelo
+
+Todas as chamadas saem em um lote. Este pulso costuma tocar cinco ou seis sistemas.
+
+Registre as falhas internamente e liste-as uma vez no apêndice. Nunca mostre um erro de conector no meio do resumo: o dono perguntou sobre crescimento, não sobre integrações.

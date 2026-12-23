@@ -1,97 +1,97 @@
-# Deriving the Ideal Customer Profile
+# Como extrair o perfil de cliente ideal
 
-The profile comes from customers who already pay, not from the owner's description. Owners describe aspiration; the data describes reality, and the two are usually different in an important way.
-
----
-
-## The method
-
-**1. Pull every customer with revenue attached.**
-
-From QuickBooks: customer name, total revenue, first invoice date, average days to pay. From HubSpot: industry, size, source, deal cycle length. From an uploaded CSV: whatever columns exist.
-
-**2. Rank by value, not by revenue alone.**
-
-A customer worth having is one that pays well, pays on time, and stays. Rank on all three:
-
-```
-value = total revenue x tenure in years, discounted for slow payment
-```
-
-A USD 40,000 customer who takes 70 days to pay and left after a year is not better than a USD 22,000 customer in year four who pays in 12 days.
-
-**3. Split top and bottom quartile.**
-
-Take the top 25% and the bottom 25%. The middle tells you nothing.
-
-**4. Find what separates them.**
-
-Compare across every dimension available:
-
-- Industry or trade
-- Company size — employees, locations, revenue band
-- Geography — distance from the owner, urban or rural
-- How they arrived — referral, search, ads, walk-in
-- What they bought first
-- Season or month they arrived
-
-The useful finding is a dimension where the two quartiles genuinely differ. If both quartiles are evenly spread across industries, industry is not part of the profile — say so rather than including it for completeness.
-
-**5. State the profile in the owner's language.**
-
-```
-Best customers look like:
-  <industry or trade>, <size band>, <geography>
-  usually found via <channel>
-  first purchase is typically <product or service>
-
-Worst customers look like:
-  <the counter-pattern, when it's clear>
-```
-
-The counter-pattern matters as much as the pattern. "Anyone under 10 employees churns inside a year" saves more money than any targeting criterion.
+O perfil vem de clientes que já pagam, não da descrição do dono. Donos descrevem aspiração; os dados descrevem a realidade, e as duas costumam diferir de um jeito importante.
 
 ---
 
-## Worked example
+## O método
 
-An HVAC contractor's customer export, 340 rows.
+**1. Puxe todos os clientes com a receita associada.**
 
-**Top quartile shared:** commercial property managers, 3 or more buildings, within 25 miles, arrived by referral, first job was a maintenance contract rather than a repair.
+Do QuickBooks: nome do cliente, receita total, data da primeira fatura, média de dias para pagar. Do HubSpot: setor, porte, origem, duração do ciclo da negociação. De um CSV enviado: as colunas que existirem.
 
-**Bottom quartile shared:** single-property residential, arrived from a search ad, first job was an emergency repair.
+**2. Ordene por valor, não só por receita.**
 
-**Profile written back:**
+Um cliente que vale a pena é um que paga bem, paga em dia e fica. Ordene pelos três:
 
 ```
-Best customers look like:
-  Commercial property managers with 3+ buildings, inside 25 miles.
-  Usually arrive by referral.
-  First job is a maintenance contract, not an emergency call.
-
-Worst customers look like:
-  Single-property residential from search ads calling for an emergency fix.
-  They pay once and never come back.
+valor = receita total x anos de casa, com desconto por pagamento lento
 ```
 
-The owner's correction: "Right, but property managers with more than about 15 buildings go to the big regional firms. Cap it."
+Um cliente de USD 40,000 que leva 70 dias para pagar e saiu depois de um ano não é melhor do que um de USD 22,000 no quarto ano que paga em 12 dias.
 
-That correction is worth more than the entire enrichment step, and it only surfaces when you show the profile back.
+**3. Separe o quartil superior e o inferior.**
+
+Pegue os 25% superiores e os 25% inferiores. O meio não diz nada.
+
+**4. Ache o que os separa.**
+
+Compare em toda dimensão disponível:
+
+- Setor ou ofício
+- Porte da empresa: funcionários, locais, faixa de receita
+- Geografia: distância do dono, urbano ou rural
+- Como chegaram: indicação, busca, anúncios, entrada na loja
+- O que compraram primeiro
+- Estação ou mês em que chegaram
+
+O achado útil é uma dimensão em que os dois quartis realmente diferem. Se os dois se espalham por igual entre setores, setor não faz parte do perfil; diga isso em vez de incluí-lo só para completar.
+
+**5. Declare o perfil na linguagem do dono.**
+
+```
+Os melhores clientes são assim:
+  <setor ou ofício>, <faixa de porte>, <geografia>
+  em geral chegam por <canal>
+  a primeira compra costuma ser <produto ou serviço>
+
+Os piores clientes são assim:
+  <o contrapadrão, quando é claro>
+```
+
+O contrapadrão importa tanto quanto o padrão. "Quem tem menos de 10 funcionários sai em menos de um ano" economiza mais dinheiro do que qualquer critério de escolha.
 
 ---
 
-## When there's very little data
+## Exemplo resolvido
 
-Some owners have twenty customers and no CRM. The method still works, it just runs by hand — read the twenty, ask which five they would clone, and find what those five share.
+A exportação de clientes de um empreiteiro de climatização, 340 linhas.
 
-With fewer than about ten customers, the honest answer is that there is no statistical pattern yet. Say so, and build the profile from the owner's judgment instead. Do not dress up a hunch as analysis.
+**Em comum no quartil superior:** administradores de imóveis comerciais, 3 ou mais prédios, em até 25 milhas, chegaram por indicação, primeiro trabalho foi um contrato de manutenção, não um conserto.
+
+**Em comum no quartil inferior:** residencial de um só imóvel, chegou por anúncio de busca, primeiro trabalho foi um conserto de emergência.
+
+**Perfil devolvido:**
+
+```
+Os melhores clientes são assim:
+  Administradores de imóveis comerciais com 3+ prédios, em até 25 milhas.
+  Em geral chegam por indicação.
+  O primeiro trabalho é um contrato de manutenção, não um chamado de emergência.
+
+Os piores clientes são assim:
+  Residencial de um só imóvel, vindo de anúncio de busca, pedindo conserto de emergência.
+  Pagam uma vez e nunca voltam.
+```
+
+A correção do dono: "Certo, mas administradores com mais de uns 15 prédios vão para as grandes empresas regionais. Ponha um teto."
+
+Essa correção vale mais do que toda a etapa de enriquecimento, e só aparece quando você mostra o perfil de volta.
 
 ---
 
-## What not to include in the profile
+## Quando há pouquíssimos dados
 
-**Anything the owner can't act on.** "Companies with strong internal culture" is not a targeting criterion.
+Alguns donos têm vinte clientes e nenhum CRM. O método ainda funciona, só roda à mão: leia os vinte, pergunte quais cinco ele clonaria e ache o que esses cinco têm em comum.
 
-**Dimensions where top and bottom look the same.** Including them makes the profile look thorough and makes the search worse.
+Com menos de cerca de dez clientes, a resposta honesta é que ainda não há padrão estatístico. Diga isso e monte o perfil pelo julgamento do dono. Não vista um palpite de análise.
 
-**More than five criteria.** Every additional filter shrinks the result set geometrically. Five is usually enough to find look-alikes; eight finds nobody.
+---
+
+## O que não incluir no perfil
+
+**Nada em que o dono não possa agir.** "Empresas com cultura interna forte" não é um critério de escolha.
+
+**Dimensões em que o topo e a base são iguais.** Incluí-las faz o perfil parecer completo e piora a busca.
+
+**Mais de cinco critérios.** Cada filtro a mais encolhe o resultado geometricamente. Cinco costumam bastar para achar empresas parecidas; oito não acham ninguém.

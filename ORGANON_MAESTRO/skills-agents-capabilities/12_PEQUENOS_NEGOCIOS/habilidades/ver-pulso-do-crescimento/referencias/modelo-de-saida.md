@@ -1,122 +1,122 @@
-# Output Template
+# Modelo de saída
 
-One page. The story first, the numbers underneath, three actions at the end.
-
----
-
-## Structure
-
-```
-## Growth pulse — <period>
-
-<One sentence: what this period actually says about the growth engine.>
-
-### The numbers
-
-**Revenue** — <value>, <delta> · <channel breakdown in one line>
-**Leads** — <count>, <delta> · <top source>
-**Win rate** — <percent>, <delta>
-**Ad return** — <multiple> on <spend> · <cost per lead, with trend>
-**Sentiment** — <score>, <delta> · <dispute or churn signal>
-
-### What's working
-
-- <Specific, with the number>
-
-### What isn't
-
-- <Specific, with the number and the likely cause>
-
-### Do these three things
-
-1. **<Action>** — <why, citing the number> · <what it's worth>
-2. **<Action>** — <why> · <what it's worth>
-3. **<Action>** — <why> · <what it's worth>
-
-<Appendix: sources unavailable this run, if any.>
-```
-
-Omit any section with no data. Never print an empty header.
+Uma página. A história primeiro, os números embaixo, três ações no fim.
 
 ---
 
-## Worked example
+## Estrutura
 
 ```
-## Growth pulse — July
+## Pulso do crescimento — <período>
 
-Lead volume is the best it's been all year, and the funnel is losing them at
-the quote stage.
+<Uma frase: o que este período realmente diz sobre o motor de crescimento.>
 
-### The numbers
+### Os números
 
-**Revenue** — USD 86,400, up 4% vs. June · 61% direct, 24% paid social, 15% referral
-**Leads** — 112, up 38% vs. June · paid social is the top source at 47
-**Win rate** — 11%, down from 19%
-**Ad return** — 2.1x on USD 3,200 · cost per lead USD 18, down from USD 31
-**Sentiment** — 4.4 stars, flat · 1 dispute, no change
+**Receita** — <valor>, <variação> · <divisão por canal em uma linha>
+**Contatos** — <quantidade>, <variação> · <principal origem>
+**Taxa de ganho** — <percentual>, <variação>
+**Retorno dos anúncios** — <múltiplo> sobre <gasto> · <custo por contato, com tendência>
+**Percepção** — <nota>, <variação> · <sinal de contestação ou perda de clientes>
 
-### What's working
+### O que está funcionando
 
-- Paid social is the best it has ever performed. Cost per lead fell 42% to USD 18 and
-  volume nearly doubled. The creative refresh on Jun 12 is the likely cause.
-- Referral revenue is up 22% with no spend behind it.
+- <Específico, com o número>
 
-### What isn't
+### O que não está
 
-- 38% more leads produced 4% more revenue. The funnel is losing them: 68 leads
-  reached quote stage and 12 closed. That single step is where the growth went.
-- Median first response is 31 hours. Paid-social leads arrive at all hours and sit
-  overnight.
+- <Específico, com o número e a causa provável>
 
-### Do these three things
+### Faça estas três coisas
 
-1. **Fix quote-stage follow-up.** 56 quoted deals went nowhere last month. At
-   the current average deal of USD 740, recovering even a quarter of them is
-   ~USD 10,000. This is the largest number on the page.
-2. **Answer inbound faster.** 31 hours to first response on leads that cost USD 18
-   each. Same-day replies would likely move win rate more than any new campaign.
-3. **Hold paid-social spend where it is.** It is performing, but do not scale yet —
-   one more month of data will show whether USD 18 per lead holds at higher volume.
+1. **<Ação>** — <por quê, citando o número> · <quanto vale>
+2. **<Ação>** — <por quê> · <quanto vale>
+3. **<Ação>** — <por quê> · <quanto vale>
 
-Sources unavailable this run: Google Ads (not connected here — export a CSV and
-I'll add it next time).
+<Apêndice: fontes indisponíveis nesta execução, se houver.>
 ```
 
-Notice the shape. The headline names the problem. The actions are ranked by money, not by ease. The third action is a deliberate "don't do anything yet," which is a real recommendation.
+Omita qualquer seção sem dados. Nunca imprima um título vazio.
 
 ---
 
-## When the honest answer is "steady"
-
-Do not manufacture drama. A calm month should read calm:
+## Exemplo resolvido
 
 ```
-## Growth pulse — July
+## Pulso do crescimento — Julho
 
-Nothing moved much. Revenue, leads, and win rate are all within a few points
-of June, and sentiment is unchanged.
+O volume de contatos é o melhor do ano, e o funil os perde na
+fase de cotação.
+
+### Os números
+
+**Receita** — USD 86,400, alta de 4% contra junho · 61% direta, 24% mídia paga, 15% indicação
+**Contatos** — 112, alta de 38% contra junho · mídia paga é a principal origem, com 47
+**Taxa de ganho** — 11%, contra 19%
+**Retorno dos anúncios** — 2.1x sobre USD 3,200 · custo por contato USD 18, contra USD 31
+**Percepção** — 4.4 estrelas, estável · 1 contestação, sem mudança
+
+### O que está funcionando
+
+- A mídia paga tem o melhor desempenho de sempre. O custo por contato caiu 42%, para USD 18, e
+  o volume quase dobrou. A renovação do criativo em 12 de jun é a causa provável.
+- A receita de indicações subiu 22% sem nenhum gasto por trás.
+
+### O que não está
+
+- 38% mais contatos geraram 4% mais receita. O funil está perdendo-os: 68 contatos
+  chegaram à fase de cotação e 12 fecharam. Foi nesse único passo que o crescimento se perdeu.
+- A mediana da primeira resposta é de 31 horas. Os contatos da mídia paga chegam a qualquer hora e
+  ficam esperando durante a noite.
+
+### Faça estas três coisas
+
+1. **Corrija o acompanhamento na fase de cotação.** 56 negociações cotadas não deram em nada no mês passado. Com
+   a negociação média atual de USD 740, recuperar até um quarto delas vale
+   ~USD 10,000. É o maior número da página.
+2. **Responda mais rápido a quem chega.** 31 horas até a primeira resposta em contatos que custam USD 18
+   cada. Respostas no mesmo dia provavelmente mexeriam na taxa de ganho mais do que qualquer campanha nova.
+3. **Mantenha o gasto em mídia paga onde está.** Está indo bem, mas não aumente ainda:
+   mais um mês de dados vai mostrar se os USD 18 por contato se mantêm com volume maior.
+
+Fontes indisponíveis nesta execução: Google Ads (não conectado aqui; exporte um CSV e
+eu o incluo na próxima vez).
+```
+
+Repare no formato. A manchete cita o problema. As ações estão ordenadas por dinheiro, não por facilidade. A terceira ação é um "não faça nada ainda" deliberado, que é uma recomendação real.
+
+---
+
+## Quando a resposta honesta é "estável"
+
+Não fabrique drama. Um mês calmo deve parecer calmo:
+
+```
+## Pulso do crescimento — Julho
+
+Pouca coisa mudou. Receita, contatos e taxa de ganho estão a poucos pontos
+de junho, e a percepção não mudou.
 
 ...
 
-### Do these three things
+### Faça estas três coisas
 
-1. **Nothing urgent this week.** The engine is steady. The one thing worth
-   watching is referral share, which has grown three months running with no
-   effort behind it — worth a deliberate test next month.
+1. **Nada urgente nesta semana.** O motor está estável. A única coisa a
+   observar é a parcela de indicações, que cresceu três meses seguidos sem
+   nenhum esforço por trás; vale um teste planejado no mês que vem.
 ```
 
-A pulse that invents three urgent actions every week trains the owner to stop reading it.
+Um pulso que inventa três ações urgentes toda semana ensina o dono a parar de lê-lo.
 
 ---
 
-## When data is missing
+## Quando faltam dados
 
-Name it once, at the bottom, and say what would fix it:
+Cite uma vez, no fim, e diga o que resolveria:
 
 ```
-Sources unavailable this run: HubSpot (auth expired — reconnect and funnel
-conversion returns), Google Ads (not connected here — export the campaign CSV).
+Fontes indisponíveis nesta execução: HubSpot (autorização expirada; reconecte e a
+conversão do funil volta), Google Ads (não conectado aqui; exporte o CSV da campanha).
 ```
 
-Never surface a connector error mid-brief, and never let a missing source silently remove a section without a word.
+Nunca mostre um erro de conector no meio do resumo e nunca deixe uma fonte ausente remover uma seção em silêncio, sem uma palavra.

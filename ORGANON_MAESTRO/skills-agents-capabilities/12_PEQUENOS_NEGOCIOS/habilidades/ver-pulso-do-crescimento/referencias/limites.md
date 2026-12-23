@@ -1,110 +1,110 @@
-# Thresholds
+# Limites
 
-Status cutoffs for each view. These are SMB defaults — they should be tuned to the owner's actual targets.
+Limites de situação para cada visão. São padrões para pequenos negócios e devem ser ajustados às metas reais do dono.
 
-Any threshold still marked "confirm with owner" should produce a one-line note at the top of the first pulse so the owner knows to correct it.
-
----
-
-## Channel trend
-
-**Revenue versus prior period**
-- Green: flat or growing
-- Yellow: down 0% to 10%
-- Red: down more than 10%
-
-**Revenue versus same period last year**
-- Green: up 10% or more
-- Yellow: down 5% to up 10%
-- Red: down more than 5%
-
-**Channel concentration**
-- Green: no single channel above 60% of revenue
-- Yellow: one channel at 60% to 80%
-- Red: one channel above 80% — this is a fragility flag even when the trend is up
+Todo limite ainda marcado "confirme com o dono" deve gerar uma nota de uma linha no topo do primeiro pulso, para que o dono saiba que deve corrigi-lo.
 
 ---
 
-## Funnel conversion
+## Tendência por canal
 
-**Lead volume versus prior period**
-- Green: flat or growing
-- Yellow: down 0% to 20%
-- Red: down more than 20%
+**Receita contra o período anterior**
+- Verde: estável ou crescendo
+- Amarelo: queda de 0% a 10%
+- Vermelho: queda de mais de 10%
 
-**Win rate**
-- Green: 20% or higher — confirm with owner, this varies enormously by industry
-- Yellow: 10% to 20%
-- Red: below 10%
+**Receita contra o mesmo período do ano passado**
+- Verde: alta de 10% ou mais
+- Amarelo: de queda de 5% a alta de 10%
+- Vermelho: queda de mais de 5%
 
-**Stage drop-off**
-- Green: no single stage loses more than 50% of what enters it
-- Yellow: one stage loses 50% to 70%
-- Red: one stage loses more than 70% — this is almost always the highest-value finding in the pulse
-
-**Response speed**
-- Green: median first response under 1 hour
-- Yellow: 1 to 24 hours
-- Red: over 24 hours
-
-Response speed deserves attention out of proportion to its size. Inbound leads go cold fast, and it is the cheapest thing on this list to fix.
+**Concentração por canal**
+- Verde: nenhum canal acima de 60% da receita
+- Amarelo: um canal entre 60% e 80%
+- Vermelho: um canal acima de 80%; é um alerta de fragilidade mesmo com a tendência em alta
 
 ---
 
-## Campaign return
+## Conversão do funil
 
-**Return on ad spend**
-- Green: 3x or better
-- Yellow: 1.5x to 3x
-- Red: below 1.5x
+**Volume de contatos contra o período anterior**
+- Verde: estável ou crescendo
+- Amarelo: queda de 0% a 20%
+- Vermelho: queda de mais de 20%
 
-**Cost per lead, trend**
-- Green: flat or falling
-- Yellow: rising 0% to 25%
-- Red: rising more than 25%
+**Taxa de ganho**
+- Verde: 20% ou mais; confirme com o dono, varia enormemente por setor
+- Amarelo: 10% a 20%
+- Vermelho: abaixo de 10%
 
-A rising cost per lead alongside rising spend means the channel is saturating. More budget will not fix it, and recommending more budget there is the most common way this pulse gives bad advice.
+**Perda por fase**
+- Verde: nenhuma fase perde mais de 50% do que entra nela
+- Amarelo: uma fase perde de 50% a 70%
+- Vermelho: uma fase perde mais de 70%; é quase sempre o achado de maior valor do pulso
 
----
+**Velocidade de resposta**
+- Verde: mediana da primeira resposta abaixo de 1 hora
+- Amarelo: 1 a 24 horas
+- Vermelho: acima de 24 horas
 
-## Product performance
-
-**Top and bottom**
-- Always name the top 3 and bottom 3 by revenue
-- Flag any product whose revenue moved more than 25% either direction
-
-**Concentration**
-- Green: top product under 30% of revenue
-- Yellow: 30% to 50%
-- Red: above 50% — name it, because the whole trend is really that one product
+A velocidade de resposta merece atenção maior do que o tamanho dela sugere. Contatos recebidos esfriam rápido, e é a coisa mais barata desta lista para corrigir.
 
 ---
 
-## Customer sentiment
+## Retorno das campanhas
 
-**Average review score, trailing 90 days**
-- Green: 4.3 or higher
-- Yellow: 3.8 to 4.3
-- Red: below 3.8
+**Retorno sobre o gasto em anúncios**
+- Verde: 3x ou melhor
+- Amarelo: 1.5x a 3x
+- Vermelho: abaixo de 1.5x
 
-**Review score trend**
-- Green: flat or improving
-- Yellow: down up to 0.3
-- Red: down more than 0.3
+**Custo por contato, tendência**
+- Verde: estável ou caindo
+- Amarelo: subindo de 0% a 25%
+- Vermelho: subindo mais de 25%
 
-**Disputes and chargebacks**
-- Green: under 0.5% of transactions
-- Yellow: 0.5% to 1%
-- Red: above 1%
-
-**Repeat purchase rate**
-- Green: flat or improving
-- Red: down more than 10% versus prior period
+Custo por contato subindo junto com gasto subindo significa que o canal está saturando. Mais orçamento não vai corrigir, e recomendar mais orçamento ali é a forma mais comum de este pulso dar um mau conselho.
 
 ---
 
-## A note on applying these
+## Desempenho dos produtos
 
-Thresholds set the status color. They do not write the finding.
+**Melhores e piores**
+- Cite sempre os 3 melhores e os 3 piores por receita
+- Aponte todo produto cuja receita variou mais de 25% em qualquer direção
 
-"Win rate is yellow" is not useful. "Win rate fell to 14% from 22%, and the drop is entirely in leads from the trade show list" is. Use the cutoffs to decide what deserves attention, then go look at why.
+**Concentração**
+- Verde: principal produto abaixo de 30% da receita
+- Amarelo: 30% a 50%
+- Vermelho: acima de 50%; cite-o, porque a tendência inteira é na verdade esse produto
+
+---
+
+## Percepção dos clientes
+
+**Nota média das avaliações, últimos 90 dias**
+- Verde: 4.3 ou mais
+- Amarelo: 3.8 a 4.3
+- Vermelho: abaixo de 3.8
+
+**Tendência da nota**
+- Verde: estável ou melhorando
+- Amarelo: queda de até 0.3
+- Vermelho: queda de mais de 0.3
+
+**Contestações e estornos**
+- Verde: abaixo de 0.5% das transações
+- Amarelo: 0.5% a 1%
+- Vermelho: acima de 1%
+
+**Taxa de recompra**
+- Verde: estável ou melhorando
+- Vermelho: queda de mais de 10% contra o período anterior
+
+---
+
+## Uma nota sobre como aplicar
+
+Os limites definem a cor da situação. Eles não escrevem o achado.
+
+"A taxa de ganho está amarela" não é útil. "A taxa de ganho caiu de 22% para 14%, e a queda está inteiramente nos contatos da lista da feira" é. Use os limites para decidir o que merece atenção e depois vá ver por quê.

@@ -1,152 +1,152 @@
-# Gotchas
+# Armadilhas
 
-Failure modes that produce a list nobody calls, or worse, one that damages the owner.
-
----
-
-## Gotcha: asking the owner to describe their ideal customer
-
-**Why it matters:** Owners describe who they wish they sold to. The data describes who actually pays. These differ in a way that matters, and the gap is usually the whole insight.
-
-### Bad
-
-```
-Claude: "Who's your ideal customer?"
-Owner:  "Mid-size commercial clients, really anyone who values quality."
-```
-
-That produces a search with no usable filters.
-
-### Good
-
-```
-Claude: [reads 340 customers from QuickBooks, ranks by value, compares quartiles]
-        "Your best customers are commercial property managers with 3 to 15
-        buildings inside 25 miles, who came by referral. Your worst are
-        residential emergency calls from search ads. Does that match?"
-Owner:  "Yes — but over 15 buildings they go to the big regional firms."
-```
-
-The owner's job is to correct the profile, not to invent it.
+Modos de falha que produzem uma lista para a qual ninguém liga ou, pior, uma que prejudica o dono.
 
 ---
 
-## Gotcha: the five-hundred-row list
+## Armadilha: pedir ao dono que descreva o cliente ideal
 
-**Why it matters:** A huge list transfers the qualification work back to the owner, which is the work they were trying to hand off. They open it, cannot tell where to start, and never open it again.
+**Por que importa:** donos descrevem para quem gostariam de vender. Os dados descrevem quem de fato paga. As duas coisas diferem de um jeito que importa, e a diferença costuma ser toda a descoberta.
 
-### Bad
-
-Scrape every company in the category within 50 miles. Deliver 512 rows.
-
-### Good
-
-Forty to sixty rows, each with a reason to call, sorted by score. Say what was cut and why:
+### Errado
 
 ```
-47 companies met the bar; 61 more were found and cut for weak fit.
+Claude: "Quem é seu cliente ideal?"
+Dono:   "Clientes comerciais de médio porte, na verdade qualquer um que valorize qualidade."
+```
+
+Isso gera uma busca sem nenhum filtro utilizável.
+
+### Certo
+
+```
+Claude: [lê 340 clientes no QuickBooks, ordena por valor, compara quartis]
+        "Seus melhores clientes são administradores de imóveis comerciais com 3 a 15
+        prédios em até 25 milhas, que vieram por indicação. Os piores são
+        chamados residenciais de emergência vindos de anúncios de busca. Confere?"
+Dono:   "Sim, mas acima de 15 prédios eles vão para as grandes empresas regionais."
+```
+
+O trabalho do dono é corrigir o perfil, não inventá-lo.
+
+---
+
+## Armadilha: a lista de quinhentas linhas
+
+**Por que importa:** uma lista enorme devolve ao dono o trabalho de qualificação, que é o que ele tentava delegar. Ele abre, não sabe por onde começar e nunca mais abre.
+
+### Errado
+
+Copiar toda empresa da categoria em um raio de 50 milhas. Entregar 512 linhas.
+
+### Certo
+
+De quarenta a sessenta linhas, cada uma com um motivo para ligar, ordenadas por pontuação. Diga o que foi cortado e por quê:
+
+```
+47 empresas atingiram o critério; outras 61 foram achadas e cortadas por baixa adequação.
 ```
 
 ---
 
-## Gotcha: a fabricated email address
+## Armadilha: um endereço de e-mail fabricado
 
-**Why it matters:** This is the most damaging failure in the skill. Sending to guessed addresses at volume gets the owner's sending domain flagged. That hurts their real customer email for months, and they will not connect it to a prospect list from six weeks ago.
+**Por que importa:** é a falha mais danosa desta habilidade. Enviar a endereços adivinhados em volume faz o domínio de envio do dono ser marcado. Isso prejudica o e-mail com clientes reais por meses, e ele não vai ligar o problema a uma lista de seis semanas atrás.
 
-### Bad
-
-```
-Contact: dana.whitfield@ridgelinepg.com
-```
-
-Constructed from a naming pattern and presented as fact.
-
-### Good
+### Errado
 
 ```
-Contact: Dana Whitfield, Facilities Director
-Route:   dana.whitfield@ridgelinepg.com
-Confidence: inferred — pattern-matched from two other addresses at this
-            company, not verified
+Contato: dana.whitfield@ridgelinepg.com
 ```
 
-The downstream outreach step treats inferred addresses differently. It can only do that if the confidence level is honest.
+Construído a partir de um padrão de nomes e apresentado como fato.
+
+### Certo
+
+```
+Contato:   Dana Whitfield, Facilities Director
+Caminho:   dana.whitfield@ridgelinepg.com
+Confiança: inferido — deduzido do padrão de outros dois endereços desta
+           empresa, não verificado
+```
+
+A etapa seguinte de abordagem trata endereços inferidos de outro jeito. Ela só consegue isso se o nível de confiança for honesto.
 
 ---
 
-## Gotcha: an invented buying signal
+## Armadilha: um sinal de compra inventado
 
-**Why it matters:** The owner opens the call with the signal. If it is wrong, the call ends immediately and they stop trusting every row on the list.
+**Por que importa:** o dono abre a ligação com o sinal. Se estiver errado, a ligação acaba na hora e ele deixa de confiar em toda linha da lista.
 
-### Bad
-
-```
-Why now: Likely expanding based on industry trends
-```
-
-That is a guess wearing the costume of a fact.
-
-### Good
+### Errado
 
 ```
-Why now: Filed a permit for a 7th building on Mar 14 (county records)
+Por que agora: provavelmente em expansão, com base em tendências do setor
 ```
 
-Or, honestly:
+É um palpite fantasiado de fato.
+
+### Certo
 
 ```
-Why now: No specific trigger found — strong fit, cold approach
+Por que agora: pediu alvará para um 7º prédio em 14 de mar (registros do condado)
 ```
 
-A row with no signal is fine. A row with a fictional one is not.
+Ou, com honestidade:
+
+```
+Por que agora: nenhum gatilho específico encontrado; boa adequação, abordagem fria
+```
+
+Uma linha sem sinal é aceitável. Uma linha com um sinal fictício não é.
 
 ---
 
-## Gotcha: writing to the CRM without approval
+## Armadilha: gravar no CRM sem aprovação
 
-**Why it matters:** A bulk import of 47 companies and 39 contacts into a live CRM is hours to unwind if the owner did not want it, and there is no undo button they can reach.
+**Por que importa:** desfazer uma importação em massa de 47 empresas e 39 contatos em um CRM em uso leva horas se o dono não a queria, e não há um botão de desfazer ao alcance dele.
 
-### Bad
+### Errado
 
-Create the records, then mention it.
+Criar os registros e depois mencionar.
 
-### Good
+### Certo
 
-State exactly what will be created, including the tag and the confirmation that nothing existing changes. Wait for a yes.
-
----
-
-## Gotcha: dead companies on the list
-
-**Why it matters:** Directories go stale. Three bounced calls in a row and the owner abandons the list, regardless of how good rows 4 through 47 are.
-
-### Bad
-
-Take the association roster at face value.
-
-### Good
-
-Confirm each company still exists and still looks active before it goes on the list. It is quick, and it protects the first ten rows — the only ones that get a chance to earn trust.
+Diga exatamente o que será criado, inclusive a etiqueta e a confirmação de que nada existente muda. Espere um sim.
 
 ---
 
-## Gotcha: treating missing Apollo as a blocker
+## Armadilha: empresas extintas na lista
 
-**Why it matters:** Most owners in this segment have no data provider connected and never will. If the skill stalls without one, it does not work for the majority of its audience.
+**Por que importa:** diretórios envelhecem. Três ligações perdidas seguidas e o dono abandona a lista, por melhores que sejam as linhas 4 a 47.
 
-### Bad
+### Errado
+
+Aceitar a lista da associação sem conferir.
+
+### Certo
+
+Confirme que cada empresa ainda existe e ainda parece ativa antes de entrar na lista. É rápido e protege as dez primeiras linhas, as únicas que têm chance de ganhar confiança.
+
+---
+
+## Armadilha: tratar a falta do Apollo como impedimento
+
+**Por que importa:** a maioria dos donos deste segmento não tem um provedor de dados conectado e nunca terá. Se a habilidade trava sem um, não funciona para a maior parte do público.
+
+### Errado
 
 ```
-"I need Apollo connected to build a prospect list."
+"Preciso do Apollo conectado para montar uma lista de possíveis clientes."
 ```
 
-### Good
+### Certo
 
 ```
-"Apollo isn't connected, so I'll build this from public sources — permit
-filings, the property association roster, and review sites. Expect a shorter
-list than a data provider would give, but every row will be one I actually
-checked."
+"O Apollo não está conectado, então vou montar isto com fontes públicas: pedidos
+de alvará, a lista da associação de imóveis e sites de avaliações. Espere uma lista
+menor do que a de um provedor de dados, mas cada linha será uma que eu realmente
+conferi."
 ```
 
-Web-sourced lists are often better per row. Say that plainly rather than apologizing for the path.
+Listas feitas pela web costumam ser melhores por linha. Diga isso com clareza em vez de se desculpar pelo caminho.

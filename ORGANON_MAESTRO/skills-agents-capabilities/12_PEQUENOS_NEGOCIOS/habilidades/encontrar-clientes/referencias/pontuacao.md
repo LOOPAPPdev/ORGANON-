@@ -1,92 +1,92 @@
-# Scoring
+# Pontuação
 
-Three components. The score decides the order the owner works the list in, which is the main thing the list is for.
+Três componentes. A pontuação decide a ordem em que o dono trabalha a lista, que é a principal função dela.
 
 ```
-score = (fit x 0.4) + (signal x 0.4) + (reachability x 0.2)
+pontuação = (adequação x 0.4) + (sinal x 0.4) + (acesso x 0.2)
 ```
 
-Each component runs 0 to 10. Signal is weighted equal to fit deliberately — a good-fit company with nothing happening is a cold call, and cold calls are what the owner was already doing badly.
+Cada componente vai de 0 a 10. O sinal pesa igual à adequação de propósito: uma empresa adequada em que nada acontece é uma ligação fria, e ligação fria é o que o dono já fazia mal.
 
 ---
 
-## Fit — 40%
+## Adequação — 40%
 
-How closely the company matches the profile from `metodo-do-cliente-ideal.md`.
+Quanto a empresa corresponde ao perfil de `metodo-do-cliente-ideal.md`.
 
-| Score | Meaning |
+| Pontuação | Significado |
 |---|---|
-| 9–10 | Matches every profile criterion |
-| 7–8 | Matches the core criteria, off on one secondary dimension |
-| 5–6 | Plausible, but missing something that matters |
-| 3–4 | Adjacent — worth including only if signal is strong |
-| 0–2 | Do not include it |
+| 9–10 | Corresponde a todos os critérios do perfil |
+| 7–8 | Corresponde aos critérios centrais, foge em uma dimensão secundária |
+| 5–6 | Plausível, mas falta algo que importa |
+| 3–4 | Próxima; só vale incluir se o sinal for forte |
+| 0–2 | Não inclua |
 
-If the profile has a counter-pattern ("under 10 employees churns"), a company matching the counter-pattern caps at 4 regardless of everything else.
+Se o perfil tem um contrapadrão ("menos de 10 funcionários sai"), uma empresa que corresponde a ele tem teto de 4, não importa o resto.
 
 ---
 
-## Signal — 40%
+## Sinal — 40%
 
-Evidence something is happening right now. This is the difference between a prospect list and a directory.
+Evidência de que algo está acontecendo agora. É a diferença entre uma lista de possíveis clientes e um diretório.
 
-| Signal | Score | Why it matters |
+| Sinal | Pontuação | Por que importa |
 |---|---|---|
-| New location, expansion, or major permit filed | 10 | They are spending and their existing vendors may not scale |
-| Hiring for a role related to what the owner sells | 9 | Budget already approved |
-| Leadership or ownership change | 8 | New decision-makers re-evaluate vendors |
-| Funding, acquisition, or major contract won | 8 | Money and new needs at once |
-| Recent poor reviews of their current provider | 8 | Active dissatisfaction, usually the warmest signal available |
-| Seasonal timing matches their buying cycle | 6 | Right time, no specific trigger |
-| Recent website or brand refresh | 5 | Investing, but weak evidence of need |
-| Nothing found | 2 | Not disqualifying, just cold |
+| Novo local, expansão ou pedido de alvará importante | 10 | Estão gastando, e os fornecedores atuais podem não acompanhar |
+| Contratação para função ligada ao que o dono vende | 9 | Orçamento já aprovado |
+| Mudança de liderança ou de propriedade | 8 | Novos responsáveis reavaliam fornecedores |
+| Aporte, aquisição ou grande contrato ganho | 8 | Dinheiro e novas necessidades ao mesmo tempo |
+| Avaliações ruins recentes do fornecedor atual | 8 | Insatisfação ativa, em geral o sinal mais quente disponível |
+| Época do ano combina com o ciclo de compra | 6 | Hora certa, sem gatilho específico |
+| Renovação recente do site ou da marca | 5 | Investindo, mas evidência fraca de necessidade |
+| Nada encontrado | 2 | Não desqualifica, só é frio |
 
-**A signal needs a date and a source.** "Expanding" is a rumor. "Filed a permit for a second location on Mar 14, county records" is a reason to call this week.
+**Um sinal precisa de data e fonte.** "Em expansão" é um boato. "Pediu alvará para um segundo local em 14 de mar, registros do condado" é um motivo para ligar nesta semana.
 
-Never invent a signal. A prospect list with fabricated triggers destroys the owner's credibility on the first call, and they will never trust the skill again.
+Nunca invente um sinal. Uma lista com gatilhos fabricados destrói a credibilidade do dono na primeira ligação, e ele nunca mais confia na habilidade.
 
 ---
 
-## Reachability — 20%
+## Acesso — 20%
 
-How directly the owner can get in front of the decision-maker.
+Quão diretamente o dono consegue chegar a quem decide.
 
-| Route | Score |
+| Caminho | Pontuação |
 |---|---|
-| Shared customer or mutual connection who would introduce | 10 |
-| Named decision-maker with a verified direct contact | 8 |
-| Named decision-maker, contact inferred but unverified | 6 |
-| Named person, but not the decision-maker | 4 |
-| General company contact only | 3 |
-| No contact route found | 1 |
+| Cliente ou conexão em comum que faria a apresentação | 10 |
+| Responsável com nome e contato direto verificado | 8 |
+| Responsável com nome, contato inferido mas não verificado | 6 |
+| Pessoa com nome, mas não é quem decide | 4 |
+| Só contato geral da empresa | 3 |
+| Nenhum caminho de contato encontrado | 1 |
 
-**Warm paths are worth hunting for.** Cross-check target companies against the owner's existing customer list, shared associations, and overlapping geography. A referral route converts several times better than anything cold, and owners consistently underestimate how many they already have.
-
----
-
-## Presenting the score
-
-Show the rank and the reason, not the arithmetic. Owners do not want to see a weighted formula; they want to know why this company is number three.
-
-**Bad:**
-```
-Ridgeline Property Group — score 8.4
-```
-
-**Good:**
-```
-3. Ridgeline Property Group — 6 buildings, 18 miles out.
-   Filed a permit for a 7th on Mar 14. Their current HVAC vendor has
-   three 2-star reviews this quarter. Contact: Dana Whitfield, Facilities
-   Director, direct line verified.
-```
-
-Same score. Only one of them gets called.
+**Vale caçar caminhos de indicação.** Cruze as empresas-alvo com a lista atual de clientes do dono, associações em comum e regiões que coincidem. Uma indicação converte várias vezes melhor do que qualquer contato frio, e os donos sempre subestimam quantas já têm.
 
 ---
 
-## Ties and cutoffs
+## Como apresentar a pontuação
 
-Break ties toward signal recency. A trigger from last week beats one from last quarter.
+Mostre a ordem e o motivo, não a conta. Donos não querem ver uma fórmula ponderada; querem saber por que esta empresa é a número três.
 
-Anything scoring below 4 does not go on the list at all. Including weak rows to reach a target count is the fastest way to make the ranking meaningless, and the ranking is the product.
+**Errado:**
+```
+Ridgeline Property Group — pontuação 8.4
+```
+
+**Certo:**
+```
+3. Ridgeline Property Group — 6 prédios, a 18 milhas.
+   Pediu alvará para um 7º em 14 de mar. O fornecedor atual de climatização tem
+   três avaliações de 2 estrelas neste trimestre. Contato: Dana Whitfield, Facilities
+   Director, linha direta verificada.
+```
+
+A mesma pontuação. Só uma delas recebe a ligação.
+
+---
+
+## Empates e cortes
+
+Desempate pelo sinal mais recente. Um gatilho da semana passada vence um do trimestre passado.
+
+Nada com pontuação abaixo de 4 entra na lista. Incluir linhas fracas para atingir uma quantidade é o jeito mais rápido de tornar a ordem sem sentido, e a ordem é o produto.
