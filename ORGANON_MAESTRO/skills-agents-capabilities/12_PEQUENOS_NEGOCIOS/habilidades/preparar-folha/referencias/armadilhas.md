@@ -1,153 +1,153 @@
-# Gotchas
+# Armadilhas
 
-The mistakes that shortchange a person or double-pay a period. Payroll errors are not accounting errors — they land in someone's bank account on Friday.
-
----
-
-## Gotcha: filling in a missing clock-out
-
-**Why it matters:** This is the single most damaging thing this skill could do. A filled-in punch produces a paycheck that looks completely normal, so nobody checks it. If the guess is low, someone worked for free. If it is high, the owner overpaid and will never know.
-
-### Bad
-
-```
-Marcus, Thursday: 6:40 AM – 3:10 PM (estimated out, matches his usual)
-8.0 regular hours
-```
-
-### Good
-
-```
-Marcus, Thursday 3/12: clocked in 6:40 AM, no clock-out.
-Hours unknown — his gross below excludes that shift entirely.
-What did he actually work?
-```
+Os erros que pagam uma pessoa a menos ou pagam um período em dobro. Erros de folha não são erros contábeis: caem na conta bancária de alguém na sexta-feira.
 
 ---
 
-## Gotcha: breaks deducted twice, or not at all
+## Armadilha: preencher uma saída ausente
 
-**Why it matters:** Half an hour a day across five people for two weeks is 25 hours. On an uploaded sheet you cannot tell by looking whether lunch is already netted out.
+**Por que importa:** é a coisa mais danosa que esta habilidade poderia fazer. Uma marcação preenchida produz um pagamento que parece completamente normal, então ninguém confere. Se o palpite for baixo, alguém trabalhou de graça. Se for alto, o dono pagou a mais e nunca vai saber.
 
-### Bad
-
-Assume the uploaded sheet's hours are gross and subtract 30 minutes a day.
-
-### Good
-
-Ask once: "Does this sheet already take out lunch, or should I?" Then apply it consistently and say which way you went in the run sheet.
-
----
-
-## Gotcha: estimating employer taxes
-
-**Why it matters:** The owner uses the total to decide whether payroll clears. A percentage-of-gross estimate looks precise and can be off by hundreds, which is exactly the margin that matters when cash is tight.
-
-### Bad
+### Errado
 
 ```
-Employer taxes (est. 8.25%)   USD 812.00
-Total cash                  USD 10,652.00
+Marcus, quinta-feira: 6:40 AM – 3:10 PM (saída estimada, igual à de costume)
+8.0 horas normais
 ```
 
-### Good
+### Certo
 
 ```
-Employer taxes   not available — no payroll provider connected
-Gross wages      USD 9,840.00
-You will need gross plus your usual employer share in the account by the 20th.
+Marcus, quinta-feira, 12 de mar: entrou às 6:40 AM, sem saída.
+Horas desconhecidas — o bruto abaixo exclui esse turno por inteiro.
+Quanto ele trabalhou de fato?
 ```
 
 ---
 
-## Gotcha: silently accepting a rate change
+## Armadilha: intervalos descontados duas vezes, ou nenhuma
 
-**Why it matters:** A rate that moved is either a raise the owner gave or a data error. Both are common. Running on it without asking pays the wrong amount either way, and pay corrections are miserable to unwind.
+**Por que importa:** meia hora por dia em cinco pessoas por duas semanas são 25 horas. Em uma planilha enviada, não dá para ver se o almoço já foi descontado.
 
-### Bad
+### Errado
 
-Read USD 32.00 from the record, use it, mention nothing.
+Supor que as horas da planilha enviada são brutas e subtrair 30 minutos por dia.
 
-### Good
+### Certo
+
+Pergunte uma vez: "Esta planilha já desconta o almoço ou eu desconto?" Depois aplique de forma consistente e diga na folha de conferência que caminho seguiu.
+
+---
+
+## Armadilha: estimar os impostos do empregador
+
+**Por que importa:** o dono usa o total para decidir se a folha cabe. Uma estimativa por porcentagem do bruto parece precisa e pode errar por centenas, que é exatamente a margem que importa quando o caixa está apertado.
+
+### Errado
 
 ```
-Luis reads USD 32.00 this period, USD 29.50 last. That is USD 100 a week.
-Raise, or a bad entry?
+Impostos do empregador (est. 8.25%)   USD 812.00
+Dinheiro total                      USD 10,652.00
+```
+
+### Certo
+
+```
+Impostos do empregador   não disponível — nenhum provedor de folha conectado
+Salários brutos          USD 9,840.00
+Você vai precisar do bruto mais a sua parte habitual de empregador na conta até o dia 20.
 ```
 
 ---
 
-## Gotcha: batching the flag review
+## Armadilha: aceitar em silêncio uma mudança de taxa
 
-**Why it matters:** "Three flags, all look minor, proceed?" gets a yes. Each flag asked separately gets a real answer, because the owner is thinking about one person at a time.
+**Por que importa:** uma taxa que mudou é ou um aumento que o dono deu ou um erro de dados. Os dois são comuns. Rodar com ela sem perguntar paga o valor errado nos dois casos, e correções de pagamento são penosas de desfazer.
 
-### Bad
+### Errado
 
-```
-3 anomalies found. Review and confirm to proceed.
-```
+Ler USD 32.00 no registro, usar, não mencionar nada.
 
-### Good
-
-Three separate questions, each naming the person, the day, and the dollars, answered one at a time and recorded.
-
----
-
-## Gotcha: submitting the payroll
-
-**Why it matters:** Once direct deposit is submitted it is very hard to reverse, and the reversal itself is visible to the employee. The gap between staging and submitting is the last place an error can be caught for free.
-
-### Bad
-
-Stage the run and submit it in Gusto because the owner said yes to the run sheet.
-
-### Good
-
-Stage it, tell the owner it is ready in Gusto, and let them press submit. Say why: it is the last free chance to catch something.
-
-Same rule in QuickBooks Payroll. Having write access to a payroll system is not permission to run payroll, and the reversal there is no easier.
-
----
-
-## Gotcha: the period that straddles month end
-
-**Why it matters:** A period ending the 31st with a pay date on the 4th sits in two months. Guess wrong and either the month's labor cost is understated or the cash lands in the wrong period.
-
-### Bad
-
-Post the whole entry to the period end date because that is when the work happened.
-
-### Good
-
-Ask once whether they accrue. Post cash to the pay date. If they accrue, split the wages; if they do not, do not invent accrual entries for books that have never had them.
-
----
-
-## Gotcha: paying someone who is not on the roster
-
-**Why it matters:** A name appearing on a timesheet with no hire record is either a new person nobody set up or an error. Paying first and sorting it out later creates a tax and classification problem.
-
-### Bad
-
-New name on the sheet, hours look normal, include them.
-
-### Good
+### Certo
 
 ```
-"D. Amara" appears on the sheet with 22 hours. No hire record.
-New apprentice, or a name I should be matching to someone?
+Luis aparece com USD 32.00 neste período e USD 29.50 no passado. São USD 100 por semana.
+Aumento ou registro errado?
 ```
 
 ---
 
-## Gotcha: allocating labor with an invented burden rate
+## Armadilha: juntar a revisão dos alertas
 
-**Why it matters:** Every job margin in the business inherits that number. A guessed 22% loading makes them all wrong in the same direction, which is the hardest kind of error to notice.
+**Por que importa:** "Três alertas, todos parecem menores, prosseguir?" recebe um sim. Cada alerta perguntado em separado recebe uma resposta de verdade, porque o dono pensa em uma pessoa por vez.
 
-### Bad
+### Errado
 
-Apply a standard burden multiplier so job costs look complete.
+```
+3 anomalias encontradas. Revise e confirme para prosseguir.
+```
 
-### Good
+### Certo
 
-Allocate raw wages, label them as raw, and ask the owner for their burden rate once. Then remember it.
+Três perguntas separadas, cada uma com a pessoa, o dia e o valor, respondidas uma por vez e registradas.
+
+---
+
+## Armadilha: enviar a folha
+
+**Por que importa:** depois que o depósito direto é enviado, é muito difícil reverter, e a própria reversão é visível para o funcionário. O intervalo entre preparar e enviar é o último lugar em que um erro pode ser pego de graça.
+
+### Errado
+
+Preparar a folha e enviá-la no Gusto porque o dono disse sim à folha de conferência.
+
+### Certo
+
+Prepare-a, diga ao dono que está pronta no Gusto e deixe que ele aperte enviar. Diga por quê: é a última chance grátis de pegar algo.
+
+A mesma regra no QuickBooks Payroll. Ter acesso de gravação a um sistema de folha não é permissão para rodar a folha, e a reversão ali não é mais fácil.
+
+---
+
+## Armadilha: o período que atravessa o fim do mês
+
+**Por que importa:** um período que termina no dia 31 com pagamento no dia 4 fica em dois meses. Adivinhe errado e ou o custo de mão de obra do mês fica subestimado ou o dinheiro cai no período errado.
+
+### Errado
+
+Lançar o registro inteiro na data de fim do período porque foi quando o trabalho aconteceu.
+
+### Certo
+
+Pergunte uma vez se ele provisiona. Lance o caixa na data de pagamento. Se ele provisiona, divida os salários; se não, não invente provisões para uma contabilidade que nunca as teve.
+
+---
+
+## Armadilha: pagar alguém que não está na lista
+
+**Por que importa:** um nome em uma folha de horas sem registro de contratação é ou uma pessoa nova que ninguém cadastrou ou um erro. Pagar primeiro e resolver depois cria um problema de imposto e de classificação.
+
+### Errado
+
+Nome novo na planilha, horas parecem normais, incluir.
+
+### Certo
+
+```
+"D. Amara" aparece na planilha com 22 horas. Sem registro de contratação.
+Aprendiz novo ou um nome que eu deveria ligar a alguém?
+```
+
+---
+
+## Armadilha: alocar mão de obra com uma taxa de encargos inventada
+
+**Por que importa:** toda margem de trabalho do negócio herda esse número. Um acréscimo chutado de 22% deixa todas erradas na mesma direção, que é o tipo de erro mais difícil de notar.
+
+### Errado
+
+Aplicar um multiplicador padrão de encargos para que os custos dos trabalhos pareçam completos.
+
+### Certo
+
+Aloque os salários sem encargos, identifique-os assim e pergunte uma vez ao dono qual é a taxa de encargos dele. Depois lembre-a.

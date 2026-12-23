@@ -5,10 +5,10 @@
 | `small-business` → `pequenos-negocios` | Total |
 |---|---|
 | Arquivos com identificadores migrados | 214 de 214 |
-| Arquivos traduzidos por completo | 157 |
-| Skills com descrição traduzida e corpo pendente | 8 |
-| Arquivos com todo o texto pendente | 48 |
-| Palavras traduzidas | 153783 de 214238 (71.8%) |
+| Arquivos traduzidos por completo | 163 |
+| Skills com descrição traduzida e corpo pendente | 7 |
+| Arquivos com todo o texto pendente | 43 |
+| Palavras traduzidas | 160312 de 214238 (74.8%) |
 
 ## Regra de nomes
 
@@ -224,12 +224,12 @@
 | `skills/inventory-planner/reference/seasonality.md` | `habilidades/planejar-estoque/referencias/sazonalidade.md` | Traduzido | — | paridade estrutural |
 | `skills/inventory-planner/reference/velocity_and_reorder.md` | `habilidades/planejar-estoque/referencias/velocidade-e-reposicao.md` | Traduzido | — | paridade estrutural |
 | `skills/plan-payroll/SKILL.md` | `habilidades/planejar-folha/SKILL.md` | Traduzido | — | paridade estrutural |
-| `skills/payroll-prep/SKILL.md` | `habilidades/preparar-folha/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
-| `skills/payroll-prep/reference/gotchas.md` | `habilidades/preparar-folha/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/payroll-prep/reference/timesheet_intake.md` | `habilidades/preparar-folha/referencias/entrada-de-horas.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/payroll-prep/reference/run_sheet_format.md` | `habilidades/preparar-folha/referencias/formato-da-folha-de-conferencia.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/payroll-prep/reference/anomaly_rules.md` | `habilidades/preparar-folha/referencias/regras-de-anomalia.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/payroll-prep/reference/books_sync.md` | `habilidades/preparar-folha/referencias/sincronizar-contabilidade.md` | Pendente | só identificadores e caminhos migrados | links |
+| `skills/payroll-prep/SKILL.md` | `habilidades/preparar-folha/SKILL.md` | Traduzido | — | paridade estrutural |
+| `skills/payroll-prep/reference/gotchas.md` | `habilidades/preparar-folha/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
+| `skills/payroll-prep/reference/timesheet_intake.md` | `habilidades/preparar-folha/referencias/entrada-de-horas.md` | Traduzido | — | paridade estrutural |
+| `skills/payroll-prep/reference/run_sheet_format.md` | `habilidades/preparar-folha/referencias/formato-da-folha-de-conferencia.md` | Traduzido | — | paridade estrutural |
+| `skills/payroll-prep/reference/anomaly_rules.md` | `habilidades/preparar-folha/referencias/regras-de-anomalia.md` | Traduzido | — | paridade estrutural |
+| `skills/payroll-prep/reference/books_sync.md` | `habilidades/preparar-folha/referencias/sincronizar-contabilidade.md` | Traduzido | — | paridade estrutural |
 | `skills/tax-prep/SKILL.md` | `habilidades/preparar-impostos/SKILL.md` | Traduzido | — | paridade estrutural |
 | `skills/cash-flow-snapshot/SKILL.md` | `habilidades/prever-fluxo-de-caixa/SKILL.md` | Traduzido | — | paridade estrutural |
 | `skills/cash-flow-snapshot/reference/gotchas.md` | `habilidades/prever-fluxo-de-caixa/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |

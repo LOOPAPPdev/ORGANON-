@@ -1,99 +1,99 @@
-# Anomaly Rules
+# Regras de anomalia
 
-Every check, when it fires, and the words to use. All of them raise a flag to the owner. **None of them fix anything.**
-
----
-
-## Why flags never auto-correct
-
-A missed clock-out has exactly one right answer, and it lives with the employee and the owner. A system that fills in 5:00 PM because that is the usual time produces a paycheck that looks completely normal and is wrong. Nobody catches it, because the report shows a clean 8-hour day.
-
-Flagging costs the owner ten seconds. Guessing costs someone their correct pay and costs the owner the crew's trust in the whole system.
+Toda verificação, quando dispara e as palavras a usar. Todas levantam um alerta para o dono. **Nenhuma corrige nada.**
 
 ---
 
-## The checks
+## Por que os alertas nunca se corrigem sozinhos
 
-### Missing or broken punches
+Uma saída esquecida tem exatamente uma resposta certa, e ela está com o funcionário e o dono. Um sistema que preenche 5:00 PM porque é o horário de costume produz um pagamento que parece completamente normal e está errado. Ninguém percebe, porque o relatório mostra um dia limpo de 8 horas.
 
-- **Clock-in, no clock-out.** Hours unknown for that shift. Fires always.
-- **Clock-out, no clock-in.** Same treatment.
-- **Zero-length shift.** In and out within a few minutes. Usually a double-tap; still asked.
-- **Overlapping shifts for one person.** Two entries covering the same clock time. Never merged.
-
-> Marcus, Thursday 3/12: clocked in 6:40 AM, never clocked out. Hours unknown. What did he work?
-
-### Hours anomalies
-
-- **Overtime above this person's own pattern** — fires above 125% of their trailing 4-period average OT, or any OT for someone who normally has none.
-- **Total hours above the schedule** by more than 10%, when a schedule exists.
-- **Zero hours for someone who normally works.** Often a missing timesheet, sometimes a quiet termination.
-- **Over 16 hours in a day.** Almost always a punch error, occasionally real.
-- **Any single shift over 12 hours — fires on the first run, with nothing on file.**
-  Every other hours check needs a baseline, a schedule, or a stated policy to compare
-  against, so on a first run they all sit silent and a 19-hour shift sails straight
-  through into a paycheck. This one needs none of that. Twelve hours is long enough
-  to be worth a sentence even when it turns out to be real, and it is the rule that
-  catches the missed clock-out that every other rule cannot see yet.
-
-  > Marcus shows a 19-hour shift Tuesday, 5:10 AM to 12:20 AM. This is your first
-  > run so I have nothing to compare it against — real long day, or a punch he
-  > forgot to close?
-- **Seven consecutive days worked** — matters for both fatigue and, in some states, premium pay.
-
-> Dee logged 14.5 OT hours. Her four-period average is 2. That is 12.5 hours above normal, about USD 560 extra. Real, or a punch problem?
-
-### Pay setup anomalies
-
-- **Rate changed since last run.** Fires on any change, up or down, with both rates and the effective date.
-- **Classification changed** — hourly to salary, or employee to contractor.
-- **New person with no hire record.**
-- **Person on the last run missing from this one.**
-- **PTO taken beyond the available balance.** The balance is the payroll source's figure (Gusto `get_time_off_balances`; QuickBooks Payroll policy balances), never an estimate from accrual rules.
-- **Salaried person with logged hours** that suggest an unpaid partial week.
-
-> Luis's rate reads USD 32.00 this period, USD 29.50 last period. If that raise is real I'll use it. If not, it is USD 100 a week I would rather ask about.
-
-### Cross-checks
-
-- **Gross pay moved more than 10% from the prior period** at the run level, with the driver named.
-- **Labor hours that do not reconcile to job hours**, when the business tracks labor to jobs.
-- **A job with labor charged but no active work order.**
+Sinalizar custa dez segundos ao dono. Adivinhar custa a alguém o pagamento correto e custa ao dono a confiança da equipe no sistema inteiro.
 
 ---
 
-## How a flag is worded
+## As verificações
 
-Four parts, always:
+### Marcações ausentes ou quebradas
 
-1. **Who** — the person's name
-2. **When** — the specific date or shift
-3. **What** — both numbers where two numbers exist
-4. **What it costs** — the dollar impact, when it can be computed honestly
+- **Entrada sem saída.** Horas desconhecidas nesse turno. Dispara sempre.
+- **Saída sem entrada.** Mesmo tratamento.
+- **Turno de duração zero.** Entrada e saída com poucos minutos de diferença. Em geral um toque duplo; ainda assim, pergunta-se.
+- **Turnos sobrepostos de uma pessoa.** Dois registros cobrindo o mesmo horário. Nunca unidos.
 
-A flag without a name and a date is noise. A flag without a dollar figure is hard to prioritize. A flag with an invented dollar figure is worse than no flag at all — if the hours are unknown, the cost is unknown, and that is what to say.
+> Marcus, quinta-feira, 12 de mar: entrou às 6:40 AM, nunca marcou a saída. Horas desconhecidas. Quanto ele trabalhou?
+
+### Anomalias de horas
+
+- **Hora extra acima do padrão da própria pessoa** — dispara acima de 125% da média de hora extra dos últimos 4 períodos dela, ou com qualquer hora extra de quem normalmente não faz nenhuma.
+- **Total de horas acima da escala** em mais de 10%, quando existe uma escala.
+- **Zero horas para alguém que normalmente trabalha.** Muitas vezes uma folha de horas ausente, às vezes um desligamento silencioso.
+- **Mais de 16 horas em um dia.** Quase sempre um erro de marcação, de vez em quando real.
+- **Qualquer turno único acima de 12 horas — dispara na primeira folha, sem nada registrado.**
+  Todas as outras verificações de horas precisam de uma linha de base, de uma escala ou de uma política declarada
+  para comparar, então em uma primeira folha todas ficam caladas e um turno de 19 horas passa direto
+  para um pagamento. Esta não precisa de nada disso. Doze horas são longas o bastante
+  para merecer uma frase mesmo quando se provam reais, e é a regra que
+  pega a saída esquecida que nenhuma outra regra consegue ver ainda.
+
+  > Marcus mostra um turno de 19 horas na terça-feira, das 5:10 AM às 12:20 AM. Esta é a sua primeira
+  > folha, então não tenho com o que comparar: um dia longo de verdade ou uma marcação que ele
+  > esqueceu de fechar?
+- **Sete dias seguidos trabalhados** — importa pelo cansaço e, em alguns estados, por adicional de pagamento.
+
+> Dee registrou 14.5 horas extras. A média dela em quatro períodos é 2. São 12.5 horas acima do normal, cerca de USD 560 a mais. É real ou um problema de marcação?
+
+### Anomalias no cadastro de pagamento
+
+- **Taxa mudou desde a última folha.** Dispara com qualquer mudança, para cima ou para baixo, com as duas taxas e a data de vigência.
+- **Classificação mudou** — de horista para mensalista ou de funcionário para prestador.
+- **Pessoa nova sem registro de contratação.**
+- **Pessoa da última folha ausente nesta.**
+- **Folga remunerada além do saldo disponível.** O saldo é o número da fonte da folha (`get_time_off_balances` do Gusto; saldos das políticas do QuickBooks Payroll), nunca uma estimativa a partir das regras de acúmulo.
+- **Mensalista com horas registradas** que sugerem uma semana parcial não remunerada.
+
+> A taxa de Luis aparece como USD 32.00 neste período e USD 29.50 no período passado. Se esse aumento é real, eu uso. Se não, são USD 100 por semana sobre os quais prefiro perguntar.
+
+### Conferências cruzadas
+
+- **O pagamento bruto variou mais de 10% em relação ao período anterior** no nível da folha, com o causador citado.
+- **Horas de mão de obra que não conciliam com as horas dos trabalhos**, quando o negócio controla mão de obra por trabalho.
+- **Um trabalho com mão de obra lançada, mas sem ordem de serviço ativa.**
 
 ---
 
-## Presenting flags
+## Como um alerta é redigido
 
-Group by person, not by flag type. The owner thinks in people: "what is going on with Marcus," not "show me all the missed punches."
+Quatro partes, sempre:
 
-Order people by the size of the open question — unknown hours first, then large dollar variances, then everything else.
+1. **Quem** — o nome da pessoa
+2. **Quando** — a data ou o turno específico
+3. **O quê** — os dois números, quando existem dois números
+4. **Quanto custa** — o impacto em dinheiro, quando dá para calcular com honestidade
 
-Ask about each one separately and record the answer. Batching them into one confirmation defeats the purpose, because the owner will skim.
+Um alerta sem nome e data é ruído. Um alerta sem valor em dinheiro é difícil de priorizar. Um alerta com um valor inventado é pior do que alerta nenhum: se as horas são desconhecidas, o custo é desconhecido, e é isso que se diz.
 
 ---
 
-## Overtime calculation edges
+## Apresentar os alertas
 
-| Situation | Handling |
+Agrupe por pessoa, não por tipo de alerta. O dono pensa em pessoas: "o que há com o Marcus", não "me mostre todas as marcações ausentes".
+
+Ordene as pessoas pelo tamanho da questão em aberto: horas desconhecidas primeiro, depois grandes variações em dinheiro, depois o resto.
+
+Pergunte sobre cada um em separado e registre a resposta. Juntá-los em uma confirmação anula o propósito, porque o dono vai ler por cima.
+
+---
+
+## Casos-limite do cálculo de hora extra
+
+| Situação | Tratamento |
 |---|---|
-| Rate change mid-week | OT premium uses the weighted average rate for the week unless the owner specifies otherwise |
-| Two rates in one week (shop vs field) | Same — weighted average, and say which rates went in |
-| Daily OT states | The owner's rule wins. If they have not stated one, apply weekly OT and say so explicitly |
-| Shift crossing midnight | Hours belong to the start day unless the owner's policy differs |
-| PTO in an OT week | PTO usually does not count toward OT hours. State the assumption |
-| Holiday premium | Only if the owner has a stated policy. Never assumed |
+| Mudança de taxa no meio da semana | O adicional de hora extra usa a taxa média ponderada da semana, a menos que o dono especifique outra coisa |
+| Duas taxas em uma semana (oficina e campo) | O mesmo: média ponderada, e diga que taxas entraram |
+| Estados com hora extra diária | Vale a regra do dono. Se ele não declarou uma, aplique a hora extra semanal e diga isso de forma explícita |
+| Turno que atravessa a meia-noite | As horas pertencem ao dia de início, a menos que a política do dono seja diferente |
+| Folga remunerada em uma semana com hora extra | A folga remunerada em geral não conta para as horas extras. Declare a suposição |
+| Adicional de feriado | Só se o dono tiver uma política declarada. Nunca suposto |
 
-**Whenever a rule is assumed rather than stated, say which one was applied.** An owner who sees "applied weekly overtime, no daily rule on file" can correct it in five seconds. An owner who sees only a total cannot.
+**Sempre que uma regra for suposta e não declarada, diga qual foi aplicada.** Um dono que vê "apliquei hora extra semanal, sem regra diária registrada" corrige em cinco segundos. Um dono que só vê um total não consegue.

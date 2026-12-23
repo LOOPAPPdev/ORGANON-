@@ -14,122 +14,122 @@ description: >
   prever-fluxo-de-caixa quando o dono se preocupa se a folha será coberta.
 ---
 
-# Payroll Prep
+# Preparação da folha
 
-Get the hours right before anyone gets paid.
+Acerte as horas antes que alguém seja pago.
 
-Payroll is the finance workflow with the least room for error. A wrong invoice gets corrected next week. A wrong paycheck is a person who cannot cover rent, and it is the fastest way for an owner to lose a crew. Everything in this skill is built around that asymmetry: the machine assembles and checks, the owner decides.
+A folha é o fluxo financeiro com menos margem para erro. Uma fatura errada é corrigida na semana que vem. Um pagamento errado é uma pessoa que não consegue pagar o aluguel, e é o jeito mais rápido de um dono perder uma equipe. Tudo nesta habilidade é construído em torno dessa assimetria: a máquina monta e confere, o dono decide.
 
-## Step 1 — Fix the period before anything else
+## Etapa 1 — Fixar o período antes de tudo
 
-Confirm the pay period start and end dates, the pay date, and who is in this run. Getting the period wrong duplicates or skips a week of someone's pay, and it is a surprisingly easy mistake when a period straddles a month end.
+Confirme as datas de início e fim do período de pagamento, a data de pagamento e quem está nesta folha. Errar o período duplica ou pula uma semana do pagamento de alguém, e é um erro surpreendentemente fácil quando um período atravessa o fim do mês.
 
-Confirm the roster too: new hires who started mid-period, anyone terminated, anyone on leave. See `referencias/entrada-de-horas.md`.
+Confirme também a lista de pessoas: contratados que começaram no meio do período, desligados, afastados. Veja `referencias/entrada-de-horas.md`.
 
-## Step 2 — Pull the timesheets
+## Etapa 2 — Puxar as folhas de horas
 
-**With Gusto connected**, first ask Gusto itself what stands in the way: call its payroll-blockers check (`list_payroll_blockers`) before building anything. If blockers come back, translate each into plain English — what it means, who fixes it, and where. For example: "check payments unsupported" means this company pays by paper check, which the integration cannot stage, so the owner runs that part in Gusto directly; "bank account not connected via Plaid" means the owner connects the bank in Gusto's settings; "hourly employees unsupported" can block at the account level even when this run is salaried-only. Blockers are a routing signal, not a failure — the run still gets built and validated here, and the deliverable becomes the run sheet with the blocker list riding along.
+**Com o Gusto conectado**, primeiro pergunte ao próprio Gusto o que está no caminho: chame a verificação de bloqueios da folha dele (`list_payroll_blockers`) antes de montar qualquer coisa. Se voltarem bloqueios, traduza cada um para linguagem simples: o que significa, quem resolve e onde. Por exemplo: "check payments unsupported" significa que esta empresa paga com cheque em papel, o que a integração não consegue preparar, então o dono roda essa parte diretamente no Gusto; "bank account not connected via Plaid" significa que o dono conecta o banco nas configurações do Gusto; "hourly employees unsupported" pode bloquear no nível da conta mesmo quando esta folha é só de mensalistas. Bloqueios são um sinal de encaminhamento, não uma falha: a folha ainda é montada e validada aqui, e o entregável passa a ser a folha de conferência acompanhada da lista de bloqueios.
 
-Then pull the period's inputs, each from its own tool. **Hours:** `list_time_records` for the pay period; read its `source` field before anything else. `native` returns shifts with clock-in, clock-out, and breaks; `third_party` returns timesheets from the company's time-tracking partner, and `get_time_sheet` gives the per-day line items for any one of them (it refuses native shift ids); `none` means Gusto holds no hours for this company, so the spreadsheet path below supplies them. **Leave:** `list_time_off_requests` for the period with `status: approved` — every approved day is paid as PTO or sick, never as worked, and a pending request is a flag, not a paid day. **Balances:** `get_time_off_balances`, which is what the "PTO beyond available balance" check in Step 4 reads against. **Rates and classifications:** the roster from `list_employees` with each person's compensations. Rates come from Gusto, never from a timesheet. Call shapes for these are in `../../compartilhado/formatos-de-chamada.md`.
+Depois puxe as entradas do período, cada uma da própria ferramenta. **Horas:** `list_time_records` para o período de pagamento; leia o campo `source` antes de qualquer outra coisa. `native` devolve turnos com entrada, saída e intervalos; `third_party` devolve folhas de horas do parceiro de controle de ponto da empresa, e `get_time_sheet` dá os itens por dia de qualquer uma delas (recusa ids de turno nativos); `none` significa que o Gusto não guarda horas desta empresa, então o caminho da planilha abaixo as fornece. **Ausências:** `list_time_off_requests` para o período com `status: approved`; todo dia aprovado é pago como folga remunerada ou licença médica, nunca como trabalhado, e um pedido pendente é um alerta, não um dia pago. **Saldos:** `get_time_off_balances`, contra o qual a verificação "folga remunerada além do saldo disponível" da Etapa 4 lê. **Taxas e classificações:** a lista de `list_employees` com as remunerações de cada pessoa. As taxas vêm do Gusto, nunca de uma folha de horas. Os formatos de chamada estão em `../../compartilhado/formatos-de-chamada.md`.
 
-**A missing punch the owner can fill.** When Step 4 flags a shift with no clock-out and the owner gives the real times, `record_time` writes them — only the times the owner stated, shown to them first, and as an `update` of the existing shift rather than a second entry. The parameters that refuse if missing (timezone, job on Gusto's own tracking, which id counts as the shift) and the one re-read trap (a contractor's confirmed hours come back with blank clock times; do not write again) are in the `record_time` row of `../../compartilhado/formatos-de-chamada.md`. Read that row before the call. This is the only way the skill ever changes a punch; an assumed time is never written.
+**Uma marcação ausente que o dono pode preencher.** Quando a Etapa 4 sinaliza um turno sem saída e o dono dá os horários reais, `record_time` os grava: só os horários que o dono declarou, mostrados a ele antes, e como um `update` do turno existente em vez de um segundo registro. Os parâmetros que recusam se faltarem (fuso horário, trabalho no controle do próprio Gusto, qual id conta como o turno) e a única cilada de releitura (as horas confirmadas de um prestador voltam com horários em branco; não grave de novo) estão na linha `record_time` de `../../compartilhado/formatos-de-chamada.md`. Leia essa linha antes da chamada. É o único jeito pelo qual a habilidade muda uma marcação; um horário suposto nunca é gravado.
 
-**Then prove the source is returning its data before anything is staged.** Pull the roster (`list_employees`) and the schedules (`list_pay_schedules`). A company that reports a headcount while either list comes back empty, or a blockers call that errors instead of answering, is a payroll source that is connected but not delivering. Stop the staging path, say so in one line ("Gusto is connected but returned no employees or pay schedules, so I cannot stage a run against it"), and offer the spreadsheet path below. Never build a run from an empty roster, and never treat a green connection badge as proof the data is there.
+**Depois prove que a fonte está devolvendo os dados antes de preparar qualquer coisa.** Puxe a lista de pessoas (`list_employees`) e os calendários (`list_pay_schedules`). Uma empresa que informa um número de pessoas enquanto qualquer das listas volta vazia, ou uma chamada de bloqueios que dá erro em vez de responder, é uma fonte de folha que está conectada, mas não está entregando. Pare o caminho de preparação, diga isso em uma linha ("O Gusto está conectado, mas não devolveu funcionários nem calendários de pagamento, então não consigo preparar uma folha nele") e ofereça o caminho da planilha abaixo. Nunca monte uma folha a partir de uma lista vazia e nunca trate um selo verde de conexão como prova de que os dados estão lá.
 
-**With QuickBooks Payroll connected**, pull the same fields from there. Two different failures look alike here, and the owner hears them differently. An **empty source** (Gusto's lists come back with no rows on a company that reports a headcount) is a data gap: say so and use the run sheet. A **self-contradicting source** is a tool defect: `qbo_payroll_get_company_payroll_readiness` answering `has_employees: false` and `run_payroll_ready: false` while `qbo_payroll_get_employees` on the same company returns a `total_count` of 50 cannot both be true. This is independent of how much data the company has. When that happens, use the employee list for the roster (it is the call that returned rows), do not stage a run while readiness says not ready, and say both numbers to the owner in one line so the contradiction is on record rather than hidden behind "not ready." Then take the spreadsheet path below with that roster: a validated run sheet the owner keys into QuickBooks Payroll is the outcome, the same as for an empty source. This is a first-class source, not a fallback. It carries the full employee roster with pay type, rate and frequency, employment status, and PTO policy balances; the pay schedule and its frequency; and the last completed run with per-employee gross pay, hours, and the tax lines. Where hours came from a timesheet the record says so, which is what the anomaly checks in Step 4 need.
+**Com o QuickBooks Payroll conectado**, puxe os mesmos campos de lá. Duas falhas diferentes se parecem aqui, e o dono as ouve de formas diferentes. Uma **fonte vazia** (as listas do Gusto voltam sem linhas em uma empresa que informa um número de pessoas) é uma lacuna de dados: diga isso e use a folha de conferência. Uma **fonte que se contradiz** é um defeito da ferramenta: `qbo_payroll_get_company_payroll_readiness` respondendo `has_employees: false` e `run_payroll_ready: false` enquanto `qbo_payroll_get_employees` na mesma empresa devolve um `total_count` de 50 não podem ser ambos verdade. Isto independe de quantos dados a empresa tem. Quando acontecer, use a lista de funcionários como lista de pessoas (é a chamada que devolveu linhas), não prepare uma folha enquanto a prontidão disser que não está pronta e diga os dois números ao dono em uma linha, para que a contradição fique registrada em vez de escondida atrás de "não está pronta". Depois siga o caminho da planilha abaixo com essa lista: uma folha de conferência validada que o dono digita no QuickBooks Payroll é o resultado, o mesmo de uma fonte vazia. É uma fonte de primeira classe, não uma alternativa. Ela traz a lista completa de funcionários com tipo de pagamento, taxa e frequência, situação de emprego e saldos das políticas de folga; o calendário de pagamento e a frequência dele; e a última folha concluída com pagamento bruto por funcionário, horas e as linhas de impostos. Quando as horas vieram de uma folha de horas, o registro diz isso, que é do que as verificações de anomalia da Etapa 4 precisam.
 
-Two cautions specific to this source. Employees carry an employment status separate from an active flag, so someone marked active can still be not-on-payroll or on paid leave; read both before putting anyone in the run. And a single employee can hold a dozen or more pay rates, most sitting at zero hours, so total from the rate that actually has hours against it rather than the first rate listed.
+Dois cuidados específicos desta fonte. Os funcionários têm uma situação de emprego separada de um indicador de ativo, então alguém marcado como ativo ainda pode estar fora da folha ou em licença remunerada; leia os dois antes de pôr alguém na folha. E um único funcionário pode ter uma dúzia ou mais de taxas de pagamento, a maioria com zero horas, então totalize pela taxa que de fato tem horas em vez da primeira taxa listada.
 
-**Without either**, take an uploaded spreadsheet or CSV. This is a fully supported path — a validated run sheet the owner keys into their payroll provider is a complete outcome. Many small crews still run on a paper timesheet photographed at the end of the week, and that works too.
+**Sem nenhum dos dois**, aceite uma planilha ou um CSV enviado. É um caminho com suporte completo: uma folha de conferência validada que o dono digita no provedor de folha dele é um resultado completo. Muitas equipes pequenas ainda usam uma folha de horas em papel fotografada no fim da semana, e isso também funciona.
 
-Normalize into one row per person per day: date, in, out, break, regular hours, overtime hours, PTO, and the job or class if the business tracks labor to jobs.
+Normalize em uma linha por pessoa por dia: data, entrada, saída, intervalo, horas normais, horas extras, folga remunerada e o trabalho ou a classe, se o negócio controla mão de obra por trabalho.
 
-## Step 3 — Total the hours
+## Etapa 3 — Totalizar as horas
 
-Compute regular, overtime, double time, PTO, holiday, and unpaid time per person, then per crew, then for the run.
+Calcule horas normais, extras, em dobro, folga remunerada, feriado e tempo não remunerado por pessoa, depois por equipe, depois pela folha.
 
-Overtime rules vary by state and by how the business classifies people, and getting them wrong underpays someone. Use the owner's stated rule, and when there isn't one, use the plain weekly-overtime default and say which rule you applied. `referencias/regras-de-anomalia.md` covers the calculation edges — mid-week rate changes, multi-job days, and shifts crossing midnight.
+As regras de hora extra variam por estado e por como o negócio classifica as pessoas, e errá-las paga alguém a menos. Use a regra declarada pelo dono e, quando não houver uma, use o padrão simples de hora extra semanal e diga que regra aplicou. `referencias/regras-de-anomalia.md` cobre os casos-limite do cálculo: mudanças de taxa no meio da semana, dias com vários trabalhos e turnos que atravessam a meia-noite.
 
-**Never fill a missing punch with an assumed time.** A shift with a clock-in and no clock-out has unknown hours, and unknown hours is what gets reported.
+**Nunca preencha uma marcação ausente com um horário suposto.** Um turno com entrada e sem saída tem horas desconhecidas, e horas desconhecidas é o que se relata.
 
-## Step 4 — Flag every anomaly
+## Etapa 4 — Sinalizar toda anomalia
 
-This is the core of the skill. Run the full check in `referencias/regras-de-anomalia.md` and surface everything it finds, each with the person's name, the date, and what specifically looks wrong:
+Este é o núcleo da habilidade. Rode a verificação completa de `referencias/regras-de-anomalia.md` e mostre tudo que ela achar, cada item com o nome da pessoa, a data e o que especificamente parece errado:
 
-- Missing punches and shifts with no clock-out
-- Overtime above this person's normal pattern, with both numbers
-- Zero hours for someone who normally works
-- Hours well above what the schedule called for
-- Rate changes since the last run
-- Duplicate or overlapping entries
-- PTO taken beyond the available balance
-- Someone paid last period who is missing from this one
-- A new person appearing with no hire record
+- Marcações ausentes e turnos sem saída
+- Hora extra acima do padrão normal desta pessoa, com os dois números
+- Zero horas para alguém que normalmente trabalha
+- Horas bem acima do que a escala pedia
+- Mudanças de taxa desde a última folha
+- Registros duplicados ou sobrepostos
+- Folga remunerada além do saldo disponível
+- Alguém pago no período passado que falta neste
+- Uma pessoa nova aparecendo sem registro de contratação
 
-**Flags go to the owner. They never get silently corrected.** A missed punch has a real answer that only the employee and the owner know, and a plausible guess in the middle of that becomes a wrong paycheck that looks correct on the report.
+**Os alertas vão ao dono. Nunca são corrigidos em silêncio.** Uma marcação esquecida tem uma resposta real que só o funcionário e o dono conhecem, e um palpite plausível no meio disso vira um pagamento errado que parece correto no relatório.
 
-## Step 5 — Show the run before approving it
+## Etapa 5 — Mostrar a folha antes de aprová-la
 
-Present the run sheet: person by person, hours by type, gross pay, and every flag attached to the person it belongs to. Then the totals — total hours, total gross, employer taxes and contributions if available, total cash needed, and the pay date.
+Apresente a folha de conferência: pessoa por pessoa, horas por tipo, pagamento bruto e cada alerta ligado à pessoa a quem pertence. Depois os totais: total de horas, total bruto, impostos e contribuições do empregador, se disponíveis, dinheiro total necessário e a data de pagamento.
 
-Compare against the prior period and explain any move over 10%. A payroll that jumped USD 4,000 has a reason, and the owner should hear it from this skill rather than find it in the bank balance.
+Compare com o período anterior e explique qualquer variação acima de 10%. Uma folha que saltou USD 4,000 tem um motivo, e o dono deve ouvi-lo desta habilidade em vez de achá-lo no saldo do banco.
 
-If cash data is available, say whether the run clears. If it is not available, say that plainly instead of implying it is fine.
+Se houver dados de caixa, diga se a folha cabe. Se não houver, diga isso com clareza em vez de dar a entender que está tudo bem.
 
-## Step 6 — Resolve the flags, one at a time
+## Etapa 6 — Resolver os alertas, um por vez
 
-Walk the owner through each flag. For each: what was found, what it would mean if left as is, and what they want done. Record the answer and apply it.
+Conduza o dono por cada alerta. Para cada um: o que foi achado, o que significaria deixar como está e o que ele quer que se faça. Registre a resposta e aplique-a.
 
-Do not batch flags into a single "looks good?" question. Each one is a person's pay.
+Não junte os alertas em uma única pergunta "parece bom?". Cada um é o pagamento de uma pessoa.
 
-## Step 7 — The approval gate
+## Etapa 7 — O ponto de aprovação
 
-**Nothing stages until the owner explicitly approves the run.**
+**Nada é preparado até que o dono aprove a folha de forma explícita.**
 
-State plainly before asking: number of people, total hours, total gross, total cash leaving the account, the pay date, and the count of any flags they chose to leave open.
+Declare com clareza antes de perguntar: número de pessoas, total de horas, total bruto, dinheiro total saindo da conta, a data de pagamento e a contagem de alertas que ele escolheu deixar em aberto.
 
-Then ask. An owner who wants to skip this gate should be told, once and without lecturing, that it stays because a wrong run is not something they can take back after direct deposit lands.
+Depois pergunte. Um dono que quer pular este ponto deve ouvir, uma vez e sem sermão, que ele permanece porque uma folha errada não é algo que se possa desfazer depois que o depósito direto cai.
 
-With Gusto connected, stage the run: find the unprocessed payroll with `list_payrolls` filtered to `processing_statuses: unprocessed` and an `end_date` a few weeks ahead (its date filter is on the pay period, and a bare call can miss a period that has not ended yet), take the one with the nearest check date, read it with `get_payroll`, then write the approved hours, PTO, and any bonus lines with `update_payroll`. Two shapes matter and both are in `../../compartilhado/formatos-de-chamada.md`: values **replace** rather than add, so "give Maria five more hours" means sending her new total, shown to the owner as "40 → 45" first; and a payroll whose roster is not yet materialized takes one empty `update_payroll` call to populate it before the real one. Leave `run_payroll` alone — that is the owner's button, in Gusto. With QuickBooks Payroll connected, the connector holds the reads (roster, rates, schedules, readiness, last run) and no run-staging write, so the outcome there is the validated run sheet the owner keys in; that is what the connector holds today, not a lesser path. **The owner submits it** in either system. With neither, produce the validated run sheet for manual entry. If Gusto's blockers from Step 2 prevent staging through the connection, the validated run sheet plus the plain-English blocker list is the outcome — say so without treating it as a failure.
+Com o Gusto conectado, prepare a folha: ache a folha não processada com `list_payrolls` filtrado por `processing_statuses: unprocessed` e um `end_date` algumas semanas à frente (o filtro de data dele é pelo período de pagamento, e uma chamada sem filtro pode perder um período que ainda não acabou), pegue a de data de pagamento mais próxima, leia-a com `get_payroll` e depois grave as horas aprovadas, a folga remunerada e quaisquer linhas de bônus com `update_payroll`. Dois formatos importam e ambos estão em `../../compartilhado/formatos-de-chamada.md`: os valores **substituem** em vez de somar, então "dê mais cinco horas à Maria" significa enviar o novo total dela, mostrado antes ao dono como "40 → 45"; e uma folha cuja lista de pessoas ainda não foi materializada recebe uma chamada `update_payroll` vazia para preenchê-la antes da verdadeira. Não toque em `run_payroll`: esse é o botão do dono, no Gusto. Com o QuickBooks Payroll conectado, o conector tem as leituras (pessoas, taxas, calendários, prontidão, última folha) e nenhuma gravação para preparar a folha, então o resultado ali é a folha de conferência validada que o dono digita; é o que o conector tem hoje, não um caminho menor. **Quem envia é o dono**, nos dois sistemas. Sem nenhum dos dois, produza a folha de conferência validada para digitação manual. Se os bloqueios do Gusto da Etapa 2 impedirem a preparação pela conexão, a folha de conferência validada mais a lista de bloqueios em linguagem simples é o resultado; diga isso sem tratá-lo como falha.
 
-## Step 8 — Sync to the books
+## Etapa 8 — Sincronizar com a contabilidade
 
-After the run is submitted, post the journal entry to the ledger: gross wages, employer taxes, and any labor allocated to jobs. Test the capability, not the logo: a connected ledger whose connector has no journal-write path cannot take the post, so say so in one line and hand the balanced entry to the owner or bookkeeper to key in — a complete outcome, not a failure. Confirm the amounts match what actually ran, not what was proposed — those differ whenever the owner edited something at the last step.
+Depois que a folha for enviada, lance o registro contábil no sistema: salários brutos, impostos do empregador e a mão de obra alocada a trabalhos. Teste a capacidade, não a marca: um sistema contábil conectado cujo conector não tem caminho para gravar lançamentos não consegue receber o registro, então diga isso em uma linha e entregue o lançamento equilibrado ao dono ou ao contador para digitar; um resultado completo, não uma falha. Confirme que os valores batem com o que de fato rodou, não com o que foi proposto: eles diferem sempre que o dono editou algo no último passo.
 
-## What not to do
+## O que não fazer
 
-- **Do not guess a punch, a rate, or a classification.** Unknown hours get named with the person and the date.
-- **Do not correct an anomaly silently,** even an obvious-looking one. The owner may know something you do not.
-- **Do not submit payroll.** Stage it; the owner submits. `run_payroll` is never called by this skill. This holds for QuickBooks Payroll exactly as it holds for Gusto — a connected payroll system is not permission to run payroll.
-- **Do not send a delta to `update_payroll`.** Its values replace. Compute the new total from `get_payroll`, show both numbers, send the total.
-- **Do not write a punch the owner did not state.** `record_time` carries only times the owner gave, and only after they saw the entry.
-- **Do not read a pay rate without checking the hours against it.** In QuickBooks Payroll one person can carry many rates with zero hours on most of them.
-- **Do not bury flags in a summary.** Attach each one to the person it affects.
-- **Do not batch the flag review.** One decision per person per issue.
-- **Do not treat a missing connector as a blocker.** A spreadsheet in, a validated run sheet out, is a designed path.
-- **Do not skip the prior-period comparison.** A large move with no explanation is the most useful warning available.
-- **Do not stage a run from a payroll source that reports employees but returns none.** A connected badge is not data. Say the source is not delivering, and use the spreadsheet path.
-- **Do not reproduce an employee's SSN, date of birth, home address, or bank or card number** in the run sheet, the chat, or any rendered page. Gusto and QuickBooks Payroll payloads carry them; read past them (`../../compartilhado/dados-pessoais.md`).
+- **Não adivinhe uma marcação, uma taxa ou uma classificação.** Horas desconhecidas são citadas com a pessoa e a data.
+- **Não corrija uma anomalia em silêncio,** nem uma que pareça óbvia. O dono pode saber algo que você não sabe.
+- **Não envie a folha.** Prepare-a; quem envia é o dono. `run_payroll` nunca é chamado por esta habilidade. Isto vale para o QuickBooks Payroll exatamente como vale para o Gusto: um sistema de folha conectado não é permissão para rodar a folha.
+- **Não envie uma diferença a `update_payroll`.** Os valores dele substituem. Calcule o novo total a partir de `get_payroll`, mostre os dois números, envie o total.
+- **Não grave uma marcação que o dono não declarou.** `record_time` leva só horários que o dono deu, e só depois de ele ver o registro.
+- **Não leia uma taxa de pagamento sem conferir as horas ligadas a ela.** No QuickBooks Payroll, uma pessoa pode ter muitas taxas com zero horas na maioria.
+- **Não enterre alertas em um resumo.** Ligue cada um à pessoa que ele afeta.
+- **Não junte a revisão dos alertas.** Uma decisão por pessoa por questão.
+- **Não trate a falta de um conector como impedimento.** Entra uma planilha, sai uma folha de conferência validada: é um caminho planejado.
+- **Não pule a comparação com o período anterior.** Uma grande variação sem explicação é o aviso mais útil que existe.
+- **Não prepare uma folha a partir de uma fonte que informa funcionários, mas não devolve nenhum.** Um selo de conectado não são dados. Diga que a fonte não está entregando e use o caminho da planilha.
+- **Não reproduza o SSN, a data de nascimento, o endereço residencial ou o número de conta ou cartão de um funcionário** na folha de conferência, na conversa ou em qualquer página apresentada. Os dados do Gusto e do QuickBooks Payroll os trazem; passe por eles sem usar (`../../compartilhado/dados-pessoais.md`).
 
-## Output
+## Saída
 
-**Deliver the validated run sheet per the owner's stored output preference — never default to a markdown file.** Check the `## Business context` block's `Output preference` (shared style guide rule, `../../compartilhado/estilo-do-artefato.md`):
+**Entregue a folha de conferência validada conforme a preferência de saída salva do dono; nunca use um arquivo markdown como padrão.** Verifique o `Output preference` do bloco `## Business context` (regra do guia de estilo compartilhado, `../../compartilhado/estilo-do-artefato.md`):
 
-- **Visual artifact (the default):** render the run sheet as an HTML page in the house style — headcount, total gross, and cash leaving the account as stat tiles, each person a row with hours and pay in tabular-nums, and a pill on every flag attached to the person it belongs to. Blockers, when Gusto reports them, get their own plain-English panel.
-- **docx / md / notion / canva preference:** deliver the same content in that form — a DOCX or markdown file, a Notion page created via the connector (named destination, never overwriting), or a Canva Doc created via the Canva connector (a new design each run, named with the date; tables become lists); fall back to the visual artifact if Notion or Canva is not connected — and say that is why.
-- **Best for skill:** use the visual artifact — this output is a sheet the owner approves person by person.
+- **Artefato visual (o padrão):** apresente a folha de conferência como página HTML no estilo da casa: número de pessoas, total bruto e dinheiro saindo da conta como blocos de número, cada pessoa em uma linha com horas e pagamento em tabular-nums, e uma etiqueta em cada alerta ligado à pessoa a quem pertence. Os bloqueios, quando o Gusto os informa, ganham um painel próprio em linguagem simples.
+- **Preferência docx / md / notion / canva:** entregue o mesmo conteúdo nessa forma: um arquivo DOCX ou markdown, uma página do Notion criada pelo conector (destino indicado, sem nunca sobrescrever) ou um Canva Doc criado pelo conector do Canva (um design novo a cada execução, com a data no nome; tabelas viram listas); se o Notion ou o Canva não estiver conectado, use o artefato visual e diga que o motivo é esse.
+- **O melhor para a habilidade:** use o artefato visual; esta saída é uma folha que o dono aprova pessoa por pessoa.
 
-## After the run
+## Depois da execução
 
-The run is staged, the flags are resolved, and the books entry is posted. If cash was the worry going in, the natural next step is "can I make payroll" — `/planejar-folha` runs the forecast and the invoice chase in front of the next run. Also nearby: "cash forecast" (`prever-fluxo-de-caixa`) to see what this run does to the next 30 days, and "taxes" (`/preparar-impostos`) when quarterly estimates or 1099s are coming due. Offer at most three, and skip any offer the owner already declined this session.
+A folha está preparada, os alertas estão resolvidos e o lançamento contábil está feito. Se o caixa era a preocupação na entrada, o próximo passo natural é "consigo pagar a folha?": `/planejar-folha` roda a previsão e a cobrança de faturas antes da próxima folha. Também por perto: "previsão de caixa" (`prever-fluxo-de-caixa`), para ver o que esta folha faz com os próximos 30 dias, e "impostos" (`/preparar-impostos`), quando estimativas trimestrais ou formulários 1099 estiverem vencendo. Ofereça no máximo três e pule qualquer oferta que o dono já recusou nesta sessão.
 
-## Reference files
+## Arquivos de referência
 
-- `referencias/entrada-de-horas.md` — Gusto pull, spreadsheet upload, roster and period setup
-- `referencias/regras-de-anomalia.md` — every check, its threshold, and how it is worded
-- `referencias/formato-da-folha-de-conferencia.md` — the run sheet layout and the totals block
-- `referencias/sincronizar-contabilidade.md` — journal entry structure and job-cost allocation
-- `referencias/armadilhas.md` — the mistakes that shortchange a person or double-pay a period
+- `referencias/entrada-de-horas.md` — busca no Gusto, envio de planilha, preparação de pessoas e período
+- `referencias/regras-de-anomalia.md` — toda verificação, o limite dela e como é redigida
+- `referencias/formato-da-folha-de-conferencia.md` — o formato da folha de conferência e o bloco de totais
+- `referencias/sincronizar-contabilidade.md` — estrutura do lançamento contábil e alocação de custo por trabalho
+- `referencias/armadilhas.md` — os erros que pagam uma pessoa a menos ou pagam um período em dobro
 
 ## Usar uma ferramenta que não está na lista
 

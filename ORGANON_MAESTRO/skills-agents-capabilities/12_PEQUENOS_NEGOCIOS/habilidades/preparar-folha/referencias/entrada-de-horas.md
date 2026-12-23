@@ -1,118 +1,118 @@
-# Timesheet Intake
+# Entrada das folhas de horas
 
-Setting the period, the roster, and getting hours in from wherever they live.
-
----
-
-## Period setup
-
-Confirm all four before pulling anything:
-
-- **Period start and end** — inclusive dates
-- **Pay date** — when money actually lands
-- **Pay frequency** — weekly, biweekly, semimonthly, monthly
-- **Who is in this run** — hourly crew, salaried staff, or both
-
-Biweekly and semimonthly get mixed up constantly. Biweekly is every two weeks, 26 runs a year. Semimonthly is the 15th and the last day, 24 runs. If the owner says "twice a month" and the last period ran the 1st through the 14th, ask rather than assume.
-
-**Period boundaries matter most at month end.** A week that straddles the 31st has hours in two months for job costing but one paycheck. Keep the pay period whole and let the books sync handle the split.
+Definir o período, a lista de pessoas e trazer as horas de onde quer que estejam.
 
 ---
 
-## Roster
+## Preparação do período
 
-Pull the active employee list and compare it to the last run.
+Confirme os quatro antes de puxar qualquer coisa:
 
-| Change | What to do |
+- **Início e fim do período** — datas inclusivas
+- **Data de pagamento** — quando o dinheiro de fato cai
+- **Frequência de pagamento** — semanal, a cada duas semanas, duas vezes por mês, mensal
+- **Quem está nesta folha** — horistas, mensalistas ou ambos
+
+"A cada duas semanas" e "duas vezes por mês" se confundem o tempo todo. A cada duas semanas são 26 folhas por ano. Duas vezes por mês é no dia 15 e no último dia, 24 folhas. Se o dono disser "duas vezes por mês" e o último período foi do dia 1 ao dia 14, pergunte em vez de supor.
+
+**Os limites do período importam mais no fim do mês.** Uma semana que atravessa o dia 31 tem horas em dois meses para o custo por trabalho, mas um só pagamento. Mantenha o período inteiro e deixe a sincronização contábil tratar da divisão.
+
+---
+
+## Lista de pessoas
+
+Puxe a lista de funcionários ativos e compare com a última folha.
+
+| Mudança | O que fazer |
 |---|---|
-| New hire mid-period | Confirm the start date and that hours before it are excluded |
-| Termination | Confirm the final date, unused PTO payout if owed, and whether a final check has different timing under state rules |
-| On leave | Confirm paid or unpaid, and whether PTO is being drawn |
-| Someone paid last period, absent now | Flag it. This is either a termination nobody recorded or a missing timesheet |
-| Someone new with no hire record | Flag it. Never pay a person who is not on the roster |
+| Contratação no meio do período | Confirme a data de início e que as horas antes dela estão excluídas |
+| Desligamento | Confirme a data final, o pagamento de folga remunerada não usada, se devido, e se o pagamento final tem prazo diferente pelas regras do estado |
+| Afastado | Confirme se é remunerado ou não e se há consumo de folga remunerada |
+| Alguém pago no período passado, ausente agora | Sinalize. É ou um desligamento que ninguém registrou ou uma folha de horas ausente |
+| Alguém novo sem registro de contratação | Sinalize. Nunca pague uma pessoa que não está na lista |
 
 ---
 
-## Source: Gusto
+## Fonte: Gusto
 
-Before pulling anything, call `list_payroll_blockers` and translate any blockers to plain English per Step 2 of the SKILL.md — they decide whether the run stages in Gusto or ships as a run sheet.
+Antes de puxar qualquer coisa, chame `list_payroll_blockers` e traduza os bloqueios para linguagem simples conforme a Etapa 2 do SKILL.md; são eles que decidem se a folha é preparada no Gusto ou sai como folha de conferência.
 
-Then pull `list_employees` and `list_pay_schedules`. Either empty on a company that reports a headcount, or a blockers call that errors, means the source is not delivering — stop the Gusto path and say so; the run sheet path is the outcome.
+Depois puxe `list_employees` e `list_pay_schedules`. Qualquer um vazio em uma empresa que informa um número de pessoas, ou uma chamada de bloqueios que dá erro, significa que a fonte não está entregando: pare o caminho do Gusto e diga isso; o caminho da folha de conferência é o resultado.
 
-Pull, tool by tool:
+Puxe, ferramenta por ferramenta:
 
-| Input | Tool | Read it like this |
+| Entrada | Ferramenta | Leia assim |
 |---|---|---|
-| Hours | `list_time_records` (period start and end) | Check `source` first. `native`: shifts with clock-in, clock-out, breaks. `third_party`: timesheets; `get_time_sheet` on a timesheet's top-level id for per-day lines. `none`: no hours here, use the spreadsheet path. |
-| Leave taken | `list_time_off_requests` (period, `status: approved`) | Each approved day is paid as PTO or sick, not as worked. Pending is a flag. Notes are withheld by the tool; do not ask for them. |
-| Balances | `get_time_off_balances` | Available, accrued, used, pending per policy. Policy names need the time-off-policies scope; without it match on policy uuid. Feeds the over-balance check. |
-| Roster, rates, classifications | `list_employees` and its compensations | Employment status and the active flag are separate fields (below). |
-| Prior run | `list_payrolls`, `get_payroll` | The last processed run's per-person totals, for the comparison. |
+| Horas | `list_time_records` (início e fim do período) | Verifique `source` primeiro. `native`: turnos com entrada, saída, intervalos. `third_party`: folhas de horas; `get_time_sheet` no id de nível superior de uma folha para as linhas por dia. `none`: não há horas aqui, use o caminho da planilha. |
+| Ausências gozadas | `list_time_off_requests` (período, `status: approved`) | Cada dia aprovado é pago como folga remunerada ou licença médica, não como trabalhado. Pendente é um alerta. As observações são retidas pela ferramenta; não as peça. |
+| Saldos | `get_time_off_balances` | Disponível, acumulado, usado, pendente por política. Os nomes das políticas precisam do escopo time-off-policies; sem ele, compare pelo uuid da política. Alimenta a verificação de saldo excedido. |
+| Pessoas, taxas, classificações | `list_employees` e as remunerações | Situação de emprego e indicador de ativo são campos separados (abaixo). |
+| Folha anterior | `list_payrolls`, `get_payroll` | Os totais por pessoa da última folha processada, para a comparação. |
 
-A missing punch the owner fills in is written with `record_time`, per Step 2 of the SKILL.md — owner-stated times only, shown first. The required parameters and the id and re-read traps are in the `record_time` row of `../../../compartilhado/formatos-de-chamada.md`; this file does not repeat them.
+Uma marcação ausente que o dono preenche é gravada com `record_time`, conforme a Etapa 2 do SKILL.md: só horários declarados pelo dono, mostrados antes. Os parâmetros exigidos e as ciladas de id e de releitura estão na linha `record_time` de `../../../compartilhado/formatos-de-chamada.md`; este arquivo não os repete.
 
-Rates come from Gusto, never from the timesheet. A rate written on a paper timesheet is a note, not a record.
-
----
-
-## Source: QuickBooks Payroll
-
-Equal footing with Gusto, not a lesser path. Pull the employee roster, pay type and rate with its frequency, employment status, PTO policy balances, the pay schedule and frequency, and the last completed run for the prior-period comparison. The run detail carries per-employee gross pay, hours, and the source of those hours, so a timesheet-sourced entry is distinguishable from a manual one.
-
-Rates come from the payroll record here too, never from the timesheet.
-
-Three things to get right on this source:
-
-- **Employment status and the active flag are separate fields.** Someone flagged active can still be not-on-payroll or on paid leave. Read both before including anyone.
-- **One employee can carry many pay rates.** Most sit at zero hours. Total from the rate with hours against it, not the first one returned.
-- **The employee roster pages.** Read every page before totaling; a partial roster silently shorts whoever fell off the end.
+As taxas vêm do Gusto, nunca da folha de horas. Uma taxa escrita em uma folha de horas em papel é uma anotação, não um registro.
 
 ---
 
-## Source: spreadsheet upload
+## Fonte: QuickBooks Payroll
 
-The fallback path, and a common one. Small crews run on paper, a shared sheet, or a photo of a whiteboard.
+Em pé de igualdade com o Gusto, não um caminho menor. Puxe a lista de funcionários, o tipo de pagamento e a taxa com a frequência, a situação de emprego, os saldos das políticas de folga, o calendário e a frequência de pagamento e a última folha concluída para a comparação com o período anterior. O detalhe da folha traz pagamento bruto por funcionário, horas e a origem dessas horas, então um registro vindo de folha de horas se distingue de um manual.
 
-Accept any reasonable layout and map it. Expected columns, however they are named:
+Aqui também as taxas vêm do registro da folha, nunca da folha de horas.
 
-- Employee name or ID
-- Date
-- Time in, time out
-- Break minutes, or a flag that breaks are already deducted
-- Hours, if the sheet is already totaled
-- Job, class, or cost code, if tracked
-- Pay type: regular, PTO, holiday, unpaid
+Três coisas a acertar nesta fonte:
 
-**Ask which convention the sheet uses for breaks.** A sheet that already nets out lunch, processed as though it doesn't, shortchanges everyone by half an hour a day. This one question prevents the most common upload error there is.
-
-When the sheet is already totaled, still recompute from the punches when punches exist. When only totals exist, use them and say so — the anomaly checks that depend on punch times will not run, and the owner should know which safety nets are off.
+- **Situação de emprego e indicador de ativo são campos separados.** Alguém marcado como ativo ainda pode estar fora da folha ou em licença remunerada. Leia os dois antes de incluir alguém.
+- **Um funcionário pode ter muitas taxas de pagamento.** A maioria com zero horas. Totalize pela taxa que tem horas, não pela primeira devolvida.
+- **A lista de funcionários é paginada.** Leia todas as páginas antes de totalizar; uma lista parcial deixa de pagar em silêncio quem ficou no fim.
 
 ---
 
-## Normalizing
+## Fonte: envio de planilha
 
-Produce one row per person per day:
+O caminho alternativo, e um caminho comum. Equipes pequenas usam papel, uma planilha compartilhada ou a foto de um quadro branco.
+
+Aceite qualquer formato razoável e faça a correspondência. Colunas esperadas, seja qual for o nome:
+
+- Nome ou ID do funcionário
+- Data
+- Hora de entrada, hora de saída
+- Minutos de intervalo ou um indicador de que os intervalos já foram descontados
+- Horas, se a planilha já estiver totalizada
+- Trabalho, classe ou centro de custo, se controlado
+- Tipo de pagamento: normal, folga remunerada, feriado, não remunerado
+
+**Pergunte que convenção a planilha usa para os intervalos.** Uma planilha que já desconta o almoço, processada como se não descontasse, tira de todos meia hora por dia. Essa única pergunta evita o erro de envio mais comum que existe.
+
+Quando a planilha já estiver totalizada, ainda assim recalcule a partir das marcações quando elas existirem. Quando só houver totais, use-os e diga isso: as verificações de anomalia que dependem dos horários não vão rodar, e o dono deve saber que redes de segurança estão desligadas.
+
+---
+
+## Normalizar
+
+Produza uma linha por pessoa por dia:
 
 ```
 person | date | in | out | break_min | regular | ot | pto | holiday | job
 ```
 
-Rules that keep this honest:
+Regras que mantêm isto honesto:
 
-- A shift crossing midnight belongs to the day it started, unless the owner's policy says otherwise
-- Overlapping entries for one person are never merged automatically — they are flagged
-- A row with an in and no out gets hours recorded as unknown, not estimated
-- Rounding follows the owner's stated policy; with no policy, do not round at all
+- Um turno que atravessa a meia-noite pertence ao dia em que começou, a menos que a política do dono diga outra coisa
+- Registros sobrepostos de uma pessoa nunca são unidos automaticamente; são sinalizados
+- Uma linha com entrada e sem saída tem as horas registradas como desconhecidas, não estimadas
+- O arredondamento segue a política declarada do dono; sem política, não arredonde nada
 
 ---
 
-## Worked example
+## Exemplo resolvido
 
-Okonkwo Mechanical, week ending 3/15, five on the crew.
+Okonkwo Mechanical, semana encerrada em 15 de mar, cinco na equipe.
 
-- Gusto not connected. Ray uploaded a shared sheet with in and out times, breaks not deducted.
-- Confirmed: breaks are 30 minutes unpaid, taken daily, not punched.
-- Roster matched last period except one new apprentice, Dee, started Wednesday.
-- One row for Marcus on 3/12 has a 6:40 AM in and no out.
+- Gusto não conectado. Ray enviou uma planilha compartilhada com horários de entrada e saída, intervalos não descontados.
+- Confirmado: intervalos de 30 minutos não remunerados, todo dia, sem marcação.
+- Lista igual à do período passado, exceto uma aprendiz nova, Dee, que começou na quarta-feira.
+- Uma linha de Marcus em 12 de mar tem entrada às 6:40 AM e nenhuma saída.
 
-Reported: 5 people, 214 hours readable, 1 shift with no clock-out (Marcus, Thursday), 1 new hire to confirm hours for (Dee, started 3/12).
+Relatado: 5 pessoas, 214 horas legíveis, 1 turno sem saída (Marcus, quinta-feira), 1 contratação cujas horas confirmar (Dee, começou em 12 de mar).

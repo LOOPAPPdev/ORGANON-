@@ -1,72 +1,72 @@
-# Books Sync
+# Sincronização contábil
 
-Posting the payroll to the ledger after it runs — through the connector when it has a
-journal-write path, otherwise as a balanced entry handed to the owner or bookkeeper to
-key in. Which ledgers can take the post through their connector is a capability that
-changes by release; check before promising it, and never name one ledger as the
-expected home for the entry.
-
----
-
-## Timing
-
-**Sync after the run is submitted, never before.** The proposed run and the run that actually happened differ any time the owner edited a line at the last step, and posting the proposal creates a journal entry that will not reconcile to the bank.
-
-Pull the final figures from the payroll provider where possible. Where the owner ran payroll manually, ask them to confirm the final gross and tax amounts before posting.
+Lançar a folha no sistema contábil depois que ela roda: pelo conector, quando ele tem
+um caminho para gravar lançamentos; caso contrário, como um lançamento equilibrado entregue ao dono ou ao contador para
+digitar. Que sistemas contábeis aceitam o lançamento pelo conector é uma capacidade que
+muda a cada versão; verifique antes de prometer e nunca cite um sistema como o
+destino esperado do lançamento.
 
 ---
 
-## The entry
+## Momento
 
-A standard payroll journal has these components:
+**Sincronize depois que a folha for enviada, nunca antes.** A folha proposta e a folha que de fato aconteceu diferem toda vez que o dono editou uma linha no último passo, e lançar a proposta cria um registro contábil que não vai conciliar com o banco.
 
-| Account | Side | Source |
+Puxe os números finais do provedor de folha quando possível. Quando o dono rodou a folha à mão, peça que confirme os valores finais de bruto e impostos antes de lançar.
+
+---
+
+## O lançamento
+
+Um lançamento padrão de folha tem estes componentes:
+
+| Conta | Lado | Fonte |
 |---|---|---|
-| Wages expense (or job cost) | Debit | Gross wages by person, allocated |
-| Employer payroll tax expense | Debit | Employer share only |
-| Payroll liabilities — taxes withheld | Credit | Employee withholding |
-| Payroll liabilities — employer taxes | Credit | Employer share |
-| Cash | Credit | Net pay actually disbursed |
+| Despesa de salários (ou custo do trabalho) | Débito | Salários brutos por pessoa, alocados |
+| Despesa de impostos do empregador sobre a folha | Débito | Só a parte do empregador |
+| Obrigações da folha — impostos retidos | Crédito | Retenção do funcionário |
+| Obrigações da folha — impostos do empregador | Crédito | Parte do empregador |
+| Caixa | Crédito | Pagamento líquido de fato desembolsado |
 
-The entry must balance. If it does not, something in the source figures is wrong — say so and stop rather than plugging the difference to a suspense account. A forced balance hides the error permanently.
-
----
-
-## Job costing
-
-When the business tracks labor to jobs, allocate wages expense by the job hours already captured on the timesheets.
-
-- Allocate at **fully burdened cost** when the owner has given a burden rate. Otherwise allocate raw wages and label it as such.
-- **Do not invent a burden rate.** A made-up 22% loading makes every job margin wrong in the same invisible direction.
-- Hours with no job assigned go to unallocated labor, visibly, so the owner can see how much is drifting there. A large unallocated bucket is itself worth reporting.
+O lançamento precisa fechar. Se não fechar, algo nos números de origem está errado: diga isso e pare em vez de jogar a diferença em uma conta transitória. Um fechamento forçado esconde o erro para sempre.
 
 ---
 
-## Reconciliation check
+## Custo por trabalho
 
-After posting, verify:
+Quando o negócio controla mão de obra por trabalho, aloque a despesa de salários pelas horas por trabalho já registradas nas folhas de horas.
 
-1. Total debits equal total credits
-2. Net pay in the entry matches the actual bank debit from the payroll provider
-3. Job-allocated hours sum to total paid hours, minus whatever went unallocated
-4. The period the entry lands in matches the pay date, not the period end
-
-Point 4 catches the month-end straddle. A period ending March 31 with an April 4 pay date posts to April cash and, if the owner accrues, March wages. Ask which treatment they use rather than picking one.
+- Aloque pelo **custo com todos os encargos** quando o dono tiver dado uma taxa de encargos. Senão, aloque os salários sem encargos e identifique isso.
+- **Não invente uma taxa de encargos.** Um acréscimo inventado de 22% deixa toda margem de trabalho errada na mesma direção invisível.
+- Horas sem trabalho atribuído vão para mão de obra não alocada, de forma visível, para que o dono veja quanto está escapando para lá. Um grande volume não alocado já merece ser relatado por si só.
 
 ---
 
-## Accruals
+## Conferência da conciliação
 
-If the owner accrues wages at month end, the portion of the period worked in the prior month gets an accrual entry and a reversal. Ask once whether they accrue and remember the answer. Most small businesses do not, and adding accruals to books that have never had them makes the year harder to close, not easier.
+Depois de lançar, verifique:
+
+1. O total de débitos é igual ao total de créditos
+2. O pagamento líquido do lançamento bate com o débito bancário real do provedor de folha
+3. As horas alocadas a trabalhos somam o total de horas pagas, menos o que ficou sem alocação
+4. O período em que o lançamento cai bate com a data de pagamento, não com o fim do período
+
+O ponto 4 pega o caso que atravessa o fim do mês. Um período que termina em 31 de março com pagamento em 4 de abril é lançado no caixa de abril e, se o dono provisiona, nos salários de março. Pergunte que tratamento ele usa em vez de escolher um.
 
 ---
 
-## What to confirm back
+## Provisões
 
-After posting, report plainly:
+Se o dono provisiona salários no fim do mês, a parte do período trabalhada no mês anterior recebe um lançamento de provisão e um estorno. Pergunte uma vez se ele provisiona e lembre a resposta. A maioria dos pequenos negócios não provisiona, e acrescentar provisões a uma contabilidade que nunca as teve torna o ano mais difícil de fechar, não mais fácil.
 
-> Posted to QuickBooks, March 20: USD 9,840 wages, USD 812 employer taxes, USD 10,652 cash.
-> USD 7,210 allocated across four jobs, USD 2,630 unallocated.
-> Entry balances and matches the Gusto debit.
+---
 
-Any of those three failing to line up gets said out loud, not smoothed over.
+## O que confirmar de volta
+
+Depois de lançar, relate com clareza:
+
+> Lançado no QuickBooks, 20 de março: USD 9,840 de salários, USD 812 de impostos do empregador, USD 10,652 de caixa.
+> USD 7,210 alocados em quatro trabalhos, USD 2,630 sem alocação.
+> O lançamento fecha e bate com o débito do Gusto.
+
+Se qualquer um desses três não se alinhar, isso é dito em voz alta, não disfarçado.
