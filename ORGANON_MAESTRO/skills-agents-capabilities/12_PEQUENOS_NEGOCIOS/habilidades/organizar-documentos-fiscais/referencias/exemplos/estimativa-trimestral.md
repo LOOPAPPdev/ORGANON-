@@ -1,92 +1,92 @@
-# Worked Example: Quarterly Estimated Tax
+# Exemplo resolvido: Imposto estimado trimestral
 
-**Scenario:** Sarah runs a freelance graphic design business as a sole proprietor.
-She asks: "How much should I pay in estimated taxes for Q2?"
-
----
-
-## Step 1: Pull YTD P&L from QuickBooks
-
-QuickBooks P&L — January 1 through March 31, 2025:
-- Gross income: USD 48,000
-- Operating expenses: USD 12,500 (software, equipment, marketing)
-- Net ordinary income: **USD 35,500**
+**Cenário:** Sarah tem um negócio de design gráfico autônomo como empresária individual.
+Ela pergunta: "Quanto devo pagar de impostos estimados do Q2?"
 
 ---
 
-## Step 2: Ask about prior payments
+## Etapa 1: Puxar do QuickBooks o resultado acumulado do ano
 
-> "Have you made any estimated tax payments so far this year?"
-
-Sarah: "I paid USD 2,000 in April for Q1."
+Resultado do QuickBooks — de 1 de janeiro a 31 de março de 2025:
+- Receita bruta: USD 48,000
+- Despesas operacionais: USD 12,500 (software, equipamento, marketing)
+- Lucro líquido ordinário: **USD 35,500**
 
 ---
 
-## Step 3: Calculate
+## Etapa 2: Perguntar sobre pagamentos anteriores
+
+> "Você já fez algum pagamento de imposto estimado neste ano?"
+
+Sarah: "Paguei USD 2,000 em abril pelo Q1."
+
+---
+
+## Etapa 3: Calcular
 
 ```
-YTD net profit (Q1):        USD 35,500
-Annualized net profit:      USD 35,500 × 4 = USD 142,000  ← rough annualization
+Lucro líquido acumulado (Q1):   USD 35,500
+Lucro líquido anualizado:       USD 35,500 × 4 = USD 142,000  ← projeção anual aproximada
 
-Self-employment tax:
-  SE base:   USD 142,000 × 92.35%  = USD 131,137
-  SE tax:    USD 131,137 × 15.3%   = USD 20,064
-  (Soc. Sec. cap at USD 176,100 — not hit, full rate applies)
-  Deductible half:              = USD 10,032
+Imposto de trabalho autônomo:
+  Base SE:     USD 142,000 × 92.35%  = USD 131,137
+  Imposto SE:  USD 131,137 × 15.3%   = USD 20,064
+  (Teto da Previdência em USD 176,100 — não atingido, vale a alíquota cheia)
+  Metade dedutível:                  = USD 10,032
 
-Federal income tax:
-  Adjusted net: USD 142,000 − USD 10,032 = USD 131,968
-  Bracket: 22% (estimated; actual may vary with household income)
-  Federal tax:  USD 131,968 × 22%     = USD 29,033
+Imposto de renda federal:
+  Lucro ajustado:   USD 142,000 − USD 10,032 = USD 131,968
+  Faixa: 22% (estimada; a real pode variar com a renda da família)
+  Imposto federal:  USD 131,968 × 22%     = USD 29,033
 
-Total estimated annual liability:
-  SE tax + federal = USD 20,064 + USD 29,033 = USD 49,097
+Obrigação anual total estimada:
+  Imposto SE + federal = USD 20,064 + USD 29,033 = USD 49,097
 
-Quarterly breakdown:
-  Annual liability:       USD 49,097
-  Payments made (Q1):    −USD 2,000
-  Remaining:              USD 47,097 ÷ 3 remaining quarters = USD 15,699 per quarter
-  Q2 payment due June 16: ~USD 15,700
+Divisão por trimestre:
+  Obrigação anual:        USD 49,097
+  Pagamentos feitos (Q1): −USD 2,000
+  Restante:               USD 47,097 ÷ 3 trimestres restantes = USD 15,699 por trimestre
+  Pagamento do Q2 com vencimento em 16 de junho: ~USD 15,700
 ```
 
 ---
 
-## Step 4: Output delivered to Sarah
+## Etapa 4: Saída entregue a Sarah
 
 ```
-## Estimated tax summary — Q2 2025
-Prepared April 24, 2025 · For review by your accountant · Not tax advice
+## Resumo de imposto estimado — Q2 2025
+Preparado em 24 de abril de 2025 · Para revisão do seu contador · Não é aconselhamento tributário
 
-**YTD net profit (Jan 1 – Mar 31):** USD 35,500
-**Estimated annual net profit:** USD 142,000 (annualized from Q1 actual)
-**Business type assumed:** Sole proprietor (confirm with accountant)
+**Lucro líquido acumulado (1 de jan – 31 de mar):** USD 35,500
+**Lucro líquido anual estimado:** USD 142,000 (anualizado a partir do Q1 real)
+**Tipo de negócio suposto:** empresário individual (confirme com o contador)
 
-### Self-employment tax
+### Imposto de trabalho autônomo
 USD 142,000 × 92.35% × 15.3% = USD 20,064
-Deductible SE half: USD 10,032
+Metade dedutível do SE: USD 10,032
 
-### Federal income tax estimate
-Adjusted net income: USD 131,968
-Assumed bracket: 22% (confirm with accountant — household income affects this)
-Federal income tax estimate: USD 29,033
+### Estimativa do imposto de renda federal
+Lucro líquido ajustado: USD 131,968
+Faixa suposta: 22% (confirme com o contador — a renda da família afeta isto)
+Estimativa do imposto de renda federal: USD 29,033
 
-### Total estimated annual liability
+### Obrigação anual total estimada
 USD 20,064 + USD 29,033 = **USD 49,097**
 
-### Q2 payment
-Annual liability:      USD 49,097
-Less Q1 payment made: −USD 2,000
-Remaining:             USD 47,097 ÷ 3 quarters = **~USD 15,700 due by June 16, 2025**
+### Pagamento do Q2
+Obrigação anual:             USD 49,097
+Menos pagamento feito do Q1: −USD 2,000
+Restante:                    USD 47,097 ÷ 3 trimestres = **~USD 15,700 com vencimento em 16 de junho de 2025**
 
-### Safe harbor note
-To avoid underpayment penalty: ensure total 2025 payments ≥ 100% of your 2024
-tax (or 110% if 2024 AGI > USD 150,000). Ask your accountant for that figure.
+### Nota da regra de proteção (safe harbor)
+Para evitar multa por pagamento insuficiente: garanta que o total de pagamentos de 2025 seja ≥ 100% do seu
+imposto de 2024 (ou 110% se o AGI de 2024 > USD 150,000). Peça esse número ao contador.
 
-### Assumptions — review with your accountant
-- Federal bracket: 22% (effective rate may differ)
-- Business structure: sole proprietor (assumed)
-- Annualization: Q1 × 4 — income may be seasonal
-- State taxes: not included
-- QBI deduction (up to 20%): not applied — could reduce federal tax significantly
-- Retirement contributions, home office, vehicle: not applied
+### Premissas — revise com seu contador
+- Faixa federal: 22% (a alíquota efetiva pode ser outra)
+- Estrutura do negócio: empresário individual (suposto)
+- Anualização: Q1 × 4 — a renda pode ser sazonal
+- Impostos estaduais: não incluídos
+- Dedução QBI (até 20%): não aplicada — pode reduzir bastante o imposto federal
+- Contribuições de aposentadoria, escritório em casa, veículo: não aplicados
 ```

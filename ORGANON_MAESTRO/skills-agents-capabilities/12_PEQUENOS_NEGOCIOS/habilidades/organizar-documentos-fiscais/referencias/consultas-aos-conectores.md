@@ -1,267 +1,267 @@
-# Connector Query Guide
+# Guia de consultas aos conectores
 
-How to pull the right data from each connector for each mode. Ledgers are peers
-(`../../../compartilhado/neutralidade-de-conectores.md`): use whichever is connected. Both modes are
-US federal tax; the country check in the skill's Step 0 runs before any of this.
-
----
-
-## Xero — Quarterly mode (P&L)
-
-`get_profit_and_loss` for January 1 through the last day of the most recently completed
-quarter. Capture the same three figures as the QuickBooks path: total income, total
-expenses, net profit.
-
-Read `get_organisation_info` first if the business context has no Country or Currency:
-it returns both, plus the base currency the P&L is in. `get_organisation_financial_year`
-returns the year end; a US organisation on a calendar year is the case this path was
-built for, and a non-calendar year end changes which months "YTD" covers — resolve the
-dates once and say which basis the estimate is on.
-
-**Confirm each tool name in this section before the first live run.**
+Como puxar os dados certos de cada conector em cada modo. Os sistemas contábeis são equivalentes
+(`../../../compartilhado/neutralidade-de-conectores.md`): use o que estiver conectado. Os dois modos são de
+imposto federal dos EUA; a verificação de país da Etapa 0 da habilidade roda antes de tudo isto.
 
 ---
 
-## Xero — Year-end mode (contractor payments)
+## Xero — Modo trimestral (resultado)
 
-Two reads, in this order:
+`get_profit_and_loss` de 1 de janeiro até o último dia do trimestre concluído
+mais recente. Registre os mesmos três números do caminho do QuickBooks: total de receitas, total
+de despesas, lucro líquido.
 
-1. **`get_1099_report_summary`** — for a US organisation, Xero already computes the
-   1099 view: payees, totals for the year, and the contact's tax-ID status. This is the
-   expected output of Path 2 in one call. Use it as the candidate list and skip to the
-   W-9 check.
-2. **`get_bills`** with `include_line_items=true`, status `PAID`, grouped by
-   `contact.name` — when the summary is unavailable, or to cross-check it. **Attribute
-   each bill to the year it was paid, not the year it was dated:** 1099 totals are by
-   payment date, so a bill dated in December and paid in January belongs to the later
-   year. Read the payment date from the bill's payments (or `fully_paid_on_date` where
-   the connector exposes it), pull bills from both calendar years around the boundary,
-   and sum per contact by payment year. Exclude bills coded to goods, refunds, and
-   transfers.
+Leia antes `get_organisation_info` se o contexto do negócio não tiver Country ou Currency:
+ele devolve os dois, mais a moeda base em que está o resultado. `get_organisation_financial_year`
+devolve o fim do exercício; uma organização dos EUA no ano-calendário é o caso para o qual este caminho foi
+construído, e um exercício fora do ano-calendário muda que meses o "acumulado" cobre: resolva as
+datas uma vez e diga em que base está a estimativa.
 
-For each contact, capture: name, tax ID present or not (the W-9 signal), total paid,
-payment dates. Xero's contact record holds a tax number field; empty means no W-9 on
-file.
+**Confirme cada nome de ferramenta desta seção antes da primeira execução real.**
 
-Worked example, shape only:
+---
+
+## Xero — Modo anual (pagamentos a prestadores)
+
+Duas leituras, nesta ordem:
+
+1. **`get_1099_report_summary`** — para uma organização dos EUA, o Xero já calcula a
+   visão do 1099: beneficiários, totais do ano e a situação do identificador fiscal do contato. É a
+   saída esperada do Caminho 2 em uma chamada. Use-a como lista de candidatos e pule para a
+   verificação do W-9.
+2. **`get_bills`** com `include_line_items=true`, situação `PAID`, agrupado por
+   `contact.name` — quando o resumo não estiver disponível ou para conferi-lo. **Atribua
+   cada conta ao ano em que foi paga, não ao ano da data dela:** os totais do 1099 são por
+   data de pagamento, então uma conta datada de dezembro e paga em janeiro pertence ao ano
+   seguinte. Leia a data de pagamento nos pagamentos da conta (ou em `fully_paid_on_date`, onde
+   o conector o expuser), puxe contas dos dois anos-calendário em volta da virada
+   e some por contato e por ano de pagamento. Exclua contas classificadas como mercadorias, reembolsos e
+   transferências.
+
+Para cada contato, registre: nome, identificador fiscal presente ou não (o sinal do W-9), total pago,
+datas de pagamento. O cadastro de contato do Xero tem um campo de número fiscal; vazio significa sem W-9
+registrado.
+
+Exemplo resolvido, só o formato:
 
 ```
-Xero 1099 summary, tax year 2025:
-  Rivera Design Co        USD 14,200   tax ID on file
-  M. Okafor               USD  2,850   no tax ID — collect W-9
-  Northgate Electrical    USD    580   under threshold — near-threshold list
+Resumo 1099 do Xero, ano fiscal 2025:
+  Rivera Design Co        USD 14,200   identificador fiscal registrado
+  M. Okafor               USD  2,850   sem identificador fiscal — coletar W-9
+  Northgate Electrical    USD    580   abaixo do limite — lista de quase no limite
 ```
 
-Same aggregation, threshold, and W-9 logic as every other source from here.
+Daqui em diante, a mesma lógica de agregação, limite e W-9 de qualquer outra fonte.
 
 ---
 
-## QuickBooks — Quarterly mode (P&L)
+## QuickBooks — Modo trimestral (resultado)
 
-Pull a **Profit & Loss** report for the period January 1 through the last day of the most recently completed quarter.
+Puxe um relatório **Profit & Loss** do período de 1 de janeiro até o último dia do trimestre concluído mais recente.
 
-Key fields to capture:
-- `Total Income` (gross revenue)
-- `Total Expenses` (all operating expenses)
-- `Net Ordinary Income` (= income − expenses; this is the basis for tax calculation)
+Campos principais a registrar:
+- `Total Income` (receita bruta)
+- `Total Expenses` (todas as despesas operacionais)
+- `Net Ordinary Income` (= receita − despesas; é a base do cálculo do imposto)
 
-If QuickBooks returns multiple income/expense categories, sum them. You want the single
-bottom-line net profit figure.
+Se o QuickBooks devolver várias categorias de receita/despesa, some-as. Você quer o número
+único de lucro líquido da última linha.
 
-**If the user's QuickBooks is on cash basis**, use that. If accrual, note it in output —
-the accountant should confirm which basis to use for estimated taxes.
-
----
-
-## QuickBooks — Year-end mode (contractor payments)
-
-Pull all **bill payments and checks** to vendors for the full tax year (Jan 1 – Dec 31).
-
-Filter for:
-- Vendor type = "1099 eligible" (if the user has tagged vendors in QuickBooks)
-- OR any vendor whose category is: consulting, contract labor, subcontractor, freelance, design, legal, accounting, marketing, staffing
-
-For each vendor record, capture:
-- Vendor name (legal name if available)
-- EIN / SSN (from vendor profile — indicates W-9 on file)
-- Total payments for the year
-- Payment dates and amounts (for cross-reference)
-- Vendor type / 1099 eligibility flag
-
-**Common issue:** Many QuickBooks users do not tag vendors as 1099-eligible. If
-`1099 eligible` returns few or no results, pull ALL vendors with significant payment
-totals and let the user / accountant classify them. Note this in output.
-
-### When the connector returns totals with no payee breakdown
-
-Try the live connector first, then fall back. Three steps:
-
-1. **Try the live connector.** Attempt to pull vendor-level payment records via the
-   QuickBooks MCP. If it returns individual payee records with name, amount, and account
-   category, use them directly and skip the rest of this section.
-
-2. **Detect an aggregate-only response.** If the response carries only category-level
-   totals — "Contract labor: USD 7,500" with no payee breakdown — the connector does not
-   support vendor-level queries on this account. Ask for an export:
-
-   > "QuickBooks returned summary data only — I need payee-level detail to build your 1099
-   > list. Please export a **Transaction List by Vendor** report (QuickBooks → Reports →
-   > Expenses → Transaction List by Vendor, filtered to this tax year) and upload the CSV
-   > here. I'll process it automatically."
-
-3. **Process the CSV.** Map columns: payee name, amount, date, payment method, and
-   EIN/SSN status. From there the aggregation and threshold logic is identical regardless
-   of which source the data came from.
-
-If the QuickBooks MCP later exposes vendor payment records directly, step 1 simply
-succeeds and the fallback is skipped. No skill change is needed — the try-first order
-handles it.
+**Se o QuickBooks do usuário estiver em regime de caixa**, use-o. Se for competência, observe isso na saída:
+o contador deve confirmar que regime usar para os impostos estimados.
 
 ---
 
-## PayPal — Year-end mode
+## QuickBooks — Modo anual (pagamentos a prestadores)
 
-Pull all **"Goods & Services" payments sent** (not received) for the tax year.
+Puxe todos os **pagamentos de contas e cheques** a fornecedores do ano fiscal completo (1 de jan – 31 de dez).
 
-Key fields:
-- Recipient name / email
-- Total amount per recipient (aggregate for the year)
-- Transaction type = "Payment" or "Business Payment"
-- Date
+Filtre por:
+- Tipo de fornecedor = "1099 eligible" (se o usuário marcou os fornecedores no QuickBooks)
+- OU qualquer fornecedor cuja categoria seja: consultoria, mão de obra contratada, subcontratado, autônomo, design, jurídico, contabilidade, marketing, alocação de pessoal (em inglês: consulting, contract labor, subcontractor, freelance, design, legal, accounting, marketing, staffing)
 
-**Exclude:** personal payments ("Friends & Family"), refunds, disputes, transfers
-to own accounts.
+Para cada cadastro de fornecedor, registre:
+- Nome do fornecedor (razão social, se disponível)
+- EIN / SSN (do perfil do fornecedor: indica W-9 registrado)
+- Total de pagamentos no ano
+- Datas e valores dos pagamentos (para conferência cruzada)
+- Tipo de fornecedor / marca de elegibilidade ao 1099
 
-**1099-K note:** PayPal issues its own 1099-K to any recipient who receives ≥ USD 600
-in goods & services payments. Flag this in output — the accountant determines whether
-the business must also issue a 1099-NEC or can rely on PayPal's 1099-K.
+**Problema comum:** muitos usuários do QuickBooks não marcam fornecedores como elegíveis ao 1099. Se
+`1099 eligible` devolver poucos resultados ou nenhum, puxe TODOS os fornecedores com totais
+significativos e deixe o usuário / contador classificá-los. Observe isso na saída.
 
----
+### Quando o conector devolve totais sem detalhe por beneficiário
 
-## Stripe — Year-end mode
+Tente primeiro o conector ao vivo, depois recorra à alternativa. Três passos:
 
-Pull all **transfers to external accounts** (payouts to contractors, not payouts to the
-business owner's own bank).
+1. **Tente o conector ao vivo.** Tente puxar registros de pagamento por fornecedor pelo
+   MCP do QuickBooks. Se ele devolver registros individuais com nome, valor e categoria de
+   conta, use-os diretamente e pule o resto desta seção.
 
-Key fields:
-- Recipient name / ID
-- Total transferred per recipient for the year
-- Payment description / metadata (to confirm these are for services)
+2. **Detecte uma resposta só agregada.** Se a resposta trouxer só totais por
+   categoria ("Contract labor: USD 7,500", sem detalhe por beneficiário), o conector não
+   aceita consultas por fornecedor nesta conta. Peça uma exportação:
 
-**Exclude:** Stripe payouts to the business's own bank account.
+   > "O QuickBooks devolveu só dados resumidos — preciso do detalhe por beneficiário para montar sua
+   > lista de 1099. Exporte um relatório **Transaction List by Vendor** (QuickBooks → Reports →
+   > Expenses → Transaction List by Vendor, filtrado para este ano fiscal) e envie o CSV
+   > aqui. Eu o processo automaticamente."
 
-**1099-K note:** Same as PayPal — Stripe issues 1099-K to contractors above the
-threshold. Flag and defer to accountant.
+3. **Processe o CSV.** Faça a correspondência das colunas: nome do beneficiário, valor, data, forma de pagamento e
+   situação de EIN/SSN. Daí em diante, a lógica de agregação e de limite é idêntica, seja
+   qual for a fonte dos dados.
 
----
-
-## Square — both modes
-
-Square is a peer of PayPal and Stripe in the payments category, and it holds less of what
-this skill needs. Say what it cannot do, in one line, and move on.
-
-**Quarterly mode:** the P&L comes from the ledger, not from Square. Square's payments
-list (all locations — `ListPayments` without `location_id` returns only the main one)
-gives gross card receipts for the period, useful only as a cross-check that the ledger's
-income line is not missing a location. Never substitute it for the P&L.
-
-**Year-end mode:** Square exposes no payments *to* external parties through the
-connector — its payouts go to the business's own bank, and contractor pay lives in Square
-Payroll, which the connector does not reach. Square contributes nothing to the 1099-NEC
-list. Say so by name in the Sources section rather than leaving it out silently.
-
-**1099-K note:** like PayPal and Stripe, Square issues a 1099-K to the *business* for
-card receipts above the threshold. That is the business's own income reporting, not a
-contractor's; note it for the accountant so gross receipts on the return reconcile to the
-processors.
+Se o MCP do QuickBooks passar a expor diretamente registros de pagamento a fornecedores, o passo 1 simplesmente
+funciona e a alternativa é pulada. A habilidade não precisa mudar: a ordem de tentar primeiro
+já resolve.
 
 ---
 
-## Ramp — both modes
+## PayPal — Modo anual
 
-Card transactions with GL and category coding, vendor bills with their approval history,
-vendor records, and reimbursements.
+Puxe todos os **pagamentos "Goods & Services" enviados** (não recebidos) no ano fiscal.
 
-- **Quarterly mode:** card spend by category, for the expense side of the estimate. Anything not yet synced to the ledger is spend the P&L does not know about — name it as an adjustment rather than folding it in silently.
-- **Year-end mode:** vendor and bill records help confirm a payee list built from the ledger. Ramp is a cross-check, not the source of truth.
+Campos principais:
+- Nome / e-mail do destinatário
+- Valor total por destinatário (agregado do ano)
+- Tipo de transação = "Payment" ou "Business Payment"
+- Data
 
-Ramp can approve bills and mark them ready to sync. **Nothing in this skill writes.** Read only.
+**Exclua:** pagamentos pessoais ("Friends & Family"), reembolsos, contestações, transferências
+para contas próprias.
 
----
-
-## Expensify — both modes
-
-**Read-only search.** Expense reports, individual expenses, receipts, invoices, trips,
-category-grouped totals, and approval-state statuses.
-
-- **Quarterly mode:** category-grouped expense totals, for the deduction side.
-- **Receipt substantiation is a first-class filter.** Search for expenses with no receipt attached and report the total and the count. That is the line the accountant acts on: an expense without a receipt is a deduction that may not hold.
-- Expensify does not carry contractor payee detail suitable for a 1099 list. Do not build one from it.
+**Nota do 1099-K:** o PayPal emite o próprio 1099-K a todo destinatário que recebe ≥ USD 600
+em pagamentos de bens e serviços. Sinalize isso na saída: o contador determina se
+o negócio também precisa emitir um 1099-NEC ou pode contar com o 1099-K do PayPal.
 
 ---
 
-## NetSuite — both modes
+## Stripe — Modo anual
 
-P&L via `ns_runReport` for the quarterly path; vendor bill payments by payee via
-`ns_runCustomSuiteQL` for the year-end path. Same fields as the QuickBooks path. NetSuite
-vendor records carry the tax-ID field that stands in for the W-9 signal.
+Puxe todas as **transferências para contas externas** (repasses a prestadores, não repasses ao banco do
+próprio dono do negócio).
 
----
+Campos principais:
+- Nome / ID do destinatário
+- Total transferido por destinatário no ano
+- Descrição / metadados do pagamento (para confirmar que são por serviços)
 
-## MYOB — quarterly mode only
+**Exclua:** repasses do Stripe para a conta bancária do próprio negócio.
 
-**Read-only, and P&L-side only.** MYOB gives net profit with monthly or quarterly breakdown
-and a prior-year comparison — which is exactly the input the quarterly estimate needs.
-
-What it cannot do:
-
-- **No contractor or payee detail.** MYOB has no role in 1099 prep. Say so and fall back to PayPal, Stripe, or a CSV for the payee list.
-- **No bank balances.**
-- **Three financial years only** — the current and prior two. Anything older is unavailable.
-
-Resolve the business financial-year dates once before pulling the P&L and reuse them. Any
-"last quarter" or "FYTD" reference means the financial year, not the calendar year, unless
-the owner says otherwise — and if the financial year is not the calendar year, say which
-basis the estimate is on, because the accountant needs that stated.
+**Nota do 1099-K:** igual ao PayPal: o Stripe emite 1099-K a prestadores acima do
+limite. Sinalize e deixe para o contador.
 
 ---
 
-## Zoho Books — both modes
+## Square — os dois modos
 
-No report endpoints, so both modes are assembled from document lists and labelled
-as such.
+O Square é equivalente ao PayPal e ao Stripe na categoria de pagamentos e guarda menos do que
+esta habilidade precisa. Diga o que ele não consegue fazer, em uma linha, e siga em frente.
 
-**Quarterly mode.** `list_invoices` for January 1 through the quarter end with
-`response_option=3` (summed `total`), and `list_expenses` for the same range
-summed on `total`. Income minus expenses is the net figure for the estimate —
-**an invoiced-and-recorded estimate, not a P&L.** Say that in the output; the
-accountant confirms basis. `get_organization` supplies `country_code`,
-`currency_code`, and `fiscal_year_start_month` for the Step 0 country check
-and the YTD dates.
+**Modo trimestral:** o resultado vem do sistema contábil, não do Square. A lista de pagamentos
+do Square (todos os locais — `ListPayments` sem `location_id` devolve só o principal)
+dá os recebimentos brutos de cartão do período, úteis só como conferência de que a linha
+de receita do sistema contábil não está sem um local. Nunca a use no lugar do resultado.
 
-**Year-end mode.** `list_contacts` with `contact_type=vendor`, reading
-`track_1099` (Zoho's own 1099-eligible flag) and `tax_id_type` / tax ID
-presence as the W-9 signal. Then `list_expenses` per `vendor_id` for the tax
-year, summed on `total` by payment year.
+**Modo anual:** o Square não expõe pelo conector nenhum pagamento *a* terceiros:
+os repasses dele vão para o banco do próprio negócio, e o pagamento de prestadores fica no Square
+Payroll, que o conector não alcança. O Square não contribui com nada para a lista de 1099-NEC.
+Diga isso pelo nome na seção Fontes em vez de deixá-lo de fora em silêncio.
 
-**What it cannot do:** there is no bill object and no vendor-payment list, so
-only expenses count toward each payee's total. A vendor paid through bills in
-Zoho Books is invisible here — say so, and ask for the **Payments Made** or
-**Vendor Balances** export from Reports for the payee list when the business
-uses bills.
+**Nota do 1099-K:** como PayPal e Stripe, o Square emite um 1099-K ao *negócio* pelos
+recebimentos de cartão acima do limite. Isso é a declaração de renda do próprio negócio, não a de
+um prestador; observe para o contador, para que os recebimentos brutos da declaração conciliem com os
+processadores.
 
 ---
 
-## Desktop / CSV fallback
+## Ramp — os dois modos
 
-If any connector is unavailable, ask the user to:
-1. Export a P&L from their ledger as CSV (QuickBooks: Reports → Profit & Loss → Export; Xero: Reports → Profit and Loss → Export; Zoho Books: Reports → Profit and Loss → Export; and for the year-end path, Xero's 1099 report or a Payable Invoice Summary by contact, or Zoho Books' Payments Made report by vendor)
-2. Export a transaction history from PayPal (Activity → Download → CSV)
-3. Export a payout report from Stripe (Dashboard → Payouts → Export)
+Transações de cartão com classificação contábil e por categoria, contas de fornecedores com histórico de aprovação,
+cadastros de fornecedores e reembolsos.
 
-When reading uploaded CSVs, look for these columns (names vary by export):
-- P&L: `Description`, `Amount`, `Type` (Income / Expense)
+- **Modo trimestral:** gastos de cartão por categoria, para o lado das despesas da estimativa. Tudo que ainda não foi sincronizado com o sistema contábil é gasto que o resultado desconhece: cite como ajuste em vez de incorporá-lo em silêncio.
+- **Modo anual:** cadastros de fornecedores e contas ajudam a confirmar uma lista de beneficiários montada a partir do sistema contábil. O Ramp é uma conferência, não a fonte da verdade.
+
+O Ramp pode aprovar contas e marcá-las como prontas para sincronizar. **Nada nesta habilidade grava.** Só leitura.
+
+---
+
+## Expensify — os dois modos
+
+**Busca só de leitura.** Relatórios de despesas, despesas individuais, comprovantes, faturas, viagens,
+totais agrupados por categoria e situações de aprovação.
+
+- **Modo trimestral:** totais de despesas agrupados por categoria, para o lado das deduções.
+- **A comprovação é um filtro de primeira classe.** Procure despesas sem comprovante anexado e relate o total e a contagem. É a linha sobre a qual o contador age: uma despesa sem comprovante é uma dedução que pode não se sustentar.
+- O Expensify não traz detalhe de prestadores beneficiários adequado a uma lista de 1099. Não monte uma a partir dele.
+
+---
+
+## NetSuite — os dois modos
+
+Resultado via `ns_runReport` para o caminho trimestral; pagamentos de contas de fornecedores por beneficiário via
+`ns_runCustomSuiteQL` para o caminho anual. Os mesmos campos do caminho do QuickBooks. Os cadastros de
+fornecedor do NetSuite têm o campo de identificador fiscal que serve de sinal do W-9.
+
+---
+
+## MYOB — só modo trimestral
+
+**Só leitura e só do lado do resultado.** O MYOB dá o lucro líquido com detalhamento mensal ou trimestral
+e uma comparação com o ano anterior, que é exatamente a entrada de que a estimativa trimestral precisa.
+
+O que ele não consegue fazer:
+
+- **Nenhum detalhe por prestador ou beneficiário.** O MYOB não tem papel na preparação dos 1099. Diga isso e recorra ao PayPal, ao Stripe ou a um CSV para a lista de beneficiários.
+- **Nenhum saldo bancário.**
+- **Só três exercícios** — o atual e os dois anteriores. Nada mais antigo está disponível.
+
+Resolva uma vez as datas do exercício do negócio antes de puxar o resultado e reutilize-as. Qualquer
+referência a "último trimestre" ou "acumulado do exercício" significa o exercício, não o ano-calendário, a menos
+que o dono diga o contrário; e se o exercício não for o ano-calendário, diga em que
+base está a estimativa, porque o contador precisa disso declarado.
+
+---
+
+## Zoho Books — os dois modos
+
+Sem endpoints de relatório, então os dois modos são montados a partir de listas de documentos e identificados
+como tal.
+
+**Modo trimestral.** `list_invoices` de 1 de janeiro até o fim do trimestre com
+`response_option=3` (`total` somado) e `list_expenses` no mesmo intervalo,
+somado em `total`. Receitas menos despesas é o número líquido da estimativa:
+**uma estimativa do que foi faturado e registrado, não um resultado contábil.** Diga isso na saída; o
+contador confirma o regime. `get_organization` fornece `country_code`,
+`currency_code` e `fiscal_year_start_month` para a verificação de país da Etapa 0
+e para as datas do acumulado.
+
+**Modo anual.** `list_contacts` com `contact_type=vendor`, lendo
+`track_1099` (a marca de elegibilidade ao 1099 do próprio Zoho) e `tax_id_type` / presença de
+identificador fiscal como sinal do W-9. Depois `list_expenses` por `vendor_id` no ano
+fiscal, somado em `total` por ano de pagamento.
+
+**O que ele não consegue fazer:** não há objeto de conta a pagar nem lista de pagamentos a fornecedores, então
+só as despesas contam para o total de cada beneficiário. Um fornecedor pago por contas no
+Zoho Books é invisível aqui: diga isso e peça a exportação **Payments Made** ou
+**Vendor Balances**, em Reports, para a lista de beneficiários quando o negócio
+usar contas.
+
+---
+
+## Alternativa Desktop / CSV
+
+Se algum conector não estiver disponível, peça ao usuário que:
+1. Exporte um resultado do sistema contábil em CSV (QuickBooks: Reports → Profit & Loss → Export; Xero: Reports → Profit and Loss → Export; Zoho Books: Reports → Profit and Loss → Export; e, para o caminho anual, o relatório 1099 do Xero ou um Payable Invoice Summary por contato, ou o relatório Payments Made do Zoho Books por fornecedor)
+2. Exporte um histórico de transações do PayPal (Activity → Download → CSV)
+3. Exporte um relatório de repasses do Stripe (Dashboard → Payouts → Export)
+
+Ao ler CSVs enviados, procure estas colunas (os nomes variam por exportação):
+- Resultado: `Description`, `Amount`, `Type` (Income / Expense)
 - PayPal: `Name`, `Type`, `Amount`, `Date`, `Transaction ID`
 - Stripe: `Description`, `Amount`, `Created date`, `Status`
 
-If columns don't match, ask the user to identify the payee name and amount columns.
+Se as colunas não corresponderem, peça ao usuário que indique as colunas de nome do beneficiário e de valor.

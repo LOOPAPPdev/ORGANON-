@@ -1,104 +1,104 @@
-# Good / Bad Patterns
+# Padrões Certo / Errado
 
-Common failure modes and how to avoid them.
+Modos de falha comuns e como evitá-los.
 
 ---
 
-## Calculations
+## Cálculos
 
-**BAD:** Apply 22% to gross revenue.
+**ERRADO:** aplicar 22% à receita bruta.
 ```
-Gross revenue: USD 120,000
-Tax estimate: USD 120,000 × 22% = USD 26,400  ← wildly wrong
-```
-
-**GOOD:** Apply bracket rate to net profit AFTER SE tax deduction.
-```
-Gross revenue: USD 120,000
-Expenses:      USD 45,000
-Net profit:    USD 75,000
-SE tax:        USD 75,000 × 92.35% × 15.3% = USD 10,628
-Deductible ½: USD 5,314
-Adjusted net:  USD 75,000 − USD 5,314 = USD 69,686
-Fed. tax est.: USD 69,686 × 22% = USD 15,331
-Total:         USD 10,628 + USD 15,331 = USD 25,959
+Receita bruta: USD 120,000
+Estimativa de imposto: USD 120,000 × 22% = USD 26,400  ← totalmente errado
 ```
 
----
-
-## Assumptions
-
-**BAD:** State a dollar figure without any context.
-> "Your Q2 estimated payment is USD 6,500."
-
-**GOOD:** State the figure with the assumptions table.
-> "Based on 22% federal bracket, sole proprietor structure, and no prior-year
-> safe harbor data: **Q2 payment ≈ USD 6,500**. State taxes not included.
-> QBI deduction not applied. Review with your accountant."
-
----
-
-## 1099 threshold
-
-**BAD:** Only flag vendors with a QuickBooks "1099 eligible" tag.
-Many QuickBooks users never set this flag. Silently missing contractors is worse
-than over-flagging.
-
-**GOOD:** Pull ALL vendors with ≥ USD 600 in payments, then note which ones are
-1099-eligible per QuickBooks and which are flagged by category heuristics.
-Let the accountant make the final call.
+**CERTO:** aplicar a alíquota da faixa ao lucro líquido DEPOIS da dedução do imposto SE.
+```
+Receita bruta:    USD 120,000
+Despesas:         USD 45,000
+Lucro líquido:    USD 75,000
+Imposto SE:       USD 75,000 × 92.35% × 15.3% = USD 10,628
+½ dedutível:      USD 5,314
+Lucro ajustado:   USD 75,000 − USD 5,314 = USD 69,686
+Est. imp. fed.:   USD 69,686 × 22% = USD 15,331
+Total:            USD 10,628 + USD 15,331 = USD 25,959
+```
 
 ---
 
-## Payee deduplication
+## Premissas
 
-**BAD:** Auto-merge "Bob Smith" and "Robert Smith Design LLC" because they sound similar.
-These could be different people or the same person's sole-prop vs. LLC.
+**ERRADO:** declarar um valor sem nenhum contexto.
+> "Seu pagamento estimado do Q2 é USD 6,500."
 
-**GOOD:** Flag likely duplicates for human review.
-> "These look like they may be the same person — confirm before filing:
-> Bob Smith (USD 1,200) | Robert Smith Design (USD 800) — combined would be USD 2,000"
-
----
-
-## PayPal / Stripe 1099-K overlap
-
-**BAD:** Instruct the user to file 1099-NECs for all contractors paid via PayPal.
-
-**GOOD:** Flag the overlap and defer to the accountant.
-> "Contractors paid via PayPal or Stripe may already receive a 1099-K from those
-> platforms. Your accountant should confirm whether you also need to issue a
-> 1099-NEC — double-reporting is an issue some accountants handle differently."
+**CERTO:** declarar o número com a tabela de premissas.
+> "Com base em faixa federal de 22%, estrutura de empresário individual e nenhum dado do
+> ano anterior para a regra de proteção: **pagamento do Q2 ≈ USD 6,500**. Impostos estaduais não incluídos.
+> Dedução QBI não aplicada. Revise com seu contador."
 
 ---
 
-## Corporation exemption
+## Limite do 1099
 
-**BAD:** Automatically exclude "Smith Consulting Inc." from the 1099 list because it
-has "Inc." in the name.
+**ERRADO:** sinalizar só fornecedores com a marca "1099 eligible" do QuickBooks.
+Muitos usuários do QuickBooks nunca usam essa marca. Deixar prestadores de fora em silêncio é pior
+do que sinalizar demais.
 
-**GOOD:** Flag it for the accountant with a note.
-> "Smith Consulting Inc. — USD 4,500. Corporations are generally exempt from 1099-NEC
-> requirements, but confirm with your accountant (S-corps and some professional corps
-> are exceptions)."
-
----
-
-## Tax advice boundary
-
-**BAD:** "You should use a SEP-IRA to reduce your tax bill."
-
-**GOOD:** "Your accountant may recommend a SEP-IRA or Solo 401(k) contribution to
-reduce taxable income — these can significantly change the estimate above."
-
-The skill surfaces options; the accountant advises.
+**CERTO:** puxar TODOS os fornecedores com ≥ USD 600 em pagamentos e depois observar quais são
+elegíveis ao 1099 segundo o QuickBooks e quais são sinalizados por critérios de categoria.
+Deixe a decisão final com o contador.
 
 ---
 
-## S-corp owners
+## Duplicatas de beneficiários
 
-**BAD:** Apply SE tax to an S-corp owner's full income.
+**ERRADO:** unir automaticamente "Bob Smith" e "Robert Smith Design LLC" porque soam parecidos.
+Podem ser pessoas diferentes, ou a mesma pessoa como empresário individual e como LLC.
 
-**GOOD:** Note that SE tax applies only to W-2 wages for S-corp shareholders, not to
-K-1 distributions — and ask the user to confirm their business structure before
-running calculations. If unsure, default to sole prop math and note the assumption.
+**CERTO:** sinalizar prováveis duplicatas para revisão humana.
+> "Estes parecem ser a mesma pessoa — confirme antes de declarar:
+> Bob Smith (USD 1,200) | Robert Smith Design (USD 800) — somados dariam USD 2,000"
+
+---
+
+## Sobreposição do 1099-K de PayPal / Stripe
+
+**ERRADO:** mandar o usuário declarar 1099-NEC de todos os prestadores pagos por PayPal.
+
+**CERTO:** sinalizar a sobreposição e deixar para o contador.
+> "Prestadores pagos por PayPal ou Stripe podem já receber um 1099-K dessas
+> plataformas. Seu contador deve confirmar se você também precisa emitir um
+> 1099-NEC — a declaração em dobro é uma questão que alguns contadores tratam de forma diferente."
+
+---
+
+## Isenção de corporações
+
+**ERRADO:** excluir automaticamente "Smith Consulting Inc." da lista de 1099 porque
+tem "Inc." no nome.
+
+**CERTO:** sinalizar para o contador com uma nota.
+> "Smith Consulting Inc. — USD 4,500. Corporações em geral são isentas das exigências do
+> 1099-NEC, mas confirme com seu contador (S-corps e algumas corporações
+> profissionais são exceções)."
+
+---
+
+## Limite do aconselhamento tributário
+
+**ERRADO:** "Você deveria usar um SEP-IRA para reduzir seu imposto."
+
+**CERTO:** "Seu contador pode recomendar uma contribuição a um SEP-IRA ou Solo 401(k) para
+reduzir a renda tributável — isso pode mudar bastante a estimativa acima."
+
+A habilidade mostra opções; quem aconselha é o contador.
+
+---
+
+## Donos de S-corp
+
+**ERRADO:** aplicar o imposto SE à renda inteira de um dono de S-corp.
+
+**CERTO:** observar que o imposto SE se aplica só aos salários W-2 dos acionistas de uma S-corp, não às
+distribuições K-1, e pedir ao usuário que confirme a estrutura do negócio antes
+de rodar os cálculos. Na dúvida, use como padrão a conta de empresário individual e declare a premissa.

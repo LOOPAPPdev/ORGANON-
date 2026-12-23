@@ -1,68 +1,68 @@
-# Tax Calculation Assumptions — figures are for the 2025 tax year
+# Premissas do cálculo de impostos — os números são do ano fiscal de 2025
 
-This file documents the math and assumptions used in quarterly estimated tax calculations.
-Always surface these assumptions in the output so the accountant can adjust.
+Este arquivo documenta a conta e as premissas usadas nos cálculos de imposto estimado trimestral.
+Sempre mostre estas premissas na saída para que o contador possa ajustar.
 
-> **Every rate, bracket, wage base, and due date below is a 2025 figure.** The math
-> does not go stale; the numbers do. Before using any number from this file, check it
-> against the tax year the owner is actually asking about.
+> **Toda alíquota, faixa, base salarial e data de vencimento abaixo é um número de 2025.** A conta
+> não envelhece; os números, sim. Antes de usar qualquer número deste arquivo, confira-o
+> com o ano fiscal sobre o qual o dono de fato pergunta.
 >
-> **If the tax year in question is not 2025:** do not quietly reuse these figures and
-> do not invent replacements. Say so in the output, in the owner's own words:
+> **Se o ano fiscal em questão não for 2025:** não reutilize estes números em silêncio e
+> não invente substitutos. Diga isso na saída, com as palavras do dono:
 >
-> > "The bracket, wage base, and due dates I used are 2025 figures and you're asking
-> > about <year>. Those change every year. Either give me the current numbers, or
-> > treat everything below as a rough shape and let your accountant put the real
-> > figures in."
+> > "A faixa, a base salarial e as datas de vencimento que usei são de 2025, e você pergunta
+> > sobre <ano>. Elas mudam todo ano. Ou você me dá os números atuais ou
+> > trate tudo abaixo como um esboço e deixe seu contador pôr os números
+> > reais."
 >
-> If a current-year figure can be fetched from an authoritative source (IRS.gov or a
-> published IRS revenue procedure), use it and cite where it came from and the date
-> fetched. Otherwise the fallback is asking the owner, never guessing. A bracket table
-> invented from memory looks exactly like a real one on the page.
+> Se um número do ano atual puder ser obtido de uma fonte oficial (IRS.gov ou um
+> revenue procedure publicado pelo IRS), use-o e cite de onde veio e a data em que foi
+> obtido. Senão, a alternativa é perguntar ao dono, nunca adivinhar. Uma tabela de faixas
+> inventada de memória tem na página exatamente a cara de uma real.
 
 ---
 
-## Self-employment (SE) tax
+## Imposto de trabalho autônomo (SE)
 
-SE tax applies to sole proprietors, single-member LLCs, and partners. It does **not** apply
-to S-corp owners on their W-2 wages (only on distributions — and even that varies).
+O imposto SE se aplica a empresários individuais, LLCs de um só membro e sócios. **Não** se aplica
+a donos de S-corp sobre os salários W-2 (só sobre distribuições, e mesmo isso varia).
 
-**Formula:**
+**Fórmula:**
 ```
-SE tax base     = net profit × 92.35%
-                  (the 7.65% reduction accounts for the employer-equivalent deduction)
-SE tax          = SE tax base × 15.3%
-                  (12.4% Social Security + 2.9% Medicare)
-                  Note: Social Security only applies up to the wage base (USD 176,100 for 2025)
-Deductible half = SE tax ÷ 2   ← reduces taxable income
+Base do imposto SE = lucro líquido × 92.35%
+                     (a redução de 7.65% corresponde à dedução equivalente à do empregador)
+Imposto SE         = base do imposto SE × 15.3%
+                     (12.4% de Previdência Social + 2.9% de Medicare)
+                     Nota: a Previdência só se aplica até a base salarial (USD 176,100 em 2025)
+Metade dedutível   = imposto SE ÷ 2   ← reduz a renda tributável
 ```
 
-**Example:**
+**Exemplo:**
 ```
-Net profit:      USD 80,000
-SE tax base:     USD 80,000 × 92.35% = USD 73,880
-SE tax:          USD 73,880 × 15.3%  = USD 11,304
-Deductible half: USD 11,304 ÷ 2      = USD 5,652
+Lucro líquido:       USD 80,000
+Base do imposto SE:  USD 80,000 × 92.35% = USD 73,880
+Imposto SE:          USD 73,880 × 15.3%  = USD 11,304
+Metade dedutível:    USD 11,304 ÷ 2      = USD 5,652
 ```
 
 ---
 
-## Federal income tax estimate
+## Estimativa do imposto de renda federal
 
-### Business types and how they're taxed
+### Tipos de negócio e como são tributados
 
-| Business type | How income is taxed | SE tax applies? |
+| Tipo de negócio | Como a renda é tributada | O imposto SE se aplica? |
 |--------------|---------------------|-----------------|
-| Sole proprietor / single-member LLC | Schedule C → personal 1040 | Yes |
-| Partnership / multi-member LLC | Schedule K-1 → personal 1040 | Yes (on earned income) |
-| S-corporation | W-2 wages + K-1 distributions → 1040 | On wages only |
-| C-corporation | Separate corporate return | No (payroll taxes instead) |
+| Empresário individual / LLC de um só membro | Schedule C → 1040 pessoal | Sim |
+| Sociedade / LLC de vários membros | Schedule K-1 → 1040 pessoal | Sim (sobre a renda do trabalho) |
+| S-corporation | Salários W-2 + distribuições K-1 → 1040 | Só sobre salários |
+| C-corporation | Declaração corporativa separada | Não (impostos sobre a folha no lugar) |
 
-Default assumption: **sole proprietor** unless the user specifies otherwise. Always state this.
+Premissa padrão: **empresário individual**, a menos que o usuário especifique outra coisa. Sempre declare isso.
 
-### Federal income tax brackets (2025 tax year, single filer)
+### Faixas do imposto de renda federal (ano fiscal de 2025, declarante solteiro)
 
-| Taxable income | Rate |
+| Renda tributável | Alíquota |
 |---------------|------|
 | USD 0 – USD 11,925 | 10% |
 | USD 11,926 – USD 48,475 | 12% |
@@ -70,108 +70,108 @@ Default assumption: **sole proprietor** unless the user specifies otherwise. Alw
 | USD 103,351 – USD 197,300 | 24% |
 | USD 197,301 – USD 250,525 | 32% |
 | USD 250,526 – USD 626,350 | 35% |
-| Over USD 626,350 | 37% |
+| Acima de USD 626,350 | 37% |
 
-**For a rough estimate**, apply a single effective rate. Use 22% as the default for most SMB
-owners unless the user gives you more info. Note this assumption explicitly.
+**Para uma estimativa aproximada**, aplique uma única alíquota efetiva. Use 22% como padrão para a maioria dos donos de
+pequenos negócios, a menos que o usuário dê mais informação. Declare essa premissa de forma explícita.
 
-**Adjusted net income** (for tax calculation):
+**Lucro líquido ajustado** (para o cálculo do imposto):
 ```
-Adjusted net = net profit − (SE tax ÷ 2) − QBI deduction (if applicable)
+Lucro ajustado = lucro líquido − (imposto SE ÷ 2) − dedução QBI (se aplicável)
 ```
-The QBI deduction (up to 20% of qualified business income) is significant for many SMBs —
-note that it's not included in the base estimate and the accountant should apply it.
+A dedução QBI (até 20% da renda qualificada do negócio) é significativa para muitos pequenos negócios:
+observe que ela não está incluída na estimativa base e que o contador deve aplicá-la.
 
 ---
 
-## YTD net profit vs. annualized net profit
+## Lucro líquido acumulado e lucro líquido anualizado
 
-These are two different numbers and mixing them up is the easiest way to hand an
-owner a wrong figure. Be explicit about which one each line uses.
+São dois números diferentes, e confundi-los é o jeito mais fácil de entregar a um
+dono um valor errado. Seja explícito sobre qual deles cada linha usa.
 
-- **YTD net profit** — what the books actually show from January 1 through the end
-  of the last completed quarter. A fact.
-- **Annualized net profit** — YTD net profit projected across the full year. An
-  estimate, and only ever an estimate.
+- **Lucro líquido acumulado** — o que a contabilidade de fato mostra de 1 de janeiro até o fim
+  do último trimestre concluído. Um fato.
+- **Lucro líquido anualizado** — o acumulado projetado para o ano inteiro. Uma
+  estimativa, e nunca mais do que uma estimativa.
 
 ```
 annualized_net = YTD_net ÷ months_elapsed × 12
 ```
 
-**The tax math runs on the annualized figure**, because SE tax, the bracket, and the
-wage base all apply to a full year of income. Run SE tax and federal income tax on
-annualized net, then divide the resulting annual liability across quarters.
+**A conta do imposto roda sobre o número anualizado**, porque o imposto SE, a faixa e a
+base salarial se aplicam todos a um ano inteiro de renda. Rode o imposto SE e o imposto de renda federal sobre
+o lucro anualizado e depois divida a obrigação anual resultante pelos trimestres.
 
-**Show both numbers, always labeled**, so the owner can see the projection for what
-it is:
+**Mostre os dois números, sempre identificados**, para que o dono veja a projeção pelo que
+ela é:
 
 ```
-YTD net profit (Jan 1 – Jun 30):   USD 64,000   actual, from the books
-Annualized net profit:            USD 128,000   projected, YTD ÷ 6 months × 12
+Lucro líquido acumulado (1 de jan – 30 de jun):   USD 64,000   real, da contabilidade
+Lucro líquido anualizado:                        USD 128,000   projetado, acumulado ÷ 6 meses × 12
 ```
 
-Straight-line annualizing assumes the rest of the year looks like the part already
-banked. For a seasonal business that is simply wrong. **Ask once** whether the year
-runs evenly, and if it does not, use the owner's own sense of the full year and label
-it "owner estimate, not projected from YTD."
+Projetar em linha reta supõe que o resto do ano se parece com a parte já
+realizada. Para um negócio sazonal, isso está simplesmente errado. **Pergunte uma vez** se o ano
+corre de forma uniforme e, se não, use a noção do próprio dono sobre o ano inteiro e identifique
+como "estimativa do dono, não projetada a partir do acumulado."
 
 ---
 
-## Quarterly due dates (2025 tax year)
+## Datas de vencimento trimestrais (ano fiscal de 2025)
 
-| Quarter | Period covered | Payment due |
+| Trimestre | Período coberto | Vencimento |
 |---------|---------------|-------------|
-| Q1 | Jan 1 – Mar 31 | April 15, 2025 |
-| Q2 | Apr 1 – May 31 | June 16, 2025 |
-| Q3 | Jun 1 – Aug 31 | September 15, 2025 |
-| Q4 | Sep 1 – Dec 31 | January 15, 2026 |
+| Q1 | 1 de jan – 31 de mar | 15 de abril de 2025 |
+| Q2 | 1 de abr – 31 de maio | 16 de junho de 2025 |
+| Q3 | 1 de jun – 31 de ago | 15 de setembro de 2025 |
+| Q4 | 1 de set – 31 de dez | 15 de janeiro de 2026 |
 
-Dates shift by a day or two each year around weekends and holidays. Confirm the
-current year's dates rather than carrying these forward.
-
----
-
-## When a quarter has already been missed
-
-Today's date can land past a due date with nothing paid against it. Do not fold a
-missed quarter silently into the remaining ones — say it out loud, because a late
-payment accrues interest and penalty from its own due date, not from the next one.
-
-Handle it in three parts:
-
-1. **Name what was missed.** "Q2 was due June 16 and I don't see a payment against
-   it." Amount and date, not a vague warning.
-2. **Show the catch-up separately from the going-forward number.** One line for what
-   is late, one line for the next scheduled payment. Two decisions, two figures.
-3. **Send the penalty question to the accountant.** Underpayment penalty and interest
-   are computed per quarter on Form 2210 and depend on prior-year figures this skill
-   does not have. Flag that it applies; never estimate the amount.
-
-The remaining-quarters division only covers quarters still ahead. If none are left,
-say the balance is due with the return and note the filing deadline.
+As datas mudam um ou dois dias por ano em volta de fins de semana e feriados. Confirme as
+datas do ano atual em vez de levar estas adiante.
 
 ---
 
-## Safe harbor rule
+## Quando um trimestre já foi perdido
 
-To avoid underpayment penalties, total estimated payments must be at least the lesser of:
-- **100%** of prior year tax liability (or **110%** if prior year AGI exceeded USD 150,000)
-- **90%** of current year tax liability
+A data de hoje pode estar depois de um vencimento sem nada pago. Não dilua em silêncio um
+trimestre perdido nos restantes: diga em voz alta, porque um pagamento
+atrasado acumula juros e multa desde o próprio vencimento, não desde o seguinte.
 
-Always note this in output. The user's accountant should confirm prior-year tax figures.
+Trate em três partes:
+
+1. **Cite o que foi perdido.** "O Q2 venceu em 16 de junho e não vejo pagamento
+   para ele." Valor e data, não um aviso vago.
+2. **Mostre a regularização separada do número daqui em diante.** Uma linha para o que
+   está atrasado, uma linha para o próximo pagamento programado. Duas decisões, dois números.
+3. **Mande a questão da multa ao contador.** A multa por pagamento insuficiente e os juros
+   são calculados por trimestre no Form 2210 e dependem de números do ano anterior que esta habilidade
+   não tem. Sinalize que se aplica; nunca estime o valor.
+
+A divisão pelos trimestres restantes cobre só trimestres que ainda vêm. Se não restar nenhum,
+diga que o saldo vence com a declaração e observe o prazo de entrega.
 
 ---
 
-## What the estimate does NOT include
+## Regra de proteção (safe harbor)
 
-Always list these exclusions in every output:
-- State and local income taxes
-- QBI deduction (Section 199A — can reduce federal tax by up to 20%)
-- Home office deduction
-- Vehicle deductions
-- Depreciation / Section 179
-- Retirement contributions (SEP-IRA, Solo 401k) — can significantly reduce SE tax base
-- Health insurance deduction for self-employed
-- Prior-year net operating loss carryforward
+Para evitar multas por pagamento insuficiente, o total de pagamentos estimados deve ser pelo menos o menor entre:
+- **100%** do imposto devido no ano anterior (ou **110%** se o AGI do ano anterior passou de USD 150,000)
+- **90%** do imposto devido no ano atual
 
-These can meaningfully reduce the final number. Flag them so the accountant applies them.
+Sempre observe isso na saída. O contador do usuário deve confirmar os números do ano anterior.
+
+---
+
+## O que a estimativa NÃO inclui
+
+Sempre liste estas exclusões em toda saída:
+- Impostos de renda estaduais e locais
+- Dedução QBI (Section 199A — pode reduzir o imposto federal em até 20%)
+- Dedução de escritório em casa
+- Deduções de veículo
+- Depreciação / Section 179
+- Contribuições de aposentadoria (SEP-IRA, Solo 401k) — podem reduzir bastante a base do imposto SE
+- Dedução de seguro-saúde para trabalhador autônomo
+- Prejuízo operacional líquido trazido de anos anteriores
+
+Elas podem reduzir de forma relevante o número final. Sinalize-as para que o contador as aplique.

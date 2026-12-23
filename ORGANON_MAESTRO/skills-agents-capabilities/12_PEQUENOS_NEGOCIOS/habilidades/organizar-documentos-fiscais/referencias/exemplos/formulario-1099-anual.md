@@ -1,102 +1,102 @@
-# Worked Example: Year-End 1099 Prep
+# Exemplo resolvido: Preparação anual dos 1099
 
-**Scenario:** Marcus owns a digital marketing agency. He asks: "I need to send out
-my 1099s — can you pull together a list of who needs one?"
+**Cenário:** Marcus tem uma agência de marketing digital. Ele pergunta: "Preciso enviar
+meus 1099. Você consegue montar uma lista de quem precisa de um?"
 
 ---
 
-## Step 1: Pull contractor payments from all sources
+## Etapa 1: Puxar os pagamentos a prestadores de todas as fontes
 
-**QuickBooks** (Jan 1 – Dec 31, 2024):
+**QuickBooks** (1 de jan – 31 de dez de 2024):
 
-| Vendor | Total paid | 1099 eligible? | EIN/SSN on file? |
+| Fornecedor | Total pago | Elegível ao 1099? | EIN/SSN registrado? |
 |--------|-----------|----------------|-----------------|
-| Jenna Torres (copywriter) | USD 8,400 | Yes | Yes |
-| Apex Web Solutions | USD 15,200 | Yes | Yes |
-| Bob Nguyen | USD 550 | No | No |
-| FedEx | USD 320 | No | No |
-| Spark Digital Inc. | USD 6,000 | Yes | Yes |
+| Jenna Torres (redatora) | USD 8,400 | Sim | Sim |
+| Apex Web Solutions | USD 15,200 | Sim | Sim |
+| Bob Nguyen | USD 550 | Não | Não |
+| FedEx | USD 320 | Não | Não |
+| Spark Digital Inc. | USD 6,000 | Sim | Sim |
 
-**PayPal** (goods & services payments sent, 2024):
+**PayPal** (pagamentos de bens e serviços enviados, 2024):
 
-| Recipient | Total sent | Notes |
+| Destinatário | Total enviado | Observações |
 |-----------|-----------|-------|
-| jenna.torres@email.com | USD 1,200 | Likely same as QuickBooks vendor |
-| designbymike@gmail.com | USD 2,100 | Not in QuickBooks |
+| jenna.torres@email.com | USD 1,200 | Provavelmente o mesmo fornecedor do QuickBooks |
+| designbymike@gmail.com | USD 2,100 | Não está no QuickBooks |
 | Bob Nguyen | USD 480 | |
 
-**Stripe** (not connected — skipped)
+**Stripe** (não conectado — pulado)
 
 ---
 
-## Step 2: Aggregate and deduplicate
+## Etapa 2: Agregar e eliminar duplicatas
 
-Cross-referencing QuickBooks and PayPal:
+Cruzando QuickBooks e PayPal:
 
-| Payee | QuickBooks | PayPal | Total | Notes |
+| Beneficiário | QuickBooks | PayPal | Total | Observações |
 |-------|-----------|--------|-------|-------|
-| Jenna Torres | USD 8,400 | USD 1,200 | **USD 9,600** | Same person — email match |
+| Jenna Torres | USD 8,400 | USD 1,200 | **USD 9,600** | Mesma pessoa — o e-mail corresponde |
 | Apex Web Solutions | USD 15,200 | — | **USD 15,200** | |
 | Spark Digital Inc. | USD 6,000 | — | **USD 6,000** | |
-| Northwind Design (owner unknown) | — | USD 2,100 | **USD 2,100** | Not in QuickBooks; payee name unknown |
-| Bob Nguyen | USD 550 | USD 480 | **USD 1,030** | Combined > USD 600; flagged |
-| FedEx | USD 320 | — | USD 320 | Below threshold; goods/shipping — exempt |
+| Northwind Design (dono desconhecido) | — | USD 2,100 | **USD 2,100** | Não está no QuickBooks; nome do beneficiário desconhecido |
+| Bob Nguyen | USD 550 | USD 480 | **USD 1,030** | Somados > USD 600; sinalizado |
+| FedEx | USD 320 | — | USD 320 | Abaixo do limite; mercadorias/frete — isento |
 
 ---
 
-## Step 3: Apply USD 600 threshold and W-9 check
+## Etapa 3: Aplicar o limite de USD 600 e verificar o W-9
 
-- Jenna Torres: USD 9,600 ✅ → **1099-NEC required** · W-9 on file (EIN recorded in QB)
-- Apex Web Solutions: USD 15,200 ✅ → **1099-NEC candidate** · W-9 on file · Note: may be a corp (confirm)
-- Spark Digital Inc.: USD 6,000 ✅ → **1099-NEC candidate** · W-9 on file · "Inc." — likely corp exempt (confirm)
-- Northwind Design: USD 2,100 ✅ → **1099-NEC required** · W-9 not on file — must collect
-- Bob Nguyen: USD 1,030 ✅ → **1099-NEC required** · W-9 not on file — must collect
-- FedEx: USD 320 → below threshold; goods/shipping — not required
+- Jenna Torres: USD 9,600 ✅ → **1099-NEC obrigatório** · W-9 registrado (EIN no QB)
+- Apex Web Solutions: USD 15,200 ✅ → **Candidata ao 1099-NEC** · W-9 registrado · Nota: pode ser uma corporação (confirmar)
+- Spark Digital Inc.: USD 6,000 ✅ → **Candidata ao 1099-NEC** · W-9 registrado · "Inc." — provavelmente isenta como corporação (confirmar)
+- Northwind Design: USD 2,100 ✅ → **1099-NEC obrigatório** · W-9 não registrado — precisa coletar
+- Bob Nguyen: USD 1,030 ✅ → **1099-NEC obrigatório** · W-9 não registrado — precisa coletar
+- FedEx: USD 320 → abaixo do limite; mercadorias/frete — não obrigatório
 
 ---
 
-## Step 4: Output delivered to Marcus
+## Etapa 4: Saída entregue a Marcus
 
 ```
-## 1099 prep list — 2024
-Prepared January 10, 2025 · For review by your accountant · Not tax advice
+## Lista de preparação dos 1099 — 2024
+Preparado em 10 de janeiro de 2025 · Para revisão do seu contador · Não é aconselhamento tributário
 
-### Summary
-- Contractors paying: 5 candidates identified
-- Require 1099-NEC (≥USD 600 for services): 5
-- Missing W-9: 2 — action required before January 31
-- Corporation exemption review needed: 2 (Apex, Spark)
-- PayPal overlap: 2 contractors (Jenna Torres, Northwind Design) — see note below
+### Resumo
+- Prestadores pagos: 5 candidatos identificados
+- Exigem 1099-NEC (≥USD 600 por serviços): 5
+- W-9 ausente: 2 — ação necessária antes de 31 de janeiro
+- Revisão de isenção de corporação necessária: 2 (Apex, Spark)
+- Sobreposição com PayPal: 2 prestadores (Jenna Torres, Northwind Design) — veja a nota abaixo
 
-### 1099-NEC candidates
+### Candidatos ao 1099-NEC
 
-| Payee | Total paid | Source(s) | W-9 status | Notes |
+| Beneficiário | Total pago | Fonte(s) | Situação do W-9 | Observações |
 |-------|-----------|-----------|------------|-------|
-| Jenna Torres | USD 9,600 | QB + PayPal | ✅ EIN on file | PayPal also paid USD 1,200 — confirm 1099-K handling |
-| Apex Web Solutions | USD 15,200 | QuickBooks | ✅ EIN on file | "Solutions" — may be corp; confirm exemption with accountant |
-| Spark Digital Inc. | USD 6,000 | QuickBooks | ✅ EIN on file | "Inc." — likely corp-exempt; confirm with accountant |
-| Northwind Design | USD 2,100 | PayPal only | ⚠️ Missing W-9 | Full name unknown — obtain before filing |
-| Bob Nguyen | USD 1,030 | QB + PayPal | ⚠️ Missing W-9 | Combined QB (USD 550) + PayPal (USD 480) = USD 1,030 |
+| Jenna Torres | USD 9,600 | QB + PayPal | ✅ EIN registrado | O PayPal também pagou USD 1,200 — confirmar o tratamento do 1099-K |
+| Apex Web Solutions | USD 15,200 | QuickBooks | ✅ EIN registrado | "Solutions" — pode ser corporação; confirmar a isenção com o contador |
+| Spark Digital Inc. | USD 6,000 | QuickBooks | ✅ EIN registrado | "Inc." — provavelmente isenta; confirmar com o contador |
+| Northwind Design | USD 2,100 | Só PayPal | ⚠️ W-9 ausente | Nome completo desconhecido — obter antes de declarar |
+| Bob Nguyen | USD 1,030 | QB + PayPal | ⚠️ W-9 ausente | Soma de QB (USD 550) + PayPal (USD 480) = USD 1,030 |
 
-### Missing W-9 action list
-These contractors must provide a W-9 before you can file:
+### Lista de ação de W-9 ausentes
+Estes prestadores precisam fornecer um W-9 antes que você possa declarar:
 
-1. **Northwind Design** — paid USD 2,100 via PayPal. Obtain full legal name and W-9.
-   IRS W-9 form: https://www.irs.gov/pub/irs-pdf/fw9.pdf
-2. **Bob Nguyen** — paid USD 1,030 (QB + PayPal). W-9 not on file for either source.
+1. **Northwind Design** — recebeu USD 2,100 por PayPal. Obtenha o nome jurídico completo e o W-9.
+   Formulário W-9 do IRS: https://www.irs.gov/pub/irs-pdf/fw9.pdf
+2. **Bob Nguyen** — recebeu USD 1,030 (QB + PayPal). W-9 não registrado em nenhuma das fontes.
 
-### Payment processor note (PayPal)
-Jenna Torres and Northwind Design received payments via PayPal. PayPal issues its own
-1099-K to contractors receiving ≥USD 600 in goods & services payments. Your accountant
-should confirm whether you still need to issue a 1099-NEC for these two, or whether
-PayPal's 1099-K covers the reporting obligation.
+### Nota sobre processadores de pagamento (PayPal)
+Jenna Torres e Northwind Design receberam pagamentos por PayPal. O PayPal emite o próprio
+1099-K a prestadores que recebem ≥USD 600 em pagamentos de bens e serviços. Seu contador
+deve confirmar se você ainda precisa emitir um 1099-NEC para estes dois ou se
+o 1099-K do PayPal cobre a obrigação de declarar.
 
-### Next steps for your accountant
-- [ ] Collect W-9 from Northwind Design (full legal name needed first)
-- [ ] Collect W-9 from Bob Nguyen
-- [ ] Confirm corporation exemption for Apex Web Solutions
-- [ ] Confirm corporation exemption for Spark Digital Inc.
-- [ ] Confirm 1099-K overlap handling for Jenna Torres and Northwind Design (PayPal)
-- [ ] File 1099-NECs by January 31, 2025
-- [ ] File 1096 transmittal with IRS by January 31, 2025
+### Próximos passos para seu contador
+- [ ] Coletar o W-9 da Northwind Design (primeiro é preciso o nome jurídico completo)
+- [ ] Coletar o W-9 de Bob Nguyen
+- [ ] Confirmar a isenção de corporação da Apex Web Solutions
+- [ ] Confirmar a isenção de corporação da Spark Digital Inc.
+- [ ] Confirmar o tratamento da sobreposição do 1099-K de Jenna Torres e Northwind Design (PayPal)
+- [ ] Declarar os 1099-NEC até 31 de janeiro de 2025
+- [ ] Enviar ao IRS o formulário de remessa 1096 até 31 de janeiro de 2025
 ```

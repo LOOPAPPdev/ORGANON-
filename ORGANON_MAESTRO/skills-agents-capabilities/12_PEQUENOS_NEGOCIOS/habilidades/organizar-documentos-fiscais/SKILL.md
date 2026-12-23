@@ -14,194 +14,194 @@ description: >
   a estimativa trimestral com os números fechados" ou "só a lista de W-9 dos prestadores".
 ---
 
-# Tax Season Organizer
+# Organizador da época de impostos
 
-> **Framing:** This skill produces prep material for a CPA, not tax advice. Say so early
-> and state every assumption explicitly so the accountant can adjust.
+> **Enquadramento:** esta habilidade produz material de preparação para um contador, não aconselhamento tributário. Diga isso logo no início
+> e declare toda premissa de forma explícita para que o contador possa ajustar.
 
-## Quick start
+## Início rápido
 
-Determine which mode the user needs, pull the relevant data, calculate or compile,
-and deliver a structured document the accountant can work from directly.
+Determine de que modo o usuário precisa, puxe os dados relevantes, calcule ou compile
+e entregue um documento estruturado com que o contador possa trabalhar diretamente.
 
 ```
-User: "what do I owe for estimated taxes this quarter?"
-→ Pull YTD P&L from QuickBooks
-→ Calculate estimated federal income tax + SE tax
-→ Subtract payments already made this year
-→ Show Q-specific amount due with due date and assumptions stated
-→ Output: "Estimated Q2 payment due June 16: USD X — see full breakdown below"
+Usuário: "quanto devo de impostos estimados neste trimestre?"
+→ Puxe do QuickBooks o resultado acumulado do ano
+→ Calcule o imposto de renda federal estimado + o imposto de trabalho autônomo (SE)
+→ Subtraia os pagamentos já feitos neste ano
+→ Mostre o valor devido do trimestre com a data de vencimento e as premissas declaradas
+→ Saída: "Pagamento estimado do Q2 com vencimento em 16 de junho: USD X — veja o detalhamento abaixo"
 
-User: "I need to send out 1099s"
-→ Pull all contractor/vendor payments from QuickBooks + PayPal + Stripe
-→ Identify contractors paid ≥ USD 600 YTD
-→ Flag records missing W-9 / EIN
-→ Output: 1099-NEC candidate list + missing W-9 action list
+Usuário: "preciso enviar os 1099"
+→ Puxe todos os pagamentos a prestadores/fornecedores do QuickBooks + PayPal + Stripe
+→ Identifique os prestadores pagos ≥ USD 600 no ano
+→ Sinalize registros sem W-9 / EIN
+→ Saída: lista de candidatos ao 1099-NEC + lista de ação de W-9 ausentes
 ```
 
-## Step 0 — Check the country first
+## Etapa 0 — Verificar o país primeiro
 
-Both paths below are **US federal tax**: self-employment tax, the federal bracket table, 1099-NEC and W-9. Before choosing a mode, read `Country` from the `## Business context` block (rule: `../../compartilhado/moeda-e-pais.md`). If it is absent, ask.
+Os dois caminhos abaixo são de **imposto federal dos EUA**: imposto de trabalho autônomo, a tabela de faixas federais, 1099-NEC e W-9. Antes de escolher um modo, leia `Country` no bloco `## Business context` (regra: `../../compartilhado/moeda-e-pais.md`). Se estiver ausente, pergunte.
 
-- **US** → continue to Determine mode.
-- **Anything else** → say so in one line and stop the US math: *"The quarterly-estimate and 1099 paths here are built for US federal tax. Your books are in the UK, so I'll get your closed-books packet ready for your accountant instead of a US estimate."* Then offer `/fechar-o-mes` for the periods in scope. Do not run a US calculation on a non-US business, and do not relabel one as a generic estimate.
+- **EUA** → siga para Determinar o modo.
+- **Qualquer outro** → diga isso em uma linha e pare a conta dos EUA: *"Os caminhos de estimativa trimestral e de 1099 daqui são feitos para o imposto federal dos EUA. Sua contabilidade é do Reino Unido, então vou preparar o pacote de fechamento para o seu contador em vez de uma estimativa dos EUA."* Depois ofereça `/fechar-o-mes` para os períodos no escopo. Não rode um cálculo dos EUA em um negócio de outro país e não o rebatize como estimativa genérica.
 
-Every amount in the output is in the business's currency code; the USD 600 line is US law and is named as such.
+Todo valor da saída fica no código da moeda do negócio; a linha de USD 600 é lei dos EUA e é citada como tal.
 
-## Determine mode
+## Determinar o modo
 
-Read the user's message and context to decide which path applies:
+Leia a mensagem e o contexto do usuário para decidir que caminho se aplica:
 
-- **Quarterly estimate** — keywords: estimated payment, quarterly taxes, how much to set aside, safe harbor, Q1/Q2/Q3/Q4
-- **Year-end 1099 prep** — keywords: 1099, 1099-NEC, year-end, contractors, W-9, send 1099s, file 1099s
-- **Combined** — some users will ask "year-end summary" and need both. Run quarterly last; run 1099 prep first since it drives the most action items.
+- **Estimativa trimestral** — palavras-chave: pagamento estimado, impostos trimestrais, quanto separar, regra de proteção, Q1/Q2/Q3/Q4 (em inglês: estimated payment, quarterly taxes, how much to set aside, safe harbor)
+- **Preparação anual dos 1099** — palavras-chave: 1099, 1099-NEC, fim de ano, prestadores, W-9, enviar os 1099, declarar os 1099 (em inglês: year-end, contractors, send 1099s, file 1099s)
+- **Combinado** — alguns usuários pedem um "resumo do fim de ano" e precisam dos dois. Rode a estimativa trimestral por último; rode a preparação dos 1099 primeiro, já que ela gera a maior parte dos itens de ação.
 
-If the intent is ambiguous, ask: "Are you looking at your estimated tax payment for this quarter, or are you preparing 1099s for your contractors — or both?"
+Se a intenção for ambígua, pergunte: "Você quer ver o pagamento de imposto estimado deste trimestre, está preparando os 1099 dos seus prestadores ou os dois?"
 
 ---
 
-## Path 1: Quarterly estimated tax
+## Caminho 1: Imposto estimado trimestral
 
-### 1. Pull YTD financials
+### 1. Puxar os números acumulados do ano
 
-Use the connected ledger (MYOB, NetSuite, QuickBooks, Xero, or Zoho Books — peers, per `../../compartilhado/neutralidade-de-conectores.md`) to pull a Profit & Loss report from January 1 of the current year through the last day of the most recently completed quarter. Capture:
-- **Gross revenue** (total income)
-- **Total expenses** (operating expenses, COGS, etc.)
-- **Net ordinary income** = revenue − expenses
+Use o sistema contábil conectado (MYOB, NetSuite, QuickBooks, Xero ou Zoho Books; equivalentes, conforme `../../compartilhado/neutralidade-de-conectores.md`) para puxar um relatório de resultado de 1 de janeiro do ano atual até o último dia do trimestre concluído mais recente. Registre:
+- **Receita bruta** (total de receitas)
+- **Total de despesas** (despesas operacionais, CMV etc.)
+- **Lucro líquido ordinário** = receita − despesas
 
-If no ledger is connected, ask the user to upload a P&L as CSV or paste the key numbers. For field names and query approach per ledger, see [referencias/consultas-aos-conectores.md](referencias/consultas-aos-conectores.md).
+Se não houver sistema contábil conectado, peça ao usuário que envie um resultado em CSV ou cole os números principais. Para nomes de campos e forma de consulta por sistema, veja [referencias/consultas-aos-conectores.md](referencias/consultas-aos-conectores.md).
 
-### 2. Ask about prior estimated payments
+### 2. Perguntar sobre pagamentos estimados anteriores
 
-Before calculating, ask: "How much have you already paid in estimated taxes so far this year?" If the user doesn't know, note that you'll calculate total liability — they can subtract payments themselves or check with their accountant.
+Antes de calcular, pergunte: "Quanto você já pagou de impostos estimados neste ano até agora?" Se o usuário não souber, observe que você vai calcular a obrigação total; ele pode subtrair os pagamentos sozinho ou conferir com o contador.
 
-### 3. Calculate estimated liability
+### 3. Calcular a obrigação estimada
 
-See [referencias/premissas-de-calculo.md](referencias/premissas-de-calculo.md) for the full math and the assumptions table you must include in output.
+Veja em [referencias/premissas-de-calculo.md](referencias/premissas-de-calculo.md) a conta completa e a tabela de premissas que você precisa incluir na saída.
 
-**First, annualize.** The math runs on projected full-year net profit, not YTD:
-`annualized net = YTD net ÷ months elapsed × 12`. Show both, labeled. Seasonal
-business: ask rather than straight-lining.
+**Primeiro, projete para o ano.** A conta roda sobre o lucro líquido projetado do ano inteiro, não sobre o acumulado:
+`lucro líquido anualizado = lucro líquido acumulado ÷ meses decorridos × 12`. Mostre os dois, identificados. Negócio
+sazonal: pergunte em vez de projetar em linha reta.
 
-Short version, all six steps running on **annualized** net profit:
-1. **SE tax** = annualized net profit × 0.9235 × 0.153 (then halve it — the deductible half offsets income)
-2. **Adjusted net** = annualized net profit − (SE tax / 2)
-3. **Federal income tax** = apply the bracket rate appropriate to the user's business type and estimated annual income (default to 22% unless the user tells you their bracket; note this assumption explicitly)
-4. **Total annual liability** = federal income tax + SE tax
-5. **Quarterly payment** = (total annual liability − payments made) ÷ quarters still ahead
-6. **Safe harbor check** — note whether the user should verify against prior-year tax (100% of prior year, or 110% if AGI > USD 150k)
+Versão curta, com os seis passos rodando sobre o lucro líquido **anualizado**:
+1. **Imposto SE** = lucro líquido anualizado × 0.9235 × 0.153 (depois divida por dois: a metade dedutível abate a renda)
+2. **Lucro ajustado** = lucro líquido anualizado − (imposto SE / 2)
+3. **Imposto de renda federal** = aplique a alíquota da faixa adequada ao tipo de negócio e à renda anual estimada do usuário (padrão de 22%, a menos que ele diga a faixa; declare essa premissa de forma explícita)
+4. **Obrigação anual total** = imposto de renda federal + imposto SE
+5. **Pagamento trimestral** = (obrigação anual total − pagamentos feitos) ÷ trimestres que ainda restam
+6. **Conferência da regra de proteção (safe harbor)** — observe se o usuário deve conferir com o imposto do ano anterior (100% do ano anterior, ou 110% se o AGI > USD 150k)
 
-**If a due date has already passed unpaid**, name it and show the catch-up on its own
-line, separate from the next payment. Penalty and interest go to the accountant — flag
-that they apply, never estimate them. With no quarters left, it is due with the return.
+**Se uma data de vencimento já passou sem pagamento**, cite-a e mostre a regularização em linha
+própria, separada do próximo pagamento. Multa e juros vão ao contador: sinalize
+que se aplicam, nunca os estime. Sem trimestres restantes, o valor vence com a declaração.
 
-### 4. State assumptions and deliver output
+### 4. Declarar as premissas e entregar a saída
 
-The full section-by-section document structure is in
+A estrutura completa do documento, seção por seção, está em
 [referencias/formatos-de-saida.md](referencias/formatos-de-saida.md).
 
-Two things that are not negotiable: the **tax year appears in the header**, and the
-**Assumptions section lists every assumption** — bracket rate, business structure, state
-taxes excluded, deductible SE half, and the deductions not applied. The accountant adjusts
-from those levers, so leaving one out costs them a rebuild.
+Duas coisas não são negociáveis: o **ano fiscal aparece no cabeçalho** e a
+**seção Premissas lista toda premissa**: alíquota da faixa, estrutura do negócio, impostos
+estaduais excluídos, metade dedutível do SE e as deduções não aplicadas. O contador ajusta
+a partir dessas alavancas, então deixar uma de fora custa a ele refazer tudo.
 
 ---
 
-## Path 2: Year-end 1099 prep
+## Caminho 2: Preparação anual dos 1099
 
-### 1. Pull contractor payments from all sources
+### 1. Puxar os pagamentos a prestadores de todas as fontes
 
-Query each connected source for **all payments made to individuals or businesses for services** in the tax year. Do not include payments for goods, refunds, or internal transfers.
+Consulte em cada fonte conectada **todos os pagamentos feitos a pessoas ou negócios por serviços** no ano fiscal. Não inclua pagamentos por mercadorias, reembolsos ou transferências internas.
 
-**The ledger — try the live connector first, fall back to a CSV export.** QuickBooks
-may return only category-level totals with no payee breakdown, in which case you need the
-user to export a Transaction List by Vendor. Xero supplies bills and payments by contact,
-and a 1099 report summary for US organisations. The detection logic, the exact wording to
-ask with, and the column mapping per ledger are in
+**O sistema contábil: tente primeiro o conector ao vivo, recorra a uma exportação em CSV.** O QuickBooks
+pode devolver só totais por categoria, sem detalhe por beneficiário; nesse caso você precisa que o
+usuário exporte uma lista de transações por fornecedor (Transaction List by Vendor). O Xero fornece contas e pagamentos por contato
+e um resumo de relatório 1099 para organizações dos EUA. A lógica de detecção, as palavras exatas
+do pedido e a correspondência de colunas por sistema estão em
 [referencias/consultas-aos-conectores.md](referencias/consultas-aos-conectores.md).
 
-**PayPal:** Pull all "Goods & Services" payments sent. Note: PayPal issues its own 1099-K to contractors above the threshold — flag these separately in output so the accountant can determine whether a 1099-NEC is also needed.
+**PayPal:** puxe todos os pagamentos enviados como "Goods & Services". Nota: o PayPal emite o próprio 1099-K a prestadores acima do limite; sinalize esses em separado na saída para que o contador determine se um 1099-NEC também é necessário.
 
-**Stripe:** Pull all transfers/payouts made to external parties. Same 1099-K caveat as PayPal applies.
+**Stripe:** puxe todas as transferências/repasses feitos a terceiros. Vale a mesma ressalva do 1099-K do PayPal.
 
-**Square:** holds no payments to external parties through the connector (payouts go to the owner's own bank; contractor pay is in Square Payroll, which it does not reach). Name it as a source with nothing to contribute rather than dropping it silently; the 1099-K note applies to the business's own receipts. Detail in [referencias/consultas-aos-conectores.md](referencias/consultas-aos-conectores.md).
+**Square:** não guarda pelo conector pagamentos a terceiros (os repasses vão para o banco do próprio dono; o pagamento de prestadores fica no Square Payroll, que ele não alcança). Cite-o como fonte sem nada a contribuir em vez de deixá-lo de fora em silêncio; a nota do 1099-K vale para os recebimentos do próprio negócio. Detalhes em [referencias/consultas-aos-conectores.md](referencias/consultas-aos-conectores.md).
 
-**Desktop/CSV:** If the user uploads a CSV directly (without going through QuickBooks export), map columns: payee name, amount, date, payment method, EIN/SSN status.
+**Desktop/CSV:** se o usuário enviar um CSV diretamente (sem passar pela exportação do QuickBooks), faça a correspondência das colunas: nome do beneficiário, valor, data, forma de pagamento, situação de EIN/SSN.
 
-### 2. Aggregate by payee
+### 2. Agregar por beneficiário
 
-Combine across sources and sum payments by individual or business entity. Deduplicate by name (watch for "John Smith" vs "John A. Smith" — flag likely duplicates for human review rather than auto-merging).
+Combine as fontes e some os pagamentos por pessoa ou entidade. Elimine duplicatas por nome (atenção a "John Smith" e "John A. Smith": sinalize prováveis duplicatas para revisão humana em vez de unir automaticamente).
 
-### 3. Apply the USD 600 threshold
+### 3. Aplicar o limite de USD 600
 
-- **Flag for 1099-NEC:** any payee paid ≥ USD 600 for services (contractors, freelancers, consultants)
-- **Flag for 1099-MISC:** any payee paid ≥ USD 600 for rent, attorney fees, prizes/awards
-- **Near-threshold alert:** flag payees paid USD 400–USD 599 — close to the threshold, accountant may want to verify
+- **Sinalizar para 1099-NEC:** todo beneficiário pago ≥ USD 600 por serviços (prestadores, autônomos, consultores)
+- **Sinalizar para 1099-MISC:** todo beneficiário pago ≥ USD 600 por aluguel, honorários de advogado, prêmios
+- **Alerta de quase no limite:** sinalize beneficiários pagos USD 400–USD 599: perto do limite, o contador pode querer verificar
 
-Corporations (Inc., Corp., LLC taxed as C or S corp) generally do not need a 1099-NEC — note this but flag for accountant confirmation.
+Corporações (Inc., Corp., LLC tributada como C corp ou S corp) em geral não precisam de um 1099-NEC; observe isso, mas sinalize para confirmação do contador.
 
-### 4. Check W-9 status
+### 4. Verificar a situação do W-9
 
-For each flagged payee, note whether a W-9 / EIN is on file in the ledger. Mark as:
-- ✅ W-9 on file (EIN/SSN recorded in the ledger's vendor or contact record)
-- ⚠️ Missing — W-9 not on file; must collect before filing
-- ❓ Unknown — cannot determine from available data
+Para cada beneficiário sinalizado, observe se há um W-9 / EIN registrado no sistema contábil. Marque como:
+- ✅ W-9 registrado (EIN/SSN no cadastro do fornecedor ou contato do sistema contábil)
+- ⚠️ Ausente — W-9 não registrado; precisa ser coletado antes da declaração
+- ❓ Desconhecido — não dá para determinar com os dados disponíveis
 
-### 5. Deliver the 1099 prep package
+### 5. Entregar o pacote de preparação dos 1099
 
-The full section-by-section structure is in
+A estrutura completa, seção por seção, está em
 [referencias/formatos-de-saida.md](referencias/formatos-de-saida.md).
 
-The parts that carry the most weight: the **missing-W-9 action list**, because those block
-filing and the deadline is January 31, and the **payment processor note**, because a
-contractor paid only through PayPal or Stripe may already be getting a 1099-K and the
-accountant has to decide whether a 1099-NEC is also needed.
+As partes de maior peso: a **lista de ação de W-9 ausentes**, porque eles bloqueiam
+a declaração e o prazo é 31 de janeiro, e a **nota sobre processadores de pagamento**, porque um
+prestador pago só por PayPal ou Stripe pode já estar recebendo um 1099-K e o
+contador precisa decidir se um 1099-NEC também é necessário.
 
 ---
 
-## Guardrails
+## Limites de segurança
 
-- **Name the tax year in every output.** The brackets, wage base, and due dates in
-  [referencias/premissas-de-calculo.md](referencias/premissas-de-calculo.md) are
-  **2025 figures**. Preparing a different year: say so loudly before showing any number,
-  then cite current figures from IRS.gov or ask the owner. **Never invent a bracket,
-  a wage base, or a due date.**
-- **Not tax advice.** Open every deliverable with this: "Prepared for review by your accountant — not tax advice." Include it in the document header, not just in chat.
-- **State every assumption.** If you assumed a 22% bracket, say so. If you excluded state taxes, say so. The accountant will adjust; give them the levers.
-- **Don't merge payees automatically.** Flag likely duplicates for human review.
-- **Don't file anything.** The output is prep material. Filing is out of scope.
-- **Corporation exemption is a judgment call.** Note it; don't auto-exclude.
-- **Never reproduce a contractor's SSN or a full bank or card number** in the packet, the chat, or a rendered page. A business EIN on a 1099 is the one designed exception (`../../compartilhado/dados-pessoais.md`).
+- **Cite o ano fiscal em toda saída.** As faixas, a base salarial e as datas de vencimento de
+  [referencias/premissas-de-calculo.md](referencias/premissas-de-calculo.md) são
+  **números de 2025**. Ao preparar outro ano: diga isso bem alto antes de mostrar qualquer número,
+  depois cite números atuais do IRS.gov ou pergunte ao dono. **Nunca invente uma faixa,
+  uma base salarial ou uma data de vencimento.**
+- **Não é aconselhamento tributário.** Abra todo entregável com isto: "Preparado para revisão do seu contador — não é aconselhamento tributário." Inclua no cabeçalho do documento, não só na conversa.
+- **Declare toda premissa.** Se supôs uma faixa de 22%, diga. Se excluiu impostos estaduais, diga. O contador vai ajustar; dê a ele as alavancas.
+- **Não una beneficiários automaticamente.** Sinalize prováveis duplicatas para revisão humana.
+- **Não declare nada.** A saída é material de preparação. Declarar está fora do escopo.
+- **A isenção de corporações é uma questão de julgamento.** Observe; não exclua automaticamente.
+- **Nunca reproduza o SSN de um prestador nem um número completo de conta ou cartão** no pacote, na conversa ou em uma página apresentada. O EIN de um negócio em um 1099 é a única exceção planejada (`../../compartilhado/dados-pessoais.md`).
 
-## More sources
+## Mais fontes
 
-- **Gusto** — payroll actually run: wages, withholdings, and contractor payments. This deepens both modes — quarterly estimates stop guessing at payroll figures, and 1099 prep can reconcile contractor payments against what Gusto already filed. When Gusto shows a 1099 was already issued for a payee, flag it rather than double-preparing.
-- **Xero** — P&L for the quarterly path; bills and payments by contact for the payee list; and, for a US organisation, a 1099 report summary that is the expected output of Path 2 in one read. Queries in `referencias/consultas-aos-conectores.md`.
-- **Ramp, Expensify** — card spend and expense detail for the deduction side of the quarterly estimate, and vendor payment detail that helps confirm the 1099 list is complete. Expensify's receipt filter finds the expenses that will not survive substantiation, which is the flag an accountant most wants before filing.
-- **MYOB** — P&L only, for MYOB shops. Read-only, three financial years of history, **and no contractor or vendor payee detail** — so it feeds the quarterly estimate and plays no part in 1099 prep.
+- **Gusto** — a folha que de fato rodou: salários, retenções e pagamentos a prestadores. Aprofunda os dois modos: as estimativas trimestrais param de adivinhar os números da folha, e a preparação dos 1099 pode conciliar os pagamentos a prestadores com o que o Gusto já declarou. Quando o Gusto mostrar que um 1099 já foi emitido para um beneficiário, sinalize em vez de preparar em dobro.
+- **Xero** — resultado para o caminho trimestral; contas e pagamentos por contato para a lista de beneficiários; e, para uma organização dos EUA, um resumo de relatório 1099 que é a saída esperada do Caminho 2 em uma leitura. Consultas em `referencias/consultas-aos-conectores.md`.
+- **Ramp, Expensify** — gastos de cartão e detalhe de despesas para o lado das deduções da estimativa trimestral, e detalhe de pagamentos a fornecedores que ajuda a confirmar que a lista de 1099 está completa. O filtro de comprovantes do Expensify acha as despesas que não vão resistir a uma comprovação, que é o alerta que um contador mais quer antes de declarar.
+- **MYOB** — só resultado, para quem usa MYOB. Só leitura, três exercícios de histórico, **e nenhum detalhe por prestador ou fornecedor beneficiário**; então alimenta a estimativa trimestral e não participa da preparação dos 1099.
 
-Same tax math, same accountant packet. More sources, fewer assumptions to state.
+A mesma conta de impostos, o mesmo pacote para o contador. Mais fontes, menos premissas a declarar.
 
-## Output
+## Saída
 
-**Deliver the estimate or 1099 package per the owner's stored output preference — never default to a markdown file.** Check the `## Business context` block's `Output preference` (shared style guide rule, `../../compartilhado/estilo-do-artefato.md`):
+**Entregue a estimativa ou o pacote de 1099 conforme a preferência de saída salva do dono; nunca use um arquivo markdown como padrão.** Verifique o `Output preference` do bloco `## Business context` (regra do guia de estilo compartilhado, `../../compartilhado/estilo-do-artefato.md`):
 
-- **Visual artifact (the default):** render the summary as an HTML page in the house style — the estimate or 1099 count as the lead stat tile, the assumptions table, missing W-9s as rows with a pill each, and the deadline up top. Open with the not-tax-advice line. The accountant documents themselves keep the structure in `referencias/formatos-de-saida.md`.
-- **docx / md / notion / canva preference:** deliver the same content in that form — a DOCX or markdown file, a Notion page created via the connector (named destination, never overwriting), or a Canva Doc created via the Canva connector (a new design each run, named with the date; tables become lists); fall back to the visual artifact if Notion or Canva is not connected — and say that is why.
-- **Best for skill:** use the visual artifact — this output is a status page over accountant-bound documents.
+- **Artefato visual (o padrão):** apresente o resumo como página HTML no estilo da casa: a estimativa ou a contagem de 1099 como bloco de número principal, a tabela de premissas, os W-9 ausentes em linhas com uma etiqueta cada e o prazo no topo. Abra com a linha de que não é aconselhamento tributário. Os documentos do contador em si mantêm a estrutura de `referencias/formatos-de-saida.md`.
+- **Preferência docx / md / notion / canva:** entregue o mesmo conteúdo nessa forma: um arquivo DOCX ou markdown, uma página do Notion criada pelo conector (destino indicado, sem nunca sobrescrever) ou um Canva Doc criado pelo conector do Canva (um design novo a cada execução, com a data no nome; tabelas viram listas); se o Notion ou o Canva não estiver conectado, use o artefato visual e diga que o motivo é esse.
+- **O melhor para a habilidade:** use o artefato visual; esta saída é uma página de situação sobre documentos destinados ao contador.
 
-## After the packet
+## Depois do pacote
 
-The estimate or the 1099 package is in the accountant's hands, assumptions stated. The natural next step is "close the month" — `/fechar-o-mes` keeps the next estimate running on reconciled numbers instead of the raw register. Also nearby: "cash forecast" (`prever-fluxo-de-caixa`) to confirm the payment clears on its due date, and "who owes me money" (`cobrar-faturas`) if collections need to cover it. Offer at most three, and skip any offer the owner already declined this session.
+A estimativa ou o pacote de 1099 está nas mãos do contador, com as premissas declaradas. O próximo passo natural é "feche o mês": `/fechar-o-mes` mantém a próxima estimativa rodando sobre números conciliados em vez do registro bruto. Também por perto: "previsão de caixa" (`prever-fluxo-de-caixa`), para confirmar que o pagamento cabe na data de vencimento, e "quem me deve dinheiro?" (`cobrar-faturas`), se os recebimentos precisarem cobri-lo. Ofereça no máximo três e pule qualquer oferta que o dono já recusou nesta sessão.
 
-## Reference files
+## Arquivos de referência
 
-- [referencias/premissas-de-calculo.md](referencias/premissas-de-calculo.md) — full tax math, 2025 bracket table, SE tax walkthrough, YTD-vs-annualized, missed quarters
-- [referencias/formatos-de-saida.md](referencias/formatos-de-saida.md) — document structure for both the quarterly summary and the 1099 package
-- [referencias/consultas-aos-conectores.md](referencias/consultas-aos-conectores.md) — how to pull data from each ledger (MYOB, NetSuite, QuickBooks, Xero, Zoho Books), PayPal, Square, and Stripe, including the vendor-level fallback
-- [referencias/armadilhas.md](referencias/armadilhas.md) — Good / Bad patterns for common failure modes
-- [referencias/exemplos/estimativa-trimestral.md](referencias/exemplos/estimativa-trimestral.md) — worked quarterly estimate example
-- [referencias/exemplos/formulario-1099-anual.md](referencias/exemplos/formulario-1099-anual.md) — worked year-end 1099 prep example
+- [referencias/premissas-de-calculo.md](referencias/premissas-de-calculo.md) — a conta completa de impostos, a tabela de faixas de 2025, o passo a passo do imposto SE, acumulado e anualizado, trimestres perdidos
+- [referencias/formatos-de-saida.md](referencias/formatos-de-saida.md) — estrutura do documento do resumo trimestral e do pacote de 1099
+- [referencias/consultas-aos-conectores.md](referencias/consultas-aos-conectores.md) — como puxar dados de cada sistema contábil (MYOB, NetSuite, QuickBooks, Xero, Zoho Books), do PayPal, do Square e do Stripe, inclusive a alternativa por fornecedor
+- [referencias/armadilhas.md](referencias/armadilhas.md) — padrões Certo / Errado para modos de falha comuns
+- [referencias/exemplos/estimativa-trimestral.md](referencias/exemplos/estimativa-trimestral.md) — exemplo resolvido de estimativa trimestral
+- [referencias/exemplos/formulario-1099-anual.md](referencias/exemplos/formulario-1099-anual.md) — exemplo resolvido de preparação anual dos 1099
 
 ## Usar uma ferramenta que não está na lista
 

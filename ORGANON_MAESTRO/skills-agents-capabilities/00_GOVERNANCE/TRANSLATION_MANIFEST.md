@@ -5,10 +5,10 @@
 | `small-business` → `pequenos-negocios` | Total |
 |---|---|
 | Arquivos com identificadores migrados | 214 de 214 |
-| Arquivos traduzidos por completo | 175 |
-| Skills com descrição traduzida e corpo pendente | 5 |
-| Arquivos com todo o texto pendente | 33 |
-| Palavras traduzidas | 173477 de 214238 (81.0%) |
+| Arquivos traduzidos por completo | 182 |
+| Skills com descrição traduzida e corpo pendente | 4 |
+| Arquivos com todo o texto pendente | 27 |
+| Palavras traduzidas | 181046 de 214238 (84.5%) |
 
 ## Regra de nomes
 
@@ -199,13 +199,13 @@
 | `skills/seo-ai-visibility/reference/content_rewrite.md` | `habilidades/melhorar-visibilidade-online/referencias/reescrever-conteudo.md` | Traduzido | — | paridade estrutural |
 | `skills/seo-ai-visibility/reference/ai_visibility.md` | `habilidades/melhorar-visibilidade-online/referencias/visibilidade-em-ia.md` | Traduzido | — | paridade estrutural |
 | `skills/call-list/SKILL.md` | `habilidades/montar-lista-de-ligacoes/SKILL.md` | Traduzido | — | paridade estrutural |
-| `skills/tax-season-organizer/SKILL.md` | `habilidades/organizar-documentos-fiscais/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
-| `skills/tax-season-organizer/reference/gotchas.md` | `habilidades/organizar-documentos-fiscais/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/tax-season-organizer/reference/connector-queries.md` | `habilidades/organizar-documentos-fiscais/referencias/consultas-aos-conectores.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/tax-season-organizer/reference/examples/quarterly-estimate.md` | `habilidades/organizar-documentos-fiscais/referencias/exemplos/estimativa-trimestral.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/tax-season-organizer/reference/examples/year-end-1099.md` | `habilidades/organizar-documentos-fiscais/referencias/exemplos/formulario-1099-anual.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/tax-season-organizer/reference/output-formats.md` | `habilidades/organizar-documentos-fiscais/referencias/formatos-de-saida.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/tax-season-organizer/reference/calculation-assumptions.md` | `habilidades/organizar-documentos-fiscais/referencias/premissas-de-calculo.md` | Pendente | só identificadores e caminhos migrados | links |
+| `skills/tax-season-organizer/SKILL.md` | `habilidades/organizar-documentos-fiscais/SKILL.md` | Traduzido | — | paridade estrutural |
+| `skills/tax-season-organizer/reference/gotchas.md` | `habilidades/organizar-documentos-fiscais/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
+| `skills/tax-season-organizer/reference/connector-queries.md` | `habilidades/organizar-documentos-fiscais/referencias/consultas-aos-conectores.md` | Traduzido | — | paridade estrutural |
+| `skills/tax-season-organizer/reference/examples/quarterly-estimate.md` | `habilidades/organizar-documentos-fiscais/referencias/exemplos/estimativa-trimestral.md` | Traduzido | — | paridade estrutural |
+| `skills/tax-season-organizer/reference/examples/year-end-1099.md` | `habilidades/organizar-documentos-fiscais/referencias/exemplos/formulario-1099-anual.md` | Traduzido | — | paridade estrutural |
+| `skills/tax-season-organizer/reference/output-formats.md` | `habilidades/organizar-documentos-fiscais/referencias/formatos-de-saida.md` | Traduzido | — | paridade estrutural |
+| `skills/tax-season-organizer/reference/calculation-assumptions.md` | `habilidades/organizar-documentos-fiscais/referencias/premissas-de-calculo.md` | Traduzido | — | paridade estrutural |
 | `skills/inbox-manager/SKILL.md` | `habilidades/organizar-emails/SKILL.md` | Traduzido | — | paridade estrutural |
 | `skills/inbox-manager/reference/gotchas.md` | `habilidades/organizar-emails/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
 | `skills/inbox-manager/reference/handoffs.md` | `habilidades/organizar-emails/referencias/encaminhamentos.md` | Traduzido | — | paridade estrutural |

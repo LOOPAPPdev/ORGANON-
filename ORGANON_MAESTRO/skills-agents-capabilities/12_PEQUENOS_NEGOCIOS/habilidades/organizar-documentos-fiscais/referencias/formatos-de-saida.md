@@ -1,68 +1,68 @@
-# Output Formats
+# Formatos de saída
 
-The document structure for each of the two paths. Both open with the not-tax-advice line
-in the header itself, not just in chat.
-
----
-
-## Path 1 — Quarterly estimated tax summary
-
-Sections in this order:
-
-1. **Header** — H2 reading "Estimated tax summary", the quarter, and the **tax year**.
-   Subline: prepared date, the year the rate tables came from, and "For review by your
-   accountant."
-
-2. **YTD snapshot** — Bold lines showing YTD net profit with its date range, estimated
-   annual net profit annualized from YTD, and the assumed business type (sole proprietor,
-   S-corp, and so on). Flag the business type as assumed, not confirmed.
-
-3. **Self-employment tax** — The SE tax calculation on **annualized** net profit: times
-   92.35%, times 15.3%, and the deductible SE half.
-
-4. **Federal income tax estimate** — Adjusted net income, the assumed bracket (default 22%,
-   with a note to confirm with the accountant), and the federal estimate.
-
-5. **Total estimated annual liability** — SE tax plus federal income tax.
-
-6. **Quarterly payment** — Total liability minus payments already made, divided by the
-   quarters still ahead, with the dollar amount due and the due date. Any missed quarter
-   gets its own catch-up line, separate from the next payment.
-
-7. **Safe harbor note** — Remind the owner to ensure total payments meet 100% of
-   prior-year tax, or 110% if AGI exceeded USD 150k.
-
-8. **Assumptions** — Bullet every assumption: bracket rate, business structure, state
-   taxes excluded, deductible SE half included, and deductions not applied (home office,
-   QBI, depreciation).
+A estrutura do documento de cada um dos dois caminhos. Os dois abrem com a linha de que não é aconselhamento
+tributário no próprio cabeçalho, não só na conversa.
 
 ---
 
-## Path 2 — 1099 prep package
+## Caminho 1 — Resumo de imposto estimado trimestral
 
-Sections in this order:
+Seções nesta ordem:
 
-1. **Header** — H2 reading "1099 prep list" and the tax year. Subline: prepared date,
-   "For review by your accountant," and "Not tax advice."
+1. **Cabeçalho** — H2 com "Resumo de imposto estimado", o trimestre e o **ano fiscal**.
+   Sublinha: data de preparação, o ano de onde vieram as tabelas de alíquotas e "Para revisão do seu
+   contador."
 
-2. **Summary** — Bullet counts: total contractors paid, number requiring a 1099-NEC (at or
-   above USD 600 for services), number missing a W-9 with the January 31 filing deadline
-   noted, and number near-threshold flagged for review.
+2. **Retrato do acumulado** — linhas em negrito com o lucro líquido acumulado e o intervalo de datas, o lucro
+   líquido anual estimado projetado a partir dele e o tipo de negócio suposto (empresário individual,
+   S-corp e assim por diante). Sinalize o tipo de negócio como suposto, não confirmado.
 
-3. **1099-NEC candidates table** — Columns: payee name, total paid, data sources, W-9
-   status (on file, missing, unknown), and notes. Flag any payee paid via PayPal or Stripe
-   with a note that the platform may issue its own 1099-K.
+3. **Imposto de trabalho autônomo** — o cálculo do imposto SE sobre o lucro líquido **anualizado**: vezes
+   92.35%, vezes 15.3%, e a metade dedutível do SE.
 
-4. **Missing W-9 action list** — Numbered list of contractors who need to provide a W-9
-   before filing, with amounts paid and a reminder to request the form.
+4. **Estimativa do imposto de renda federal** — lucro líquido ajustado, a faixa suposta (padrão de 22%,
+   com uma nota para confirmar com o contador) e a estimativa federal.
 
-5. **Near-threshold table** — Payees paid USD 400 to USD 599, flagged for accountant review,
-   with a note to verify no additional payments were missed.
+5. **Obrigação anual total estimada** — imposto SE mais imposto de renda federal.
 
-6. **Payment processor note** — Explain that PayPal and Stripe issue their own 1099-K
-   forms, and the accountant should confirm whether a 1099-NEC is also needed for
-   contractors paid exclusively through those platforms.
+6. **Pagamento trimestral** — obrigação total menos os pagamentos já feitos, dividida pelos
+   trimestres que ainda restam, com o valor devido e a data de vencimento. Todo trimestre perdido
+   ganha a própria linha de regularização, separada do próximo pagamento.
 
-7. **Next steps checklist** — Action items for the accountant: collect missing W-9s,
-   confirm unknowns, review near-threshold payees, verify corporation exemptions, confirm
-   1099-K overlap handling, and file by January 31.
+7. **Nota da regra de proteção (safe harbor)** — lembre o dono de garantir que o total de pagamentos alcance 100% do
+   imposto do ano anterior, ou 110% se o AGI passou de USD 150k.
+
+8. **Premissas** — um item para cada premissa: alíquota da faixa, estrutura do negócio, impostos
+   estaduais excluídos, metade dedutível do SE incluída e deduções não aplicadas (escritório em casa,
+   QBI, depreciação).
+
+---
+
+## Caminho 2 — Pacote de preparação dos 1099
+
+Seções nesta ordem:
+
+1. **Cabeçalho** — H2 com "Lista de preparação dos 1099" e o ano fiscal. Sublinha: data de preparação,
+   "Para revisão do seu contador" e "Não é aconselhamento tributário."
+
+2. **Resumo** — contagens em itens: total de prestadores pagos, quantos exigem um 1099-NEC (a partir
+   de USD 600 por serviços), quantos estão sem W-9, com o prazo de declaração de 31 de janeiro
+   observado, e quantos quase no limite sinalizados para revisão.
+
+3. **Tabela de candidatos ao 1099-NEC** — colunas: nome do beneficiário, total pago, fontes de dados, situação
+   do W-9 (registrado, ausente, desconhecido) e observações. Sinalize todo beneficiário pago por PayPal ou Stripe
+   com uma nota de que a plataforma pode emitir o próprio 1099-K.
+
+4. **Lista de ação de W-9 ausentes** — lista numerada dos prestadores que precisam fornecer um W-9
+   antes da declaração, com os valores pagos e um lembrete para pedir o formulário.
+
+5. **Tabela de quase no limite** — beneficiários pagos de USD 400 a USD 599, sinalizados para revisão do contador,
+   com uma nota para verificar se nenhum outro pagamento ficou de fora.
+
+6. **Nota sobre processadores de pagamento** — explique que PayPal e Stripe emitem os próprios formulários
+   1099-K e que o contador deve confirmar se um 1099-NEC também é necessário para
+   prestadores pagos só por essas plataformas.
+
+7. **Lista de próximos passos** — itens de ação para o contador: coletar os W-9 ausentes,
+   confirmar os desconhecidos, revisar os beneficiários quase no limite, verificar isenções de corporações, confirmar
+   o tratamento da sobreposição do 1099-K e declarar até 31 de janeiro.
