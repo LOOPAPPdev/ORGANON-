@@ -1,203 +1,203 @@
-# QuickBooks report traps
+# Armadilhas de relatórios do QuickBooks
 
-**Connector-specific.** This file documents real behaviour of one connector;
-it is a gotcha list, not a preference for or against QuickBooks
-(`neutralidade-de-conectores.md`). For MYOB, NetSuite, and Xero
-the same read-the-rows discipline
-almost certainly applies, but nothing here has been verified against them.
+**Específico de um conector.** Este arquivo documenta o comportamento real de um conector;
+é uma lista de armadilhas, não uma preferência a favor ou contra o QuickBooks
+(`neutralidade-de-conectores.md`). Para MYOB, NetSuite e Xero,
+a mesma disciplina de ler as linhas
+quase certamente se aplica, mas nada aqui foi verificado neles.
 
-Seven ways a QuickBooks tool will hand you a confident, wrong number.
-Every skill that calls
-any QuickBooks tool — reports, aging, payroll — must apply every rule here.
+Sete formas de uma ferramenta do QuickBooks entregar um número errado com segurança.
+Toda habilidade que chama
+qualquer ferramenta do QuickBooks (relatórios, contas por idade, folha) deve aplicar todas as regras daqui.
 
-The theme: **a QuickBooks tool's convenience answer — a `summary` object, a
-readiness flag — is not trustworthy when the rows say otherwise. Total the
-rows yourself, and believe the call that returned rows.**
+O tema: **a resposta de conveniência de uma ferramenta do QuickBooks (um objeto `summary`, uma
+marcação de prontidão) não é confiável quando as linhas dizem outra coisa. Some as
+linhas você mesmo e acredite na chamada que retornou linhas.**
 
 ---
 
-## Trap 1 — a constrained call reports its own subset as the whole book
+## Armadilha 1 — uma chamada limitada informa a própria parte como se fosse o todo
 
-Aging reports must be constrained or they overflow the output limit. But the
-`summary` block on a constrained call is computed over **only the rows that came
-back**, and it is not labelled as partial.
+Relatórios de contas por idade precisam ser limitados, ou estouram o limite de saída. Mas o
+bloco `summary` de uma chamada limitada é calculado **só sobre as linhas que
+voltaram**, e não é rotulado como parcial.
 
-Measured on the same ledger, same day:
+Medido na mesma contabilidade, no mesmo dia:
 
-| Call | `summary.totalReceivables` | Customers | 91+ bucket |
+| Chamada | `summary.totalReceivables` | Clientes | Faixa 91+ |
 |---|---|---|---|
 | `top_n = 10` | USD 25,907.38 | 10 | USD 0 |
-| no `top_n` | USD 37,054.65 | 20 | USD 467.00 |
+| sem `top_n` | USD 37,054.65 | 20 | USD 467.00 |
 
-The top-10 call understates receivables by 30% and reports the 91-day bucket as
-empty. The one genuinely bad debt on the book — the customer the skill exists to
-surface — disappears silently. Nothing in the response says it was truncated.
+A chamada dos 10 maiores subestima os recebíveis em 30% e informa a faixa de 91 dias como
+vazia. A única dívida realmente ruim (o cliente que a habilidade existe para
+mostrar) some em silêncio. Nada na resposta diz que ela foi cortada.
 
-**The rule.** A constrained call answers "who are the biggest offenders," never
-"what is the total." When a skill needs both a ranked list and a true total, it
-takes two calls:
+**A regra.** Uma chamada limitada responde "quem são os maiores devedores", nunca
+"qual é o total". Quando uma habilidade precisa de uma lista ordenada e de um total verdadeiro, faz
+duas chamadas:
 
-1. A constrained call for the names and the ranking.
-2. A separate call for the total — the balance-sheet A/R or A/P line, which is
-   always the whole book and always small.
+1. Uma chamada limitada para os nomes e a ordem.
+2. Uma chamada separada para o total: a linha de contas a receber ou a pagar do balanço, que é
+   sempre a contabilidade inteira e sempre pequena.
 
-Never quote `summary.totalReceivables` or `summary.totalPayables` from a
-constrained call. If only the constrained call is available, label the figure
-"top N only" in the output and say so out loud.
+Nunca cite `summary.totalReceivables` nem `summary.totalPayables` de uma
+chamada limitada. Se só a chamada limitada estiver disponível, rotule o valor como
+"só os N maiores" no resultado e diga isso em voz alta.
 
-## Trap 2 — the P&L summary reports expenses as zero
+## Armadilha 2 — o resumo do resultado informa despesas como zero
 
-The profit-and-loss response carries a top-level summary that disagrees with its
-own rows. For example:
+A resposta da demonstração de resultado traz um resumo no topo que discorda das
+próprias linhas. Por exemplo:
 
-- Rows: `Expenses` total `USD 984,590.63`
-- Summary: `totalExpenses: 0`, `summaryBreakdown.expenses: 0`
-- Summary: `grossProfit` equal to total income, `grossProfitMargin: 100`
+- Linhas: `Expenses` soma `USD 984,590.63`
+- Resumo: `totalExpenses: 0`, `summaryBreakdown.expenses: 0`
+- Resumo: `grossProfit` igual à receita total, `grossProfitMargin: 100`
 
-`netIncome` is correct, because it is computed from the real expense figure. So
-the error is invisible unless a skill reads `totalExpenses`, `grossProfit`, or
-`grossProfitMargin` directly — and any skill that does will report a business
-with no costs and a perfect margin.
+`netIncome` está correto, porque é calculado com o valor real das despesas. Por isso
+o erro é invisível, a menos que uma habilidade leia `totalExpenses`, `grossProfit` ou
+`grossProfitMargin` diretamente. E toda habilidade que faz isso relata um negócio
+sem custos e com margem perfeita.
 
-**The rule.** Take income, expenses and COGS from the report rows, or from
-`monthlyBreakdown`, which is also correct. Treat `totalExpenses`, `grossProfit`
-and `grossProfitMargin` on the summary as unset. Only `netIncome` and
-`totalIncome` may be read from the summary.
+**A regra.** Tire receita, despesas e custo das vendas das linhas do relatório ou de
+`monthlyBreakdown`, que também está correto. Trate `totalExpenses`, `grossProfit`
+e `grossProfitMargin` do resumo como não preenchidos. Só `netIncome` e
+`totalIncome` podem ser lidos do resumo.
 
-**Sanity check before publishing any margin figure:** a gross margin of exactly
-100%, or a business showing zero expenses against real revenue, means this trap
-fired. Recompute from the rows rather than reporting it.
+**Conferência antes de publicar qualquer margem:** uma margem bruta de exatamente
+100%, ou um negócio com zero despesas e receita real, significa que esta armadilha
+disparou. Recalcule pelas linhas em vez de relatar.
 
-## Trap 3 — sales by customer double-counts parents
+## Armadilha 3 — vendas por cliente conta em dobro os clientes principais
 
-The sales-by-customer summary returns two rows for any customer with
-sub-customers underneath it: a summary row for the parent, and a separate total
-row carrying the same figure. The report's own top-customer list contains both.
+O resumo de vendas por cliente retorna duas linhas para todo cliente que tem
+subclientes: uma linha de resumo do cliente principal e uma linha de total
+separada com o mesmo valor. A própria lista de maiores clientes do relatório contém as duas.
 
-Read naively, a customer appears twice in the ranking and every concentration
-figure derived from it is overstated. This matters most where concentration is
-reported to a board.
+Lido sem cuidado, um cliente aparece duas vezes na ordem, e todo número de
+concentração derivado disso fica inflado. Isso importa mais quando a concentração é
+relatada a um conselho.
 
-**The rule.** Drop rows whose metadata type marks them as a total before you
-rank, sum, or compute concentration. Keep the parent summary row; it is the real
-one. Sales-by-**product** is unaffected — it has no parent/child structure.
+**A regra.** Descarte as linhas cujo tipo nos metadados as marca como total antes de
+ordenar, somar ou calcular concentração. Mantenha a linha de resumo do cliente principal; ela é a
+verdadeira. Vendas por **produto** não são afetadas: não têm estrutura de principal e subordinado.
 
 ---
 
-## Trap 4 — sales by product ignores the dates you asked for
+## Armadilha 4 — vendas por produto ignora as datas pedidas
 
-`qbo_accounting_get_sales_by_product_summary` accepts `startDate` and `endDate`
-and then discards them. It always returns year-to-date, and it says so quietly:
-the payload carries `"period": "This Year"` while the request asked for a
-quarter.
+`qbo_accounting_get_sales_by_product_summary` aceita `startDate` e `endDate`
+e depois os descarta. Retorna sempre o ano até agora, e avisa discretamente:
+os dados trazem `"period": "This Year"` enquanto o pedido era de um
+trimestre.
 
-Same call, two different ranges:
+Mesma chamada, dois períodos diferentes:
 
-| Requested range | Returned |
+| Período pedido | Retornado |
 |---|---|
-| 2026-04-01 → 2026-06-30 | USD 36,587.65, 22 units, `period: "This Year"` |
-| 2026-01-01 → 2026-01-31 | USD 36,587.65, 22 units, `period: "This Year"` |
+| 2026-04-01 → 2026-06-30 | USD 36,587.65, 22 unidades, `period: "This Year"` |
+| 2026-01-01 → 2026-01-31 | USD 36,587.65, 22 unidades, `period: "This Year"` |
 
-Identical to the cent. The parameters do nothing.
+Idênticos até o centavo. Os parâmetros não fazem nada.
 
-This is worse than a wrong total, because it destroys every comparison built on
-it. Ask for this quarter and last quarter and you get the same number twice, so
-**every product's growth rate computes to exactly zero** and the trend reads as
-flat no matter what actually happened. A "top and bottom performers this
-quarter" section is silently a year-to-date list.
+Isto é pior que um total errado, porque destrói toda comparação feita com
+ele. Peça este trimestre e o anterior e você recebe o mesmo número duas vezes, então
+**a taxa de crescimento de todo produto dá exatamente zero** e a tendência parece
+estável, não importa o que aconteceu. Uma seção "melhores e piores do
+trimestre" é, em silêncio, uma lista do ano até agora.
 
-**The rule.** Never present this report as covering a period. Read `period` off
-the payload and label the figures with what actually came back. When a skill
-genuinely needs product revenue for a window — a quarterly review, a reorder
-cycle, a price check — get it from a source that honours dates (the invoice
-list, or Shopify's sales dataset for the online slice) and say which was used.
-Never report period-over-period product growth from this call.
-
----
-
-## Trap 5 — product detail covers a fraction of revenue
-
-The same call returns one product, Wholesale Coffee, at USD 36,587.65. The P&L for
-the same quarter reports USD 971,794.04 of income. **The product report covers 3.8%
-of the business.** The rest is revenue booked without product detail — deposits,
-journal entries, café takings — and it is invisible to every product-level view.
-
-Nothing in the payload says so. `% of Sales` reads `100.0%`, because it means
-100% of the rows returned, not 100% of the company.
-
-**The rule.** Before reasoning from any product breakdown, total it and compare
-against income for the same period. When the breakdown covers materially less
-than the P&L, say what share it covers before the first conclusion:
-
-> *"Product-level detail covers USD 36,588 of the quarter's USD 971,794 — about 4%.
-> These rankings describe the wholesale line only, not the business."*
-
-A margin analysis, a price recommendation, or a board-facing "top products"
-section built on 4% of revenue while implying it describes the whole company is
-the same error as a 100% gross margin, arriving by a different door.
+**A regra.** Nunca apresente este relatório como se cobrisse um período. Leia `period`
+nos dados e rotule os valores com o que realmente voltou. Quando uma habilidade
+precisar mesmo da receita por produto de um intervalo (uma revisão trimestral, um ciclo de
+reposição, uma checagem de preço), busque em uma fonte que respeite datas (a lista de
+faturas, ou o conjunto de dados de vendas do Shopify para a parte online) e diga qual foi usada.
+Nunca relate crescimento de produto entre períodos com esta chamada.
 
 ---
 
-## Trap 6 — the AP aging summary nets vendor credits into the buckets
+## Armadilha 5 — o detalhe por produto cobre uma fração da receita
 
-`qbo_accounting_get_ap_aging_summary` subtracts a vendor's credits (credit
-memos, overpayments, returns) inside the aging buckets instead of showing
-them separately. A vendor with a large credit drags a whole bucket negative,
-and the report's overdue total goes with it. For example, an overdue total of
-**USD -10,976.21**. The detail call for the same day
-(`qbo_accounting_get_ap_aging_detail`) lists every open bill and credit as
-its own row with the right sign.
+A mesma chamada retorna um produto, Wholesale Coffee, com USD 36,587.65. O resultado do
+mesmo trimestre informa USD 971,794.04 de receita. **O relatório por produto cobre 3.8%
+do negócio.** O resto é receita lançada sem detalhe de produto (depósitos,
+lançamentos contábeis, vendas dos cafés) e é invisível em toda visão por produto.
 
-**The rule.** The summary is not a source for anything, including a
-ranking: its per-vendor totals are already netted, so a vendor with USD 2.4M
-overdue and a USD 1.5M credit ranks at USD 911k. For what is overdue, what is
-due this week, what a vendor is owed, and who is owed the most, read the
-detail report and total the rows yourself: bills by due date, credits kept
-apart and reported as credits. Constrain it (Trap 1): `due_before` for a
-window, `vendor_name` for one vendor; the whole-book total is the balance
-sheet's A/P line. A negative figure anywhere in a summary means this trap
-fired; say the vendor holds a credit rather than reporting negative overdue
-money.
+Nada nos dados diz isso. `% of Sales` mostra `100.0%`, porque quer dizer
+100% das linhas retornadas, não 100% da empresa.
 
-This is the payables twin of `processar-contas-a-pagar`'s "a vendor total is a net figure"
-rule, which applies the same reading to any aging source.
+**A regra.** Antes de raciocinar com qualquer divisão por produto, some-a e compare
+com a receita do mesmo período. Quando a divisão cobre bem menos
+que o resultado, diga que parte ela cobre antes da primeira conclusão:
+
+> *"O detalhe por produto cobre USD 36,588 dos USD 971,794 do trimestre, cerca de 4%.
+> Esta ordem descreve só a linha de atacado, não o negócio."*
+
+Uma análise de margem, uma recomendação de preço ou uma seção "principais
+produtos" para o conselho, feita com 4% da receita e dando a entender que descreve a empresa toda, é
+o mesmo erro de uma margem bruta de 100%, chegando por outra porta.
 
 ---
 
-## Trap 7 — payroll readiness contradicts the employee list
+## Armadilha 6 — o resumo de contas a pagar por idade abate créditos de fornecedores nas faixas
 
-`qbo_payroll_get_company_payroll_readiness` and `qbo_payroll_get_employees`
-are answered from different places, and they disagree. On one
-company, same minute:
+`qbo_accounting_get_ap_aging_summary` subtrai os créditos de um fornecedor (notas de
+crédito, pagamentos a mais, devoluções) dentro das faixas de idade em vez de mostrá-los
+à parte. Um fornecedor com um crédito grande deixa uma faixa inteira negativa,
+e o total vencido do relatório vai junto. Por exemplo, um total vencido de
+**USD -10,976.21**. A chamada de detalhe do mesmo dia
+(`qbo_accounting_get_ap_aging_detail`) lista cada conta aberta e cada crédito em
+linha própria, com o sinal certo.
 
-| Call | Answer |
+**A regra.** O resumo não é fonte para nada, nem para uma
+ordem: os totais por fornecedor já vêm abatidos, então um fornecedor com USD 2.4M
+vencidos e um crédito de USD 1.5M aparece com USD 911k. Para saber o que está vencido, o que
+vence esta semana, quanto se deve a um fornecedor e a quem se deve mais, leia o
+relatório de detalhe e some as linhas você mesmo: contas por vencimento, créditos
+separados e relatados como créditos. Limite a chamada (Armadilha 1): `due_before` para um
+intervalo, `vendor_name` para um fornecedor; o total da contabilidade inteira é a linha de contas a pagar do
+balanço. Um valor negativo em qualquer ponto de um resumo significa que esta armadilha
+disparou; diga que o fornecedor tem um crédito em vez de relatar dinheiro vencido
+negativo.
+
+Esta é a irmã, nas contas a pagar, da regra "o total de um fornecedor é um valor líquido" de
+`processar-contas-a-pagar`, que aplica a mesma leitura a qualquer fonte de contas por idade.
+
+---
+
+## Armadilha 7 — a prontidão da folha contradiz a lista de funcionários
+
+`qbo_payroll_get_company_payroll_readiness` e `qbo_payroll_get_employees`
+são respondidas por lugares diferentes, e discordam. Em uma mesma
+empresa, no mesmo minuto:
+
+| Chamada | Resposta |
 |---|---|
 | `qbo_payroll_get_employees` | `total_count: 50` |
 | `qbo_payroll_get_company_payroll_readiness` | `has_employees: false`, `run_payroll_ready: false` |
 
-This is not thin data — fifty employees came back — it is the readiness
-tool reporting a state its sibling disproves. It is a different failure from
-a payroll source that simply returns nothing,
-and `preparar-folha` treats the two differently.
+Isto não é falta de dados (cinquenta funcionários voltaram); é a ferramenta de
+prontidão informando um estado que a ferramenta irmã desmente. É uma falha diferente
+da fonte de folha que simplesmente não retorna nada,
+e `preparar-folha` trata as duas de formas diferentes.
 
-**The rule.** Read both calls. Take the roster from the employee list, since
-it is the call that returned rows. Never stage a run while readiness says
-not ready, whatever the list says. Say both answers to the owner in one line
-so the contradiction is on record, and raise it with the connector rather
-than working around it.
+**A regra.** Leia as duas chamadas. Tire a lista de pessoas da lista de funcionários, porque
+é a chamada que retornou linhas. Nunca prepare uma folha enquanto a prontidão disser
+que não está pronta, diga o que disser a lista. Conte as duas respostas ao dono em uma linha,
+para que a contradição fique registrada, e leve-a ao conector em vez
+de contorná-la.
 
 ---
 
-## Also worth knowing
+## Também vale saber
 
-**COGS may be empty even when costs exist.** Costs booked to an operating
-expense account never reach `totalCogs`, so gross margin reads 100% while the
-business plainly has costs. When `totalCogs` is 0 and expenses are not, say the
-books have no cost-of-goods split rather than reporting a 100% margin.
+**O custo das vendas pode vir vazio mesmo quando há custos.** Custos lançados em uma conta de
+despesa operacional nunca chegam a `totalCogs`, então a margem bruta mostra 100% enquanto o
+negócio claramente tem custos. Quando `totalCogs` é 0 e as despesas não são, diga que a
+contabilidade não separa o custo das vendas, em vez de relatar uma margem de 100%.
 
-**The connector cannot write purchases.** QuickBooks' write surface is
-sales-side only: invoices, estimates, customers, products, payment links,
-recurring invoices, payroll. There is no create-bill, create-vendor or
-create-expense tool. A skill must never offer to enter a bill, create a vendor,
-or record an expense in QuickBooks — it can only read them and stage the work
-elsewhere.
+**O conector não grava compras.** A área de gravação do QuickBooks é
+só do lado das vendas: faturas, orçamentos, clientes, produtos, links de pagamento,
+faturas recorrentes, folha. Não existe ferramenta para criar conta, criar fornecedor nem
+criar despesa. Uma habilidade nunca deve oferecer lançar uma conta, criar um fornecedor
+ou registrar uma despesa no QuickBooks: pode apenas lê-los e preparar o trabalho
+em outro lugar.

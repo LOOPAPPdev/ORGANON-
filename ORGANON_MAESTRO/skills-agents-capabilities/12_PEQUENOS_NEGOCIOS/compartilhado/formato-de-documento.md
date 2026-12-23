@@ -1,91 +1,91 @@
-# Document format preference — plugin-wide default and override
+# Preferência de formato de documento — padrão e exceção de todo o plugin
 
-**Scope:** skills that hand the owner a document meant to leave the
-conversation — a proposal, a job post, a hiring packet. This is not about
-dashboards, call sheets, or anything read once and acted on inside chat —
-`compartilhado/estilo-do-artefato.md`'s own delivery rule already covers those, and
-this file does not change them.
+**Alcance:** habilidades que entregam ao dono um documento feito para sair da
+conversa: uma proposta, um anúncio de vaga, um pacote de contratação. Isto não trata de
+painéis, listas de ligações nem de nada lido uma vez e usado dentro da conversa:
+a regra de entrega de `compartilhado/estilo-do-artefato.md` já cobre esses casos, e
+este arquivo não os altera.
 
 ---
 
-## The preference
+## A preferência
 
-Set once during `configurar-pequeno-negocio`, stored in the Cowork session memory directory
-as the `Output preference` line of the `## Business context` block (the block
-format is in `habilidades/configurar-pequeno-negocio/referencias/lista-de-configuracao.md`). The six
-stored values are `visual artifacts`, `docx`, `md`, `notion`, `canva`, `best
-for skill`; the six choices below map onto them in that order:
+Definida uma vez em `configurar-pequeno-negocio`, guardada no diretório de memória da sessão do Cowork
+como a linha `Output preference` do bloco `## Business context` (o formato do bloco
+está em `habilidades/configurar-pequeno-negocio/referencias/lista-de-configuracao.md`). Os
+seis valores salvos são `visual artifacts`, `docx`, `md`, `notion`, `canva`, `best
+for skill`; as seis opções abaixo correspondem a eles nessa ordem:
 
-Six options, asked as multiple choice:
+Seis opções, perguntadas como múltipla escolha:
 
-- **A styled page here (HTML artifact)** — the default, and what most owners
-  want most of the time. Easy to view, easy to share a link to, nothing to
-  download.
-- **Word documents (.docx)** — for owners who print, email as attachments, or
-  need to hand-edit in Word before sending.
-- **Plain markdown or text files** — for owners pasting content into their
-  own tools (a job board, an ATS, a CMS) rather than sending a file as-is.
-- **Notion pages** — the document is created as a page via the Notion
-  connector, in a destination the owner names, never overwriting an existing
-  page. If Notion is not connected this run, say so and fall back to the HTML
-  artifact; do not block the deliverable. The write rules are the same ones
-  `compartilhado/estilo-do-artefato.md` sets for the `notion` preference.
-- **Canva Docs** — the document is created as a Canva Doc via the Canva
-  connector, a new design each run, named with the date, content placed
-  verbatim. If Canva is not connected this run, say so and fall back to the
-  HTML artifact; do not block the deliverable. The write rules and the
-  content limits (no tables, charts, or links in a Canva Doc) are the ones
-  `compartilhado/estilo-do-artefato.md` sets for the `canva` preference.
-- **Whichever fits the moment** — the owner is fine leaving it to judgment
-  call per document. Treat this the same as no preference at all.
+- **Uma página com estilo aqui (artefato HTML)** — o padrão, e o que a maioria dos donos
+  quer na maior parte do tempo. Fácil de ver, fácil de compartilhar por link, nada para
+  baixar.
+- **Documentos Word (.docx)** — para donos que imprimem, enviam por e-mail como anexo ou
+  precisam editar à mão no Word antes de enviar.
+- **Arquivos simples de markdown ou texto** — para donos que colam o conteúdo nas
+  próprias ferramentas (um site de vagas, um ATS, um CMS) em vez de enviar um arquivo como está.
+- **Páginas do Notion** — o documento é criado como página pelo conector do
+  Notion, em um destino que o dono indica, sem nunca sobrescrever uma página
+  existente. Se o Notion não estiver conectado nesta execução, diga isso e use o artefato
+  HTML; não trave a entrega. As regras de gravação são as mesmas que
+  `compartilhado/estilo-do-artefato.md` define para a preferência `notion`.
+- **Canva Docs** — o documento é criado como Canva Doc pelo conector do
+  Canva, um design novo a cada execução, com a data no nome e o conteúdo colocado
+  literalmente. Se o Canva não estiver conectado nesta execução, diga isso e use o
+  artefato HTML; não trave a entrega. As regras de gravação e os
+  limites de conteúdo (sem tabelas, gráficos ou links em um Canva Doc) são os que
+  `compartilhado/estilo-do-artefato.md` define para a preferência `canva`.
+- **O que servir melhor no momento** — o dono aceita deixar a decisão para o julgamento
+  em cada documento. Trate como se não houvesse preferência.
 
-## The default
+## O padrão
 
-**No stored preference, or "whichever fits the moment" → HTML artifact.**
-Every skill this file governs defaults to rendering the document as a house-
-style artifact and nothing else, unless the owner's stored preference says
-otherwise, or a specific downstream mechanism requires a real file regardless
-of preference (below).
+**Sem preferência salva, ou "o que servir melhor no momento" → artefato HTML.**
+Toda habilidade que este arquivo governa apresenta por padrão o documento como um artefato no
+estilo da casa e nada mais, a menos que a preferência salva do dono diga
+outra coisa, ou que um mecanismo posterior específico exija um arquivo real seja qual for
+a preferência (abaixo).
 
-## The override — when a real file is required regardless of preference
+## A exceção — quando um arquivo real é exigido seja qual for a preferência
 
-A stated preference for HTML never removes a file the *mechanism* requires,
-it only removes files that existed purely as a courtesy format. Concretely:
+Uma preferência declarada por HTML nunca remove um arquivo que o *mecanismo* exige;
+ela só remove arquivos que existiam apenas como formato de cortesia. Na prática:
 
-- **E-signature routing** (DocuSign) needs an actual document to attach —
-  produce it even if the preference is HTML-only, and say so in one line:
-  *"This one still needs a real file for DocuSign — making the .docx for
-  that, the page is still there to review first."*
-- **A destination that only accepts a file** (a job board's upload field, a
-  funder portal's submission format) works the same way — the destination's
-  requirement wins, stated plainly, once.
+- **Envio para assinatura eletrônica** (DocuSign) precisa de um documento real para anexar:
+  produza-o mesmo que a preferência seja só HTML, e diga isso em uma linha:
+  *"Este ainda precisa de um arquivo real para o DocuSign. Vou fazer o .docx para
+  isso; a página continua aí para você revisar primeiro."*
+- **Um destino que só aceita arquivo** (o campo de envio de um site de vagas, o formato
+  de envio do portal de um financiador) funciona do mesmo jeito: a exigência do destino
+  vence, dita com clareza, uma vez.
 
-This distinction is the whole point of this file: **preference decides the
-courtesy copy; a genuine external requirement is never optional.**
+Essa distinção é a razão deste arquivo: **a preferência decide a
+cópia de cortesia; uma exigência externa real nunca é opcional.**
 
-## Skills this governs today
+## Habilidades que isto governa hoje
 
-- `criar-proposta` — Step 5. DOCX and PDF are produced only when the
-  preference calls for them; the HTML artifact is the default and always
-  offered regardless.
-- `criar-vaga` — the job post and interview guide follow the
-  preference (both are typically pasted or read, not filed); the offer
-  letter stays a real file by default because Phase 6 routes it to
-  DocuSign — the override rule above, not an exception to it.
+- `criar-proposta` — Etapa 5. DOCX e PDF são produzidos só quando a
+  preferência pede; o artefato HTML é o padrão e sempre
+  oferecido.
+- `criar-vaga` — o anúncio da vaga e o guia de entrevista seguem a
+  preferência (os dois costumam ser colados ou lidos, não arquivados); a carta-proposta
+  continua sendo um arquivo real por padrão, porque a Fase 6 a encaminha ao
+  DocuSign: é a regra de exceção acima, não uma exceção a ela.
 
-**Deliberately not touched:** `revisar-contrato`'s redline DOCX (a lawyer
-markup format the owner explicitly asks for, not a default), `criar-relatorio`
-/`entregar-relatorios`'s XLSX (a working data appendix, not a stylistic document
-choice), and `escrever-propostas-para-editais` (funder portals dictate the submission
-format, not the owner). Applying a personal-taste preference to a file a
-third party requires in a specific format would be the wrong fix.
+**Deixados de fora de propósito:** o DOCX com marcações de `revisar-contrato` (um formato
+de revisão jurídica que o dono pede explicitamente, não um padrão), o XLSX de `criar-relatorio`
+/`entregar-relatorios` (um anexo de dados de trabalho, não uma escolha de estilo de
+documento) e `escrever-propostas-para-editais` (os portais dos financiadores ditam o formato
+de envio, não o dono). Aplicar uma preferência de gosto pessoal a um arquivo que um
+terceiro exige em um formato específico seria a correção errada.
 
-## If the preference is unset when a skill runs
+## Se a preferência não estiver definida quando uma habilidade rodar
 
-Ask once, briefly, the same way any other missing-context gap gets handled:
-*"Quick one — want this as a page here, a Word doc, a Notion or Canva page,
-or does it depend?"*
-Store the answer as the `Output preference` line in the `## Business context`
-block so it is never asked again. Do not
-block the deliverable on the answer — default to HTML artifact for this run
-if the owner is mid-task and would rather answer later.
+Pergunte uma vez, de forma breve, como em qualquer outra falta de contexto:
+*"Uma pergunta rápida: você quer isto como página aqui, documento Word, página do Notion ou do Canva,
+ou depende?"*
+Guarde a resposta como a linha `Output preference` no bloco `## Business context`
+para nunca perguntar de novo. Não
+trave a entrega por causa da resposta: use o artefato HTML por padrão nesta execução
+se o dono estiver no meio de uma tarefa e preferir responder depois.

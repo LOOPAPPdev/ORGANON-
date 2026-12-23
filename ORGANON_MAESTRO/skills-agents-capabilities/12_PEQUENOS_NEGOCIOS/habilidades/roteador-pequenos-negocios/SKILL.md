@@ -151,7 +151,7 @@ Junto com a resposta na conversa, apresente a visão geral como um catálogo vis
 
 ### Etapa 5 — Encaminhamento que considera os conectores
 
-Antes de recomendar, verifique quais conectores estão ativos. Um produto que o dono conectou por conta própria e o registro do mesmo produto feito pelo plugin (`pequenos-negocios:<name>`) são um conector, não dois: use o que estiver autorizado e nunca os conte como duas fontes em uma categoria (`../../compartilhado/neutralidade-de-conectores.md`, "One connector, two registrations"). Três regras, nesta ordem:
+Antes de recomendar, verifique quais conectores estão ativos. Um produto que o dono conectou por conta própria e o registro do mesmo produto feito pelo plugin (`pequenos-negocios:<name>`) são um conector, não dois: use o que estiver autorizado e nunca os conte como duas fontes em uma categoria (`../../compartilhado/neutralidade-de-conectores.md`, "Um conector, dois registros"). Três regras, nesta ordem:
 
 **1. Prefira o que já está conectado.** Quando uma habilidade pode rodar em mais
 de um MCP, o conectado ganha, sempre. Nunca recomende conectar uma ferramenta

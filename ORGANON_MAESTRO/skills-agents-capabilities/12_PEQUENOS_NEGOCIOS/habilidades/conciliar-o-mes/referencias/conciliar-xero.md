@@ -157,7 +157,7 @@ The rule is `../../../compartilhado/moeda-e-pais.md`.
 
 Take this path only when no Xero entry works. An unauthorized `pequenos-negocios:xero`
 beside the owner's own live Xero is connected — call the owner's entry instead
-(`../../../compartilhado/neutralidade-de-conectores.md`, "One connector, two registrations").
+(`../../../compartilhado/neutralidade-de-conectores.md`, "Um conector, dois registros").
 
 Ask for **two exports** from Xero: the **Profit and Loss** report for the
 month, and the **Account Transactions** report with all accounts selected for

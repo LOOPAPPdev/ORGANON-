@@ -128,7 +128,7 @@ Give them the slice they asked for. Don't force the full pulse on a narrow quest
 - **Do not double-count across sources.** A Shopify order settled in Stripe is one sale. Pick one revenue source and name it.
 - **Do not double-count inside one source.** The sales-by-customer summary returns both a parent summary row and a separate total row for the same customer. Filter rows marked as totals before you rank customers or compute concentration, or the same customer lands in the list twice and the concentration figure comes out too high.
 - **Do not manufacture urgency.** If growth is steady, the pulse should read as steady.
-- **Do not read expenses or margin from the QuickBooks P&L summary.** Total the rows (`../../compartilhado/armadilhas-de-relatorios-quickbooks.md`, Trap 2).
+- **Do not read expenses or margin from the QuickBooks P&L summary.** Total the rows (`../../compartilhado/armadilhas-de-relatorios-quickbooks.md`, Armadilha 2).
 
 ## Reference files
 

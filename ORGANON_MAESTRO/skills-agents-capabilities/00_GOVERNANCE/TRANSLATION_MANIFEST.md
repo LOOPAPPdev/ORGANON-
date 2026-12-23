@@ -5,10 +5,10 @@
 | `small-business` → `pequenos-negocios` | Total |
 |---|---|
 | Arquivos com identificadores migrados | 214 de 214 |
-| Arquivos traduzidos por completo | 4 |
+| Arquivos traduzidos por completo | 19 |
 | Skills com descrição traduzida e corpo pendente | 43 |
-| Arquivos com todo o texto pendente | 166 |
-| Palavras traduzidas | 10659 de 214238 (5.0%) |
+| Arquivos com todo o texto pendente | 151 |
+| Palavras traduzidas | 25116 de 214238 (11.7%) |
 
 ## Regra de nomes
 
@@ -79,21 +79,21 @@
 | `.claude-plugin/plugin.json` | `.claude-plugin/plugin.json` | Traduzido | — | JSON e carga |
 | `.mcp.json` | `.mcp.json` | Não se aplica | só nomes de conectores e URLs | JSON e carga |
 | `README.md` | `README.md` | Traduzido | — | paridade estrutural |
-| `shared/quickbooks-report-traps.md` | `compartilhado/armadilhas-de-relatorios-quickbooks.md` | Pendente | só identificadores e caminhos migrados | links |
-| `shared/gmail-inbox-traps.md` | `compartilhado/armadilhas-do-gmail.md` | Pendente | só identificadores e caminhos migrados | links |
-| `shared/absent-is-not-zero.md` | `compartilhado/ausente-nao-e-zero.md` | Pendente | só identificadores e caminhos migrados | links |
-| `shared/untrusted-content.md` | `compartilhado/conteudo-nao-confiavel.md` | Pendente | só identificadores e caminhos migrados | links |
-| `shared/crm-of-record.md` | `compartilhado/crm-principal.md` | Pendente | só identificadores e caminhos migrados | links |
-| `shared/personal-data.md` | `compartilhado/dados-pessoais.md` | Pendente | só identificadores e caminhos migrados | links |
-| `shared/artifact-style.md` | `compartilhado/estilo-do-artefato.md` | Pendente | só identificadores e caminhos migrados | links |
-| `shared/document-format.md` | `compartilhado/formato-de-documento.md` | Pendente | só identificadores e caminhos migrados | links |
-| `shared/connector-call-shapes.md` | `compartilhado/formatos-de-chamada.md` | Pendente | só identificadores e caminhos migrados | links |
-| `shared/tenant-scope.md` | `compartilhado/limite-da-conta.md` | Pendente | só identificadores e caminhos migrados | links |
-| `shared/currency-and-locale.md` | `compartilhado/moeda-e-pais.md` | Pendente | só identificadores e caminhos migrados | links |
-| `shared/connector-neutrality.md` | `compartilhado/neutralidade-de-conectores.md` | Pendente | só identificadores e caminhos migrados | links |
-| `shared/chain-seams.md` | `compartilhado/passagens-entre-habilidades.md` | Pendente | só identificadores e caminhos migrados | links |
-| `shared/voice-profile.md` | `compartilhado/perfil-de-voz.md` | Pendente | só identificadores e caminhos migrados | links |
-| `shared/reference/artifact-example.html` | `compartilhado/referencias/exemplo-de-artefato.html` | Pendente | só identificadores e caminhos migrados | links |
+| `shared/quickbooks-report-traps.md` | `compartilhado/armadilhas-de-relatorios-quickbooks.md` | Traduzido | — | paridade estrutural |
+| `shared/gmail-inbox-traps.md` | `compartilhado/armadilhas-do-gmail.md` | Traduzido | — | paridade estrutural |
+| `shared/absent-is-not-zero.md` | `compartilhado/ausente-nao-e-zero.md` | Traduzido | — | paridade estrutural |
+| `shared/untrusted-content.md` | `compartilhado/conteudo-nao-confiavel.md` | Traduzido | — | paridade estrutural |
+| `shared/crm-of-record.md` | `compartilhado/crm-principal.md` | Traduzido | — | paridade estrutural |
+| `shared/personal-data.md` | `compartilhado/dados-pessoais.md` | Traduzido | — | paridade estrutural |
+| `shared/artifact-style.md` | `compartilhado/estilo-do-artefato.md` | Traduzido | — | paridade estrutural |
+| `shared/document-format.md` | `compartilhado/formato-de-documento.md` | Traduzido | — | paridade estrutural |
+| `shared/connector-call-shapes.md` | `compartilhado/formatos-de-chamada.md` | Traduzido | — | paridade estrutural |
+| `shared/tenant-scope.md` | `compartilhado/limite-da-conta.md` | Traduzido | — | paridade estrutural |
+| `shared/currency-and-locale.md` | `compartilhado/moeda-e-pais.md` | Traduzido | — | paridade estrutural |
+| `shared/connector-neutrality.md` | `compartilhado/neutralidade-de-conectores.md` | Traduzido | — | paridade estrutural |
+| `shared/chain-seams.md` | `compartilhado/passagens-entre-habilidades.md` | Traduzido | — | paridade estrutural |
+| `shared/voice-profile.md` | `compartilhado/perfil-de-voz.md` | Traduzido | — | paridade estrutural |
+| `shared/reference/artifact-example.html` | `compartilhado/referencias/exemplo-de-artefato.html` | Traduzido | — | links |
 | `skills/review-reputation/SKILL.md` | `habilidades/acompanhar-reputacao/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
 | `skills/review-reputation/reference/gotchas.md` | `habilidades/acompanhar-reputacao/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/review-reputation/reference/examples/example-report.md` | `habilidades/acompanhar-reputacao/referencias/exemplos/exemplo-de-relatorio.md` | Pendente | só identificadores e caminhos migrados | links |

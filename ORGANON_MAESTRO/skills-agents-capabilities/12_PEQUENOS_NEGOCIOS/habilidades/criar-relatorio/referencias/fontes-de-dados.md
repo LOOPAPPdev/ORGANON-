@@ -12,10 +12,10 @@ Most SMB reports resolve to the accounting ledger. Whichever is connected — MY
 
 | Metric family | Where it comes from |
 |---|---|
-| Revenue, expenses, net income | Profit and Loss report — from the rows or `monthlyBreakdown`, never the summary's `totalExpenses` / `grossProfit` / `grossProfitMargin`, which report 0 / 100% against real rows (Trap 2) |
+| Revenue, expenses, net income | Profit and Loss report — from the rows or `monthlyBreakdown`, never the summary's `totalExpenses` / `grossProfit` / `grossProfitMargin`, which report 0 / 100% against real rows (Armadilha 2) |
 | Revenue by location or class | P&L with class or location split |
 | AR aging | AR aging summary, always constrained — see below |
-| AP aging | AP aging **detail** (`qbo_accounting_get_ap_aging_detail`), constrained by `vendor_name` or `due_before`; bucket the rows yourself. Never the AP aging summary: it nets vendor credits into the buckets and reports negative overdue totals (a defect in that tool, `../../../compartilhado/armadilhas-de-relatorios-quickbooks.md` Trap 6) |
+| AP aging | AP aging **detail** (`qbo_accounting_get_ap_aging_detail`), constrained by `vendor_name` or `due_before`; bucket the rows yourself. Never the AP aging summary: it nets vendor credits into the buckets and reports negative overdue totals (a defect in that tool, `../../../compartilhado/armadilhas-de-relatorios-quickbooks.md` Armadilha 6) |
 | Cash position | Balance sheet |
 | Sales by customer | Sales by customer summary, rollup rows filtered — see below |
 | Sales by product | Sales by product summary |

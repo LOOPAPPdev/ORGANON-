@@ -11,7 +11,7 @@ This file gives instructions on how to discover ways to connect to the named too
 1. Call `ToolSearch` with the exact product name as the query, e.g. `ToolSearch({query: "ServiceTrade", max_results: 5})`.
 2. If that returns nothing relevant, retry once with the vendor's category instead of the brand name (e.g. `"field service management"`).
 
-`ToolSearch` only finds connectors already configured for this session — a miss here doesn't rule out a server existing that just hasn't been added yet. A hit may come back twice, as the owner's own entry and as the plugin's `pequenos-negocios:<name>` registration; that is one connector: use whichever entry is authorized, the owner's if both (`../../../compartilhado/neutralidade-de-conectores.md`, "One connector, two registrations").
+`ToolSearch` only finds connectors already configured for this session — a miss here doesn't rule out a server existing that just hasn't been added yet. A hit may come back twice, as the owner's own entry and as the plugin's `pequenos-negocios:<name>` registration; that is one connector: use whichever entry is authorized, the owner's if both (`../../../compartilhado/neutralidade-de-conectores.md`, "Um conector, dois registros").
 
 **Secondary — search the MCP Registry.** If `ToolSearch` comes up empty, check whether an MCP server exists for this tool anywhere in the open ecosystem:
 

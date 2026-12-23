@@ -1,40 +1,40 @@
-# Tenant scope — a connected document store is not the owner's by default
+# Limite da conta — um repositório de documentos conectado não é do dono por padrão
 
-**Shared across the plugin.** The failure this prevents: `escrever-propostas-para-editais`
-has no opportunity-feed connector, falls back to Google Drive,
-and the Drive attached to the session belongs to a different
-company. The skill reads another tenant's confidential project notes and
-treats them as the owner's past performance. Nothing in the connector says
-whose Drive it is.
+**Compartilhado por todo o plugin.** A falha que isto evita: `escrever-propostas-para-editais`
+não tem conector de fonte de oportunidades, recorre ao Google Drive,
+e o Drive ligado à sessão pertence a outra
+empresa. A habilidade lê anotações confidenciais de projetos de outra organização e
+as trata como o histórico do dono. Nada no conector diz
+de quem é o Drive.
 
-## The rules
+## As regras
 
-1. **A document store (Google Drive, M365, Notion, Dropbox) is an input for
-   the owner's own files only.** Before the first read, confirm it is theirs:
-   the connected account's email domain or display name matches the
-   `## Business context` block (business name, website domain), or the
-   owner has named the folder or file in this session. If there is no
-   business context yet, or the account does not match, stop and ask in one
-   line — "The Drive connected here looks like <account>; is that yours, or
-   should I use an upload?" — and read nothing until the answer.
-2. **Search by name, never browse.** Every document-store query carries the
-   business name, the program or project name, or the exact file name the
-   owner gave. "Recent files" and unscoped folder listings are never a
-   discovery path.
-3. **A missing data connector never falls back to a document store.** No
-   opportunity feed, no CRM, no ledger means web research where a public
-   source exists, an upload, or a question to the owner. It never means
-   "look in Drive for something similar."
-4. **Anything that came from a mismatched store is discarded, not
-   summarised.** If a read already happened before the mismatch was noticed,
-   say so, drop it from the working set, and do not carry any of it into a
-   deliverable.
+1. **Um repositório de documentos (Google Drive, M365, Notion, Dropbox) é entrada só para
+   os arquivos do próprio dono.** Antes da primeira leitura, confirme que é dele:
+   o domínio de e-mail ou o nome de exibição da conta conectada corresponde ao
+   bloco `## Business context` (nome do negócio, domínio do site), ou o
+   dono indicou a pasta ou o arquivo nesta sessão. Se ainda não houver
+   contexto do negócio, ou a conta não corresponder, pare e pergunte em uma
+   linha — "O Drive conectado aqui parece ser de <account>; é seu, ou
+   devo usar um arquivo enviado?" — e não leia nada até a resposta.
+2. **Busque pelo nome, nunca navegue.** Toda consulta a um repositório leva o
+   nome do negócio, o nome do programa ou projeto, ou o nome exato do arquivo que o
+   dono informou. "Arquivos recentes" e listagens de pastas sem filtro nunca são um
+   caminho de descoberta.
+3. **A falta de um conector de dados nunca leva a um repositório de documentos.** Sem
+   fonte de oportunidades, sem CRM, sem sistema contábil: use pesquisa na web quando houver fonte
+   pública, um arquivo enviado ou uma pergunta ao dono. Nunca significa
+   "procure no Drive algo parecido".
+4. **Tudo que veio de um repositório que não corresponde é descartado, não
+   resumido.** Se uma leitura já ocorreu antes de perceber a divergência,
+   diga isso, retire-a do material de trabalho e não leve nada dela a uma
+   entrega.
 
-## Skills this governs first
+## Habilidades que isto governa primeiro
 
-`escrever-propostas-para-editais` (past submissions from Drive or M365). The same four
-rules are linked at the first read in `criar-proposta`, `revisar-contrato`,
+`escrever-propostas-para-editais` (envios anteriores do Drive ou M365). As mesmas quatro
+regras estão ligadas à primeira leitura em `criar-proposta`, `revisar-contrato`,
 `criar-vaga`, `selecionar-candidatos`, `organizar-emails`, `responder-contatos-rapido`,
-`escrever-abordagem`, and `cobrar-faturas`. A mailbox is a document store for
-this purpose: a connected Gmail or Microsoft 365 is the owner's only once its
-address matches the business context or the owner names it.
+`escrever-abordagem` e `cobrar-faturas`. Uma caixa de e-mail é um repositório de documentos para
+este fim: um Gmail ou Microsoft 365 conectado só é do dono quando o
+endereço corresponde ao contexto do negócio ou o dono o indica.

@@ -92,7 +92,7 @@ No QuickBooks and no mail connector is still a working path. Bills come in as PD
 - **Do not invent a number.** An unreadable total gets named with its vendor and invoice number. Owners pay from this.
 - **Do not skip the cash check silently.** If the data is missing, say the run is unchecked.
 - **Do not run a full close.** Scope Step 4 to this run.
-- **Do not quote what is overdue from the QuickBooks AP aging summary.** It nets vendor credits into the buckets and goes negative; read the detail report and total the rows (`../../compartilhado/armadilhas-de-relatorios-quickbooks.md`, Trap 6).
+- **Do not quote what is overdue from the QuickBooks AP aging summary.** It nets vendor credits into the buckets and goes negative; read the detail report and total the rows (`../../compartilhado/armadilhas-de-relatorios-quickbooks.md`, Armadilha 6).
 
 ## Output
 

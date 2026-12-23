@@ -1,111 +1,111 @@
-# Artifact style — the house look
+# Estilo do artefato — a aparência da casa
 
-**Shared across the plugin.** One visual system so every page a skill produces
-reads as the same product, not forty-six different ones. Read this before
-building any HTML artifact; do not invent a new palette per skill.
+**Compartilhado por todo o plugin.** Um só sistema visual, para que toda página que uma habilidade produz
+pareça o mesmo produto, e não quarenta e seis produtos diferentes. Leia isto antes de
+criar qualquer artefato HTML; não invente uma paleta nova por habilidade.
 
-**The point is not decoration.** These are back-office tools for a small
-business owner — a call sheet, a cash snapshot, a reorder list. Polished and
-legible beats flashy. No hero banners, no marketing gradients, no giant
-mission statements. A ledger, not a landing page.
+**O objetivo não é decorar.** São ferramentas de bastidores para o dono de um
+pequeno negócio: uma lista de ligações, um retrato do caixa, uma lista de reposição. Bem-acabado e
+legível vence chamativo. Sem faixas de abertura, sem gradientes de propaganda, sem declarações
+de missão gigantes. Um livro-caixa, não uma página de vendas.
 
-**Amounts follow the owner's currency.** Every figure a page shows carries
-the business's ISO currency code (`GBP 1,240`, `AUD 18,400`), read from the
-`## Business context` block per `compartilhado/moeda-e-pais.md`. The `USD`
-figures in the examples below are illustrations of shape, not a default.
-
----
-
-## When to use an artifact at all
-
-Not every skill run needs one. Reach for a page when the output is something
-the owner will **refer back to, print, hand to someone else, or paste from** —
-a dashboard, a call sheet, a checklist, a set of recommendations with text to
-copy. Skip it for a single number or a one-line answer; the chat reply is
-the deliverable and a page around one sentence is noise.
-
-**The artifact is additive, never a replacement.** The owner still gets the
-short answer in chat. The page is where they go for the full picture.
-
-**The owner's stored preference overrides the default.** Check the
-`## Business context` block for an `Output preference` line (captured during
-`configurar-pequeno-negocio`). Six values:
-
-- `visual artifacts` (or absent) — the house-style artifact, the default.
-- `docx` — deliver a DOCX document instead of the page, and say that is why.
-- `md` — deliver a markdown file instead of the page, and say that is why.
-- `notion` — create the deliverable as a Notion page via the Notion
-  connector, in the owner's chosen workspace location, and say that is why.
-  Page creation is a write: name the destination before creating, and never
-  overwrite an existing page. If Notion is not connected this run, say so
-  and fall back to the visual artifact — do not block the deliverable.
-- `canva` — create the deliverable as a Canva Doc via the Canva connector.
-  The path is two calls: `generate-design` with design type `doc`, verbatim
-  on, and the full content in the query (it returns candidates, not a
-  design), then `create-design-from-candidate` on the first candidate, which
-  returns the design id and link that get handed back. Where the connector
-  offers `create-design`, use it in place of that pair. The policy is always
-  a new design, never an edit of one that exists. To name it, open a
-  transaction with `read-design`, apply one `update_title` operation in
-  `edit-design` (page title, business, date), and commit, so runs never
-  collide. A Canva Doc takes headings, paragraphs, bold, italics, and lists
-  only — turn each table into a list with one line per row, and leave charts,
-  images, and links out. Brand kit: the first time a skill delivers to Canva,
-  run `list-brand-kits`, ask once which kit to apply (or none), and record
-  the kit's name and id as the `Canva brand kit` line of the profile; later
-  runs pass that id as `brand_kit_id` without asking. If Canva is not
-  connected this run, say so and fall back to the visual artifact — do not
-  block the deliverable.
-- `best for skill` — the skill decides per deliverable: a dashboard or
-  screen renders as an artifact; anything that gets submitted, printed, or
-  edited elsewhere (a proposal, an application narrative, a redline) ships
-  as the document format the skill already names.
-
-A one-off request ("give me this as a Word doc") always wins over the stored
-preference, for that run only.
-
-**One page, one deliverable — never hand over the HTML twice.** Building the
-artifact may involve writing an HTML file first; that file is scaffolding, not
-a deliverable. Publish the artifact and stop. Do not also surface the .html as
-a downloadable file, attach it, or offer it alongside the page — an owner
-handed both an artifact and an identical HTML download has to work out which
-one is real, and the answer is always the artifact. The only file that ships
-next to an artifact is a genuinely different format the skill already promises
-(an XLSX workbook, a DOCX redline, a PDF packet). A second copy of the same
-page in a different wrapper is not that.
+**Os valores seguem a moeda do dono.** Todo número que uma página mostra leva
+o código ISO da moeda do negócio (`GBP 1,240`, `AUD 18,400`), lido do
+bloco `## Business context` conforme `compartilhado/moeda-e-pais.md`. Os valores em `USD`
+dos exemplos abaixo ilustram a forma, não são um padrão.
 
 ---
 
-## Brand tokens — house default, swappable per business
+## Quando usar um artefato
 
-Every color and font below is a CSS custom property. **When the business's
-own brand is known** — colors and logo pulled from their website during
-`configurar-pequeno-negocio` and stored in the session memory's `## Business context` block
-(its Website / Brand colors / Logo fields) — override the color tokens with
-theirs. **When it is not known,** the house default applies as-is. Either
-way, the component patterns below never change; only the token values do.
+Nem toda execução precisa de um. Crie uma página quando o resultado for algo
+que o dono vai **consultar de novo, imprimir, entregar a outra pessoa ou copiar**:
+um painel, uma lista de ligações, uma lista de verificação, um conjunto de recomendações com texto para
+copiar. Dispense-a para um único número ou uma resposta de uma linha: a resposta na conversa é
+a entrega, e uma página em volta de uma frase é ruído.
 
-**Stored brand applies to every artifact, automatically.** Once the
-`## Business context` block carries Brand colors (and optionally a Logo),
-every page any skill renders uses them — the owner customizes once at
-onboarding and never per page. Capturing that brand is `configurar-pequeno-negocio`'s job
-and it must stay frictionless: a pasted website link or a plain-words
-description ("forest green and cream"), never a hex code, color picker, or
+**O artefato é um complemento, nunca um substituto.** O dono ainda recebe a
+resposta curta na conversa. A página é onde ele vê o quadro completo.
+
+**A preferência salva do dono substitui o padrão.** Procure no
+bloco `## Business context` a linha `Output preference` (registrada em
+`configurar-pequeno-negocio`). Seis valores:
+
+- `visual artifacts` (ou ausente) — o artefato no estilo da casa, o padrão.
+- `docx` — entregue um documento DOCX em vez da página e diga que o motivo é esse.
+- `md` — entregue um arquivo markdown em vez da página e diga que o motivo é esse.
+- `notion` — crie a entrega como página do Notion pelo conector do
+  Notion, no local do espaço de trabalho escolhido pelo dono, e diga que o motivo é esse.
+  Criar uma página é uma gravação: diga o destino antes de criar e nunca
+  sobrescreva uma página existente. Se o Notion não estiver conectado nesta execução, diga isso
+  e use o artefato visual; não trave a entrega.
+- `canva` — crie a entrega como Canva Doc pelo conector do Canva.
+  O caminho são duas chamadas: `generate-design` com o tipo de design `doc`, modo literal
+  ligado e o conteúdo completo na consulta (retorna candidatos, não um
+  design); depois, `create-design-from-candidate` no primeiro candidato, que
+  retorna o id e o link do design a entregar. Quando o conector
+  oferecer `create-design`, use-o no lugar desse par. A política é sempre
+  um design novo, nunca a edição de um existente. Para dar o nome, abra uma
+  transação com `read-design`, aplique uma operação `update_title` em
+  `edit-design` (título da página, negócio, data) e confirme, para que as execuções nunca
+  colidam. Um Canva Doc aceita só títulos, parágrafos, negrito, itálico e listas:
+  transforme cada tabela em uma lista com uma linha por registro e deixe gráficos,
+  imagens e links de fora. Kit de marca: na primeira vez que uma habilidade entregar no Canva,
+  rode `list-brand-kits`, pergunte uma vez qual kit aplicar (ou nenhum) e registre
+  o nome e o id do kit na linha `Canva brand kit` do perfil; execuções
+  posteriores passam esse id como `brand_kit_id` sem perguntar. Se o Canva não estiver
+  conectado nesta execução, diga isso e use o artefato visual; não
+  trave a entrega.
+- `best for skill` — a habilidade decide a cada entrega: um painel ou uma
+  tela aparece como artefato; tudo que é enviado, impresso ou
+  editado em outro lugar (uma proposta, a narrativa de uma candidatura, um contrato com marcações) sai
+  no formato de documento que a habilidade já cita.
+
+Um pedido avulso ("me dê isto em Word") sempre vence a preferência
+salva, só naquela execução.
+
+**Uma página, uma entrega — nunca entregue o HTML duas vezes.** Criar o
+artefato pode exigir escrever antes um arquivo HTML; esse arquivo é andaime, não
+uma entrega. Publique o artefato e pare. Não mostre também o .html como
+arquivo para baixar, não o anexe nem o ofereça junto da página. Um dono
+que recebe um artefato e um HTML idêntico para baixar precisa descobrir qual
+é o verdadeiro, e a resposta é sempre o artefato. O único arquivo que acompanha
+um artefato é um formato realmente diferente que a habilidade já promete
+(uma planilha XLSX, um DOCX com marcações, um pacote em PDF). Uma segunda cópia da mesma
+página em outra embalagem não é isso.
+
+---
+
+## Variáveis da marca — padrão da casa, trocável por negócio
+
+Toda cor e fonte abaixo é uma propriedade personalizada de CSS. **Quando a marca do
+próprio negócio é conhecida** (cores e logo tirados do site em
+`configurar-pequeno-negocio` e guardados no bloco `## Business context` da memória da sessão,
+nos campos Website / Brand colors / Logo), substitua as variáveis de cor pelas
+dele. **Quando não é conhecida,** o padrão da casa vale como está. Nos dois
+casos, os padrões de componentes abaixo nunca mudam; só os valores das variáveis mudam.
+
+**A marca salva vale para todo artefato, automaticamente.** Quando o
+bloco `## Business context` traz Brand colors (e, se houver, Logo),
+toda página gerada por qualquer habilidade as usa: o dono personaliza uma vez na
+configuração e nunca página por página. Registrar essa marca é trabalho de `configurar-pequeno-negocio`
+e deve ser fácil: um link do site colado ou uma descrição em
+palavras simples ("verde-floresta e creme"), nunca um código hexadecimal, seletor de cores ou
 upload.
 
 ```css
 :root {
-  /* House default palette — override with brand colors when known */
-  --ink: #17211F;        /* primary text, warm near-black */
-  --paper: #F4F3EE;      /* page background, cool stone, not cream */
-  --paper-raised: #FFFFFF; /* card surfaces sitting on --paper */
-  --line: #DEDCD1;       /* hairline borders and rules */
-  --accent: #0B6B5C;     /* primary accent — confident ledger-teal */
-  --accent-soft: #E4EFEC; /* accent tint for pill backgrounds, highlights */
-  --amber: #B9781F;      /* secondary accent — "review this" signal */
+  /* Paleta padrão da casa — troque pelas cores da marca quando conhecidas */
+  --ink: #17211F;        /* texto principal, quase preto quente */
+  --paper: #F4F3EE;      /* fundo da página, pedra fria, não creme */
+  --paper-raised: #FFFFFF; /* superfícies de cartões sobre --paper */
+  --line: #DEDCD1;       /* bordas e linhas finas */
+  --accent: #0B6B5C;     /* destaque principal — verde-azulado firme */
+  --accent-soft: #E4EFEC; /* tom claro do destaque para fundos de etiqueta e realces */
+  --amber: #B9781F;      /* destaque secundário — sinal de "revise isto" */
   --amber-soft: #F6EBDA;
 
-  /* Semantic — separate from the accent, never repurposed for branding */
+  /* Semânticas — separadas do destaque, nunca usadas para a marca */
   --good: #2E7D4F;
   --good-soft: #E4F0E8;
   --warn: #B9781F;
@@ -113,7 +113,7 @@ upload.
   --critical: #B3392C;
   --critical-soft: #FBEAE7;
 
-  /* Type — override the family names when the business has its own */
+  /* Tipografia — troque os nomes das famílias quando o negócio tiver as suas */
   --font-display: 'Zilla Slab', Georgia, 'Times New Roman', serif;
   --font-body: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'IBM Plex Mono', 'SF Mono', Consolas, monospace;
@@ -156,53 +156,53 @@ upload.
 }
 ```
 
-**Fonts load from Google Fonts** — the one host the Artifact sandbox allows:
+**As fontes carregam do Google Fonts** — o único servidor que o ambiente isolado do Artifact permite:
 
 ```html
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 ```
 
-If the business's own brand font isn't on Google Fonts, keep the house
-default rather than fighting the CSP — a close, working substitute beats a
-font that silently fails to load.
+Se a fonte da marca do negócio não estiver no Google Fonts, mantenha o padrão da
+casa em vez de brigar com a CSP: um substituto próximo que funciona vence uma
+fonte que falha ao carregar em silêncio.
 
-**Extracting brand tokens during onboarding.** When `configurar-pequeno-negocio` reads the
-business's website (see that skill's workflow), pull the dominant
-background/accent colors and any font-family the site declares. Show the
-owner what was found — *"Your site uses a deep green and a slab serif —
-want your reports to match?"* — and only apply it on a yes. Store the
-resolved values in the `## Business context` block (Brand colors / Logo
-fields, adding a Brand font line when a usable font-family was found) so
-every skill's artifact reads the same tokens without re-deriving them.
+**Como extrair as variáveis da marca na configuração.** Quando `configurar-pequeno-negocio` lê o
+site do negócio (veja o fluxo dessa habilidade), tire as cores dominantes de
+fundo e destaque e qualquer font-family que o site declare. Mostre ao
+dono o que foi achado — *"Seu site usa um verde-escuro e uma fonte com serifa.
+Quer que seus relatórios combinem?"* — e só aplique com um sim. Guarde os
+valores definidos no bloco `## Business context` (campos Brand colors / Logo,
+acrescentando uma linha Brand font quando houver uma font-family utilizável) para que
+o artefato de toda habilidade leia as mesmas variáveis sem deduzi-las de novo.
 
 ---
 
-## Type
+## Tipografia
 
-- **Display** (`--font-display`) for page titles and section headers only.
-  Weight 600, `text-wrap: balance`, never for body copy.
-- **Body** (`--font-body`) for everything read as prose.
-- **Mono** (`--font-mono`) for every number that sits in a column — currency,
-  counts, dates in a table. Pair with `font-variant-numeric: tabular-nums`.
+- **Título** (`--font-display`) só para títulos de página e de seção.
+  Peso 600, `text-wrap: balance`, nunca para o corpo do texto.
+- **Corpo** (`--font-body`) para tudo que é lido como texto corrido.
+- **Monoespaçada** (`--font-mono`) para todo número que fica em uma coluna: moeda,
+  contagens, datas em tabela. Combine com `font-variant-numeric: tabular-nums`.
 
-Keep a type scale and stay on it:
+Tenha uma escala de tamanhos e fique nela:
 
 ```css
 --text-xs: 0.75rem;   --text-sm: 0.875rem;  --text-base: 1rem;
 --text-lg: 1.125rem;  --text-xl: 1.375rem;  --text-2xl: 1.75rem;
---text-3xl: 2.25rem;  /* the one big number on a dashboard, sparingly */
+--text-3xl: 2.25rem;  /* o único número grande de um painel, com moderação */
 ```
 
 ---
 
-## Layout — the ledger-card pattern
+## Layout — o padrão de cartão de livro-caixa
 
-Content sits in bordered panels (`--paper-raised` on `--paper`, `1px solid
-var(--line)`, `border-radius: 6px` — a slight, deliberate radius, not
-`rounded-lg` everywhere by default). Panels stack with `gap`, not margin.
-Wide tables get their own `overflow-x: auto` wrapper so the page never
-scrolls sideways.
+O conteúdo fica em painéis com borda (`--paper-raised` sobre `--paper`, `1px solid
+var(--line)`, `border-radius: 6px`: um raio leve e proposital, não
+`rounded-lg` em tudo por padrão). Os painéis se empilham com `gap`, não com margem.
+Tabelas largas ganham um contêiner próprio com `overflow-x: auto`, para que a página nunca
+role para o lado.
 
 ```css
 .panel {
@@ -223,53 +223,53 @@ scrolls sideways.
 
 ---
 
-## Components
+## Componentes
 
-### Header
+### Cabeçalho
 
-Every artifact opens the same way: business name (or plugin name if none is
-known yet), the page's job in one line, and when it was generated. No hero,
-no illustration.
+Todo artefato abre do mesmo jeito: nome do negócio (ou nome do plugin, se ainda não houver
+um conhecido), a função da página em uma linha e quando foi gerada. Sem faixa de abertura,
+sem ilustração.
 
 ```html
 <header class="page-header">
   <div class="brand-mark">RM</div>
   <div>
-    <h1>Cash Flow Snapshot</h1>
-    <p class="meta">Ridgeline Mechanical · Generated Aug 21, 2026</p>
+    <h1>Previsão de fluxo de caixa</h1>
+    <p class="meta">Ridgeline Mechanical · Gerado em 21 ago. 2026</p>
   </div>
 </header>
 ```
 
-`.brand-mark` is a two-letter monogram in `--accent-soft` background,
-`--accent` text, `--font-display` — the same shape on every page, initials
-drawn from the business name.
+`.brand-mark` é um monograma de duas letras com fundo `--accent-soft`,
+texto `--accent` e `--font-display`: a mesma forma em toda página, com as iniciais
+tiradas do nome do negócio.
 
-### Stat tile
+### Bloco de número
 
-The one number that matters, large, with a plain-English line under it, not
-just a label.
+O único número que importa, grande, com uma linha em português simples embaixo, não
+só um rótulo.
 
 ```html
 <div class="stat-tile">
   <div class="stat-figure">USD 18,240</div>
-  <div class="stat-label">Cash on hand</div>
-  <p class="stat-context">About 11 weeks of runway at current burn.</p>
+  <div class="stat-label">Dinheiro em caixa</div>
+  <p class="stat-context">Cerca de 11 semanas de caixa no gasto atual.</p>
 </div>
 ```
 
-`.stat-figure` uses `--font-mono`, `--text-3xl`, `tabular-nums`. The context
-line is what makes it useful — a number alone is not an answer.
+`.stat-figure` usa `--font-mono`, `--text-3xl`, `tabular-nums`. A linha de
+contexto é o que o torna útil: um número sozinho não é uma resposta.
 
-### Status pill
+### Etiqueta de situação
 
-A small stamp-like tag, not a rounded pill-shaped badge — rectangular with a
-slight radius, uppercase, letter-spaced. Semantic colors only.
+Uma etiqueta pequena, como um carimbo, não um selo arredondado em forma de pílula: retangular, com
+raio leve, em maiúsculas, com letras espaçadas. Só cores semânticas.
 
 ```html
-<span class="status status--good">On track</span>
-<span class="status status--warn">Review</span>
-<span class="status status--critical">Overdue</span>
+<span class="status status--good">Em dia</span>
+<span class="status status--warn">Revisar</span>
+<span class="status status--critical">Vencida</span>
 ```
 
 ```css
@@ -286,15 +286,15 @@ slight radius, uppercase, letter-spaced. Semantic colors only.
 .status--critical { background: var(--critical-soft); color: var(--critical); }
 ```
 
-### Table
+### Tabela
 
-Hairline row dividers, no heavy grid. Numbers right-aligned in
-`--font-mono`. Wrap in `.table-scroll` for width.
+Linhas finas entre registros, sem grade pesada. Números alinhados à direita em
+`--font-mono`. Envolva em `.table-scroll` por causa da largura.
 
 ```html
 <div class="table-scroll">
   <table>
-    <thead><tr><th>Customer</th><th>Amount</th><th>Days overdue</th></tr></thead>
+    <thead><tr><th>Cliente</th><th>Valor</th><th>Dias de atraso</th></tr></thead>
     <tbody>
       <tr><td>Corwin & Bay</td><td class="num">USD 1,240</td><td class="num">14</td></tr>
     </tbody>
@@ -302,21 +302,21 @@ Hairline row dividers, no heavy grid. Numbers right-aligned in
 </div>
 ```
 
-### Copy block
+### Bloco para copiar
 
-For text the owner is meant to paste elsewhere — an SEO fix, an email draft,
-a job post. The button copies via the Clipboard API with a manual-select
-fallback if the sandbox blocks it (test — do not assume it always works).
+Para texto que o dono vai colar em outro lugar: uma correção de SEO, um rascunho de e-mail,
+um anúncio de vaga. O botão copia pela Clipboard API, com seleção manual como
+alternativa se o ambiente isolado bloquear (teste; não suponha que sempre funciona).
 
 ```html
 <div class="copy-block">
-  <button class="copy-btn" onclick="copyBlock(this)">Copy</button>
-  <pre>Add this to your homepage title tag: "Ridgeline Mechanical — Same-Day HVAC Repair, Denver Metro"</pre>
+  <button class="copy-btn" onclick="copyBlock(this)">Copiar</button>
+  <pre>Coloque isto na tag de título da sua página inicial: "Ridgeline Mechanical — Conserto de ar-condicionado no mesmo dia, região de Denver"</pre>
 </div>
 <script>
 function copyBlock(btn) {
   const text = btn.nextElementSibling.textContent;
-  const done = () => { btn.textContent = 'Copied'; setTimeout(() => btn.textContent = 'Copy', 1500); };
+  const done = () => { btn.textContent = 'Copiado'; setTimeout(() => btn.textContent = 'Copiar', 1500); };
   if (navigator.clipboard?.writeText) {
     navigator.clipboard.writeText(text).then(done).catch(() => fallbackSelect(btn));
   } else {
@@ -329,72 +329,72 @@ function fallbackSelect(btn) {
   const sel = window.getSelection();
   sel.removeAllRanges();
   sel.addRange(range);
-  btn.textContent = 'Selected — press Cmd/Ctrl+C';
+  btn.textContent = 'Selecionado — pressione Cmd/Ctrl+C';
 }
 </script>
 ```
 
-### Checklist with progress
+### Lista de verificação com progresso
 
-For a close process or an onboarding step list. Count derives from the
-items, never hand-typed, so it can't drift out of sync.
+Para um processo de fechamento ou uma lista de passos de configuração. A contagem vem dos
+itens, nunca digitada à mão, para não ficar dessincronizada.
 
 ```html
 <div class="checklist">
-  <p class="checklist-progress">3 of 9 done</p>
-  <label><input type="checkbox" checked disabled> Bank feed reconciled</label>
-  <label><input type="checkbox" disabled> Payroll posted</label>
+  <p class="checklist-progress">3 de 9 concluídos</p>
+  <label><input type="checkbox" checked disabled> Extrato bancário conciliado</label>
+  <label><input type="checkbox" disabled> Folha lançada</label>
 </div>
 ```
 
-### Footer
+### Rodapé
 
-Every artifact ends the same way — quiet, small, `--text-xs`, `--line`
-colored:
+Todo artefato termina do mesmo jeito: discreto, pequeno, `--text-xs`, na cor
+`--line`:
 
 ```html
-<footer class="page-footer">Generated by <strong>Cash Flow Snapshot</strong> — Small Business</footer>
+<footer class="page-footer">Gerado por <strong>Previsão de fluxo de caixa</strong> — Pequenos Negócios</footer>
 ```
 
 ---
 
-## Both themes, always
+## Os dois temas, sempre
 
-Follow the token structure above exactly: bare `:root` for light, the
-`prefers-color-scheme` media query guarded by `:not([data-theme="light"])`,
-and `:root[data-theme="dark"]` repeating the same values so an explicit
-toggle wins either direction. Every component reads colors from the tokens —
-never a literal hex in a component rule — so a single override point (brand
-colors, or the dark-mode block) recolors the whole page correctly.
-
----
-
-## What not to do
-
-- **Do not deliver the page twice.** Publish the artifact; never also hand
-  over the same content as a downloadable .html file. One page, one
-  deliverable.
-- **Do not invent a new palette per skill.** Every artifact uses these tokens.
-  A one-off look defeats the entire point of a house style.
-- **Do not add a hero, an illustration, or marketing copy.** These are
-  operating tools, not pitches.
-- **Do not skip dark mode.** Half the checklist above exists to prevent an
-  unreadable page in the other theme.
-- **Do not assume the clipboard API works.** The sandbox can block it —
-  test, and ship the fallback.
-- **Do not let this rule grow SKILL.md files.** A skill's delivery step is
-  one line: "Render the result using the house artifact style
-  (`../../compartilhado/estilo-do-artefato.md`)," with the specific components named.
-  All the CSS and component detail stays in this one file.
+Siga exatamente a estrutura de variáveis acima: `:root` simples para o claro, a
+consulta de mídia `prefers-color-scheme` protegida por `:not([data-theme="light"])`,
+e `:root[data-theme="dark"]` repetindo os mesmos valores, para que uma
+troca explícita vença nas duas direções. Todo componente lê as cores das variáveis,
+nunca um hexadecimal literal em uma regra de componente. Assim, um único ponto de troca (cores
+da marca ou o bloco do modo escuro) recolore a página inteira corretamente.
 
 ---
 
-## Reference build
+## O que não fazer
 
-`referencias/exemplo-de-artefato.html` in this directory is a complete working
-page using every component above, for copying structure from directly.
-One caveat when copying: the example is a standalone file with a full
-doctype/head/body skeleton so it opens in a browser. When the publishing
-surface wraps content in its own document skeleton (the Artifact tool does),
-copy only the styles and the body content — never the doctype, html, head,
-or body tags themselves.
+- **Não entregue a página duas vezes.** Publique o artefato; nunca entregue também
+  o mesmo conteúdo como arquivo .html para baixar. Uma página, uma
+  entrega.
+- **Não invente uma paleta nova por habilidade.** Todo artefato usa estas variáveis.
+  Uma aparência avulsa anula a razão de existir um estilo da casa.
+- **Não acrescente faixa de abertura, ilustração nem texto de propaganda.** São
+  ferramentas de operação, não apresentações de venda.
+- **Não pule o modo escuro.** Metade da lista acima existe para evitar uma
+  página ilegível no outro tema.
+- **Não suponha que a Clipboard API funciona.** O ambiente isolado pode bloqueá-la:
+  teste e inclua a alternativa.
+- **Não deixe esta regra inchar os arquivos SKILL.md.** A etapa de entrega de uma habilidade é
+  uma linha: "Apresente o resultado no estilo de artefato da casa
+  (`../../compartilhado/estilo-do-artefato.md`)", com os componentes específicos citados.
+  Todo o detalhe de CSS e componentes fica neste único arquivo.
+
+---
+
+## Página de referência
+
+`referencias/exemplo-de-artefato.html`, neste diretório, é uma página completa e
+funcional que usa todos os componentes acima, para copiar a estrutura diretamente.
+Um cuidado ao copiar: o exemplo é um arquivo independente, com o esqueleto completo de
+doctype/head/body para abrir no navegador. Quando o local de
+publicação envolve o conteúdo em um esqueleto próprio (a ferramenta Artifact faz isso),
+copie só os estilos e o conteúdo do corpo, nunca as próprias tags doctype, html, head
+ou body.

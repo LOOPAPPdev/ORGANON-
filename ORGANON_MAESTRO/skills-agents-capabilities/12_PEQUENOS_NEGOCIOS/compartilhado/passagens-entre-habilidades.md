@@ -1,152 +1,152 @@
-# Chain seams
+# Passagens entre habilidades
 
-Every defect here shows up only when a **command** runs end to end. None of them
-exist inside any single skill — which is the point. A chain is not its steps. It is the joins between
-them, and the joins are where the wrong answers live.
+Todos os defeitos daqui aparecem só quando um **comando** roda do começo ao fim. Nenhum deles
+existe dentro de uma única habilidade, e é esse o ponto. Uma cadeia não são as suas etapas. São as junções entre
+elas, e é nas junções que moram as respostas erradas.
 
-Three shapes, in the order they bite.
+Três formas, na ordem em que mais causam problemas.
 
 ---
 
-## 1. Two skills, two universes, one number
+## 1. Duas habilidades, dois universos, um número
 
-A chain hands a figure from Step 1 into Step 2 so "both halves steer by one
-number." That instruction is right when both halves measure the same thing and
-catastrophic when they do not.
+Uma cadeia leva um valor da Etapa 1 para a Etapa 2 para que "as duas metades se guiem por um
+só número". Essa instrução está certa quando as duas metades medem a mesma coisa e é
+catastrófica quando não medem.
 
-Same quarter, same business:
+Mesmo trimestre, mesmo negócio:
 
-| Source | Q2 2026 revenue |
+| Fonte | Receita do Q2 2026 |
 |---|---|
-| QuickBooks P&L — the whole company | USD 971,794 |
-| Shopify — the online store | USD 23,653 |
+| Resultado no QuickBooks — a empresa inteira | USD 971,794 |
+| Shopify — a loja online | USD 23,653 |
 
-Shopify is **2.4%** of the business. A roaster with four cafés and a wholesale
-book sells almost nothing online, and that is normal, not broken.
+O Shopify é **2.4%** do negócio. Uma torrefação com quatro cafés e uma carteira de
+atacado vende quase nada online, e isso é normal, não um defeito.
 
-Now hand the QuickBooks figure to a growth skill and ask it for marketing
-return. Ad spend gets divided into USD 971,794 of revenue that the ads could not
-possibly have produced. A campaign returning a real 4.7× reports **194×**. The
-number is enormous, flattering, and completely fictional — and it is the number
-the owner uses to decide next quarter's budget.
+Agora entregue o número do QuickBooks a uma habilidade de crescimento e peça o retorno
+do marketing. O gasto com anúncios é dividido em USD 971,794 de receita que os anúncios não
+poderiam ter produzido. Uma campanha com retorno real de 4.7× informa **194×**. O
+número é enorme, lisonjeiro e totalmente fictício, e é o número
+que o dono usa para decidir o orçamento do próximo trimestre.
 
-**The rule.** A total may be passed down as *context*. It must never become the
-denominator of a ratio computed by a skill that measures a narrower universe.
-Every rate — return on spend, conversion, revenue per channel, share of
-product — is computed against the base that channel can actually touch, and the
-output names both:
+**A regra.** Um total pode ser passado adiante como *contexto*. Ele nunca pode virar o
+denominador de uma razão calculada por uma habilidade que mede um universo menor.
+Toda taxa (retorno sobre o gasto, conversão, receita por canal, participação do
+produto) é calculada sobre a base que aquele canal pode realmente alcançar, e o
+resultado cita as duas:
 
-> *"Online revenue was USD 23,653 of the quarter's USD 971,794. Ad return below is
-> against the online figure, because that is the only revenue these campaigns
-> could reach."*
+> *"A receita online foi USD 23,653 dos USD 971,794 do trimestre. O retorno dos anúncios abaixo é
+> sobre o número online, porque é a única receita que estas campanhas
+> poderiam alcançar."*
 
-One sentence, and a board reads the number correctly.
+Uma frase, e um conselho lê o número corretamente.
 
-**The tell.** A ratio that comes out an order of magnitude better than the
-industry has any right to be. Before reporting it, check what went in the
-bottom.
-
----
-
-## 2. A cadence nobody set
-
-Nine skills offer to make something recurring. `/entregar-relatorios` confirms it out
-loud: *"Saved. This runs the first Monday of each month."*
-
-Nothing runs. **There is no scheduler in this plugin.** No skill defines one, no
-runtime primitive is named, and saving the word "weekly" into a report
-definition stores a string — it does not wake anything up on a Monday.
-
-The failure is silent and slow. The owner says yes, hears "saved," and stops
-producing the report by hand because it is handled now. Nothing arrives. They
-assume they missed it, then assume the plugin is broken, and they are right.
-`/entregar-relatorios` names this exact failure in its own text — *"a silent Monday reads
-as the plugin being broken, and the owner stops expecting it"* — and then causes
-it.
-
-**The rule.** Never tell an owner a schedule is set unless something was
-actually scheduled.
-
-- **Where the runtime provides real scheduled tasks**, create one, and confirm
-  with what it will do and when: *"Set. Monday 7am, and it will land in this
-  chat."*
-- **Where it does not**, say so plainly and offer the honest substitute — a
-  recurring calendar block that reminds them to run it, which takes one line and
-  actually fires:
-
-  > *"I can't run this on my own on a Monday. Want a recurring 7am Monday block
-  > on your calendar that says 'run the report pack'? Then it's one message from
-  > you and thirty seconds from me."*
-
-- **Save the definition either way.** That part does work, and it is what makes
-  the rerun cost nothing — see `criar-relatorio`'s saved-reports pattern, which
-  also handles the read-only-folder case honestly.
-
-A cadence the owner has to trigger is a real product. A cadence that was never
-set and was said to be is a broken promise with a two-week fuse.
+**O sinal.** Uma razão que sai uma ordem de grandeza melhor do que o
+setor poderia ter. Antes de relatá-la, confira o que entrou no
+denominador.
 
 ---
 
-## 3. Times that are wrong by hours
+## 2. Uma recorrência que ninguém configurou
 
-No skill in this plugin has any rule about time zones, and briefs, invites and
-reminders all print times.
+Nove habilidades oferecem tornar algo recorrente. `/entregar-relatorios` confirma em voz
+alta: *"Salvo. Isto roda na primeira segunda-feira de cada mês."*
 
-One calendar shows why that is not survivable. Every event carries an
-offset of **-04:00** — Eastern — while its own `timeZone` field says
-**America/Los_Angeles**, and the calendar's default zone is
-**America/New_York**. The business is in **Portland**. Three signals, three
-different answers, on every event.
+Nada roda. **Não existe agendador neste plugin.** Nenhuma habilidade define um, nenhum
+recurso do ambiente é citado, e salvar a palavra "semanal" na definição de um relatório
+guarda um texto; não acorda nada em uma segunda-feira.
 
-An 11:00 in that payload is 08:00 in Portland. A brief that prints the wall
-clock is **three hours wrong**, and wrong in the direction that makes the owner
-late.
+A falha é silenciosa e lenta. O dono diz sim, ouve "salvo" e para de
+produzir o relatório à mão, porque agora está resolvido. Nada chega. Ele
+supõe que não viu, depois supõe que o plugin está quebrado, e tem razão.
+`/entregar-relatorios` cita exatamente essa falha no próprio texto — *"uma segunda-feira silenciosa parece
+defeito do plugin, e o dono deixa de esperar"* — e depois a
+causa.
 
-Reading a summary at the wrong hour is embarrassing. The same bug on an outward
-action is not recoverable: `selecionar-candidatos` sends interview invitations,
-`selecionar-candidatos` sends interview invites, `priorizar-contatos` blocks call time. A
-candidate given the wrong interview hour is a candidate lost, and no apology
-fixes it.
+**A regra.** Nunca diga ao dono que um agendamento está configurado, a menos que algo tenha
+sido agendado de verdade.
 
-**The rule.**
+- **Quando o ambiente oferece tarefas agendadas reais**, crie uma e confirme
+  o que ela fará e quando: *"Pronto. Segunda às 7h, e chega nesta
+  conversa."*
+- **Quando não oferece**, diga isso com clareza e ofereça o substituto honesto: um
+  bloco recorrente no calendário que o lembre de rodar, o que leva uma linha e
+  dispara de verdade:
 
-1. **Establish the owner's zone once and remember it.** Ask if it is not known.
-   Never infer it from the calendar's default — that is the zone the account was
-   created in, not where the business is.
-2. **Trust the offset in the timestamp, never the wall-clock digits.** The
-   offset is unambiguous; a `timeZone` label sitting beside a contradicting
-   offset is an artifact and loses.
-3. **Convert into the owner's zone and print the zone** whenever anything is
-   outward-facing or the meeting has attendees: "9:00am PT."
-4. **When the signals disagree, say so rather than picking.** *"Your calendar
-   stores these as Eastern but is labelled Pacific — I've read them as 8:00am
-   Portland time. Worth a look."* A named contradiction takes ten seconds to
-   check. A silent guess costs a meeting.
+  > *"Não consigo rodar isto sozinho na segunda. Quer um bloco recorrente às 7h de segunda
+  > no seu calendário dizendo 'rode o pacote de relatórios'? Aí é uma mensagem
+  > sua e trinta segundos meus."*
 
----
+- **Salve a definição nos dois casos.** Essa parte funciona, e é o que faz
+  a nova execução não custar nada — veja o padrão de relatórios salvos de `criar-relatorio`, que
+  também trata com honestidade o caso da pasta só de leitura.
 
-## The shared shape
-
-The same mistake as `ausente-nao-e-zero.md`, one level up. There, a hole in the
-data was read as a fact about the business. Here, a figure that is true in one
-skill's world is carried into another's and read as true there too.
-
-**Before passing anything across a seam, ask what it measured — and whether the
-skill receiving it measures the same thing.** When the answer is no, the value
-still crosses, but it crosses as labelled context, never as an input to
-arithmetic.
+Uma recorrência que o dono precisa acionar é um produto real. Uma recorrência que nunca foi
+configurada, mas foi dada como pronta, é uma promessa quebrada com pavio de duas semanas.
 
 ---
 
-## A scheduling tool that reports a busy day as free
+## 3. Horários errados por horas
 
-`suggest_time` can return a day as available that has a
-real conflict on it. Anything that trusts that answer would propose —
-or book — a slot straight over an existing meeting, and the owner would not
-find out until they double-booked themselves.
+Nenhuma habilidade deste plugin tem regra sobre fusos horários, e resumos, convites e
+lembretes mostram horários.
 
-**Never propose or book a time on a suggestion tool's answer alone.** Read the
-actual events for the candidate day, confirm the window is clear, and only then
-put the time in front of the owner. This sits on top of the timezone rule above,
-not instead of it: resolve the hour by offset first, then verify the slot is
-genuinely free.
+Um calendário mostra por que isso é grave. Todo evento traz um
+deslocamento de **-04:00** (horário do Leste) enquanto o próprio campo `timeZone` diz
+**America/Los_Angeles**, e o fuso padrão do calendário é
+**America/New_York**. O negócio fica em **Portland**. Três sinais, três
+respostas diferentes, em cada evento.
+
+Um 11:00 nesses dados é 08:00 em Portland. Um resumo que mostra a hora
+bruta está **três horas errado**, e errado na direção que faz o dono
+se atrasar.
+
+Ler um resumo na hora errada é constrangedor. O mesmo defeito em uma ação
+externa não tem volta: `selecionar-candidatos` envia convites de entrevista,
+`selecionar-candidatos` envia convites de entrevista, `priorizar-contatos` reserva tempo de ligação. Um
+candidato que recebe a hora errada da entrevista é um candidato perdido, e nenhum pedido de desculpas
+conserta isso.
+
+**A regra.**
+
+1. **Defina o fuso do dono uma vez e lembre-se dele.** Pergunte se não for conhecido.
+   Nunca o deduza do padrão do calendário: esse é o fuso em que a conta foi
+   criada, não onde o negócio fica.
+2. **Confie no deslocamento da data e hora, nunca nos dígitos da hora bruta.** O
+   deslocamento não é ambíguo; um rótulo `timeZone` ao lado de um
+   deslocamento contraditório é um resíduo e perde.
+3. **Converta para o fuso do dono e mostre o fuso** sempre que algo for
+   externo ou a reunião tiver participantes: "9:00am PT."
+4. **Quando os sinais discordarem, diga isso em vez de escolher.** *"Seu calendário
+   guarda estes horários como Leste, mas o rótulo diz Pacífico. Li como 8:00
+   no horário de Portland. Vale conferir."* Uma contradição nomeada leva dez segundos para
+   verificar. Um palpite silencioso custa uma reunião.
+
+---
+
+## A forma em comum
+
+O mesmo erro de `ausente-nao-e-zero.md`, um nível acima. Lá, um buraco nos
+dados foi lido como um fato sobre o negócio. Aqui, um valor verdadeiro no mundo de uma
+habilidade é levado ao de outra e lido como verdadeiro lá também.
+
+**Antes de passar algo por uma junção, pergunte o que aquilo mediu, e se a
+habilidade que recebe mede a mesma coisa.** Quando a resposta é não, o valor
+ainda passa, mas passa como contexto rotulado, nunca como entrada de
+cálculo.
+
+---
+
+## Uma ferramenta de agenda que informa um dia cheio como livre
+
+`suggest_time` pode retornar como disponível um dia que tem um
+conflito real. Quem confia nessa resposta proporia
+(ou reservaria) um horário bem em cima de uma reunião existente, e o dono só
+descobriria ao marcar duas coisas ao mesmo tempo.
+
+**Nunca proponha nem reserve um horário só com a resposta de uma ferramenta de sugestão.** Leia os
+eventos reais do dia candidato, confirme que o intervalo está livre e só então
+mostre o horário ao dono. Isto se soma à regra de fuso acima,
+não a substitui: resolva primeiro a hora pelo deslocamento e depois verifique se o horário está
+realmente livre.

@@ -97,7 +97,7 @@ Each scheduled run compares against the previous one and rolls the baseline forw
 - **Do not report CRM forecast value as revenue.** Deal values are hopes; invoices are facts.
 - **Do not ask about the schedule more than once.**
 - **Do not exceed three actions.** Four is a to-do list nobody works.
-- **Do not read expenses or margin from the QuickBooks P&L summary.** Its `totalExpenses` can be zero against real rows; total the rows or `monthlyBreakdown` (`../../compartilhado/armadilhas-de-relatorios-quickbooks.md`, Trap 2).
+- **Do not read expenses or margin from the QuickBooks P&L summary.** Its `totalExpenses` can be zero against real rows; total the rows or `monthlyBreakdown` (`../../compartilhado/armadilhas-de-relatorios-quickbooks.md`, Armadilha 2).
 
 ## Output
 

@@ -1,154 +1,154 @@
-# Connector neutrality — plugin-wide rule
+# Neutralidade de conectores — regra de todo o plugin
 
-Scope: **every skill, command, reference file, and onboarding flow.** This is
-Anthropic's positioning for the plugin, not a house preference: the owner's
-tool set decides what gets called. The plugin never decides which vendor an
-owner should have.
+Alcance: **toda habilidade, todo comando, todo arquivo de referência e todo fluxo de configuração.** Esta é
+a posição da Anthropic para o plugin, não uma preferência da casa: o conjunto de
+ferramentas do dono decide o que é chamado. O plugin nunca decide qual fornecedor
+o dono deve ter.
 
 ---
 
-## The rule
+## A regra
 
-**Connectors in the same category are peers.** A ledger is a ledger. A CRM is
-a CRM. A mailbox is a mailbox. No skill names one of them as the default, the
-primary, the one that takes precedence, the fallback vendor, the alternate,
-or the lesser path. Name what is connected, and run on that.
+**Conectores da mesma categoria são equivalentes.** Um sistema contábil é um sistema contábil. Um CRM é
+um CRM. Uma caixa de e-mail é uma caixa de e-mail. Nenhuma habilidade chama um deles de padrão,
+principal, prioritário, fornecedor reserva, suplente
+ou caminho inferior. Cite o que está conectado e rode com isso.
 
-Categories this applies to, and the connectors in each today (alphabetical,
-which is the order every list in the plugin uses when more than one is named):
+Categorias a que a regra se aplica e os conectores de cada uma hoje (em ordem alfabética,
+que é a ordem usada em toda lista do plugin quando mais de um é citado):
 
-| Category | Connectors |
+| Categoria | Conectores |
 |---|---|
-| Accounting ledger | MYOB, NetSuite, QuickBooks, Xero, Zoho Books |
+| Sistema contábil | MYOB, NetSuite, QuickBooks, Xero, Zoho Books |
 | CRM | HubSpot, Monday.com, Salesforce, Zoho CRM |
-| Lead data and enrichment | Apollo, Clay |
-| Mail | Gmail, Microsoft 365 |
-| Calendar | Google Calendar |
-| Payroll | Gusto, QuickBooks Payroll |
-| Payments | PayPal, Square, Stripe |
-| Storefront and point of sale (holds orders and stock) | Shopify, Square |
-| Files | Google Drive, Microsoft 365 |
-| Support | Zoho Desk |
+| Dados e enriquecimento de contatos | Apollo, Clay |
+| E-mail | Gmail, Microsoft 365 |
+| Calendário | Google Calendar |
+| Folha de pagamento | Gusto, QuickBooks Payroll |
+| Pagamentos | PayPal, Square, Stripe |
+| Loja e ponto de venda (guarda pedidos e estoque) | Shopify, Square |
+| Arquivos | Google Drive, Microsoft 365 |
+| Atendimento | Zoho Desk |
 
-Salesforce is reached as a custom connector the owner adds (its Headless 360 server has a per-org address and OAuth client), not through the plugin manifest; once added it is a peer like the rest. A connector that is not on this table is reached through `criar-conector`,
-which checks the connector directory first and connects through Zapier
-otherwise. Once connected, it joins its category as a peer.
-
----
-
-## What "peers" means in practice
-
-**Gating is by category, never by vendor.** A skill that needs a ledger says
-"a ledger (MYOB, NetSuite, QuickBooks, Xero, or Zoho Books)," and any one of
-them opens the gate. The router's connector map is written the same way.
-
-**Two connected in one category: read both, total from one.** Each connector
-supplies what it uniquely holds. Any figure that must come from a single
-place — a cash balance, a revenue total, an AR figure — comes from the one
-the owner names as the source of record for that run, and the output says
-which. Never sum the same figure across two connectors: that double-counts.
-The router's Step 5 multiple-choice is how the owner names it; the answer
-sticks for the session and can be stored in the business context.
-
-**Capability limits are stated as capabilities, not as judgments.** "This
-connector has no bill-write path, so the entries are exported for keying in"
-is a capability. "Xero is read-only here, better if QuickBooks is
-mid-migration" is a ranking. Write the first kind. Where a connector genuinely
-cannot do part of a skill (MYOB holds no cash balance; a read-only ledger
-cannot post a journal; Zoho Books holds no bill object, no bank feed, and no
-report endpoints), say what it cannot do and what the skill does instead, in
-one line, without comparing it to another vendor.
-
-**Metered connectors say the price before spending.** A lead-data connector
-charges credits per enriched row. A skill that uses one names the row count
-and asks once per run before enriching. That is an approval gate, not a
-ranking.
-
-**Vendor-specific technical notes are fine.** A file like
-`compartilhado/armadilhas-de-relatorios-quickbooks.md` documents real behaviour of one
-connector. That is not a preference; it is a gotcha. Keep those, label them
-as connector-specific, and add sibling files for other connectors as their
-traps are found.
-
-**Worked examples may name a vendor.** An example has to run on something.
-Naming QuickBooks in a transcript is fine; saying "let's connect QuickBooks
-first" as advice is not. Examples show the owner's tool being used, never
-being chosen for them.
+O Salesforce é alcançado como conector personalizado que o dono adiciona (o servidor Headless 360 tem endereço e cliente OAuth por organização), e não pelo manifest do plugin; depois de adicionado, é equivalente aos demais. Um conector fora desta tabela é alcançado por `criar-conector`,
+que verifica primeiro o diretório de conectores e, se não houver, conecta pelo
+Zapier. Depois de conectado, ele entra na categoria como equivalente.
 
 ---
 
-## One connector, two registrations
+## O que "equivalentes" significa na prática
 
-The plugin's manifest (`.mcp.json`) declares every connector in the router
-map so Cowork's plugin page can list them. Cowork registers each declared
-server under the plugin's name — `pequenos-negocios:trello`, `pequenos-negocios:hubspot`
-— and does not always merge it with the same product the owner already
-connected to their own account. For example, an owner with Trello
-attached can see both `Trello` (authorized) and `pequenos-negocios:trello`
-(unauthorized). Same product, same server, two entries.
+**O requisito é por categoria, nunca por fornecedor.** Uma habilidade que precisa de contabilidade diz
+"um sistema contábil (MYOB, NetSuite, QuickBooks, Xero ou Zoho Books)", e qualquer um
+deles atende ao requisito. O mapa de conectores do roteador é escrito do mesmo jeito.
 
-**Identity is the product, not the registration.** `pequenos-negocios:<name>` and
-`<name>` are one connector. Rules, in order:
+**Dois conectados na mesma categoria: leia os dois, totalize por um.** Cada conector
+fornece o que só ele guarda. Todo número que precisa vir de um único
+lugar (saldo de caixa, total de receita, valor a receber) vem daquele que
+o dono nomear como fonte oficial da execução, e o resultado diz
+qual. Nunca some o mesmo número de dois conectores: isso conta em dobro.
+A múltipla escolha da Etapa 5 do roteador é como o dono o nomeia; a resposta
+vale durante a sessão e pode ser salva no contexto do negócio.
 
-1. **Call whichever entry is authorized.** If both are, use the owner's own
-   account-level entry: it already has consent, and it survives a plugin
-   uninstall. Never call both.
-2. **Two entries are not two connectors.** The "two connected in one
-   category" rule above is for two vendors (two ledgers, two CRMs). Two
-   registrations of one vendor never trigger the source-of-record question.
-3. **An unauthorized plugin copy is not "not connected."** When the owner's
-   own entry is live, the connector is connected, full stop. Do not report
-   it missing, do not ask the owner to authorize the plugin's copy, do not
-   send them to the Connectors tab for a tool that is already working.
-4. **When only the plugin copy exists and it is unauthorized,** that is the
-   ordinary "connect it" path. Say once that the owner can authorize it from
-   the plugin's Connectors tab or add the connector to their account
-   directly; either works, neither ranks above the other.
-5. **Owner-facing text names the product.** "Trello," never
-   `pequenos-negocios:trello`. The business-context `Connected tools` line stores
-   product names only, so a later skill never inherits a registration name.
-6. **Tool-name prefixes differ.** A plugin-scoped tool is named
-   `mcp__plugin_pequenos-negocios_<server>__<tool>`; the owner's own is
-   `mcp__<Server>__<tool>`. Anything that matches on tool names must match
-   both forms.
+**Limites de capacidade são ditos como capacidades, não como julgamentos.** "Este
+conector não grava contas, então os lançamentos são exportados para digitação"
+é uma capacidade. "O Xero aqui é só leitura, melhor se o QuickBooks estiver
+em migração" é uma classificação. Escreva o primeiro tipo. Quando um conector realmente
+não puder fazer parte de uma habilidade (o MYOB não guarda saldo de caixa; um sistema contábil só de leitura
+não registra lançamentos; o Zoho Books não tem objeto de conta a pagar, extrato bancário nem
+endpoints de relatório), diga o que ele não faz e o que a habilidade faz no lugar, em
+uma linha, sem compará-lo a outro fornecedor.
 
-What this rule cannot do: make Cowork show one entry. That is a platform
-behaviour. Until it changes, the plugin
-behaves correctly with one entry, two, or two where one is unauthorized.
+**Conectores com cobrança por uso dizem o preço antes de gastar.** Um conector de dados de contatos
+cobra créditos por linha enriquecida. A habilidade que usa um deles informa a quantidade de linhas
+e pergunta uma vez por execução antes de enriquecer. Isso é um ponto de aprovação, não uma
+classificação.
 
----
+**Notas técnicas sobre um fornecedor são permitidas.** Um arquivo como
+`compartilhado/armadilhas-de-relatorios-quickbooks.md` documenta o comportamento real de um
+conector. Isso não é preferência; é uma armadilha conhecida. Mantenha essas notas, rotule-as
+como específicas do conector e crie arquivos irmãos para outros conectores quando as
+armadilhas deles forem encontradas.
 
-## Onboarding and the router
-
-- **Ask, never recommend.** Onboarding asks what the owner uses for
-  bookkeeping, for customers, for mail. It does not propose a vendor. If the
-  owner has no tool in a category, the recipe's zero-connector path runs and
-  the category is named ("when you pick a bookkeeping tool, connect it and
-  this gets deeper"), without a product name attached.
-- **We have it, or we connect it, or we fall back.** In that order, said once,
-  with the trade-off in one line. Never pitch a competing tool because ours
-  is missing.
-- **The router prefers what is connected.** Its Step 5 rules already say so.
-  The neutrality rule adds: when nothing in a category is connected, the
-  router names the category and the fallback, not a vendor to go and buy.
+**Exemplos resolvidos podem citar um fornecedor.** Um exemplo precisa rodar em algo.
+Citar o QuickBooks em uma transcrição é aceitável; dizer "vamos conectar o QuickBooks
+primeiro" como conselho não é. Os exemplos mostram a ferramenta do dono em uso, nunca
+uma ferramenta escolhida para ele.
 
 ---
 
-## What this rule does not change
+## Um conector, dois registros
 
-- **Approval gates.** Neutral does not mean permissive. Every write still
-  needs its yes.
-- **Honesty about scope.** A skill built for one country's tax regime says
-  so (`compartilhado/moeda-e-pais.md`). That is a scope statement, not a
-  vendor ranking.
+O manifest do plugin (`.mcp.json`) declara todos os conectores do mapa do
+roteador para que a página de plugins do Cowork possa listá-los. O Cowork registra cada servidor
+declarado sob o nome do plugin — `pequenos-negocios:trello`, `pequenos-negocios:hubspot`
+— e nem sempre o une ao mesmo produto que o dono já
+conectou à própria conta. Por exemplo, um dono com o Trello
+conectado pode ver `Trello` (autorizado) e `pequenos-negocios:trello`
+(não autorizado). Mesmo produto, mesmo servidor, duas entradas.
+
+**A identidade é o produto, não o registro.** `pequenos-negocios:<name>` e
+`<name>` são um só conector. Regras, em ordem:
+
+1. **Chame a entrada que estiver autorizada.** Se as duas estiverem, use a
+   entrada da conta do próprio dono: ela já tem consentimento e sobrevive à
+   desinstalação do plugin. Nunca chame as duas.
+2. **Duas entradas não são dois conectores.** A regra "dois conectados na mesma
+   categoria", acima, vale para dois fornecedores (dois sistemas contábeis, dois CRMs). Dois
+   registros de um mesmo fornecedor nunca acionam a pergunta da fonte oficial.
+3. **Uma cópia do plugin não autorizada não significa "não conectado".** Quando a
+   entrada do próprio dono está ativa, o conector está conectado, ponto final. Não relate
+   que falta, não peça ao dono para autorizar a cópia do plugin, não o
+   mande à aba Connectors por causa de uma ferramenta que já funciona.
+4. **Quando só existe a cópia do plugin e ela não está autorizada,** esse é o
+   caminho comum de "conectar". Diga uma vez que o dono pode autorizá-la na
+   aba Connectors do plugin ou adicionar o conector diretamente à
+   própria conta; as duas formas funcionam, nenhuma fica acima da outra.
+5. **O texto para o dono cita o produto.** "Trello", nunca
+   `pequenos-negocios:trello`. A linha `Connected tools` do contexto do negócio guarda
+   só nomes de produtos, para que uma habilidade posterior nunca herde um nome de registro.
+6. **Os prefixos dos nomes de ferramentas diferem.** Uma ferramenta do escopo do plugin se chama
+   `mcp__plugin_pequenos-negocios_<server>__<tool>`; a do próprio dono é
+   `mcp__<Server>__<tool>`. Tudo que compara nomes de ferramentas precisa reconhecer
+   as duas formas.
+
+O que esta regra não consegue fazer: o Cowork mostrar uma só entrada. Isso é comportamento
+da plataforma. Até que mude, o plugin
+se comporta corretamente com uma entrada, com duas, ou com duas em que uma não está autorizada.
 
 ---
 
-## Words to avoid between same-category connectors
+## Configuração inicial e roteador
 
-default · primary · takes precedence · fallback (as a vendor label) · alternate
-· alternative · lesser · backup path · the one most owners use · preferred
+- **Pergunte, nunca recomende.** A configuração pergunta o que o dono usa para
+  contabilidade, para clientes, para e-mail. Ela não propõe um fornecedor. Se o
+  dono não tem ferramenta em uma categoria, a receita roda pelo caminho sem conector e
+  a categoria é citada ("quando você escolher uma ferramenta de contabilidade, conecte-a e
+  isto fica mais completo"), sem nome de produto junto.
+- **Nós temos, ou nós conectamos, ou usamos o caminho alternativo.** Nessa ordem, dito uma vez,
+  com a contrapartida em uma linha. Nunca ofereça uma ferramenta concorrente porque a nossa
+  falta.
+- **O roteador prefere o que está conectado.** As regras da Etapa 5 dele já dizem isso.
+  A regra de neutralidade acrescenta: quando nada em uma categoria está conectado, o
+  roteador cita a categoria e o caminho alternativo, não um fornecedor para comprar.
 
-Use instead: "whichever is connected," "the connected ledger," "a ledger
-(MYOB, NetSuite, QuickBooks, Xero, or Zoho Books)," "the one the owner named
-as source of record."
+---
+
+## O que esta regra não muda
+
+- **Pontos de aprovação.** Neutro não significa permissivo. Toda gravação ainda
+  precisa do seu sim.
+- **Honestidade sobre o alcance.** Uma habilidade feita para o regime tributário de um país diz
+  isso (`compartilhado/moeda-e-pais.md`). É uma declaração de alcance, não uma
+  classificação de fornecedores.
+
+---
+
+## Palavras a evitar entre conectores da mesma categoria
+
+padrão · principal · tem prioridade · reserva (como rótulo de fornecedor) · suplente
+· alternativa · inferior · caminho de segurança · o que a maioria dos donos usa · preferido
+
+Use no lugar: "o que estiver conectado", "o sistema contábil conectado", "um sistema contábil
+(MYOB, NetSuite, QuickBooks, Xero ou Zoho Books)", "o que o dono nomeou
+como fonte oficial".

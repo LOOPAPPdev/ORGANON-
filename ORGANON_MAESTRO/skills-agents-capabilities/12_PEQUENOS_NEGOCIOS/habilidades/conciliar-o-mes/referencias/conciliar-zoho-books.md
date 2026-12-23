@@ -151,8 +151,8 @@ rule is `../../../compartilhado/moeda-e-pais.md`.
 
 Take this path only when no Zoho Books entry works. An unauthorized
 `pequenos-negocios:zoho-books` beside the owner's own live Zoho Books is connected —
-call the owner's entry instead (`../../../compartilhado/neutralidade-de-conectores.md`, "One
-connector, two registrations").
+call the owner's entry instead (`../../../compartilhado/neutralidade-de-conectores.md`, "Um
+conector, dois registros").
 
 Ask for **three exports**: the **Profit and Loss** report, the **Account
 Transactions** report (all accounts, the month), and the **bank statement**.

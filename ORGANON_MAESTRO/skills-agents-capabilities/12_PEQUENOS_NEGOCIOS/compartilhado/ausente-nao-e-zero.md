@@ -1,105 +1,105 @@
-# Absent is not zero
+# Ausente não é zero
 
-The single most common way these skills produce a confident wrong answer.
+A forma mais comum de estas habilidades produzirem uma resposta errada com total segurança.
 
-Every defect below shows up against a real connector, not against
-fixtures, and the reason is structural: **fixtures are complete by
-construction, and real data is full of holes.** A hole reads as good news unless
-the skill is told otherwise.
+Todos os defeitos abaixo aparecem com conectores reais, não com dados de
+teste, e o motivo é estrutural: **dados de teste são completos por
+construção, e dados reais são cheios de buracos.** Um buraco parece boa notícia, a menos que
+a habilidade seja avisada do contrário.
 
 ---
 
-## The shape of it
+## Como acontece
 
-A field comes back empty, zero, truncated, or untracked. The skill reads that as
-a fact about the business rather than a fact about the data. The answer that
-comes out is clean, confident, and wrong in the direction that hides the
-problem — which is the worst direction, because nothing looks like it needs
-checking.
+Um campo volta vazio, zerado, cortado ou sem acompanhamento. A habilidade lê isso como
+um fato sobre o negócio, e não como um fato sobre os dados. A resposta que
+sai é limpa, segura e errada na direção que esconde o
+problema. Essa é a pior direção, porque nada parece precisar de
+conferência.
 
-| What the data did | What the skill concluded | What was true |
+| O que os dados fizeram | O que a habilidade concluiu | O que era verdade |
 |---|---|---|
-| Aging report truncated to top 10 | Receivables total USD 25,907 | USD 37,055, and the only 91-day debt was missing |
-| P&L summary omitted expenses | Zero expenses, 100% gross margin | USD 984,591 of expenses in the rows below |
-| Reply timestamp dated in the future | Hottest lead in the pipeline | Corrupt record, no recent contact at all |
-| Activity date absent on a deal | Deal is fresh, pipeline is clean | Never touched by anyone, ever |
-| Label search by ID returned nothing | No leads in the inbox | 201 real inquiries under that label |
-| Inventory tracking off for a variant | Product nobody buys, never reorder | Best-selling coffee in the catalogue |
-| Four older payrolls unprocessed | One payroll due | Four periods where nobody got paid |
-| Revenue field returned `0.0` | Company earns nothing | Data provider has no figure for it |
-| Processor balance `available: 0` | No money at this processor | USD 3,071 pending, landing in two days |
+| Relatório de contas por idade cortado nos 10 maiores | Recebíveis somam USD 25,907 | USD 37,055, e faltava a única dívida de 91 dias |
+| Resumo do resultado omitiu as despesas | Zero despesas, 100% de margem bruta | USD 984,591 de despesas nas linhas abaixo |
+| Data da resposta estava no futuro | Contato mais quente do funil | Registro corrompido, nenhum contato recente |
+| Negociação sem data de atividade | A negociação é recente, o funil está limpo | Ninguém jamais tocou nela |
+| Busca de marcador por ID não retornou nada | Nenhum contato na caixa de entrada | 201 consultas reais nesse marcador |
+| Controle de estoque desligado em uma variante | Produto que ninguém compra, nunca repor | Café mais vendido do catálogo |
+| Quatro folhas antigas não processadas | Uma folha a vencer | Quatro períodos em que ninguém recebeu |
+| Campo de receita retornou `0.0` | A empresa não fatura nada | O provedor de dados não tem esse número |
+| Saldo do processador `available: 0` | Não há dinheiro neste processador | USD 3,071 pendentes, caindo em dois dias |
 
-Nine instances, nine different connectors, one mistake.
-
----
-
-## The rule
-
-**Before reporting any figure, ask what would make it look like this if the
-business were fine, and what would make it look like this if the data were
-broken. If you cannot tell the two apart, say so instead of picking one.**
-
-Concretely, in order of how often it bites:
-
-1. **A constrained or paginated call describes its own slice, never the whole.**
-   Totals come from an unconstrained source — a balance-sheet line, a full count —
-   or they are labelled as partial. Never present a top-N summary as a book total.
-
-2. **A summary object is a convenience, not a source.** When a payload offers
-   both a summary and the rows it was computed from, total the rows. Several
-   connectors ship summaries that contradict their own rows.
-
-3. **Zero and absent are different facts, and most APIs conflate them.** A
-   revenue of `0.0`, an empty date, a `null` count — decide which is plausible.
-   A company with no revenue is rare; a data provider with no figure is common.
-   When zero is implausible, read it as unknown and say unknown.
-
-4. **Empty is not fresh.** A record with no activity date has never been touched,
-   which is the worst case rather than the healthiest. Date comparisons silently
-   exclude empty fields, so the records in most trouble drop out of the very list
-   built to find them. Rank absent above the oldest date, and name it differently.
-
-5. **A date later than today is corrupt.** Recency scoring reads it as maximally
-   recent, so bad records float to the top. Compare every date against today
-   before scoring it, and treat anything in the future as empty.
-
-6. **An empty result and a failed query look identical.** Cross-check before
-   reporting nothing: if a label search returns zero but the label reports
-   messages, the query is wrong, not the mailbox. "No results" is a claim about
-   the business and deserves the same scrutiny as any other.
-
-7. **One count disagreeing with another is a finding, not a rounding error.**
-   When two endpoints describe the same thing and differ by an order of
-   magnitude, one of them is measuring something else. Say which you used and
-   why, rather than picking silently.
+Nove casos, nove conectores diferentes, um só erro.
 
 ---
 
-## Saying it well
+## A regra
 
-The owner does not need the mechanism. They need to know which numbers to trust.
+**Antes de relatar qualquer número, pergunte o que o deixaria assim se o
+negócio estivesse bem, e o que o deixaria assim se os dados estivessem
+quebrados. Se não for possível distinguir os dois, diga isso em vez de escolher um.**
 
-> *"Your books show USD 37,055 owed across 20 customers. One account, Pearl Street
-> Bistro, is 91 days late at USD 467 — that is the only genuinely old debt."*
+Na prática, na ordem em que mais causa problemas:
 
-Not "receivables are USD 25,907," which was true of the slice and false of the
-business.
+1. **Uma chamada limitada ou paginada descreve só a própria fatia, nunca o todo.**
+   Os totais vêm de uma fonte sem limite (uma linha do balanço, uma contagem completa)
+   ou são rotulados como parciais. Nunca apresente um resumo dos N maiores como total da contabilidade.
 
-> *"Shopify's inventory report shows far fewer units sold than its sales report,
-> so tracking looks switched off on most variants. I used the sales figures for
-> velocity and the inventory figures only for stock on hand."*
+2. **Um objeto de resumo é uma conveniência, não uma fonte.** Quando a resposta oferece
+   um resumo e as linhas de onde ele foi calculado, some as linhas. Vários
+   conectores entregam resumos que contradizem as próprias linhas.
 
-One sentence, and the owner knows exactly how much to trust the number.
+3. **Zero e ausente são fatos diferentes, e a maioria das APIs confunde os dois.** Uma
+   receita de `0.0`, uma data vazia, uma contagem `null`: decida qual leitura é plausível.
+   Uma empresa sem receita é rara; um provedor de dados sem o número é comum.
+   Quando zero não for plausível, leia como desconhecido e diga que é desconhecido.
 
-When something genuinely cannot be determined, say that and stop. **A named gap
-is useful. A fabricated zero is worse than silence**, because the owner acts on
-it — and these outputs get forwarded to banks, boards and accountants.
+4. **Vazio não é recente.** Um registro sem data de atividade nunca foi tocado,
+   o que é o pior caso, e não o mais saudável. Comparações de data
+   excluem campos vazios em silêncio, então os registros com mais problemas somem da própria lista
+   criada para encontrá-los. Coloque o ausente acima da data mais antiga e dê a ele outro nome.
+
+5. **Uma data posterior a hoje está corrompida.** A pontuação por recência a lê como o máximo
+   de recente, então registros ruins sobem ao topo. Compare toda data com hoje
+   antes de pontuar e trate qualquer data no futuro como vazia.
+
+6. **Um resultado vazio e uma consulta que falhou parecem idênticos.** Confira de outra forma antes de
+   relatar que não há nada: se a busca por marcador retorna zero, mas o marcador informa
+   mensagens, a consulta está errada, não a caixa de e-mail. "Sem resultados" é uma afirmação sobre
+   o negócio e merece o mesmo exame que qualquer outra.
+
+7. **Uma contagem que discorda de outra é um achado, não um erro de arredondamento.**
+   Quando dois endpoints descrevem a mesma coisa e diferem em uma ordem de
+   grandeza, um deles mede outra coisa. Diga qual você usou e
+   por quê, em vez de escolher em silêncio.
 
 ---
 
-## Connector-specific instances
+## Como dizer bem
 
-The detail lives with the connector it belongs to:
+O dono não precisa do mecanismo. Precisa saber em quais números confiar.
 
-- `armadilhas-de-relatorios-quickbooks.md` — summary objects contradicting their own rows
-- `armadilhas-do-gmail.md` — label queries, machine noise, and credentials
+> *"Sua contabilidade mostra USD 37,055 a receber de 20 clientes. Uma conta, Pearl Street
+> Bistro, está 91 dias atrasada, em USD 467: é a única dívida realmente antiga."*
+
+E não "os recebíveis são USD 25,907", que era verdade para a fatia e falso para o
+negócio.
+
+> *"O relatório de estoque do Shopify mostra bem menos unidades vendidas do que o de vendas,
+> então o controle parece desligado na maioria das variantes. Usei os números de vendas para a
+> velocidade e os de estoque só para a quantidade disponível."*
+
+Uma frase, e o dono sabe exatamente quanto confiar no número.
+
+Quando algo realmente não puder ser determinado, diga isso e pare. **Uma lacuna nomeada
+é útil. Um zero fabricado é pior que o silêncio**, porque o dono age com base
+nele, e estes resultados são encaminhados a bancos, conselhos e contadores.
+
+---
+
+## Casos específicos de conectores
+
+O detalhe fica junto do conector a que pertence:
+
+- `armadilhas-de-relatorios-quickbooks.md` — objetos de resumo que contradizem as próprias linhas
+- `armadilhas-do-gmail.md` — buscas por marcador, ruído de máquinas e credenciais
