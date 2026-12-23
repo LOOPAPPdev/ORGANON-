@@ -1,213 +1,213 @@
-# Gotchas
+# Armadilhas
 
-The failure modes that get an owner to stop using this skill after one bad draft.
-
----
-
-## Gotcha: writing before learning the voice
-
-**Why it matters:** The first draft is where trust is won or lost. A generically competent email confirms the owner's fear that this will sound like a bot, and they go back to writing by hand.
-
-### Bad
-
-```
-Owner: "Write these 12 prospects an intro email."
-Claude: [writes a well-structured, entirely generic email]
-```
-
-### Good
-
-```
-Claude: [reads the shared voice profile — empty]
-        "Before I write anything, I want to sound like you. Can I read your
-        last 20 sent emails to customers? Or paste me three you were happy with."
-```
-
-One extra step, and every draft afterward inherits it.
+Os modos de falha que fazem um dono parar de usar esta habilidade depois de um rascunho ruim.
 
 ---
 
-## Gotcha: a contact with a phone number and no email
+## Armadilha: escrever antes de aprender a voz
 
-**Why it matters:** Drafting an email for a contact who has no email address produces a message that can never be sent, and inventing or pattern-guessing an address for them is how a sending domain gets flagged.
+**Por que importa:** é no primeiro rascunho que a confiança se ganha ou se perde. Um e-mail genericamente competente confirma o medo do dono de que isto soe como um robô, e ele volta a escrever à mão.
 
-### Bad
-
-```
-Owner: "Write all 12."
-Claude: [drafts 12 emails, including 3 for contacts that only have a phone number]
-```
-
-### Good
+### Errado
 
 ```
-3 of these have a phone number and no email. I'm not drafting email for
-them. Two options:
-
-  · A call script — same opener, same reason for reaching out, built to say
-  · Send them back to encontrar-clientes to look for an address first
-
-Which?
+Dono: "Escreva um e-mail de apresentação para estes 12 possíveis clientes."
+Claude: [escreve um e-mail bem estruturado e inteiramente genérico]
 ```
 
-Never draft an email for a contact with no email address, and never guess one to make the batch look complete.
+### Certo
+
+```
+Claude: [lê o perfil de voz compartilhado: vazio]
+        "Antes de escrever, quero soar como você. Posso ler seus
+        últimos 20 e-mails enviados a clientes? Ou cole três de que você gostou."
+```
+
+Um passo a mais, e todo rascunho seguinte o herda.
 
 ---
 
-## Gotcha: the compliment opener
+## Armadilha: um contato com telefone e sem e-mail
 
-**Why it matters:** "I've been following your work and I'm impressed by what you're building" is the most recognizable line in cold email. Everyone sends it, so it signals mass send in the first sentence, and nothing after it gets read.
+**Por que importa:** redigir um e-mail para um contato sem endereço produz uma mensagem que nunca poderá ser enviada, e inventar ou deduzir um endereço é como um domínio de envio acaba marcado.
 
-### Bad
-
-```
-I came across Ridgeline Property Group and was really impressed by the
-portfolio you've built.
-```
-
-### Good
+### Errado
 
 ```
-Saw you filed for the Kellogg Street building. Congratulations.
+Dono: "Escreva todos os 12."
+Claude: [redige 12 e-mails, inclusive 3 para contatos que só têm telefone]
 ```
 
-A fact beats a compliment. It also proves someone actually looked.
+### Certo
+
+```
+3 destes têm telefone e não têm e-mail. Não vou redigir e-mail para
+eles. Duas opções:
+
+  · Um roteiro de ligação: a mesma abertura, o mesmo motivo, feito para falar
+  · Devolvê-los a encontrar-clientes para procurar antes um endereço
+
+Qual?
+```
+
+Nunca redija um e-mail para um contato sem endereço de e-mail e nunca adivinhe um para o lote parecer completo.
 
 ---
 
-## Gotcha: the empty follow-up
+## Armadilha: a abertura com elogio
 
-**Why it matters:** "Just bumping this to the top of your inbox" says the sender has nothing to add but wants attention anyway. It converts poorly and it costs goodwill.
+**Por que importa:** "Acompanho seu trabalho e estou impressionado com o que vocês estão construindo" é a linha mais reconhecível do e-mail frio. Todo mundo a envia, então ela indica envio em massa já na primeira frase, e nada depois dela é lido.
 
-### Bad
-
-```
-Subject: Re: Kellogg Street
-Hi Dana — just following up on my note below. Let me know your thoughts!
-```
-
-### Good
+### Errado
 
 ```
-Subject: Re: Kellogg Street
-Hi Dana — one thing I should've mentioned. Corwin & Bay went from 9 separate
-contracts to 1 last year, came out 14% cheaper. Same setup as yours.
-Thanks, Ray
+Conheci a Ridgeline Property Group e fiquei muito impressionado com o
+portfólio que vocês construíram.
 ```
 
-Every touch earns its place or it does not go.
+### Certo
+
+```
+Vi que vocês pediram o alvará do prédio da Kellogg Street. Parabéns.
+```
+
+Um fato vence um elogio. E prova que alguém realmente olhou.
 
 ---
 
-## Gotcha: merge-field personalization
+## Armadilha: o acompanhamento vazio
 
-**Why it matters:** Recipients recognize a template instantly. A message that could go to any company with two words changed is not personalized, and calling it personalized is worse than sending it plain.
+**Por que importa:** "Só trazendo isto de volta ao topo da sua caixa de entrada" diz que o remetente não tem nada a acrescentar, mas quer atenção mesmo assim. Converte mal e custa boa vontade.
 
-### Bad
+### Errado
 
 ```
-Hi {{first_name}}, I noticed {{company}} is doing great work in the
-{{industry}} space.
+Assunto: Re: Kellogg Street
+Oi, Dana, só dando sequência à minha mensagem abaixo. Me diga o que achou!
 ```
 
-### Good
+### Certo
 
-Each message opens with that company's own trigger. Twelve prospects means twelve different first lines. If one has no trigger, that message is shorter and honestly cold.
+```
+Assunto: Re: Kellogg Street
+Oi, Dana, faltou eu dizer uma coisa. A Corwin & Bay passou de 9 contratos
+separados para 1 no ano passado e ficou 14% mais barato. A mesma estrutura de vocês.
+Obrigado, Ray
+```
+
+Todo toque merece seu lugar, ou não vai.
 
 ---
 
-## Gotcha: sending without explicit approval
+## Armadilha: personalização por campo de mala direta
 
-**Why it matters:** Email goes out under the owner's name to real customers and prospects. There is no undo. A wrong send can cost a relationship the owner has spent years on.
+**Por que importa:** os destinatários reconhecem um modelo na hora. Uma mensagem que poderia ir a qualquer empresa trocando duas palavras não é personalizada, e chamá-la de personalizada é pior do que enviá-la simples.
 
-### Bad
-
-Queue the sequence because the owner said "yes, looks good" about message one.
-
-### Good
-
-Approval is per batch and per stage. State what will happen, wait for a yes:
+### Errado
 
 ```
-4 messages to Dana Whitfield over 21 days, from ray@okonkwomechanical.com.
-Queue it?
+Oi, {{first_name}}, notei que a {{company}} está fazendo um ótimo trabalho no
+setor de {{industry}}.
 ```
 
-Approving message one is not approving messages two through four.
+### Certo
+
+Cada mensagem abre com o gatilho daquela empresa. Doze possíveis clientes significam doze primeiras linhas diferentes. Se um não tem gatilho, essa mensagem é mais curta e honestamente fria.
 
 ---
 
-## Gotcha: sending to inferred addresses at volume
+## Armadilha: enviar sem aprovação explícita
 
-**Why it matters:** This is the most damaging failure here and the owner has no way to see it coming. Bounces at volume get the sending domain flagged. That degrades their real customer email for months, and nobody connects it back to an outreach batch from July.
+**Por que importa:** o e-mail sai em nome do dono para clientes e possíveis clientes reais. Não há como desfazer. Um envio errado pode custar uma relação em que o dono investiu anos.
 
-### Bad
+### Errado
 
-Send to all 12, including the 3 pattern-guessed addresses.
+Pôr a sequência na fila porque o dono disse "sim, ficou bom" sobre a mensagem um.
 
-### Good
+### Certo
+
+A aprovação é por lote e por etapa. Diga o que vai acontecer e espere um sim:
 
 ```
-⚠ 3 of 12 contacts are inferred, not verified. Recommend confirming those
-first — bounces at volume hurt your sending domain for months, including your
-customer mail.
-
-Approve all 12, or just the 9 verified?
+4 mensagens para Dana Whitfield em 21 dias, de ray@okonkwomechanical.com.
+Ponho na fila?
 ```
 
-Give the owner the real choice. They cannot be expected to know the risk.
+Aprovar a mensagem um não é aprovar as mensagens de dois a quatro.
 
 ---
 
-## Gotcha: a follow-up landing after a reply
+## Armadilha: enviar a endereços inferidos em volume
 
-**Why it matters:** Nothing says "automated" more clearly than a "just following up" arriving two days after the recipient already answered.
+**Por que importa:** é a falha mais danosa aqui, e o dono não tem como prevê-la. Devoluções em volume fazem o domínio de envio ser marcado. Isso degrada o e-mail com clientes reais por meses, e ninguém liga o problema a um lote de abordagem de julho.
 
-### Bad
+### Errado
 
-Sequence runs on schedule regardless of replies.
+Enviar a todos os 12, inclusive os 3 endereços deduzidos por padrão.
 
-### Good
+### Certo
 
-Any reply stops the sequence, including out-of-office until it expires. Hand the thread to the owner.
+```
+⚠ 3 de 12 contatos são inferidos, não verificados. Recomendo confirmá-los
+antes: devoluções em volume prejudicam seu domínio de envio por meses, inclusive
+o e-mail com seus clientes.
+
+Aprova todos os 12, ou só os 9 verificados?
+```
+
+Dê ao dono a escolha real. Não se pode esperar que ele conheça o risco.
 
 ---
 
-## Gotcha: an invented result
+## Armadilha: um acompanhamento que chega depois de uma resposta
 
-**Why it matters:** "We helped a similar company cut costs 30%" in an email the owner sends under their own name is a claim they will have to defend on the call. If it is not true, that is a real problem, not a stylistic one.
+**Por que importa:** nada diz "automatizado" com mais clareza do que um "só dando sequência" que chega dois dias depois de o destinatário já ter respondido.
 
-### Bad
+### Errado
 
-```
-We've helped dozens of property managers reduce HVAC spend by up to 30%.
-```
+A sequência roda no cronograma, sem olhar respostas.
 
-Where did 30% come from? Nowhere.
+### Certo
 
-### Good
-
-```
-Corwin & Bay went from 9 separate contracts to 1 last year, came out 14%
-cheaper.
-```
-
-Pull the number from actual customer data, or leave the claim out. If the owner has no comparable result to cite, say what they do instead of inventing evidence.
+Qualquer resposta para a sequência, inclusive aviso de ausência até ele vencer. Entregue a conversa ao dono.
 
 ---
 
-## Gotcha: making the same correction twice
+## Armadilha: um resultado inventado
 
-**Why it matters:** An owner who has to strike "just following up" out of every batch concludes the skill is not learning and goes back to writing by hand.
+**Por que importa:** "Ajudamos uma empresa parecida a cortar 30% dos custos" em um e-mail que o dono envia com o próprio nome é uma afirmação que ele terá de defender na ligação. Se não for verdade, é um problema real, não de estilo.
 
-### Bad
-
-Apply the edit to this draft and move on.
-
-### Good
-
-Apply it, write it into the shared voice profile, and say so:
+### Errado
 
 ```
-Cut it, and noted it in your voice profile so it won't come back.
+Já ajudamos dezenas de administradores de imóveis a reduzir o gasto com climatização em até 30%.
+```
+
+De onde veio 30%? De lugar nenhum.
+
+### Certo
+
+```
+A Corwin & Bay passou de 9 contratos separados para 1 no ano passado e ficou 14%
+mais barato.
+```
+
+Tire o número de dados reais de clientes, ou deixe a afirmação de fora. Se o dono não tem um resultado comparável para citar, diga o que ele faz em vez de inventar evidência.
+
+---
+
+## Armadilha: fazer a mesma correção duas vezes
+
+**Por que importa:** um dono que precisa riscar "só dando sequência" de todo lote conclui que a habilidade não aprende e volta a escrever à mão.
+
+### Errado
+
+Aplicar a edição neste rascunho e seguir.
+
+### Certo
+
+Aplicar, gravar no perfil de voz compartilhado e dizer isso:
+
+```
+Cortei e anotei no seu perfil de voz, para não voltar.
 ```

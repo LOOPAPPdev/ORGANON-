@@ -1,99 +1,99 @@
-# Sequence Patterns
+# Padrões de sequência
 
-Structure and cadence by scenario. The rule underneath all of them: every message adds something new. A touch whose only content is "checking in" teaches the recipient to ignore the sender.
+Estrutura e ritmo por cenário. A regra por trás de todos: toda mensagem acrescenta algo novo. Um toque cujo único conteúdo é "passando para saber" ensina o destinatário a ignorar o remetente.
 
 ---
 
-## Cold outreach — 4 messages, 3 weeks
+## Abordagem fria — 4 mensagens, 3 semanas
 
-| # | Day | Angle | Ceiling |
+| # | Dia | Ângulo | Teto |
 |---|---|---|---|
-| 1 | 0 | The trigger. Why them, why now, one small ask | 120 words |
-| 2 | +4 | A comparable result — a similar customer, a specific number | 60 words |
-| 3 | +11 | Something genuinely useful, asking nothing | 80 words |
-| 4 | +21 | Clean close-out. Say you'll stop, leave the door open | 40 words |
+| 1 | 0 | O gatilho. Por que ele, por que agora, um pedido pequeno | 120 palavras |
+| 2 | +4 | Um resultado comparável: um cliente parecido, um número específico | 60 palavras |
+| 3 | +11 | Algo realmente útil, sem pedir nada | 80 palavras |
+| 4 | +21 | Encerramento limpo. Diga que vai parar, deixe a porta aberta | 40 palavras |
 
-Message 3 is the one most owners skip and the one that most often works. Send something the prospect can use whether or not they ever buy — a relevant code change, a seasonal warning, a benchmark. It is the only message in the sequence that isn't asking for something, which is exactly why it gets read.
+A mensagem 3 é a que a maioria dos donos pula e a que mais costuma funcionar. Envie algo que o possível cliente possa usar mesmo que nunca compre: uma mudança relevante na norma, um alerta sazonal, uma referência de mercado. É a única mensagem da sequência que não pede nada, e é exatamente por isso que é lida.
 
-Message 4 matters too. A clean "I'll leave it here, reach out anytime" gets more replies than any of the middle touches, because it removes the pressure.
+A mensagem 4 também importa. Um limpo "vou parar por aqui, me procure quando quiser" recebe mais respostas do que qualquer toque do meio, porque tira a pressão.
 
 ---
 
-## Warm or referral — 3 messages, 2 weeks
+## Contato conhecido ou indicação — 3 mensagens, 2 semanas
 
-| # | Day | Angle | Ceiling |
+| # | Dia | Ângulo | Teto |
 |---|---|---|---|
-| 1 | 0 | Lead with the connection by name. Ask directly | 150 words |
-| 2 | +5 | Add the specific relevance to their situation | 70 words |
-| 3 | +14 | Close out, and mention you'll tell the referrer you tried | 50 words |
+| 1 | 0 | Comece pela conexão, pelo nome. Peça diretamente | 150 palavras |
+| 2 | +5 | Acrescente a relevância específica para a situação dele | 70 palavras |
+| 3 | +14 | Encerre e mencione que vai contar a quem indicou que tentou | 50 palavras |
 
-**Name the referrer in the first line.** Burying it in paragraph two wastes the only real advantage this sequence has.
+**Cite quem indicou na primeira linha.** Enterrar isso no segundo parágrafo desperdiça a única vantagem real desta sequência.
 
-Confirm the referrer is happy to be named before sending. Using someone's name without asking can cost the owner a relationship worth more than the deal.
+Confirme antes do envio que quem indicou aceita ser citado. Usar o nome de alguém sem pedir pode custar ao dono uma relação que vale mais do que a negociação.
 
 ---
 
-## Post-meeting follow-up — 2 messages, 10 days
+## Acompanhamento após reunião — 2 mensagens, 10 dias
 
-| # | Day | Angle | Ceiling |
+| # | Dia | Ângulo | Teto |
 |---|---|---|---|
-| 1 | 0 (same day) | What was agreed, what happens next, who does what | 100 words |
-| 2 | +7 | The specific next step, if nothing has moved | 50 words |
+| 1 | 0 (mesmo dia) | O que foi combinado, o que vem a seguir, quem faz o quê | 100 palavras |
+| 2 | +7 | O próximo passo específico, se nada andou | 50 palavras |
 
-Same-day matters more than polish here. A short accurate recap sent within hours beats a careful one sent Monday.
+Aqui, ser no mesmo dia importa mais do que o acabamento. Um resumo curto e correto enviado em horas vence um caprichado enviado na segunda.
 
-If a proposal was promised, this sequence hands off to `criar-proposta` rather than trying to cover it.
+Se uma proposta foi prometida, esta sequência passa a `criar-proposta` em vez de tentar cobri-la.
 
 ---
 
-## Re-engagement of a quiet customer — 3 messages, 4 weeks
+## Retomada de um cliente que sumiu — 3 mensagens, 4 semanas
 
-| # | Day | Angle | Ceiling |
+| # | Dia | Ângulo | Teto |
 |---|---|---|---|
-| 1 | 0 | Acknowledge the gap honestly. No pitch | 90 words |
-| 2 | +10 | What has changed since — new service, new hours, new capability | 80 words |
-| 3 | +28 | A specific, time-bound reason to come back | 70 words |
+| 1 | 0 | Reconheça o afastamento com honestidade. Sem venda | 90 palavras |
+| 2 | +10 | O que mudou desde então: novo serviço, novo horário, nova capacidade | 80 palavras |
+| 3 | +28 | Um motivo específico e com prazo para voltar | 70 palavras |
 
-The first message must not sell. A customer who went quiet often did so for a reason, and a pitch confirms they were right to. Ask what happened, and mean it.
+A primeira mensagem não pode vender. Um cliente que sumiu muitas vezes teve um motivo, e uma oferta confirma que ele estava certo. Pergunte o que aconteceu, e com sinceridade.
 
-If they answer with a complaint, stop the sequence and hand to `acompanhar-reputacao` or `responder-chamados`. Continuing to sell over a complaint is how a quiet customer becomes a public review.
-
----
-
-## Universal rules
-
-**Stop the sequence on any reply.** Including an out-of-office, until it expires. A follow-up landing after someone already answered is the clearest possible sign of automation.
-
-**Never send two messages in the same 48 hours.**
-
-**Match the prospect's medium.** If they replied by text, the follow-up is a text.
-
-**Vary the subject lines.** Four messages with the same subject stack into one thread that reads as nagging. Each subject should reflect that message's angle.
-
-**Ceilings are ceilings, not targets.** A 40-word message that says the thing outperforms a 118-word one that circles it.
+Se ele responder com uma reclamação, pare a sequência e passe a `acompanhar-reputacao` ou `responder-chamados`. Continuar vendendo por cima de uma reclamação é como um cliente calado vira uma avaliação pública.
 
 ---
 
-## Sending windows
+## Regras universais
 
-Send when the recipient reads, not when it is convenient to queue.
+**Pare a sequência com qualquer resposta.** Inclusive um aviso de ausência, até ele vencer. Um acompanhamento que chega depois de alguém já ter respondido é o sinal mais claro possível de automação.
 
-| Audience | Best window |
+**Nunca envie duas mensagens nas mesmas 48 horas.**
+
+**Use o meio do possível cliente.** Se ele respondeu por mensagem de texto, o acompanhamento é por mensagem de texto.
+
+**Varie os assuntos.** Quatro mensagens com o mesmo assunto se empilham em uma conversa que parece insistência. Cada assunto deve refletir o ângulo daquela mensagem.
+
+**Tetos são tetos, não metas.** Uma mensagem de 40 palavras que diz o que importa rende mais do que uma de 118 que dá voltas.
+
+---
+
+## Janelas de envio
+
+Envie quando o destinatário lê, não quando é cômodo pôr na fila.
+
+| Público | Melhor janela |
 |---|---|
-| Trades and field services | 6–8 am, or after 5 pm |
-| Office and professional services | 8–10 am Tue–Thu |
-| Retail and hospitality | Mid-morning, avoid weekends entirely |
-| Healthcare practices | Early morning before clinic opens |
+| Ofícios e serviços de campo | 6–8 h, ou depois das 17 h |
+| Escritórios e serviços profissionais | 8–10 h, de terça a quinta |
+| Varejo e hospitalidade | Meio da manhã, evite totalmente os fins de semana |
+| Clínicas e consultórios | Bem cedo, antes de a clínica abrir |
 
-Avoid Monday morning and Friday afternoon for everything. Neither gets read.
+Evite segunda de manhã e sexta à tarde para tudo. Nenhum dos dois é lido.
 
 ---
 
-## When to stop entirely
+## Quando parar de vez
 
-- They replied — stop, and hand to the owner
-- They asked to be removed — stop permanently and record it
-- The email hard-bounced — stop, and mark the contact bad so no other skill retries it
-- Four touches with no engagement — stop. A fifth does not convert, it just annoys
+- A pessoa respondeu: pare e entregue ao dono
+- Pediu para ser removida: pare para sempre e registre
+- O e-mail foi devolvido em definitivo: pare e marque o contato como inválido, para que nenhuma outra habilidade tente de novo
+- Quatro toques sem engajamento: pare. Um quinto não converte, só irrita
 
-Record every stop reason. The next run needs to know, and contacting someone the owner already burned is worse than not contacting them at all.
+Registre todo motivo de parada. A próxima execução precisa saber, e contatar alguém com quem o dono já se queimou é pior do que não contatar.

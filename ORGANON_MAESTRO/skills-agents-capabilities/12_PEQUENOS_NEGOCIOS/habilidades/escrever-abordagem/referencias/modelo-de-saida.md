@@ -1,147 +1,147 @@
-# Output Template
+# Modelo de saída
 
-Present the sequence for approval before anything queues. The owner reads message one closely and skims the rest — structure the output for that.
+Apresente a sequência para aprovação antes que qualquer coisa entre na fila. O dono lê a mensagem um com atenção e passa os olhos no resto; estruture a saída para isso.
 
 ---
 
-## Structure
+## Estrutura
 
 ```
-## Outreach — <who it's for>
+## Abordagem — <para quem é>
 
-Voice: <one line on what was matched, or that a profile was just built>
-Hook:  <the specific thing this is grounded in, and its source>
+Voz:    <uma linha sobre o que foi seguido, ou que um perfil acabou de ser criado>
+Gancho: <a coisa específica em que isto se baseia, e a fonte>
 
-### Message 1 — sends immediately
+### Mensagem 1 — envio imediato
 
-Subject: <subject>
+Assunto: <assunto>
 
-<full message body>
+<corpo completo da mensagem>
 
-### The rest of the sequence
+### O resto da sequência
 
-| # | Day | Subject | Angle |
+| # | Dia | Assunto | Ângulo |
 |---|---|---|---|
-| 2 | +4 | <subject> | <one line> |
-| 3 | +11 | <subject> | <one line> |
-| 4 | +21 | <subject> | <one line> |
+| 2 | +4 | <assunto> | <uma linha> |
+| 3 | +11 | <assunto> | <uma linha> |
+| 4 | +21 | <assunto> | <uma linha> |
 
-<Full text of messages 2–4 available on request — say the word.>
+<Texto completo das mensagens 2–4 disponível a pedido; é só dizer.>
 
-### Before this sends
+### Antes do envio
 
-<count> messages to <recipient(s)>, from <account>, over <n> days.
-<Any contact-confidence warnings.>
+<quantidade> mensagens para <destinatário(s)>, de <conta>, em <n> dias.
+<Avisos sobre a confiança dos contatos, se houver.>
 
-Want changes, or should I queue it?
+Quer mudanças, ou ponho na fila?
 ```
 
 ---
 
-## Worked example
+## Exemplo resolvido
 
 ```
-## Outreach — Ridgeline Property Group (Dana Whitfield)
+## Abordagem — Ridgeline Property Group (Dana Whitfield)
 
-Voice: Matched to your profile — short sentences, "Straight answer," "Thanks, Ray."
-Hook:  Permit filed for the Kellogg Street building, Mar 14 (county records).
+Voz:    segue seu perfil: frases curtas, "Resposta direta", "Obrigado, Ray."
+Gancho: alvará pedido para o prédio da Kellogg Street, 14 de mar (registros do condado).
 
-### Message 1 — sends immediately
+### Mensagem 1 — envio imediato
 
-Subject: Kellogg Street
+Assunto: Kellogg Street
 
-Hi Dana,
+Oi, Dana,
 
-Saw you filed for the Kellogg Street building. Congratulations.
+Vi que vocês pediram o alvará do prédio da Kellogg Street. Parabéns.
 
-Straight answer on why I'm writing: we cover six other property managers in
-the area on single service plans across all their buildings. Usually works out
-cheaper than per-building contracts.
+Resposta direta sobre o motivo do contato: atendemos outros seis administradores de
+imóveis na região com um só plano de serviço para todos os prédios. Em geral sai
+mais barato que contratos por prédio.
 
-Worth 10 minutes Thursday?
+Vale 10 minutos na quinta?
 
-Thanks, Ray
+Obrigado, Ray
 
-### The rest of the sequence
+### O resto da sequência
 
-| # | Day | Subject | Angle |
+| # | Dia | Assunto | Ângulo |
 |---|---|---|---|
-| 2 | +4 | Re: Kellogg Street | Corwin & Bay went from 9 contracts to 1, saved 14% |
-| 3 | +11 | Heads up on the code change | New commercial refrigerant rule, Jan deadline — useful either way |
-| 4 | +21 | Last one from me | Clean close-out, door left open |
+| 2 | +4 | Re: Kellogg Street | A Corwin & Bay passou de 9 contratos para 1, economizou 14% |
+| 3 | +11 | Aviso sobre a mudança na norma | Nova regra de refrigerantes comerciais, prazo em jan; útil de qualquer jeito |
+| 4 | +21 | Última mensagem minha | Encerramento limpo, porta aberta |
 
-Full text of messages 2–4 available on request — say the word.
+Texto completo das mensagens 2–4 disponível a pedido; é só dizer.
 
-### Before this sends
+### Antes do envio
 
-4 messages to Dana Whitfield (dana.whitfield@ridgelinepg.com — verified),
-from ray@okonkwomechanical.com, over 21 days.
+4 mensagens para Dana Whitfield (dana.whitfield@ridgelinepg.com, verificado),
+de ray@okonkwomechanical.com, em 21 dias.
 
-Want changes, or should I queue it?
+Quer mudanças, ou ponho na fila?
 ```
 
 ---
 
-## For a batch
+## Para um lote
 
-When the sequence goes to a list rather than one prospect, show one fully worked example and the personalization plan:
+Quando a sequência vai para uma lista, e não para um só possível cliente, mostre um exemplo completo e o plano de personalização:
 
 ```
-## Outreach — 12 prospects from the July list
+## Abordagem — 12 possíveis clientes da lista de julho
 
-Voice: Matched to your profile.
-Structure: same 4-message sequence for all 12.
-Personalization: each message 1 opens with that company's own trigger —
-no shared opener, no merge-field templating.
+Voz: segue seu perfil.
+Estrutura: a mesma sequência de 4 mensagens para todos os 12.
+Personalização: cada mensagem 1 abre com o gatilho daquela empresa;
+sem abertura comum, sem campos de mala direta.
 
-### Fully worked example — Ridgeline Property Group
+### Exemplo completo — Ridgeline Property Group
 
-<message 1 in full>
+<mensagem 1 inteira>
 
-### How the other 11 open
+### Como abrem os outros 11
 
-| Company | Message 1 opens with |
+| Empresa | A mensagem 1 abre com |
 |---|---|
-| Corwin & Bay | Facilities Manager posting, Apr 2 |
-| Fairmount Commercial | Second location opened in February |
-| Alder Ridge | No trigger found — honest cold intro, shorter |
+| Corwin & Bay | Vaga de gerente de instalações, 2 de abr |
+| Fairmount Commercial | Segundo local aberto em fevereiro |
+| Alder Ridge | Nenhum gatilho encontrado; apresentação fria honesta, mais curta |
 | ... | |
 
-### Before this sends
+### Antes do envio
 
-48 messages to 12 contacts over 21 days, from ray@okonkwomechanical.com.
+48 mensagens para 12 contatos em 21 dias, de ray@okonkwomechanical.com.
 
-⚠ 3 of 12 contacts are inferred, not verified: Corwin & Bay, Delta Park, Sunfield.
-  Recommend confirming those addresses first — bounces at volume hurt your
-  sending domain for months, including your customer mail.
+⚠ 3 de 12 contatos são inferidos, não verificados: Corwin & Bay, Delta Park, Sunfield.
+  Recomendo confirmar esses endereços antes: devoluções em volume prejudicam seu
+  domínio de envio por meses, inclusive o e-mail com seus clientes.
 
-Approve all 12, approve the 9 verified only, or make changes?
+Aprova todos os 12, aprova só os 9 verificados ou quer mudanças?
 ```
 
-**Always separate verified from inferred in the approval.** It gives the owner a real choice instead of an all-or-nothing one, and the domain-reputation risk is not something they can be expected to know about.
+**Separe sempre verificados de inferidos na aprovação.** Isso dá ao dono uma escolha real em vez de tudo ou nada, e não se pode esperar que ele conheça o risco para a reputação do domínio.
 
 ---
 
-## Draft-only mode
+## Modo só rascunho
 
-With no mail connector, the deliverable is copy formatted to paste. Say so without apology:
+Sem conector de e-mail, a entrega é texto formatado para colar. Diga isso sem se desculpar:
 
 ```
-No mail connector, so these are drafts to paste into your own email. Send order
-and timing are noted on each — I'll track what went out if you tell me.
+Sem conector de e-mail, então estes são rascunhos para colar no seu próprio e-mail. A ordem
+e o momento de envio estão anotados em cada um; registro o que saiu se você me contar.
 ```
 
-Give each message a plain header with its send day so the owner can work the sequence manually.
+Dê a cada mensagem um título simples com o dia de envio, para que o dono possa seguir a sequência à mão.
 
 ---
 
-## After edits
+## Depois das edições
 
-Fold every correction into `../../../compartilhado/perfil-de-voz.md`, then confirm in one line:
+Leve toda correção para `../../../compartilhado/perfil-de-voz.md` e confirme em uma linha:
 
 ```
-Updated. Cut "just following up" from message 2 and noted it in your voice
-profile so it won't come back.
+Atualizado. Cortei "só dando sequência" da mensagem 2 e anotei no seu perfil
+de voz, para não voltar.
 ```
 
-That last clause is what makes the skill feel like it is learning rather than being re-corrected every week.
+É essa última parte que faz a habilidade parecer que aprende, em vez de ser corrigida de novo toda semana.

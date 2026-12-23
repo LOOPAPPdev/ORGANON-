@@ -5,10 +5,10 @@
 | `small-business` → `pequenos-negocios` | Total |
 |---|---|
 | Arquivos com identificadores migrados | 214 de 214 |
-| Arquivos traduzidos por completo | 80 |
-| Skills com descrição traduzida e corpo pendente | 21 |
-| Arquivos com todo o texto pendente | 112 |
-| Palavras traduzidas | 78477 de 214238 (36.6%) |
+| Arquivos traduzidos por completo | 85 |
+| Skills com descrição traduzida e corpo pendente | 20 |
+| Arquivos com todo o texto pendente | 108 |
+| Palavras traduzidas | 83577 de 214238 (39.0%) |
 
 ## Regra de nomes
 
@@ -164,11 +164,11 @@
 | `skills/lead-finder/reference/output_template.md` | `habilidades/encontrar-clientes/referencias/modelo-de-saida.md` | Traduzido | — | paridade estrutural |
 | `skills/lead-finder/reference/scoring.md` | `habilidades/encontrar-clientes/referencias/pontuacao.md` | Traduzido | — | paridade estrutural |
 | `skills/report-pack/SKILL.md` | `habilidades/entregar-relatorios/SKILL.md` | Traduzido | — | paridade estrutural |
-| `skills/outreach-composer/SKILL.md` | `habilidades/escrever-abordagem/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
-| `skills/outreach-composer/reference/gotchas.md` | `habilidades/escrever-abordagem/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/outreach-composer/reference/output_template.md` | `habilidades/escrever-abordagem/referencias/modelo-de-saida.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/outreach-composer/reference/sequence_patterns.md` | `habilidades/escrever-abordagem/referencias/padroes-de-sequencia.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/outreach-composer/reference/slop_test.md` | `habilidades/escrever-abordagem/referencias/teste-de-texto-artificial.md` | Pendente | só identificadores e caminhos migrados | links |
+| `skills/outreach-composer/SKILL.md` | `habilidades/escrever-abordagem/SKILL.md` | Traduzido | — | paridade estrutural |
+| `skills/outreach-composer/reference/gotchas.md` | `habilidades/escrever-abordagem/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
+| `skills/outreach-composer/reference/output_template.md` | `habilidades/escrever-abordagem/referencias/modelo-de-saida.md` | Traduzido | — | paridade estrutural |
+| `skills/outreach-composer/reference/sequence_patterns.md` | `habilidades/escrever-abordagem/referencias/padroes-de-sequencia.md` | Traduzido | — | paridade estrutural |
+| `skills/outreach-composer/reference/slop_test.md` | `habilidades/escrever-abordagem/referencias/teste-de-texto-artificial.md` | Traduzido | — | paridade estrutural |
 | `skills/grant-rfp-writer/SKILL.md` | `habilidades/escrever-propostas-para-editais/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
 | `skills/grant-rfp-writer/reference/gotchas.md` | `habilidades/escrever-propostas-para-editais/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/grant-rfp-writer/reference/go_no_go.md` | `habilidades/escrever-propostas-para-editais/referencias/decidir-participar.md` | Pendente | só identificadores e caminhos migrados | links |

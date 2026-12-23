@@ -13,129 +13,129 @@ description: >
   mesmo para uma única mensagem.
 ---
 
-# Outreach Composer
+# Escrever abordagem
 
-Write outreach the owner would actually send under their own name.
+Escreva uma abordagem que o dono realmente enviaria com o próprio nome.
 
-The single most repeated condition owners set is some version of "without sounding like a bot." Owners will not send copy that embarrasses them, so a message that reads as generated is worth nothing regardless of how well structured it is. Voice fidelity is the product here, not a finishing touch.
+A condição que os donos mais repetem é alguma versão de "sem parecer um robô". Donos não enviam texto que os envergonha, então uma mensagem que soa gerada não vale nada, por mais bem estruturada que seja. Aqui a fidelidade à voz é o produto, não um acabamento.
 
-## Step 1 — Learn the voice before writing anything
+## Etapa 1 — Aprender a voz antes de escrever qualquer coisa
 
-Read [the shared voice profile](../../compartilhado/perfil-de-voz.md) first. If a profile already exists there, use it and skip to Step 2 — rebuilding it every time wastes the owner's patience and produces drift.
+Leia antes [o perfil de voz compartilhado](../../compartilhado/perfil-de-voz.md). Se já existir um perfil lá, use-o e pule para a Etapa 2: refazê-lo toda vez gasta a paciência do dono e causa desvio.
 
-If there is no profile, build one from evidence:
+Se não houver perfil, monte um a partir de evidência:
 
-- **Gmail or Microsoft 365** — pull 15 to 30 of the owner's own sent messages to customers and prospects. This is the best source by a wide margin. Confirm the mailbox is the owner's first (`../../compartilhado/limite-da-conta.md`); another tenant's sent mail would teach the wrong voice.
-- **HubSpot** — logged emails and notes
-- **Their website and any published writing** — weaker, but real
-- **Pasted examples** — ask for three emails they were happy with
+- **Gmail ou Microsoft 365** — puxe de 15 a 30 mensagens enviadas pelo próprio dono a clientes e possíveis clientes. É de longe a melhor fonte. Confirme antes que a caixa de e-mail é do dono (`../../compartilhado/limite-da-conta.md`); os enviados de outro tenant ensinariam a voz errada.
+- **HubSpot** — e-mails e notas registrados
+- **O site e qualquer texto publicado** — mais fraco, mas real
+- **Exemplos colados** — peça três e-mails de que ele gostou
 
-Then extract the specific, imitable traits: sentence length, greeting and sign-off habits, contractions, whether they use exclamation marks, how direct the ask is, what they call their own product, regionalisms, and the things they never do. Save the profile so every later run inherits it.
+Depois extraia os traços específicos e imitáveis: tamanho das frases, hábitos de saudação e despedida, contrações, se usa pontos de exclamação, quão direto é o pedido, como chama o próprio produto, regionalismos e o que nunca faz. Salve o perfil para que toda execução futura o herde.
 
-**Without any sample, say so and ask for three.** Writing in a guessed voice produces exactly the generic copy the owner is trying to avoid.
+**Sem nenhuma amostra, diga isso e peça três.** Escrever em uma voz adivinhada produz exatamente o texto genérico que o dono quer evitar.
 
-## Step 2 — Ground each message in something real
+## Etapa 2 — Basear cada mensagem em algo real
 
-A personalized email is not one with the company name merged into a template. It is one that could only have been sent to that person.
+Um e-mail personalizado não é um modelo com o nome da empresa encaixado. É um que só poderia ter sido enviado àquela pessoa.
 
-For each prospect, find the specific hook. In order of strength:
+Para cada possível cliente, ache o gancho específico. Em ordem de força:
 
-1. The buying signal from `encontrar-clientes` — a permit filed, a location opened, a role posted
-2. A shared connection or customer
-3. Something specific about their business the owner can genuinely speak to
-4. A relevant result the owner produced for a similar customer
+1. O sinal de compra de `encontrar-clientes`: um alvará pedido, um local aberto, uma vaga publicada
+2. Uma conexão ou um cliente em comum
+3. Algo específico do negócio dele de que o dono possa falar com propriedade
+4. Um resultado relevante que o dono obteve para um cliente parecido
 
-If no hook exists beyond category fit, write a shorter, plainly cold message and say it is cold. A fake-warm opener is worse than an honest cold one, because it reads as a mail merge and destroys credibility in the first line.
+Se não houver gancho além de pertencer à categoria, escreva uma mensagem mais curta e abertamente fria e diga que é fria. Uma abertura de falsa intimidade é pior do que uma fria honesta, porque soa como mala direta e destrói a credibilidade na primeira linha.
 
-**Apollo or Clay, when connected, can fill in the contact and company detail that makes a thin hook usable** — role, tenure, company size, tech stack — the kind of specific that keeps a message from reading as generic. Enrichment data, not a hook on its own.
+**O Apollo ou o Clay, quando conectados, podem completar o detalhe de contato e empresa que torna usável um gancho fraco**: cargo, tempo na função, porte da empresa, tecnologias em uso; o tipo de detalhe que evita que a mensagem soe genérica. São dados de enriquecimento, não um gancho por si sós.
 
-## Step 3 — Write the sequence
+## Etapa 3 — Escrever a sequência
 
-Read `referencias/padroes-de-sequencia.md` for structure by scenario. Defaults:
+Leia `referencias/padroes-de-sequencia.md` para a estrutura por cenário. Padrões:
 
-- **Cold outreach** — 4 messages over 3 weeks
-- **Warm or referral** — 3 messages over 2 weeks
-- **Post-meeting follow-up** — 2 messages over 10 days
-- **Re-engagement of a quiet customer** — 3 messages over 4 weeks
+- **Abordagem fria** — 4 mensagens em 3 semanas
+- **Contato conhecido ou indicação** — 3 mensagens em 2 semanas
+- **Acompanhamento após reunião** — 2 mensagens em 10 dias
+- **Retomada de um cliente que sumiu** — 3 mensagens em 4 semanas
 
-Each message in a sequence must add something new. A follow-up whose entire content is "just bumping this" trains people to ignore the sender. Give every touch a fresh reason to exist: a different angle, a relevant result, a genuinely useful piece of information, or a clean close-out.
+Cada mensagem de uma sequência deve acrescentar algo novo. Um acompanhamento cujo conteúdo inteiro é "só trazendo de volta" ensina as pessoas a ignorar o remetente. Dê a cada toque uma nova razão de existir: um ângulo diferente, um resultado relevante, uma informação realmente útil ou um encerramento limpo.
 
-Length rule: first message under 120 words. Owners in this segment sell to people who read on their phone between jobs.
+Regra de tamanho: primeira mensagem com menos de 120 palavras. Os donos deste segmento vendem para pessoas que leem no celular entre um trabalho e outro.
 
-## Step 4 — Self-check against the slop test
+## Etapa 4 — Autochecagem com o teste de texto genérico
 
-Before showing anything, run every draft against `referencias/teste-de-texto-artificial.md`. It catches the specific patterns that make copy read as machine-written.
+Antes de mostrar qualquer coisa, passe todo rascunho por `referencias/teste-de-texto-artificial.md`. Ele pega os padrões específicos que fazem um texto parecer escrito por máquina.
 
-The fastest checks:
+As checagens mais rápidas:
 
-- Would the owner say this sentence out loud? If not, rewrite it.
-- Could this message be sent to any other company with two words changed? If yes, it is not personalized.
-- Does it open with a compliment about the prospect's business? Delete it — everyone does this and everyone recognizes it.
-- Is there a phrase here the owner has never used in their life? Cut it.
+- O dono diria esta frase em voz alta? Se não, reescreva.
+- Esta mensagem poderia ir para qualquer outra empresa trocando duas palavras? Se sim, não é personalizada.
+- Ela abre com um elogio ao negócio do possível cliente? Exclua; todo mundo faz isso e todo mundo reconhece.
+- Há aqui uma expressão que o dono nunca usou na vida? Corte.
 
-This step is not optional and it is not a formality. It is the difference between copy that gets sent and copy that gets rewritten by hand, which is the outcome the skill exists to prevent.
+Esta etapa não é opcional nem uma formalidade. É a diferença entre um texto que é enviado e um que é reescrito à mão, que é justamente o que a habilidade existe para evitar.
 
-## Step 5 — Present for approval
+## Etapa 5 — Apresentar para aprovação
 
-Show the full sequence before anything queues. Follow `referencias/modelo-de-saida.md`.
+Mostre a sequência completa antes que qualquer coisa entre na fila. Siga `referencias/modelo-de-saida.md`.
 
-Present message one in full, then the rest of the sequence with subject lines and the angle each takes. Owners want to read the first one closely and skim the shape of the rest.
+Apresente a mensagem um inteira e depois o resto da sequência com os assuntos e o ângulo de cada uma. Donos querem ler a primeira com atenção e passar os olhos no formato das demais.
 
-**Deliver per the owner's stored output preference — never default to a markdown file.** Check the `## Business context` block's `Output preference` (shared style guide rule, `../../compartilhado/estilo-do-artefato.md`):
+**Entregue conforme a preferência de saída salva do dono; nunca use um arquivo markdown como padrão.** Verifique o `Output preference` do bloco `## Business context` (regra do guia de estilo compartilhado, `../../compartilhado/estilo-do-artefato.md`):
 
-- **Visual artifact (the default):** an HTML page in the house style — one card per prospect or sequence, each message as a copy block so any single message can be copied and sent by hand.
-- **docx / md / notion / canva preference:** deliver the same content in that form — a DOCX or markdown file, a Notion page created via the connector (named destination, never overwriting), or a Canva Doc created via the Canva connector (a new design each run, named with the date; tables become lists); fall back to the visual artifact if Notion or Canva is not connected — and say that is why.
-- **Best for skill:** use the visual artifact — the copy blocks are the point.
+- **Artefato visual (o padrão):** uma página HTML no estilo da casa: um cartão por possível cliente ou sequência, cada mensagem como bloco para copiar, para que qualquer mensagem possa ser copiada e enviada à mão.
+- **Preferência docx / md / notion / canva:** entregue o mesmo conteúdo nessa forma: um arquivo DOCX ou markdown, uma página do Notion criada pelo conector (destino indicado, sem nunca sobrescrever) ou um Canva Doc criado pelo conector do Canva (um design novo a cada execução, com a data no nome; tabelas viram listas); se o Notion ou o Canva não estiver conectado, use o artefato visual e diga que o motivo é esse.
+- **O melhor para a habilidade:** use o artefato visual; os blocos para copiar são o objetivo.
 
-Chat keeps the recap and the approval question in every case.
+Em todos os casos, a conversa mantém o resumo e a pergunta de aprovação.
 
-Then ask what to change. Expect edits — the first pass is a proposal, not a delivery. Fold every edit back into the voice profile, because a correction made once should not have to be made again.
+Depois pergunte o que mudar. Espere edições: a primeira passada é uma proposta, não uma entrega. Leve toda edição de volta ao perfil de voz, porque uma correção feita uma vez não deveria ter de ser feita de novo.
 
-## Step 6 — Queue sends, with approval, one gate at a time
+## Etapa 6 — Pôr envios na fila, com aprovação, um ponto por vez
 
-Sending email under the owner's name is the highest-consequence action in this skill.
+Enviar e-mail em nome do dono é a ação de maior consequência desta habilidade.
 
-- **Never send without an explicit yes** for that specific batch
-- **State exactly what will happen** before asking: how many messages, to whom, on what schedule, from which account
-- **Never send to a contact marked "inferred"** without flagging it separately. Bounces at volume damage the owner's sending domain for months, and that damage reaches their real customer mail
-- **Approval for message one is not approval for the sequence.** Confirm the follow-ups separately, or set them to draft and let the owner release each
+- **Nunca envie sem um sim explícito** para aquele lote específico
+- **Diga exatamente o que vai acontecer** antes de perguntar: quantas mensagens, para quem, em que cronograma, de qual conta
+- **Nunca envie a um contato marcado como "inferido"** sem apontá-lo separadamente. Devoluções em volume prejudicam o domínio de envio do dono por meses, e esse dano chega ao e-mail com clientes reais
+- **A aprovação da mensagem um não é aprovação da sequência.** Confirme os acompanhamentos separadamente, ou deixe-os como rascunho e deixe o dono liberar cada um
 
-**Mailchimp is a drafting destination, not a send route.** When it is connected, an approved
-sequence can be saved into Mailchimp as campaign content for the owner to schedule there.
-Three things govern that:
+**O Mailchimp é um destino de rascunho, não um caminho de envio.** Quando está conectado, uma sequência
+aprovada pode ser salva no Mailchimp como conteúdo de campanha, para o dono agendar lá.
+Três coisas regem isso:
 
-- **It cannot send.** Nothing this skill puts into Mailchimp goes out on its own. The owner presses send in Mailchimp.
-- **Its planner refuses single campaigns.** Mailchimp's campaign planner only produces multi-channel plans — email plus SMS plus social. A one-off email is written here, in the owner's voice, and saved as content. Do not route a single message through the planner and do not report a refusal as a failure.
-- **Do not assume you can read the audience list.** Treat the contact list as unavailable unless a call actually returns it. Build the recipient list from the CRM or the owner's own file, as today.
+- **Ele não consegue enviar.** Nada que esta habilidade põe no Mailchimp sai sozinho. O dono aperta enviar no Mailchimp.
+- **O planejador recusa campanhas únicas.** O planejador de campanhas do Mailchimp só produz planos multicanal: e-mail mais SMS mais redes sociais. Um e-mail avulso é escrito aqui, na voz do dono, e salvo como conteúdo. Não encaminhe uma mensagem única pelo planejador e não relate uma recusa como falha.
+- **Não suponha que consegue ler a lista de público.** Trate a lista de contatos como indisponível, a menos que uma chamada realmente a retorne. Monte a lista de destinatários pelo CRM ou pelo arquivo do próprio dono, como hoje.
 
-**Without a mail connector, run draft-only.** Produce the copy formatted to paste anywhere. This is a complete outcome, not a degraded one — plenty of owners prefer to send from their own client anyway.
+**Sem conector de e-mail, rode só com rascunhos.** Produza o texto formatado para colar em qualquer lugar. É um resultado completo, não reduzido: muitos donos preferem enviar do próprio e-mail de qualquer jeito.
 
-## Step 7 — Log it
+## Etapa 7 — Registrar
 
-Log every touch to HubSpot when connected: what was sent, when, to whom, and where it sits in the sequence. Without a CRM, keep the record in a file so the next run knows who has already been contacted.
+Registre todo toque no HubSpot quando conectado: o que foi enviado, quando, para quem e em que ponto da sequência está. Sem CRM, mantenha o registro em um arquivo, para que a próxima execução saiba quem já foi contatado.
 
-Contacting someone twice with the same opener is a visible, avoidable mistake.
+Contatar alguém duas vezes com a mesma abertura é um erro visível e evitável.
 
-## What not to do
+## O que não fazer
 
-- **Do not write before learning the voice.** Everything downstream depends on it.
-- **Do not open with flattery about their business.** It is the single clearest tell.
-- **Do not send a follow-up that says only "checking in."** Every touch earns its place.
-- **Do not merge a company name into a template and call it personalized.**
-- **Do not send anything without an explicit approval for that batch.**
-- **Do not claim results the owner has not actually produced.** Invented case studies in outreach are a serious problem, not an exaggeration.
+- **Não escreva antes de aprender a voz.** Tudo que vem depois depende disso.
+- **Não abra com elogio ao negócio.** É o sinal mais claro de todos.
+- **Não envie um acompanhamento que só diz "passando para saber".** Todo toque precisa merecer seu lugar.
+- **Não encaixe o nome da empresa em um modelo e chame isso de personalizado.**
+- **Não envie nada sem aprovação explícita para aquele lote.**
+- **Não alegue resultados que o dono não obteve de fato.** Casos de sucesso inventados em uma abordagem são um problema sério, não um exagero.
 
-## After the send
+## Depois do envio
 
-The sequence is approved, queued or drafted, and every touch is logged. The natural next step is "update the CRM" — `manter-crm` keeps the next-step queue current as replies come in. Also nearby: "leads are going cold" (`responder-contatos-rapido`) to catch the responses fast, and "find me customers" (`encontrar-clientes`) when this list runs dry. Offer at most three, and skip any offer the owner already declined this session.
+A sequência está aprovada, na fila ou em rascunho, e todo toque está registrado. O próximo passo natural é "atualize o CRM": `manter-crm` mantém a fila de próximos passos em dia conforme chegam respostas. Também por perto: "os contatos estão esfriando" (`responder-contatos-rapido`), para tratar rápido as respostas, e "ache clientes para mim" (`encontrar-clientes`), quando esta lista acabar. Ofereça no máximo três e pule qualquer oferta que o dono já recusou nesta sessão.
 
-## Reference files
+## Arquivos de referência
 
-- [`../../compartilhado/perfil-de-voz.md`](../../compartilhado/perfil-de-voz.md) — the owner's voice, shared by every skill that writes in their name
-- `referencias/padroes-de-sequencia.md` — structure and cadence by scenario
-- `referencias/teste-de-texto-artificial.md` — the checklist that catches machine-written copy
-- `referencias/modelo-de-saida.md` — how sequences are presented for approval
-- `referencias/armadilhas.md` — the failure modes that get owners to stop using this
+- [`../../compartilhado/perfil-de-voz.md`](../../compartilhado/perfil-de-voz.md) — a voz do dono, compartilhada por toda habilidade que escreve em nome dele
+- `referencias/padroes-de-sequencia.md` — estrutura e ritmo por cenário
+- `referencias/teste-de-texto-artificial.md` — a lista de verificação que pega texto escrito por máquina
+- `referencias/modelo-de-saida.md` — como as sequências são apresentadas para aprovação
+- `referencias/armadilhas.md` — os modos de falha que fazem o dono parar de usar isto
 
 ## Usar uma ferramenta que não está na lista
 

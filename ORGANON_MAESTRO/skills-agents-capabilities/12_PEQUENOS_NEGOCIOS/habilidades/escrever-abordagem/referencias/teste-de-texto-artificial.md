@@ -1,164 +1,166 @@
-# The Slop Test
+# O teste de texto genérico
 
-Run every draft through this before showing it to the owner. These are the specific patterns that make copy read as machine-written, and owners recognize all of them instantly because their own inboxes are full of them.
+Passe todo rascunho por aqui antes de mostrá-lo ao dono. Estes são os padrões específicos que fazem um texto parecer escrito por máquina, e os donos reconhecem todos na hora, porque a própria caixa de entrada está cheia deles.
 
----
-
-## The four fast checks
-
-**1. Would the owner say this sentence out loud?**
-
-Read it aloud in their voice. If it sounds like a brochure, rewrite it. Business email that nobody would ever say is the most common tell there is.
-
-**2. Could this go to a different company with two words changed?**
-
-If yes, it is a template with a merge field, not personalization. The prospect has received forty of these this month.
-
-**3. Does it open with a compliment about their business?**
-
-Delete it. "I've been following your work and I'm impressed by what you're building" is the single most recognizable opener in cold email. Everyone uses it, so it signals mass send.
-
-**4. Is there a phrase here the owner has never used?**
-
-Check against the never-uses list in the shared voice profile. One foreign phrase undoes an otherwise good message.
+As expressões abaixo valem em português e no inglês original, conforme o idioma do rascunho.
 
 ---
 
-## Banned openers
+## As quatro checagens rápidas
 
-These read as generated regardless of what follows.
+**1. O dono diria esta frase em voz alta?**
 
-- "I hope this email finds you well"
-- "I hope you're doing well"
-- "I wanted to reach out"
-- "I came across your company and"
-- "I've been following your work"
-- "Quick question for you"
-- "I'll keep this brief"
-- "I know you're busy, so"
+Leia em voz alta, na voz dele. Se soar como um folheto, reescreva. E-mail de negócios que ninguém jamais diria é o sinal mais comum que existe.
 
-**What to open with instead:** the specific reason you are writing. The permit filing. The mutual customer. The thing that happened.
+**2. Isto poderia ir a outra empresa trocando duas palavras?**
+
+Se sim, é um modelo com campo de mala direta, não personalização. O possível cliente já recebeu quarenta destes neste mês.
+
+**3. Abre com um elogio ao negócio?**
+
+Exclua. "Acompanho seu trabalho e estou impressionado com o que vocês estão construindo" é a abertura mais reconhecível do e-mail frio. Todo mundo usa, então indica envio em massa.
+
+**4. Há aqui uma expressão que o dono nunca usou?**
+
+Confira na lista do que ele nunca usa, no perfil de voz compartilhado. Uma expressão estranha desfaz uma mensagem que de resto era boa.
+
+---
+
+## Aberturas proibidas
+
+Estas soam geradas, não importa o que venha depois.
+
+- "Espero que este e-mail o encontre bem" ("I hope this email finds you well")
+- "Espero que esteja tudo bem com você" ("I hope you're doing well")
+- "Gostaria de entrar em contato" ("I wanted to reach out")
+- "Conheci sua empresa e" ("I came across your company and")
+- "Tenho acompanhado seu trabalho" ("I've been following your work")
+- "Uma pergunta rápida para você" ("Quick question for you")
+- "Serei breve" ("I'll keep this brief")
+- "Sei que você é ocupado, então" ("I know you're busy, so")
+
+**Como abrir no lugar:** com o motivo específico da mensagem. O pedido de alvará. O cliente em comum. O que aconteceu.
 
 ```
-Bad:  I hope this finds you well. I wanted to reach out because I came across
-      Ridgeline and was impressed by your portfolio.
+Errado: Espero que este e-mail o encontre bem. Entro em contato porque conheci a
+        Ridgeline e fiquei impressionado com o portfólio de vocês.
 
-Good: Saw you filed for the Kellogg Street building. Congratulations.
+Certo:  Vi que vocês pediram o alvará do prédio da Kellogg Street. Parabéns.
 ```
 
 ---
 
-## Banned filler
+## Enchimento proibido
 
-Phrases that occupy space without carrying meaning.
+Expressões que ocupam espaço sem levar significado.
 
-| Cut | Because |
+| Corte | Porque |
 |---|---|
-| "reach out" / "circle back" / "touch base" | Corporate register almost no owner actually uses |
-| "leverage" / "utilize" / "solutions" | Nobody says these out loud |
-| "at your earliest convenience" | Say "when you get a chance" |
-| "I'd love to" | Usually means "I want to" — say that |
-| "excited to" | Manufactured enthusiasm reads as fake |
-| "synergy" / "align" / "unlock" | Instantly recognizable as generated |
-| "just following up" / "just bumping this" | Says the follow-up has no content |
-| "let me know if you have any questions" | Filler closer; use a real ask |
+| "entrar em contato" / "retomar o contato" / "alinhar" ("reach out" / "circle back" / "touch base") | Registro corporativo que quase nenhum dono usa de fato |
+| "alavancar" / "utilizar" / "soluções" ("leverage" / "utilize" / "solutions") | Ninguém diz isso em voz alta |
+| "assim que lhe for conveniente" ("at your earliest convenience") | Diga "quando puder" |
+| "Eu adoraria" ("I'd love to") | Em geral significa "eu quero"; diga isso |
+| "animado para" ("excited to") | Entusiasmo fabricado soa falso |
+| "sinergia" / "alinhar" / "destravar" ("synergy" / "align" / "unlock") | Reconhecível na hora como gerado |
+| "só dando sequência" / "só trazendo de volta" ("just following up" / "just bumping this") | Diz que o acompanhamento não tem conteúdo |
+| "me avise se tiver qualquer dúvida" ("let me know if you have any questions") | Fecho de enchimento; use um pedido real |
 
 ---
 
-## Structural tells
+## Sinais na estrutura
 
-**Three neat parallel bullets.** Real people write one thing, or a messy list. Perfectly balanced trios are a generation artifact.
+**Três itens paralelos e certinhos.** Gente de verdade escreve uma coisa só, ou uma lista bagunçada. Trios perfeitamente equilibrados são marca de geração.
 
-**A sentence that restates the previous one.** Generated copy pads. Owners do not.
+**Uma frase que repete a anterior.** Texto gerado enche espaço. Donos não.
 
-**Every paragraph the same length.** Real writing is lumpy.
+**Todo parágrafo do mesmo tamanho.** Escrita de verdade é irregular.
 
-**Em dashes everywhere.** Owners use commas and periods. A message with three em dashes was not written by a contractor between jobs.
+**Travessões em todo lugar.** Donos usam vírgulas e pontos. Uma mensagem com três travessões não foi escrita por um empreiteiro entre um trabalho e outro.
 
-**A closing that summarizes what was just said.** In a 90-word email, this is filler by definition.
+**Um fecho que resume o que acabou de ser dito.** Em um e-mail de 90 palavras, isso é enchimento por definição.
 
 ---
 
-## The ask
+## O pedido
 
-Every message needs exactly one, and it should be small.
+Toda mensagem precisa de exatamente um, e ele deve ser pequeno.
 
 ```
-Bad:  Let me know if you'd like to explore how we might be able to help
-      with your facilities needs.
+Errado: Me avise se quiser explorar como poderíamos ajudar
+        com as necessidades das suas instalações.
 
-Good: Worth a 10-minute call Thursday?
+Certo:  Vale uma ligação de 10 minutos na quinta?
 ```
 
-A vague ask gets a vague non-response. A specific small ask gets a yes or a no, and both are useful.
+Um pedido vago recebe uma não resposta vaga. Um pedido pequeno e específico recebe um sim ou um não, e os dois são úteis.
 
 ---
 
-## Length
+## Tamanho
 
-| Message | Ceiling |
+| Mensagem | Teto |
 |---|---|
-| Cold, first touch | 120 words |
-| Follow-up | 60 words |
-| Warm or referral | 150 words |
-| Post-meeting | 100 words |
+| Fria, primeiro toque | 120 palavras |
+| Acompanhamento | 60 palavras |
+| Contato conhecido ou indicação | 150 palavras |
+| Após reunião | 100 palavras |
 
-Over the ceiling, cut rather than tighten. The parts that go first are the opener, the credentials paragraph, and the closing summary — none of them earn their space.
+Acima do teto, corte em vez de apertar. As partes que saem primeiro são a abertura, o parágrafo de credenciais e o resumo final: nenhuma merece o espaço.
 
 ---
 
-## Worked rewrite
+## Reescrita resolvida
 
-**Before — 118 words, fails every check:**
+**Antes — 118 palavras no original em inglês, falha em toda checagem:**
 
 ```
-Hi Dana,
+Oi, Dana,
 
-I hope this email finds you well! I wanted to reach out because I came across
-Ridgeline Property Group and was really impressed by the portfolio you've built
-in the commercial space.
+Espero que este e-mail a encontre bem! Gostaria de entrar em contato porque conheci a
+Ridgeline Property Group e fiquei muito impressionado com o portfólio que vocês construíram
+no setor comercial.
 
-At Okonkwo Mechanical, we specialize in providing comprehensive HVAC solutions
-tailored to the unique needs of multi-building property managers. We'd love to
-explore how we might be able to leverage our expertise to help optimize your
-facilities operations.
+Na Okonkwo Mechanical, somos especializados em oferecer soluções completas de climatização
+sob medida para as necessidades únicas de administradores de vários prédios. Adoraríamos
+explorar como poderíamos alavancar nossa experiência para ajudar a otimizar suas
+operações de instalações.
 
-Would you be open to a brief call to discuss how we can add value to your
-portfolio? Let me know if you have any questions!
+Você teria abertura para uma breve ligação sobre como podemos agregar valor ao seu
+portfólio? Me avise se tiver qualquer dúvida!
 
-Best regards,
+Atenciosamente,
 Ray Okonkwo
 ```
 
-**After — 54 words, in Ray's actual voice:**
+**Depois — 54 palavras no original em inglês, na voz real de Ray:**
 
 ```
-Hi Dana,
+Oi, Dana,
 
-Saw you filed for the Kellogg Street building. Congratulations.
+Vi que vocês pediram o alvará do prédio da Kellogg Street. Parabéns.
 
-Straight answer on why I'm writing: we cover six other property managers in
-the area on single service plans across all their buildings. Usually works out
-cheaper than per-building contracts.
+Resposta direta sobre o motivo do contato: atendemos outros seis administradores de
+imóveis na região com um só plano de serviço para todos os prédios. Em geral sai
+mais barato que contratos por prédio.
 
-Worth 10 minutes Thursday?
+Vale 10 minutos na quinta?
 
-Thanks, Ray
+Obrigado, Ray
 ```
 
-What changed: the opener became a real fact. The credentials became a specific claim about comparable customers. The ask became answerable. Every banned phrase is gone. And it sounds like Ray, because it uses his greeting, his sign-off, his "straight answer," and his sentence length.
+O que mudou: a abertura virou um fato real. As credenciais viraram uma afirmação específica sobre clientes comparáveis. O pedido ficou respondível. Toda expressão proibida saiu. E soa como Ray, porque usa a saudação, a despedida, o "resposta direta" e o tamanho de frase dele.
 
 ---
 
-## When a draft cannot pass
+## Quando um rascunho não consegue passar
 
-Sometimes there is genuinely no hook — no signal, no connection, nothing specific.
+Às vezes realmente não há gancho: nenhum sinal, nenhuma conexão, nada específico.
 
-Do not manufacture one. Write a shorter, honestly cold message and tell the owner it is cold:
+Não fabrique um. Escreva uma mensagem mais curta e honestamente fria e diga ao dono que é fria:
 
 ```
-No specific trigger on this one, so it's a straight cold intro. Shorter on
-purpose — there's nothing to reference and pretending otherwise is worse.
+Sem gatilho específico neste, então é uma apresentação fria e direta. Mais curta
+de propósito: não há o que citar, e fingir que há é pior.
 ```
 
-An honest cold email at 40 words outperforms a fake-warm one at 120, and it does not cost the owner credibility if the prospect ever compares notes.
+Um e-mail frio e honesto de 40 palavras rende mais do que um de falsa intimidade com 120, e não custa a credibilidade do dono se o possível cliente um dia comparar com outros.
