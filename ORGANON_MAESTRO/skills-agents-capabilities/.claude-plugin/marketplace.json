@@ -137,10 +137,10 @@
       "description": "Optimize business operations — vendor management, process documentation, change management, capacity planning, and compliance tracking. Keep your organization running efficiently."
     },
     {
-      "name": "small-business",
-      "displayName": "Small Business",
-      "source": "./12_SMALL_BUSINESS",
-      "description": "Pre-built small business workflows to help you run and grow your business. Supports a majority of the tools you already use. You approve every step that touches money or customers. Install and then ask Claude to help you get onboarded."
+      "name": "pequenos-negocios",
+      "displayName": "Pequenos Negócios",
+      "source": "./12_PEQUENOS_NEGOCIOS",
+      "description": "Fluxos de trabalho prontos para ajudar você a administrar e fazer crescer o seu pequeno negócio. Funciona com a maioria das ferramentas que você já usa. Você aprova cada etapa que envolve dinheiro ou clientes. Instale e depois peça ao Claude ajuda para começar."
     },
     {
       "name": "brand-voice",

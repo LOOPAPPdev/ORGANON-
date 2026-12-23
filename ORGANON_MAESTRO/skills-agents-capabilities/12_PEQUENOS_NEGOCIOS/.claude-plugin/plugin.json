@@ -1,0 +1,25 @@
+{
+  "name": "pequenos-negocios",
+  "displayName": "Pequenos Negócios",
+  "version": "1.35.4",
+  "description": "Fluxos de trabalho prontos para ajudar você a administrar e fazer crescer o seu pequeno negócio. Funciona com a maioria das ferramentas que você já usa. Você aprova cada etapa que envolve dinheiro ou clientes. Instale e depois peça ao Claude ajuda para começar.",
+  "author": {
+    "name": "Anthropic"
+  },
+  "keywords": [
+    "tudo-em-um",
+    "automacao",
+    "financas",
+    "crescimento",
+    "rh",
+    "marketing",
+    "operacoes",
+    "vendas",
+    "pequenos-negocios",
+    "pme",
+    "impostos",
+    "fluxo-de-trabalho",
+    "zapier"
+  ],
+  "skills": "./habilidades/"
+}

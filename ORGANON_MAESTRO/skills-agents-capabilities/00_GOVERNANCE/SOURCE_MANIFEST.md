@@ -19,6 +19,8 @@ flowchart LR
 
 ## Plugins (22)
 
+A Fase 2 renomeia pastas. Os caminhos em `IMPORT_INVENTORY.json` são os da importação (commit `699b909`); os nomes atuais estão em [TRANSLATION_MANIFEST.md](TRANSLATION_MANIFEST.md).
+
 Total: 1288 arquivos, 256 skills, 15 comandos, 5 agentes.
 Os 1288 arquivos incluem 10 da raiz da origem, guardados em `UPSTREAM_ROOT`.
 "(raiz)" indica que o plugin não tem LICENSE próprio e segue a licença da coleção.
@@ -36,7 +38,7 @@ Os 1288 arquivos incluem 10 da raiz da origem, guardados em `UPSTREAM_ROOT`.
 | [`09_OPERATIONS`](../09_OPERATIONS) | `operations` | 1.3.0 | 13 | 9 | 0 | 0 | 6 | Apache-2.0 (raiz) |
 | [`10_PRODUCT`](../10_PRODUCT) | `product-management` | 1.2.0 | 14 | 8 | 1 | 0 | 16 | Apache-2.0 |
 | [`11_SALES`](../11_SALES) | `sales` | 2.1.0 | 41 | 36 | 0 | 0 | 23 | Apache-2.0 |
-| [`12_SMALL_BUSINESS`](../12_SMALL_BUSINESS) | `small-business` | 1.35.4 | 214 | 44 | 0 | 0 | 35 | Apache-2.0 (raiz) |
+| [`12_PEQUENOS_NEGOCIOS`](../12_PEQUENOS_NEGOCIOS) | `small-business` | 1.35.4 | 214 | 44 | 0 | 0 | 35 | Apache-2.0 (raiz) |
 | [`13_BIO_RESEARCH`](../13_BIO_RESEARCH) | `bio-research` | 1.2.0 | 78 | 6 | 0 | 0 | 11 | Apache-2.0 |
 | [`14_COWORK_PLUGIN_MANAGEMENT`](../14_COWORK_PLUGIN_MANAGEMENT) | `cowork-plugin-management` | 0.2.2 | 10 | 2 | 0 | 0 | 0 | Apache-2.0 |
 | [`15_ENTERPRISE_SEARCH`](../15_ENTERPRISE_SEARCH) | `enterprise-search` | 1.3.0 | 10 | 5 | 0 | 0 | 7 | Apache-2.0 |
