@@ -90,7 +90,7 @@ Regras de redação:
 
 ## Etapa 6 — Entregar a página do pulso
 
-Junto do pulso na conversa, como acréscimo e nunca como substituto, entregue o pulso completo conforme a preferência de saída salva do dono; nunca use um arquivo markdown como padrão. Verifique o `Output preference` do bloco `## Business context` (regra do guia de estilo compartilhado, `../../compartilhado/estilo-do-artefato.md`):
+Junto do pulso na conversa, como acréscimo e nunca como substituto, entregue o pulso completo conforme a preferência de saída salva do dono; nunca use um arquivo markdown como padrão. Verifique a `Preferência de saída` do bloco `## Contexto do negócio` (regra do guia de estilo compartilhado, `../../compartilhado/estilo-do-artefato.md`):
 
 - **Artefato visual (o padrão):** apresente o pulso como página HTML no estilo da casa. Cada uma das cinco visões ganha um painel; tendência de receita, custo por contato e taxa de ganho são blocos de número com a comparação na linha de contexto; retorno das campanhas e desempenho dos produtos são tabelas com colunas de gasto e receita em tabular-nums; a situação de cada visão vira uma etiqueta (good, warn, critical, ou n/d em texto simples); as três ações fecham a página em painel próprio, em ordem.
 - **Preferência docx / md / notion / canva:** entregue o mesmo conteúdo nessa forma: um arquivo DOCX ou markdown, uma página do Notion criada pelo conector (destino indicado, sem nunca sobrescrever) ou um Canva Doc criado pelo conector do Canva (um design novo a cada execução, com a data no nome; tabelas viram listas); se o Notion ou o Canva não estiver conectado, use o artefato visual e diga que o motivo é esse.

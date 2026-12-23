@@ -8,7 +8,7 @@ Do "a pessoa disse sim" ao fim dos primeiros 30 dias.
 
 Seis grupos. Gere-a quando o dono escolher alguém, com responsável e data em cada linha.
 
-**Documentos.** Carta-proposta, contrato de trabalho, os formulários de direito ao trabalho e retenção de imposto do país (nos EUA: I-9 e documentos de apoio, W-4 e o equivalente estadual; em outros lugares, troque pelos equivalentes locais, conforme `Country` no bloco `## Business context`), depósito direto, contato de emergência, ciência das políticas e itens específicos do cargo: autorização de consulta ao histórico de motorista para um cargo que dirige, cópias de certificações quando o trabalho as exige.
+**Documentos.** Carta-proposta, contrato de trabalho, os formulários de direito ao trabalho e retenção de imposto do país (nos EUA: I-9 e documentos de apoio, W-4 e o equivalente estadual; em outros lugares, troque pelos equivalentes locais, conforme `País` no bloco `## Contexto do negócio`), depósito direto, contato de emergência, ciência das políticas e itens específicos do cargo: autorização de consulta ao histórico de motorista para um cargo que dirige, cópias de certificações quando o trabalho as exige.
 
 **Folha e benefícios.** Cadastro do empregado, valor do pagamento, calendário de pagamento, classificação, retenção de imposto, adesão a benefícios e o prazo dela, início do acúmulo de folgas.
 

@@ -12,7 +12,7 @@ de quem é o Drive.
 1. **Um repositório de documentos (Google Drive, M365, Notion, Dropbox) é entrada só para
    os arquivos do próprio dono.** Antes da primeira leitura, confirme que é dele:
    o domínio de e-mail ou o nome de exibição da conta conectada corresponde ao
-   bloco `## Business context` (nome do negócio, domínio do site), ou o
+   bloco `## Contexto do negócio` (nome do negócio, domínio do site), ou o
    dono indicou a pasta ou o arquivo nesta sessão. Se ainda não houver
    contexto do negócio, ou a conta não corresponder, pare e pergunte em uma
    linha — "O Drive conectado aqui parece ser de <account>; é seu, ou

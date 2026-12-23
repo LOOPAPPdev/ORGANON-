@@ -49,15 +49,15 @@ Sem prévia, sem aprovação: o dono não sabe o que foi gravado.
 > "Isto é o que vou salvar como perfil do seu negócio; me diga se algo precisa de correção:"
 >
 > ```
-> Business: Lakewood Hardware — loja de ferragens de varejo
-> Size: 4 pessoas (incluindo o dono)
-> Top headaches: buracos no fluxo de caixa · empreiteiros que pagam devagar · escala dos funcionários de meio período
-> Connected tools: QuickBooks, Gmail
-> Country: US
-> Currency: USD
-> Financial year end: 31 December
-> Weekly cadence: acompanhamento semanal toda segunda-feira
-> Onboarded: 2026-04-23
+> Negócio: Lakewood Hardware — loja de ferragens de varejo
+> Tamanho: 4 pessoas (incluindo o dono)
+> Principais dores: buracos no fluxo de caixa · empreiteiros que pagam devagar · escala dos funcionários de meio período
+> Ferramentas conectadas: QuickBooks, Gmail
+> País: US
+> Moeda: USD
+> Fim do exercício: 31 de dezembro
+> Cadência semanal: acompanhamento semanal toda segunda-feira
+> Configurado em: 2026-04-23
 > ```
 >
 > "Está certo? Salvo assim que você confirmar."

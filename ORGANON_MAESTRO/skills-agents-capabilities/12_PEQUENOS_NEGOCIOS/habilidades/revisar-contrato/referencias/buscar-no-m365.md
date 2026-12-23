@@ -15,7 +15,7 @@ dono para outro. Não suponha um nome a partir deste arquivo.
 
 ## Antes da primeira leitura: confirme de quem é o tenant
 
-O endereço do tenant ou da caixa de e-mail deve corresponder ao bloco `## Business context`, ou
+O endereço do tenant ou da caixa de e-mail deve corresponder ao bloco `## Contexto do negócio`, ou
 o dono deve indicar a caixa ou a pasta. Se não corresponder, pare, pergunte e não
 use nada lido dali (`../../../compartilhado/limite-da-conta.md`). Um contrato é um
 documento confidencial, e o tenant errado é de outra pessoa.

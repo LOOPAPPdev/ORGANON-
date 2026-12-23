@@ -63,15 +63,15 @@
 **Claude:** Isto é o que vou salvar como perfil do seu negócio; me diga se algo estiver errado:
 
 ```
-Business: Loja de ferragens — varejo e material leve para empreiteiros
-Size: 4 pessoas (incluindo a dona)
-Top headaches: buracos no fluxo de caixa · empreiteiros que pagam devagar · escala dos funcionários de meio período
-Connected tools: Xero, Gmail
-Country: AU
-Currency: AUD
-Financial year end: 30 June
-Weekly cadence: acompanhamento semanal toda segunda-feira
-Onboarded: 2026-04-23
+Negócio: Loja de ferragens — varejo e material leve para empreiteiros
+Tamanho: 4 pessoas (incluindo a dona)
+Principais dores: buracos no fluxo de caixa · empreiteiros que pagam devagar · escala dos funcionários de meio período
+Ferramentas conectadas: Xero, Gmail
+País: AU
+Moeda: AUD
+Fim do exercício: 30 de junho
+Cadência semanal: acompanhamento semanal toda segunda-feira
+Configurado em: 2026-04-23
 ```
 
 Está certo?
@@ -92,7 +92,7 @@ Está certo?
 - [ ] Conectou a segunda ferramenta (e-mail, escolha da dona) antes de começar a entrevista
 - [ ] Fez as perguntas da entrevista uma por vez
 - [ ] Mostrou o rascunho do perfil antes de gravar, com os três campos de localidade preenchidos
-- [ ] Gravou o contexto sob `## Business context` no diretório de memória da sessão do Cowork
+- [ ] Gravou o contexto sob `## Contexto do negócio` no diretório de memória da sessão do Cowork
 - [ ] Citou explicitamente a frase-gatilho do ritmo semanal
 - [ ] Ofereceu com naturalidade uma próxima habilidade no fim
 

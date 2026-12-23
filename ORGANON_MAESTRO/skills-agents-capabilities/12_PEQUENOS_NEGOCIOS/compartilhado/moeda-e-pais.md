@@ -9,13 +9,13 @@ contexto do negócio diga que o negócio fica nos EUA.
 
 ## De onde vêm os valores
 
-Três campos do bloco `## Business context`, registrados por `configurar-pequeno-negocio`
+Três campos do bloco `## Contexto do negócio`, registrados por `configurar-pequeno-negocio`
 (formato em `habilidades/configurar-pequeno-negocio/referencias/lista-de-configuracao.md`):
 
 ```
-- **Country:** <código ISO 3166 de duas letras, ex.: GB, AU, NZ, US, CA>
-- **Currency:** <código ISO 4217 em que o negócio fatura, ex.: GBP, AUD, USD>
-- **Financial year end:** <dia e mês, ex.: 30 de junho, 31 de março, 31 de dezembro>
+- **País:** <código ISO 3166 de duas letras, ex.: GB, AU, NZ, US, CA>
+- **Moeda:** <código ISO 4217 em que o negócio fatura, ex.: GBP, AUD, USD>
+- **Fim do exercício:** <dia e mês, ex.: 30 de junho, 31 de março, 31 de dezembro>
 ```
 
 **Leia-os no sistema contábil antes de perguntar.** Quando um conector contábil está
@@ -48,7 +48,7 @@ registro ou pergunte.
   `$`, `£` ou `€` sozinho em nada que uma habilidade emita: um símbolo sozinho é ambíguo
   entre quatro moedas do tipo dólar e aparece errado em uma coluna monoespaçada.
 - **A moeda é a que está salva.** Todo valor que uma habilidade emite está na
-  `Currency` do negócio. Um processador que liquida em outra moeda (um
+  `Moeda` do negócio. Um processador que liquida em outra moeda (um
   repasse do Stripe em EUR para um negócio em GBP) é mostrado na própria moeda, com
   a moeda de liquidação citada, nunca convertido em silêncio.
 - **Formatos numéricos de planilha usam o código, não um símbolo.** `"GBP "#,##0.00`
@@ -67,7 +67,7 @@ As habilidades trazem limites de arredondamento e de atenção ("aponte uma dife
   moeda em que o negócio fatura. São linhas de julgamento, não legais,
   e não precisam de conversão.
 - **Um limite legal cita a sua lei.** A linha de 600 do 1099-NEC é lei federal dos
-  EUA. A habilidade que a usa diz isso e a aplica só quando `Country` é US.
+  EUA. A habilidade que a usa diz isso e a aplica só quando `País` é US.
   Não existe um "limite de prestador" genérico; o número pertence a um regime.
 
 ---
@@ -77,7 +77,7 @@ As habilidades trazem limites de arredondamento e de atenção ("aponte uma dife
 Algumas habilidades foram feitas para as regras de um só país hoje. Elas não fingem o
 contrário:
 
-- **Verifique `Country` antes de rodar o caminho específico de um país.** Se não for
+- **Verifique `País` antes de rodar o caminho específico de um país.** Se não for
   o país para o qual o caminho foi feito, diga isso em uma linha, diga o que a habilidade
   ainda pode fazer e pare o cálculo específico. Exemplo: *"Os caminhos de
   estimativa trimestral e de 1099 foram feitos para o imposto federal dos EUA. Sua contabilidade fica no
@@ -97,7 +97,7 @@ contrário:
 ## Períodos e datas
 
 - **"Este trimestre", "no ano até agora", "FYTD", "último ano fiscal" se calculam
-  pelo `Financial year end`,** não pelo ano-calendário, a menos que o dono
+  pelo `Fim do exercício`,** não pelo ano-calendário, a menos que o dono
   diga ano-calendário. Calcule as datas do ano fiscal uma vez por execução e reutilize-as.
   Um negócio com ano encerrado em 30 de junho que pede o "Q1" quer dizer julho a setembro.
 - **Datas em texto seguem a convenção do país do dono** ("14 de março" na

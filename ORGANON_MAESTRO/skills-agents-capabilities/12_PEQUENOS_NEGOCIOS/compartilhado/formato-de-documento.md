@@ -11,10 +11,10 @@ este arquivo não os altera.
 ## A preferência
 
 Definida uma vez em `configurar-pequeno-negocio`, guardada no diretório de memória da sessão do Cowork
-como a linha `Output preference` do bloco `## Business context` (o formato do bloco
+como a linha `Preferência de saída` do bloco `## Contexto do negócio` (o formato do bloco
 está em `habilidades/configurar-pequeno-negocio/referencias/lista-de-configuracao.md`). Os
-seis valores salvos são `visual artifacts`, `docx`, `md`, `notion`, `canva`, `best
-for skill`; as seis opções abaixo correspondem a eles nessa ordem:
+seis valores salvos são `artefatos visuais`, `docx`, `md`, `notion`, `canva`, `o melhor para a
+habilidade`; as seis opções abaixo correspondem a eles nessa ordem:
 
 Seis opções, perguntadas como múltipla escolha:
 
@@ -85,7 +85,7 @@ terceiro exige em um formato específico seria a correção errada.
 Pergunte uma vez, de forma breve, como em qualquer outra falta de contexto:
 *"Uma pergunta rápida: você quer isto como página aqui, documento Word, página do Notion ou do Canva,
 ou depende?"*
-Guarde a resposta como a linha `Output preference` no bloco `## Business context`
+Guarde a resposta como a linha `Preferência de saída` no bloco `## Contexto do negócio`
 para nunca perguntar de novo. Não
 trave a entrega por causa da resposta: use o artefato HTML por padrão nesta execução
 se o dono estiver no meio de uma tarefa e preferir responder depois.

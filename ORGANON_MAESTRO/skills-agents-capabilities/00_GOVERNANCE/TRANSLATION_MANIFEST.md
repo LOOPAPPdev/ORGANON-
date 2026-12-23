@@ -1,6 +1,6 @@
 # Manifesto de tradução (Fase 2)
 
-**Estado: em andamento.** Só o plugin `small-business` foi iniciado. Os outros 21 estão como na origem.
+**Estado: parcial.** O plugin `small-business` está traduzido por completo. Os outros 21 estão como na origem.
 
 | `small-business` → `pequenos-negocios` | Total |
 |---|---|

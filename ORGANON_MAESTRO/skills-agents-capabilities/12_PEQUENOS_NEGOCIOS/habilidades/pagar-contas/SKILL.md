@@ -96,7 +96,7 @@ Sem QuickBooks e sem conector de e-mail, o caminho ainda funciona. As contas che
 
 ## Saída
 
-**Entregue o resumo do lote de pagamento conforme a preferência de saída salva do dono; nunca use um arquivo markdown como padrão.** Verifique o `Output preference` do bloco `## Business context` (regra do guia de estilo compartilhado, `../../compartilhado/estilo-do-artefato.md`):
+**Entregue o resumo do lote de pagamento conforme a preferência de saída salva do dono; nunca use um arquivo markdown como padrão.** Verifique a `Preferência de saída` do bloco `## Contexto do negócio` (regra do guia de estilo compartilhado, `../../compartilhado/estilo-do-artefato.md`):
 
 - **Artefato visual (o padrão):** apresente o lote como página HTML no estilo da casa: posição de caixa e total que sai da conta como blocos de número, cada fornecedor em uma linha com o valor em tabular-nums, o vencimento e uma etiqueta de desconto ou de risco de suspensão quando houver. Se a conferência do caixa foi pulada, diga isso no cabeçalho, não em nota de rodapé.
 - **Preferência docx / md / notion / canva:** entregue o mesmo conteúdo nessa forma: um arquivo DOCX ou markdown, uma página do Notion criada pelo conector (destino indicado, sem nunca sobrescrever) ou um Canva Doc criado pelo conector do Canva (um design novo a cada execução, com a data no nome; tabelas viram listas); se o Notion ou o Canva não estiver conectado, use o artefato visual e diga que o motivo é esse.

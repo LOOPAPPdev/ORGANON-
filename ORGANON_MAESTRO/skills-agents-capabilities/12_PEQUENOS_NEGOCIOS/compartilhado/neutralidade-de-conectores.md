@@ -105,7 +105,7 @@ conectado pode ver `Trello` (autorizado) e `pequenos-negocios:trello`
    aba Connectors do plugin ou adicionar o conector diretamente à
    própria conta; as duas formas funcionam, nenhuma fica acima da outra.
 5. **O texto para o dono cita o produto.** "Trello", nunca
-   `pequenos-negocios:trello`. A linha `Connected tools` do contexto do negócio guarda
+   `pequenos-negocios:trello`. A linha `Ferramentas conectadas` do contexto do negócio guarda
    só nomes de produtos, para que uma habilidade posterior nunca herde um nome de registro.
 6. **Os prefixos dos nomes de ferramentas diferem.** Uma ferramenta do escopo do plugin se chama
    `mcp__plugin_pequenos-negocios_<server>__<tool>`; a do próprio dono é

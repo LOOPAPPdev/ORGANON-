@@ -10,7 +10,7 @@ Faça uma por vez. Espere a resposta completa antes de seguir. Um complemento é
 4. **Ferramentas já em uso.** "Que ferramentas você já usa no dia a dia? Seu programa de contabilidade, e-mail, loja online ou ponto de venda, um CRM, o chat da equipe…" Pergunte por categoria, nunca pelo nome do produto. Quem cita os fornecedores é o dono.
 5. **Ritmo preferido.** "Como você quer meu acompanhamento: todo dia, toda semana ou só quando pedir?"
 6. **Site e visual da marca.** Rode o fluxo de captura e prévia da habilidade `definir-estilo-da-marca` (Etapas 2–3 de lá): um link colado do site puxa sozinho logotipo, cores e slogan; sem site, uma descrição em palavras simples ("verde-floresta e creme") é traduzida em cores. Nunca códigos hexadecimais, seletores nem envio de arquivos. A página de boas-vindas da Etapa 6 serve também como prévia ao vivo.
-7. **Formato de saída.** Rode a Etapa 4 de `definir-estilo-da-marca`, a múltipla escolha de seis opções: artefatos visuais (padrão) / documentos do Word / markdown / páginas do Notion / Canva Docs / o melhor para a habilidade. Guarde a resposta literalmente como um destes: `visual artifacts`, `docx`, `md`, `notion`, `canva`, `best for skill`.
+7. **Formato de saída.** Rode a Etapa 4 de `definir-estilo-da-marca`, a múltipla escolha de seis opções: artefatos visuais (padrão) / documentos do Word / markdown / páginas do Notion / Canva Docs / o melhor para a habilidade. Guarde a resposta literalmente como um destes: `artefatos visuais`, `docx`, `md`, `notion`, `canva`, `o melhor para a habilidade`.
 
 Se o dono tiver pouco tempo, reduza às perguntas 1, 3 e 4: são as três que alimentam mais habilidades adiante. As perguntas puladas ficam com o padrão (páginas visuais para a saída).
 
@@ -72,28 +72,28 @@ Se não houver nem sistema contábil nem loja conectados, ou se faltar um campo 
 
 ## Perfil do dono — formato de gravação
 
-Grave este bloco no diretório de memória da sessão do Cowork sob o título `## Business context`. Todas as outras habilidades leem esta seção pelo título. Não renomeie o título nem mude os nomes dos campos.
+Grave este bloco no diretório de memória da sessão do Cowork sob o título `## Contexto do negócio`. Todas as outras habilidades leem esta seção pelo título. Não renomeie o título nem mude os nomes dos campos.
 
 ```markdown
-## Business context
+## Contexto do negócio
 
-- **Business:** <uma frase: setor, produto/serviço>
-- **Size:** <número de pessoas, incluindo o dono>
-- **Top headaches:** <dor de cabeça 1> · <dor de cabeça 2> · <dor de cabeça 3>
-- **Connected tools:** <lista dos conectores ativos separada por vírgulas, pelo nome do produto: "Trello", nunca um nome de registro como "pequenos-negocios:trello">
-- **Country:** <código ISO 3166 de duas letras, ex.: GB, AU, NZ, US, CA>
-- **Currency:** <código ISO 4217 em que o negócio fatura, ex.: GBP, AUD, USD>
-- **Financial year end:** <dia e mês, ex.: 30 June, 31 March, 31 December>
-- **Weekly cadence:** <frase-gatilho e dia, ex.: "acompanhamento semanal toda segunda-feira">
-- **Website:** <URL, se houver>
-- **Brand colors:** <cores primária e secundária, do site ou da descrição do dono em palavras simples, se houver>
-- **Logo:** <URL da imagem do logotipo puxada do site, se houver>
-- **Output preference:** <"visual artifacts" (padrão), "docx", "md", "notion", "canva" ou "best for skill">
-- **Notion destination:** <a página-mãe ou o banco de dados que o dono indicou para a saída das habilidades, se a preferência for "notion"; perguntado uma vez, na primeira vez em que uma habilidade precisar>
-- **Canva brand kit:** <o nome e o id do kit de marca do Canva que o dono escolheu para a saída das habilidades, ou "none", se a preferência for "canva"; perguntado uma vez, na Etapa 4 de definir-estilo-da-marca ou na primeira vez em que uma habilidade precisar>
-- **Onboarded:** <YYYY-MM-DD>
+- **Negócio:** <uma frase: setor, produto/serviço>
+- **Tamanho:** <número de pessoas, incluindo o dono>
+- **Principais dores:** <dor de cabeça 1> · <dor de cabeça 2> · <dor de cabeça 3>
+- **Ferramentas conectadas:** <lista dos conectores ativos separada por vírgulas, pelo nome do produto: "Trello", nunca um nome de registro como "pequenos-negocios:trello">
+- **País:** <código ISO 3166 de duas letras, ex.: GB, AU, NZ, US, CA>
+- **Moeda:** <código ISO 4217 em que o negócio fatura, ex.: GBP, AUD, USD>
+- **Fim do exercício:** <dia e mês, ex.: 30 de junho, 31 de março, 31 de dezembro>
+- **Cadência semanal:** <frase-gatilho e dia, ex.: "acompanhamento semanal toda segunda-feira">
+- **Site:** <URL, se houver>
+- **Cores da marca:** <cores primária e secundária, do site ou da descrição do dono em palavras simples, se houver>
+- **Logotipo:** <URL da imagem do logotipo puxada do site, se houver>
+- **Preferência de saída:** <"artefatos visuais" (padrão), "docx", "md", "notion", "canva" ou "o melhor para a habilidade">
+- **Destino no Notion:** <a página-mãe ou o banco de dados que o dono indicou para a saída das habilidades, se a preferência for "notion"; perguntado uma vez, na primeira vez em que uma habilidade precisar>
+- **Kit de marca do Canva:** <o nome e o id do kit de marca do Canva que o dono escolheu para a saída das habilidades, ou "nenhum", se a preferência for "canva"; perguntado uma vez, na Etapa 4 de definir-estilo-da-marca ou na primeira vez em que uma habilidade precisar>
+- **Configurado em:** <YYYY-MM-DD>
 ```
 
-Se já existir um arquivo de memória, acrescente ou atualize só a seção `## Business context`. Não toque no resto.
+Se já existir um arquivo de memória, acrescente ou atualize só a seção `## Contexto do negócio`. Não toque no resto.
 
-**Sessões de retorno com um perfil antigo.** Se o bloco existir, mas não tiver as linhas Country, Currency ou Financial year end (perfis gravados antes de esses campos existirem), leia-as do sistema contábil, se houver um conectado; senão, faça a única pergunta de localidade e atualize só esses três campos. Não refaça a entrevista.
+**Sessões de retorno com um perfil antigo.** Se o bloco existir, mas não tiver as linhas País, Moeda ou Fim do exercício (perfis gravados antes de esses campos existirem), leia-as do sistema contábil, se houver um conectado; senão, faça a única pergunta de localidade e atualize só esses três campos. Não refaça a entrevista.

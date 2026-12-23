@@ -135,7 +135,7 @@ CRM está descartado pelo mesmo motivo.
 
 ## Saída
 
-**Entregue o relatório da varredura e a fila de próximos passos conforme a preferência de saída salva do dono; nunca use um arquivo markdown como padrão.** Verifique o `Output preference` do bloco `## Business context` (regra do guia de estilo compartilhado, `../../compartilhado/estilo-do-artefato.md`):
+**Entregue o relatório da varredura e a fila de próximos passos conforme a preferência de saída salva do dono; nunca use um arquivo markdown como padrão.** Verifique a `Preferência de saída` do bloco `## Contexto do negócio` (regra do guia de estilo compartilhado, `../../compartilhado/estilo-do-artefato.md`):
 
 - **Artefato visual (o padrão):** apresente a execução como página HTML no estilo da casa: primeiro o que depende do dono, depois a fila de próximos passos em linhas com responsável, data e uma etiqueta de negociação quieta onde couber, depois as edições de limpeza como diferenças lado a lado. **Cada acompanhamento redigido é um bloco para copiar**, para o dono copiar e enviar à mão.
 - **Preferência docx / md / notion / canva:** entregue o mesmo conteúdo nessa forma: um arquivo DOCX ou markdown, uma página do Notion criada pelo conector (destino indicado, sem nunca sobrescrever) ou um Canva Doc criado pelo conector do Canva (um design novo a cada execução, com a data no nome; tabelas viram listas); se o Notion ou o Canva não estiver conectado, use o artefato visual e diga que o motivo é esse.

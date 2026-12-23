@@ -53,7 +53,7 @@ POST /marketing/v3/campaigns
   "name": "Liquidação de verão 2026 — Social",
   "startDate": "2026-06-01",
   "endDate":   "2026-06-30",
-  "currencyCode": "<Currency do bloco Business context, por exemplo AUD>",
+  "currencyCode": "<Moeda do bloco Contexto do negócio, por exemplo AUD>",
   "utm": {
     "source": "social",
     "medium": "owned",

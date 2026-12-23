@@ -46,7 +46,7 @@ Usuário: "Revise este MSA e aponte tudo que devo contestar."
 
    Se não houver conector disponível e nada foi entregue, peça ao usuário que cole o texto ou anexe o arquivo. É um caminho normal, não uma falha.
 
-   Uma caixa de e-mail, um armazenamento de arquivos ou uma conta DocuSign conectados só são do dono quando o endereço ou tenant corresponde ao bloco `## Business context` ou o dono os indica; se não corresponder, pare e pergunte, e não use nada lido dali (`../../compartilhado/limite-da-conta.md`).
+   Uma caixa de e-mail, um armazenamento de arquivos ou uma conta DocuSign conectados só são do dono quando o endereço ou tenant corresponde ao bloco `## Contexto do negócio` ou o dono os indica; se não corresponder, pare e pergunte, e não use nada lido dali (`../../compartilhado/limite-da-conta.md`).
 
    Leia o documento inteiro antes de analisar. Cláusulas perigosas ficam com frequência em anexos e apêndices no fim.
 

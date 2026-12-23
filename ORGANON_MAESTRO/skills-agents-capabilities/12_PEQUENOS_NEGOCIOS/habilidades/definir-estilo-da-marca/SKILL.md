@@ -22,8 +22,8 @@ frase.
 
 ## Etapa 1 — Mostrar o que está definido agora
 
-Leia o bloco `## Business context`. Se Brand colors, Logo ou Output
-preference existirem, repita-os antes em palavras simples: "Hoje suas páginas
+Leia o bloco `## Contexto do negócio`. Se Cores da marca, Logotipo ou Preferência de
+saída existirem, repita-os antes em palavras simples: "Hoje suas páginas
 usam verde-escuro e creme com seu logo de folha, e você recebe páginas visuais.
 O que vai mudar?" Um dono que atualiza uma coisa não deve responder de novo ao resto.
 
@@ -68,17 +68,17 @@ mudar cores e a preferência já está salva):
 5. **Canva** — Canva Docs criados na conta do Canva dele (precisa do conector do Canva; se estiver conectado, rode `list-brand-kits` e pergunte uma vez qual kit de marca aplicar, ou nenhum; se não, a primeira habilidade que entregar no Canva pergunta)
 6. **O melhor para a habilidade** — cada habilidade escolhe o que serve ao seu trabalho
 
-Guarde a resposta literalmente como um destes valores: `visual artifacts`, `docx`, `md`,
-`notion`, `canva`, `best for skill`. Se ele escolher Notion ou Canva e esse
+Guarde a resposta literalmente como um destes valores: `artefatos visuais`, `docx`, `md`,
+`notion`, `canva`, `o melhor para a habilidade`. Se ele escolher Notion ou Canva e esse
 conector não estiver conectado, guarde mesmo assim, diga que as entregas usam
 artefatos visuais até ele ser conectado e ofereça ajuda para conectá-lo.
 
 ## Etapa 5 — Salvar, com aprovação
 
-Mostre o que será guardado (Website, Brand colors, Logo, Output preference
-e Canva brand kit, com nome e id, quando a preferência for Canva) e espere
+Mostre o que será guardado (Site, Cores da marca, Logotipo, Preferência de saída
+e Kit de marca do Canva, com nome e id, quando a preferência for Canva) e espere
 o sim. Depois atualize só esses campos no
-bloco `## Business context`, usando os nomes exatos de campo em
+bloco `## Contexto do negócio`, usando os nomes exatos de campo em
 [`../configurar-pequeno-negocio/referencias/lista-de-configuracao.md`](../configurar-pequeno-negocio/referencias/lista-de-configuracao.md).
 Nunca toque nos outros campos e nunca sobrescreva em silêncio.
 

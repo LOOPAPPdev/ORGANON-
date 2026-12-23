@@ -41,7 +41,7 @@ Usuário: "preciso enviar os 1099"
 
 ## Etapa 0 — Verificar o país primeiro
 
-Os dois caminhos abaixo são de **imposto federal dos EUA**: imposto de trabalho autônomo, a tabela de faixas federais, 1099-NEC e W-9. Antes de escolher um modo, leia `Country` no bloco `## Business context` (regra: `../../compartilhado/moeda-e-pais.md`). Se estiver ausente, pergunte.
+Os dois caminhos abaixo são de **imposto federal dos EUA**: imposto de trabalho autônomo, a tabela de faixas federais, 1099-NEC e W-9. Antes de escolher um modo, leia `País` no bloco `## Contexto do negócio` (regra: `../../compartilhado/moeda-e-pais.md`). Se estiver ausente, pergunte.
 
 - **EUA** → siga para Determinar o modo.
 - **Qualquer outro** → diga isso em uma linha e pare a conta dos EUA: *"Os caminhos de estimativa trimestral e de 1099 daqui são feitos para o imposto federal dos EUA. Sua contabilidade é do Reino Unido, então vou preparar o pacote de fechamento para o seu contador em vez de uma estimativa dos EUA."* Depois ofereça `/fechar-o-mes` para os períodos no escopo. Não rode um cálculo dos EUA em um negócio de outro país e não o rebatize como estimativa genérica.
@@ -184,7 +184,7 @@ A mesma conta de impostos, o mesmo pacote para o contador. Mais fontes, menos pr
 
 ## Saída
 
-**Entregue a estimativa ou o pacote de 1099 conforme a preferência de saída salva do dono; nunca use um arquivo markdown como padrão.** Verifique o `Output preference` do bloco `## Business context` (regra do guia de estilo compartilhado, `../../compartilhado/estilo-do-artefato.md`):
+**Entregue a estimativa ou o pacote de 1099 conforme a preferência de saída salva do dono; nunca use um arquivo markdown como padrão.** Verifique a `Preferência de saída` do bloco `## Contexto do negócio` (regra do guia de estilo compartilhado, `../../compartilhado/estilo-do-artefato.md`):
 
 - **Artefato visual (o padrão):** apresente o resumo como página HTML no estilo da casa: a estimativa ou a contagem de 1099 como bloco de número principal, a tabela de premissas, os W-9 ausentes em linhas com uma etiqueta cada e o prazo no topo. Abra com a linha de que não é aconselhamento tributário. Os documentos do contador em si mantêm a estrutura de `referencias/formatos-de-saida.md`.
 - **Preferência docx / md / notion / canva:** entregue o mesmo conteúdo nessa forma: um arquivo DOCX ou markdown, uma página do Notion criada pelo conector (destino indicado, sem nunca sobrescrever) ou um Canva Doc criado pelo conector do Canva (um design novo a cada execução, com a data no nome; tabelas viram listas); se o Notion ou o Canva não estiver conectado, use o artefato visual e diga que o motivo é esse.

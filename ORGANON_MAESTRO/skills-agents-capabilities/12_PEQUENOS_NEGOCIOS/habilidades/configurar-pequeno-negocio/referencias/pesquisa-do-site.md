@@ -65,8 +65,8 @@ boas-vindas (`compartilhado/estilo-do-artefato.md`) se o dono confirmar. Se a
 fonte declarada no site não existir no Google Fonts, mantenha a padrão da casa
 em silêncio; nunca mostre uma fonte quebrada como se funcionasse.
 
-Guarde os valores finais, não a extração bruta, nos campos Brand colors e Logo do
-bloco `## Business context` (formato em [lista-de-configuracao.md](lista-de-configuracao.md)), para que
+Guarde os valores finais, não a extração bruta, nos campos Cores da marca e Logotipo do
+bloco `## Contexto do negócio` (formato em [lista-de-configuracao.md](lista-de-configuracao.md)), para que
 os artefatos de toda habilidade seguinte leiam os mesmos elementos prontos sem
 extraí-los de novo.
 

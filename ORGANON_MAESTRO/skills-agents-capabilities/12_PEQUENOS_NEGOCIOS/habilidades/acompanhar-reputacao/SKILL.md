@@ -93,7 +93,7 @@ Estruture nesta ordem:
 
 Há um exemplo resolvido em `referencias/exemplos/exemplo-de-relatorio.md`.
 
-Junto do resumo na conversa, entregue o relatório conforme a preferência de saída salva do dono; nunca use um arquivo markdown como padrão. Verifique o `Output preference` do bloco `## Business context` (regra do guia de estilo compartilhado, `../../compartilhado/estilo-do-artefato.md`):
+Junto do resumo na conversa, entregue o relatório conforme a preferência de saída salva do dono; nunca use um arquivo markdown como padrão. Verifique a `Preferência de saída` do bloco `## Contexto do negócio` (regra do guia de estilo compartilhado, `../../compartilhado/estilo-do-artefato.md`):
 
 - **Artefato visual (o padrão):** apresente o relatório como página HTML no estilo da casa: uma tabela de temas com contagem de sinais, painéis de citações literais marcadas com a fonte, etiquetas de situação da percepção e a lista de respostas redigidas, cada uma ao lado da avaliação que responde. O artefato é um acréscimo; a resposta curta e o fluxo de aprovação ficam na conversa.
 - **Preferência docx / md / notion / canva:** entregue o mesmo conteúdo nessa forma: um arquivo DOCX ou markdown, uma página do Notion criada pelo conector (destino indicado, sem nunca sobrescrever) ou um Canva Doc criado pelo conector do Canva (um design novo a cada execução, com a data no nome; tabelas viram listas); se o Notion ou o Canva não estiver conectado, use o artefato visual e diga que o motivo é esse. As aprovações ainda acontecem na conversa.

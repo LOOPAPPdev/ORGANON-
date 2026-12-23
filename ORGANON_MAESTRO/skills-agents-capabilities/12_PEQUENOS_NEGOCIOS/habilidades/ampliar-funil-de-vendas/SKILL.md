@@ -86,7 +86,7 @@ Sem um CRM, o registro vai para a planilha simples, para que a próxima execuç�
 
 ## Saída
 
-**Entregue o pacote do funil conforme a preferência de saída salva do dono; nunca use um arquivo markdown como padrão.** Verifique o `Output preference` do bloco `## Business context` (regra do guia de estilo compartilhado, `../../compartilhado/estilo-do-artefato.md`):
+**Entregue o pacote do funil conforme a preferência de saída salva do dono; nunca use um arquivo markdown como padrão.** Verifique a `Preferência de saída` do bloco `## Contexto do negócio` (regra do guia de estilo compartilhado, `../../compartilhado/estilo-do-artefato.md`):
 
 - **Artefato visual (o padrão):** apresente a execução como página HTML no estilo da casa: possíveis clientes achados, redigidos e enviados como blocos de número, a lista em linhas com o motivo de cada uma e uma etiqueta de contato inferido quando houver. **Cada mensagem redigida é um bloco para copiar**, para que o dono possa copiá-la e enviá-la à mão.
 - **Preferência docx / md / notion / canva:** entregue o mesmo conteúdo nessa forma: um arquivo DOCX ou markdown, uma página do Notion criada pelo conector (destino indicado, sem nunca sobrescrever) ou um Canva Doc criado pelo conector do Canva (um design novo a cada execução, com a data no nome; tabelas viram listas); se o Notion ou o Canva não estiver conectado, use o artefato visual e diga que o motivo é esse.

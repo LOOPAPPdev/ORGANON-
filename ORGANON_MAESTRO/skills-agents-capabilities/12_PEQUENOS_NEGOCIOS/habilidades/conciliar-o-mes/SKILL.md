@@ -233,8 +233,8 @@ Veja [referencias/formato-do-pacote-de-fechamento.md](referencias/formato-do-pac
 especificações das colunas e os detalhes do layout do PDF.
 
 Entregue também o fechamento como página, conforme a preferência de saída salva do dono;
-nunca use um arquivo markdown como padrão. Verifique o `Output preference` do bloco
-`## Business context` (regra do guia de estilo compartilhado, `../../compartilhado/estilo-do-artefato.md`):
+nunca use um arquivo markdown como padrão. Verifique a `Preferência de saída` do bloco
+`## Contexto do negócio` (regra do guia de estilo compartilhado, `../../compartilhado/estilo-do-artefato.md`):
 
 - **Artefato visual (o padrão):** apresente o fechamento como página HTML no
   estilo da casa, somado ao resumo na conversa e aos arquivos, nunca no
@@ -257,7 +257,7 @@ mais relevante, mais no máximo outros dois por perto:
 - "Previsão de caixa" roda `prever-fluxo-de-caixa` com os números recém-fechados.
 - "Monte um relatório" roda `criar-relatorio` para publicar e distribuir o pacote.
 - "Impostos" roda `/preparar-impostos` quando o fim do trimestre ou do ano está perto; só é oferecido quando o
-  contexto do negócio diz que Country é EUA, já que a conta de impostos dessa sequência é federal dos EUA.
+  contexto do negócio diz que País é EUA, já que a conta de impostos dessa sequência é federal dos EUA.
 
 No máximo três ofertas. Nunca repita uma oferta que o dono recusou nesta sessão.
 

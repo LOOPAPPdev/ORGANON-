@@ -30,7 +30,7 @@ Dono: "Estou preocupado em pagar a folha da semana que vem"
 
 ### Etapa 1 — Leia o contexto do negócio
 
-Procure `## Business context` na memória da sessão. Se existir, use-o para orientar sua recomendação (setor, dores de cabeça, ferramentas conectadas). Se não existir, registre que a configuração inicial ainda não foi feita: sugira-a se o dono parecer novo, mas não force se ele tiver um pedido específico.
+Procure `## Contexto do negócio` na memória da sessão. Se existir, use-o para orientar sua recomendação (setor, dores de cabeça, ferramentas conectadas). Se não existir, registre que a configuração inicial ainda não foi feita: sugira-a se o dono parecer novo, mas não force se ele tiver um pedido específico.
 
 ### Etapa 2 — Associe a intenção à tabela de encaminhamento
 

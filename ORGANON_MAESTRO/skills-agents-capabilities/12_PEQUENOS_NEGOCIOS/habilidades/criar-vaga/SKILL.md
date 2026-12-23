@@ -69,7 +69,7 @@ Faça as duas coisas em paralelo.
 de carta-proposta ou guias de entrevista anteriores. Busque pelo título do cargo mais termos como "descrição
 de cargo", "carta-proposta", "entrevista" e, em inglês, "job description", "JD", "offer letter", "interview". Se achar, leia: eles viram a
 base das Fases 3 a 5. Confirme que o Drive ou M365 é do dono antes da primeira
-leitura (a conta corresponde ao bloco `## Business context`, ou o dono indica a
+leitura (a conta corresponde ao bloco `## Contexto do negócio`, ou o dono indica a
 pasta) e busque pelo nome do negócio, nunca por arquivos recentes (`../../compartilhado/limite-da-conta.md`).
 
 **B. Pesquise vagas comparáveis na web.** Ache de três a cinco anúncios ativos para este cargo em
@@ -171,7 +171,7 @@ acréscimo: os arquivos docx e o resumo na conversa continuam sendo os entregáv
 
 Depois lembre o usuário:
 
-- O modelo de carta-proposta precisa de revisão jurídica antes do uso em qualquer jurisdição. As cláusulas padrão (vínculo at-will, condição de isento de horas extras, 401(k)) são termos dos EUA: leia `Country` no bloco `## Business context` e cite esse país no lembrete, para que um dono fora dos EUA ouça que os termos de emprego do modelo precisam ser trocados, não só revisados
+- O modelo de carta-proposta precisa de revisão jurídica antes do uso em qualquer jurisdição. As cláusulas padrão (vínculo at-will, condição de isento de horas extras, 401(k)) são termos dos EUA: leia `País` no bloco `## Contexto do negócio` e cite esse país no lembrete, para que um dono fora dos EUA ouça que os termos de emprego do modelo precisam ser trocados, não só revisados
 - As faixas de remuneração devem ser confirmadas com o RH antes de publicar o anúncio
 - Esta habilidade não avalia nem ordena candidatos
 

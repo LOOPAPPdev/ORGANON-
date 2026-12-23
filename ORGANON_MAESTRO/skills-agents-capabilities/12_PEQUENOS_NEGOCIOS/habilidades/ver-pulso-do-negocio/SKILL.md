@@ -92,7 +92,7 @@ Regras de escrita:
 
 Junto com o pulso na conversa, nunca no lugar dele, entregue o pulso completo conforme
 a preferência de saída salva do dono; nunca use um arquivo markdown como padrão.
-Verifique o `Output preference` do bloco `## Business context` (regra do guia de estilo
+Verifique a `Preferência de saída` do bloco `## Contexto do negócio` (regra do guia de estilo
 compartilhado, `../../compartilhado/estilo-do-artefato.md`):
 
 - **Artefato visual (o padrão):** apresente o pulso como página HTML no

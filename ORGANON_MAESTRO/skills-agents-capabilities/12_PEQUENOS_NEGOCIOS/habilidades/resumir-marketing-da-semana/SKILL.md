@@ -103,7 +103,7 @@ Cada execução agendada se compara com a anterior e avança a base de comparaç
 
 Uma página na conversa, com as três ações no fim. Ofereça uma vez salvar como arquivo ou publicar no Slack e depois pare de perguntar.
 
-Entregue também o resumo unificado conforme a preferência de saída salva do dono; nunca use um arquivo markdown como padrão. Verifique o `Output preference` do bloco `## Business context` (regra do guia de estilo compartilhado, `../../compartilhado/estilo-do-artefato.md`):
+Entregue também o resumo unificado conforme a preferência de saída salva do dono; nunca use um arquivo markdown como padrão. Verifique a `Preferência de saída` do bloco `## Contexto do negócio` (regra do guia de estilo compartilhado, `../../compartilhado/estilo-do-artefato.md`):
 
 - **Artefato visual (o padrão):** apresente o resumo como página HTML no estilo da casa. Uma página que espelha a união: blocos de número de crescimento para os valores principais, um painel de temas de sentimento com citações literais, a lista de mudanças dos concorrentes datada e rotulada como observada ou inferida, e um painel com as três ações no fim. O resumo na conversa continua: o artefato é um complemento, nunca a única cópia.
 - **Preferência docx / md / notion / canva:** entregue o mesmo conteúdo nessa forma: um arquivo DOCX ou markdown, uma página do Notion criada pelo conector (destino indicado, sem nunca sobrescrever) ou um Canva Doc criado pelo conector do Canva (um design novo a cada execução, com a data no nome; tabelas viram listas); se o Notion ou o Canva não estiver conectado, use o artefato visual e diga que o motivo é esse.

@@ -26,7 +26,7 @@ Interprete os argumentos:
 
 **Um sistema contábil é obrigatório** — MYOB, NetSuite, QuickBooks, Xero ou Zoho Books, o que estiver conectado (`../../compartilhado/neutralidade-de-conectores.md`). Sem um, peça antes de começar uma exportação do resultado e uma exportação de pagamentos por beneficiário.
 
-**Verifique o país antes da Etapa 1.** Leia `Country` no bloco `## Business context` (`../../compartilhado/moeda-e-pais.md`). O cálculo de imposto da Etapa 2 é federal dos EUA. Se o negócio não fica nos EUA, diga isso em uma linha, rode a Etapa 1 para fechar a contabilidade e entregue ao dono o pacote da contabilidade fechada para o contador, no lugar de uma estimativa dos EUA ou de uma lista de 1099. Não rode o cálculo dos EUA.
+**Verifique o país antes da Etapa 1.** Leia `País` no bloco `## Contexto do negócio` (`../../compartilhado/moeda-e-pais.md`). O cálculo de imposto da Etapa 2 é federal dos EUA. Se o negócio não fica nos EUA, diga isso em uma linha, rode a Etapa 1 para fechar a contabilidade e entregue ao dono o pacote da contabilidade fechada para o contador, no lugar de uma estimativa dos EUA ou de uma lista de 1099. Não rode o cálculo dos EUA.
 
 **O Expensify, quando conectado, é só de leitura e acrescenta uma coisa que vale a pena:** as despesas
 sem comprovante anexado. Mostre esse total e a quantidade junto da estimativa: uma
@@ -82,7 +82,7 @@ Exemplo, Okonkwo Mechanical: "Estimativa do Q3: USD 7,240, vence em 15 de setemb
 
 ## Saída
 
-**Entregue o pacote do contador conforme a preferência de saída salva do dono; nunca use um arquivo markdown como padrão.** Verifique o `Output preference` do bloco `## Business context` (regra do guia de estilo compartilhado, `../../compartilhado/estilo-do-artefato.md`):
+**Entregue o pacote do contador conforme a preferência de saída salva do dono; nunca use um arquivo markdown como padrão.** Verifique a `Preferência de saída` do bloco `## Contexto do negócio` (regra do guia de estilo compartilhado, `../../compartilhado/estilo-do-artefato.md`):
 
 - **Artefato visual (o padrão):** apresente a capa do pacote como página HTML no estilo da casa: a estimativa como bloco de número principal, com o vencimento, a tabela de premissas e a lista de verificação do contador em linhas. Abra com a frase de que não é consultoria tributária. Os documentos do pacote mantêm seus formatos.
 - **Preferência docx / md / notion / canva:** entregue o mesmo conteúdo nessa forma: um arquivo DOCX ou markdown, uma página do Notion criada pelo conector (destino indicado, sem nunca sobrescrever) ou um Canva Doc criado pelo conector do Canva (um design novo a cada execução, com a data no nome; tabelas viram listas); se o Notion ou o Canva não estiver conectado, use o artefato visual e diga que o motivo é esse.

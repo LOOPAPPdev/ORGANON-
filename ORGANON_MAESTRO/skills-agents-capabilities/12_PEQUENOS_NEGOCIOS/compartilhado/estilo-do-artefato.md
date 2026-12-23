@@ -11,7 +11,7 @@ de missão gigantes. Um livro-caixa, não uma página de vendas.
 
 **Os valores seguem a moeda do dono.** Todo número que uma página mostra leva
 o código ISO da moeda do negócio (`GBP 1,240`, `AUD 18,400`), lido do
-bloco `## Business context` conforme `compartilhado/moeda-e-pais.md`. Os valores em `USD`
+bloco `## Contexto do negócio` conforme `compartilhado/moeda-e-pais.md`. Os valores em `USD`
 dos exemplos abaixo ilustram a forma, não são um padrão.
 
 ---
@@ -28,10 +28,10 @@ a entrega, e uma página em volta de uma frase é ruído.
 resposta curta na conversa. A página é onde ele vê o quadro completo.
 
 **A preferência salva do dono substitui o padrão.** Procure no
-bloco `## Business context` a linha `Output preference` (registrada em
+bloco `## Contexto do negócio` a linha `Preferência de saída` (registrada em
 `configurar-pequeno-negocio`). Seis valores:
 
-- `visual artifacts` (ou ausente) — o artefato no estilo da casa, o padrão.
+- `artefatos visuais` (ou ausente) — o artefato no estilo da casa, o padrão.
 - `docx` — entregue um documento DOCX em vez da página e diga que o motivo é esse.
 - `md` — entregue um arquivo markdown em vez da página e diga que o motivo é esse.
 - `notion` — crie a entrega como página do Notion pelo conector do
@@ -52,11 +52,11 @@ bloco `## Business context` a linha `Output preference` (registrada em
   transforme cada tabela em uma lista com uma linha por registro e deixe gráficos,
   imagens e links de fora. Kit de marca: na primeira vez que uma habilidade entregar no Canva,
   rode `list-brand-kits`, pergunte uma vez qual kit aplicar (ou nenhum) e registre
-  o nome e o id do kit na linha `Canva brand kit` do perfil; execuções
+  o nome e o id do kit na linha `Kit de marca do Canva` do perfil; execuções
   posteriores passam esse id como `brand_kit_id` sem perguntar. Se o Canva não estiver
   conectado nesta execução, diga isso e use o artefato visual; não
   trave a entrega.
-- `best for skill` — a habilidade decide a cada entrega: um painel ou uma
+- `o melhor para a habilidade` — a habilidade decide a cada entrega: um painel ou uma
   tela aparece como artefato; tudo que é enviado, impresso ou
   editado em outro lugar (uma proposta, a narrativa de uma candidatura, um contrato com marcações) sai
   no formato de documento que a habilidade já cita.
@@ -80,13 +80,13 @@ página em outra embalagem não é isso.
 
 Toda cor e fonte abaixo é uma propriedade personalizada de CSS. **Quando a marca do
 próprio negócio é conhecida** (cores e logo tirados do site em
-`configurar-pequeno-negocio` e guardados no bloco `## Business context` da memória da sessão,
-nos campos Website / Brand colors / Logo), substitua as variáveis de cor pelas
+`configurar-pequeno-negocio` e guardados no bloco `## Contexto do negócio` da memória da sessão,
+nos campos Site / Cores da marca / Logotipo), substitua as variáveis de cor pelas
 dele. **Quando não é conhecida,** o padrão da casa vale como está. Nos dois
 casos, os padrões de componentes abaixo nunca mudam; só os valores das variáveis mudam.
 
 **A marca salva vale para todo artefato, automaticamente.** Quando o
-bloco `## Business context` traz Brand colors (e, se houver, Logo),
+bloco `## Contexto do negócio` traz Cores da marca (e, se houver, Logotipo),
 toda página gerada por qualquer habilidade as usa: o dono personaliza uma vez na
 configuração e nunca página por página. Registrar essa marca é trabalho de `configurar-pequeno-negocio`
 e deve ser fácil: um link do site colado ou uma descrição em
@@ -172,7 +172,7 @@ site do negócio (veja o fluxo dessa habilidade), tire as cores dominantes de
 fundo e destaque e qualquer font-family que o site declare. Mostre ao
 dono o que foi achado — *"Seu site usa um verde-escuro e uma fonte com serifa.
 Quer que seus relatórios combinem?"* — e só aplique com um sim. Guarde os
-valores definidos no bloco `## Business context` (campos Brand colors / Logo,
+valores definidos no bloco `## Contexto do negócio` (campos Cores da marca / Logotipo,
 acrescentando uma linha Brand font quando houver uma font-family utilizável) para que
 o artefato de toda habilidade leia as mesmas variáveis sem deduzi-las de novo.
 

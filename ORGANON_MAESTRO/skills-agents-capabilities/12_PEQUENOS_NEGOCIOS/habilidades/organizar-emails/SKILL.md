@@ -22,7 +22,7 @@ Donos não querem que alguém leia o e-mail para eles. Querem saber as quatro co
 
 ## Etapa 1 — Puxar os e-mails
 
-Leia do Gmail ou do Microsoft 365, o que estiver conectado, depois de confirmar que a caixa é do dono: o endereço corresponde ao bloco `## Business context`, ou o dono o indica (`../../compartilhado/limite-da-conta.md`). Use como padrão as últimas 48 horas mais tudo que ainda está sem resposta das duas semanas anteriores, porque uma conversa sem resposta de terça é mais perigosa do que uma nova desta manhã.
+Leia do Gmail ou do Microsoft 365, o que estiver conectado, depois de confirmar que a caixa é do dono: o endereço corresponde ao bloco `## Contexto do negócio`, ou o dono o indica (`../../compartilhado/limite-da-conta.md`). Use como padrão as últimas 48 horas mais tudo que ainda está sem resposta das duas semanas anteriores, porque uma conversa sem resposta de terça é mais perigosa do que uma nova desta manhã.
 
 Acrescente o Slack quando conectado. Donos recebem cada vez mais pedidos reais em mensagens diretas, e um boletim que as ignora está incompleto.
 
@@ -80,7 +80,7 @@ Diga no boletim que o encaminhamento aconteceu, e diga o que o dono faz em segui
 
 ## Etapa 6 — Mostrar o boletim e obter aprovação para enviar
 
-Apresente o boletim no formato de `referencias/formato-do-resumo.md`, mas na forma de saída preferida do dono, não como uma parede de texto na conversa. Verifique o `Output preference` do bloco `## Business context` (conforme a regra do guia de estilo compartilhado):
+Apresente o boletim no formato de `referencias/formato-do-resumo.md`, mas na forma de saída preferida do dono, não como uma parede de texto na conversa. Verifique a `Preferência de saída` do bloco `## Contexto do negócio` (conforme a regra do guia de estilo compartilhado):
 
 - **Artefato visual (o padrão):** apresente o boletim como página HTML no estilo de artefato da casa (`../../compartilhado/estilo-do-artefato.md`). A manchete é a linha do título; os itens de "precisa de você" são uma lista ordenada com linhas de consequência; as respostas redigidas são uma tabela (destinatário, assunto, resumo de uma linha); os encaminhamentos são etiquetas com a legenda do próximo passo; a contagem de resolvidos fecha com a linha de categorias. **O texto completo de cada rascunho aparece como um bloco para copiar** (o componente de botão de cópia do guia de estilo), para que o dono possa copiar qualquer resposta e enviá-la à mão se preferir não aprovar um envio em lote. A conversa fica só com a manchete e a pergunta de aprovação.
 - **Preferência docx / md / notion / canva:** entregue o mesmo conteúdo nessa forma: um arquivo DOCX ou markdown, uma página do Notion criada pelo conector (destino indicado, sem nunca sobrescrever) ou um Canva Doc criado pelo conector do Canva (um design novo a cada execução, com a data no nome; tabelas viram listas); se o Notion ou o Canva não estiver conectado, use o artefato visual e diga que o motivo é esse.

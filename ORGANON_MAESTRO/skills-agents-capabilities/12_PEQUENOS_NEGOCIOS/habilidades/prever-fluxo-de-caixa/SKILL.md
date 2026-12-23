@@ -170,7 +170,7 @@ Salve como `cash-flow-snapshot-[YYYY-MM-DD].xlsx`.
 
 **A página da previsão** (sempre, junto com o resumo na conversa, nunca no lugar
 dele), entregue conforme a preferência de saída salva do dono; nunca use um
-arquivo markdown como padrão. Verifique o `Output preference` do bloco `## Business context`
+arquivo markdown como padrão. Verifique a `Preferência de saída` do bloco `## Contexto do negócio`
 (regra do guia de estilo compartilhado, `../../compartilhado/estilo-do-artefato.md`):
 
 - **Artefato visual (o padrão):** apresente a previsão completa como página HTML

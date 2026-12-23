@@ -4,7 +4,7 @@ Esta é a estrutura exata que todo pulso deve seguir. Não reordene as seções.
 
 Variáveis em `{{chaves duplas}}` são espaços a preencher: troque-as pelos valores calculados. Convenção de setas: ▲ subiu, ▼ caiu, ▬ estável (<1% de mudança). Mostre sempre o valor da variação depois da seta.
 
-`{{CCY}}` é o código ISO da moeda do negócio, do bloco `## Business context` (`../../../compartilhado/moeda-e-pais.md`) — `AUD`, `GBP`, `USD`. Nunca emita um `$` sozinho.
+`{{CCY}}` é o código ISO da moeda do negócio, do bloco `## Contexto do negócio` (`../../../compartilhado/moeda-e-pais.md`) — `AUD`, `GBP`, `USD`. Nunca emita um `$` sozinho.
 
 ---
 

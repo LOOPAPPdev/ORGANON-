@@ -81,7 +81,7 @@ Mostre a sequência completa antes que qualquer coisa entre na fila. Siga `refer
 
 Apresente a mensagem um inteira e depois o resto da sequência com os assuntos e o ângulo de cada uma. Donos querem ler a primeira com atenção e passar os olhos no formato das demais.
 
-**Entregue conforme a preferência de saída salva do dono; nunca use um arquivo markdown como padrão.** Verifique o `Output preference` do bloco `## Business context` (regra do guia de estilo compartilhado, `../../compartilhado/estilo-do-artefato.md`):
+**Entregue conforme a preferência de saída salva do dono; nunca use um arquivo markdown como padrão.** Verifique a `Preferência de saída` do bloco `## Contexto do negócio` (regra do guia de estilo compartilhado, `../../compartilhado/estilo-do-artefato.md`):
 
 - **Artefato visual (o padrão):** uma página HTML no estilo da casa: um cartão por possível cliente ou sequência, cada mensagem como bloco para copiar, para que qualquer mensagem possa ser copiada e enviada à mão.
 - **Preferência docx / md / notion / canva:** entregue o mesmo conteúdo nessa forma: um arquivo DOCX ou markdown, uma página do Notion criada pelo conector (destino indicado, sem nunca sobrescrever) ou um Canva Doc criado pelo conector do Canva (um design novo a cada execução, com a data no nome; tabelas viram listas); se o Notion ou o Canva não estiver conectado, use o artefato visual e diga que o motivo é esse.

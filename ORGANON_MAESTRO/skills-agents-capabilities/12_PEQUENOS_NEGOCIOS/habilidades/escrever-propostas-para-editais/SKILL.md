@@ -46,13 +46,13 @@ O que ele guarda: tipo e situação da entidade jurídica, registros (SAM.gov, U
 
 **O desempenho anterior é o ativo.** Propostas passadas, ganhas e perdidas, são a contribuição mais valiosa para todo rascunho futuro: a linguagem, os dados de resultado, as biografias da equipe, os textos padrão. Reúna-as do Drive, do M365 ou de arquivos enviados e indexe-as direito.
 
-**Confirme de quem é o Drive antes da primeira leitura** (`../../compartilhado/limite-da-conta.md`). Um repositório de documentos ligado à sessão não é da organização por padrão: compare a conta com o nome ou o domínio do negócio no bloco `## Business context`, ou peça ao dono que indique a pasta, e procure pelo nome da organização; nunca navegue pelos arquivos recentes. Sem correspondência, ou sem contexto do negócio ainda, significa parar e perguntar; um arquivo enviado é sempre um caminho completo.
+**Confirme de quem é o Drive antes da primeira leitura** (`../../compartilhado/limite-da-conta.md`). Um repositório de documentos ligado à sessão não é da organização por padrão: compare a conta com o nome ou o domínio do negócio no bloco `## Contexto do negócio`, ou peça ao dono que indique a pasta, e procure pelo nome da organização; nunca navegue pelos arquivos recentes. Sem correspondência, ou sem contexto do negócio ainda, significa parar e perguntar; um arquivo enviado é sempre um caminho completo.
 
 ## Etapa 2 — Achar oportunidades que sirvam
 
 Procure nas fontes que combinam com o tipo de organização. `referencias/fontes-de-oportunidades.md` as lista: SAM.gov e portais de órgãos para contratação federal, Grants.gov e diretórios de fundações para organizações sem fins lucrativos, portais estaduais e municipais, e páginas de subcontratação de contratantes principais.
 
-**Esses portais são dos EUA.** Leia primeiro `Country` no bloco `## Business context` (`../../compartilhado/moeda-e-pais.md`). Se o negócio não estiver nos EUA, diga isso em uma linha, pergunte onde o dono acha oportunidades hoje (um portal nacional de licitações, um diretório de financiadores, a página de fornecedores de um contratante principal) e procure nesses lugares. O filtro, a decisão de participar e todas as etapas de redação abaixo rodam sem mudança; só a lista de fontes é específica dos EUA.
+**Esses portais são dos EUA.** Leia primeiro `País` no bloco `## Contexto do negócio` (`../../compartilhado/moeda-e-pais.md`). Se o negócio não estiver nos EUA, diga isso em uma linha, pergunte onde o dono acha oportunidades hoje (um portal nacional de licitações, um diretório de financiadores, a página de fornecedores de um contratante principal) e procure nesses lugares. O filtro, a decisão de participar e todas as etapas de redação abaixo rodam sem mudança; só a lista de fontes é específica dos EUA.
 
 **Sem conector para a lista, o caminho é pesquisa na web ou texto colado, nunca um repositório de documentos.** Não existe hoje conector para SAM.gov, Grants.gov ou DIBBS: busque as páginas públicas dos portais que o dono indicar ou receba a lista do dia colada ou enviada. O Drive e o M365 guardam propostas passadas (Etapa 1), não oportunidades; a falta de uma lista nunca leva a ler quaisquer arquivos que estejam conectados (`../../compartilhado/limite-da-conta.md`).
 
@@ -127,7 +127,7 @@ DOCX pela habilidade docx, porque são enviados, não lidos na tela.
 
 **Respeite a preferência de formato salva do dono** conforme a regra do guia de
 estilo compartilhado: `docx` ou `md` significa entregar a triagem nesse formato e pular
-o artefato, dizendo por quê; `best for skill` significa artefato para esta triagem
+o artefato, dizendo por quê; `o melhor para a habilidade` significa artefato para esta triagem
 (é um painel) e DOCX para os textos redigidos, que já é a divisão desta
 habilidade. O artefato visual é o padrão quando não há nada
 salvo.

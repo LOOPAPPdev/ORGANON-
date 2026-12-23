@@ -12,7 +12,7 @@ imposto federal dos EUA; a verificação de país da Etapa 0 da habilidade roda 
 mais recente. Registre os mesmos três números do caminho do QuickBooks: total de receitas, total
 de despesas, lucro líquido.
 
-Leia antes `get_organisation_info` se o contexto do negócio não tiver Country ou Currency:
+Leia antes `get_organisation_info` se o contexto do negócio não tiver País ou Moeda:
 ele devolve os dois, mais a moeda base em que está o resultado. `get_organisation_financial_year`
 devolve o fim do exercício; uma organização dos EUA no ano-calendário é o caso para o qual este caminho foi
 construído, e um exercício fora do ano-calendário muda que meses o "acumulado" cobre: resolva as
