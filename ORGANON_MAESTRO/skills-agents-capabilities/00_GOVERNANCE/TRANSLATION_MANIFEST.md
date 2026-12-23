@@ -5,10 +5,10 @@
 | `small-business` → `pequenos-negocios` | Total |
 |---|---|
 | Arquivos com identificadores migrados | 214 de 214 |
-| Arquivos traduzidos por completo | 108 |
-| Skills com descrição traduzida e corpo pendente | 16 |
-| Arquivos com todo o texto pendente | 89 |
-| Palavras traduzidas | 105713 de 214238 (49.3%) |
+| Arquivos traduzidos por completo | 114 |
+| Skills com descrição traduzida e corpo pendente | 15 |
+| Arquivos com todo o texto pendente | 84 |
+| Palavras traduzidas | 111445 de 214238 (52.0%) |
 
 ## Regra de nomes
 
@@ -206,12 +206,12 @@
 | `skills/tax-season-organizer/reference/examples/year-end-1099.md` | `habilidades/organizar-documentos-fiscais/referencias/exemplos/formulario-1099-anual.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/tax-season-organizer/reference/output-formats.md` | `habilidades/organizar-documentos-fiscais/referencias/formatos-de-saida.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/tax-season-organizer/reference/calculation-assumptions.md` | `habilidades/organizar-documentos-fiscais/referencias/premissas-de-calculo.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/inbox-manager/SKILL.md` | `habilidades/organizar-emails/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
-| `skills/inbox-manager/reference/gotchas.md` | `habilidades/organizar-emails/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/inbox-manager/reference/handoffs.md` | `habilidades/organizar-emails/referencias/encaminhamentos.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/inbox-manager/reference/digest_format.md` | `habilidades/organizar-emails/referencias/formato-do-resumo.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/inbox-manager/reference/reply_drafting.md` | `habilidades/organizar-emails/referencias/redigir-respostas.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/inbox-manager/reference/triage_rules.md` | `habilidades/organizar-emails/referencias/regras-de-triagem.md` | Pendente | só identificadores e caminhos migrados | links |
+| `skills/inbox-manager/SKILL.md` | `habilidades/organizar-emails/SKILL.md` | Traduzido | — | paridade estrutural |
+| `skills/inbox-manager/reference/gotchas.md` | `habilidades/organizar-emails/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |
+| `skills/inbox-manager/reference/handoffs.md` | `habilidades/organizar-emails/referencias/encaminhamentos.md` | Traduzido | — | paridade estrutural |
+| `skills/inbox-manager/reference/digest_format.md` | `habilidades/organizar-emails/referencias/formato-do-resumo.md` | Traduzido | — | paridade estrutural |
+| `skills/inbox-manager/reference/reply_drafting.md` | `habilidades/organizar-emails/referencias/redigir-respostas.md` | Traduzido | — | paridade estrutural |
+| `skills/inbox-manager/reference/triage_rules.md` | `habilidades/organizar-emails/referencias/regras-de-triagem.md` | Traduzido | — | paridade estrutural |
 | `skills/pay-the-bills/SKILL.md` | `habilidades/pagar-contas/SKILL.md` | Traduzido | — | paridade estrutural |
 | `skills/content-strategy/SKILL.md` | `habilidades/planejar-conteudo/SKILL.md` | Traduzido | — | paridade estrutural |
 | `skills/content-strategy/reference/gotchas.md` | `habilidades/planejar-conteudo/referencias/armadilhas.md` | Traduzido | — | paridade estrutural |

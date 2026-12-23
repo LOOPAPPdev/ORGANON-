@@ -1,116 +1,116 @@
-# Reply drafting
+# Redação de respostas
 
-Read [the shared voice profile](../../../compartilhado/perfil-de-voz.md) first. Every draft here goes out under the owner's name, and voice drift between skills is the thing owners notice fastest.
+Leia primeiro [o perfil de voz compartilhado](../../../compartilhado/perfil-de-voz.md). Todo rascunho daqui sai em nome do dono, e a variação de voz entre habilidades é o que os donos percebem mais rápido.
 
-If no profile exists, write plainly in a neutral register and say the profile is missing. Do not guess a personality — a guessed voice produces exactly the generic copy the owner is trying to escape.
-
----
-
-## The rules that apply to every draft
-
-**Answer the question first.** Owners' customers ask specific things. A reply that opens with pleasantries and gets to the answer in paragraph three is a reply the owner rewrites.
-
-**Match the length of the incoming email.** A one-line question gets a one-line answer. Padding a short reply to look thorough wastes everyone's time and reads as a template.
-
-**Never write a number the owner has not already given.** Prices, dates, quantities, lead times. If the thread does not contain it, either leave it for the owner or write direction instead of a figure.
-
-**Never invent context.** No "great to hear from you again" if there is no prior thread. No "hope the install went well" if nothing says it did.
-
-**Do not apologize for the delay unless the owner is genuinely late.** Reflexive apology in every reply trains customers to expect slowness.
+Se não houver perfil, escreva de forma simples, em registro neutro, e diga que o perfil está faltando. Não adivinhe uma personalidade: uma voz adivinhada produz exatamente o texto genérico de que o dono tenta escapar.
 
 ---
 
-## Patterns by email type
+## As regras que valem para todo rascunho
 
-### Routine question
+**Responda primeiro à pergunta.** Os clientes dos donos perguntam coisas específicas. Uma resposta que abre com gentilezas e chega à resposta no terceiro parágrafo é uma resposta que o dono reescreve.
 
-Answer, then close. No preamble.
+**Acompanhe o tamanho do e-mail recebido.** Uma pergunta de uma linha recebe uma resposta de uma linha. Encher uma resposta curta para parecer completa desperdiça o tempo de todos e soa como modelo pronto.
 
-```
-Hi Marisol,
-Yes — the filter size for that unit is 20x25x1. Any hardware store carries it.
-Swap it every three months and you'll be fine.
-Thanks, Ray
-```
+**Nunca escreva um número que o dono ainda não deu.** Preços, datas, quantidades, prazos de entrega. Se a conversa não contém, deixe para o dono ou escreva uma direção em vez de um valor.
 
-### Scheduling
+**Nunca invente contexto.** Nada de "que bom ter notícias suas de novo" se não há conversa anterior. Nada de "espero que a instalação tenha corrido bem" se nada diz que correu.
 
-Propose real times from the live calendar. If no calendar is connected, ask for their availability instead of inventing slots — a slot that turns out to be taken costs a second exchange and an apology.
+**Não peça desculpas pela demora, a menos que o dono esteja mesmo atrasado.** Desculpas automáticas em toda resposta treinam os clientes a esperar lentidão.
 
-```
-Hi Dana,
-Thursday morning or Friday after 1 both work on my end. Which is easier?
-Thanks, Ray
-```
+---
 
-### A promise coming due
+## Padrões por tipo de e-mail
 
-Acknowledge the promise by name. Do not pretend it is a fresh conversation.
+### Dúvida rotineira
+
+Responda e encerre. Sem preâmbulo.
 
 ```
-Hi Tom,
-Said Wednesday and here it is. Numbers attached.
-Thanks, Ray
+Oi, Marisol,
+Sim, o tamanho do filtro dessa unidade é 20x25x1. Qualquer loja de ferragens tem.
+Troque a cada três meses e está resolvido.
+Obrigado, Ray
 ```
 
-### An unhappy customer
+### Agendamento
 
-Do not draft the fix, and do not draft an offer. Draft the acknowledgement and get it to the owner fast. Compensation and blame are owner decisions.
-
-```
-Hi Marisol,
-Sorry — that shouldn't still be cycling after we were out. I'm looking at it
-now and I'll call you today.
-Thanks, Ray
-```
-
-Then flag it in "needs you" so Ray actually calls.
-
-### Something you can't answer
-
-Say so. A holding reply that is honest beats a confident wrong one.
+Proponha horários reais do calendário atual. Se nenhum calendário estiver conectado, pergunte a disponibilidade da pessoa em vez de inventar horários: um horário que acaba ocupado custa uma segunda troca e um pedido de desculpas.
 
 ```
-Hi Ellen,
-Need to check the unit specs before I answer that properly. Back to you
-tomorrow.
-Thanks, Ray
+Oi, Dana,
+Quinta de manhã ou sexta depois das 13 h funcionam para mim. Qual é mais fácil?
+Obrigado, Ray
 ```
 
-### Declining
+### Uma promessa que vence
 
-Short, honest, and refer on when you can. Small markets remember both the no and the referral.
+Reconheça a promessa pelo nome. Não finja que é uma conversa nova.
 
 ```
-Hi Pete,
-Commercial refrigeration isn't something we're certified for. Basin Cooling
-handles it — ask for Teri.
-Thanks, Ray
+Oi, Tom,
+Disse quarta e aqui está. Números em anexo.
+Obrigado, Ray
+```
+
+### Um cliente insatisfeito
+
+Não redija a solução nem redija uma oferta. Redija o reconhecimento e leve ao dono rápido. Compensação e culpa são decisões do dono.
+
+```
+Oi, Marisol,
+Desculpe; isso não deveria continuar ligando e desligando depois da nossa visita. Estou
+vendo agora e ligo para você hoje.
+Obrigado, Ray
+```
+
+Depois sinalize em "precisa de você" para que Ray de fato ligue.
+
+### Algo que você não sabe responder
+
+Diga isso. Uma resposta de espera honesta vence uma errada com confiança.
+
+```
+Oi, Ellen,
+Preciso conferir as especificações da unidade antes de responder direito. Volto a falar
+amanhã.
+Obrigado, Ray
+```
+
+### Recusa
+
+Curta, honesta e com indicação quando puder. Mercados pequenos lembram tanto do não quanto da indicação.
+
+```
+Oi, Pete,
+Refrigeração comercial não é algo para que temos certificação. A Basin Cooling
+faz isso; procure a Teri.
+Obrigado, Ray
 ```
 
 ---
 
-## Lines to never write
+## Frases que nunca se escrevem
 
-These are tells that someone other than the owner wrote the message:
+São sinais de que outra pessoa que não o dono escreveu a mensagem, em português ou em inglês:
 
-- "I hope this email finds you well"
-- "Just circling back" / "Just following up" / "Touching base"
-- "Per my last email"
-- "I wanted to reach out"
-- "Please don't hesitate to reach out"
-- "At your earliest convenience"
-- "As per our discussion"
+- "Espero que este e-mail o encontre bem" ("I hope this email finds you well")
+- "Só retomando" / "Só dando seguimento" / "Passando para saber" ("Just circling back" / "Just following up" / "Touching base")
+- "Conforme meu último e-mail" ("Per my last email")
+- "Gostaria de entrar em contato" ("I wanted to reach out")
+- "Não hesite em entrar em contato" ("Please don't hesitate to reach out")
+- "Assim que for conveniente" ("At your earliest convenience")
+- "Conforme conversamos" ("As per our discussion")
 
-If the owner's profile lists their own never-dos, those take priority over this list.
+Se o perfil do dono listar os próprios "nunca", eles têm prioridade sobre esta lista.
 
 ---
 
-## When the owner edits a draft
+## Quando o dono edita um rascunho
 
-Every edit is data. Ask what the change was about if it is not obvious, and append it to the shared voice profile. The whole point of a shared profile is that a correction made once is never needed twice — and this skill produces more owner edits than any other in the plugin.
+Toda edição são dados. Pergunte do que tratava a mudança, se não for óbvio, e acrescente ao perfil de voz compartilhado. Todo o sentido de um perfil compartilhado é que uma correção feita uma vez nunca seja necessária duas vezes, e esta habilidade gera mais edições do dono do que qualquer outra do plugin.
 
 ```
-Updated: 2026-08-02 — cut "Sorry for the slow reply" from routine answers.
-         Ray: "I wasn't slow, don't say I was."
+Atualizado: 2026-08-02 — cortado "Desculpe a demora em responder" das respostas rotineiras.
+            Ray: "Eu não demorei, não diga que demorei."
 ```

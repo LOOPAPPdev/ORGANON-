@@ -1,77 +1,77 @@
-# Handoffs
+# Encaminhamentos
 
-The inbox is where most business events first appear. A bill, a new lead, a scheduling request, and a customer complaint all arrive as email before they exist anywhere else. That makes this skill the trigger surface for the rest of the plugin.
+A caixa de entrada é onde a maioria dos eventos do negócio aparece primeiro. Uma conta, um contato novo, um pedido de agendamento e a reclamação de um cliente chegam todos por e-mail antes de existir em qualquer outro lugar. Isso faz desta habilidade a superfície de gatilho do resto do plugin.
 
-**Every handoff gets a line in the digest.** An item that disappears into another skill without being mentioned reads to the owner as a lost email, and one of those undoes a week of trust.
+**Todo encaminhamento ganha uma linha no boletim.** Um item que some dentro de outra habilidade sem ser mencionado parece ao dono um e-mail perdido, e um desses desfaz uma semana de confiança.
 
 ---
 
-## What goes where
+## O que vai para onde
 
-| What arrived | Goes to | What that skill does with it |
+| O que chegou | Vai para | O que essa habilidade faz com ele |
 |---|---|---|
-| Vendor bill, invoice, statement, receipt over the owner's threshold | `processar-contas-a-pagar` | Extracts line items, codes them, stages the entry, and proposes a payment run for separate approval |
-| Web form notification, inbound inquiry, "do you handle…" from a stranger | `responder-contatos-rapido` | Qualifies, writes the instant reply with real meeting times, flags hot ones for a human |
-| Meeting request, calendar back-and-forth, agenda for something already booked | stays in this skill — no handoff | The scheduling reply is drafted here, per `redigir-respostas.md`, with any calendar conflict named |
-| Customer replying about an overdue invoice | `cobrar-faturas` | Owns the collection thread and the payment arrangement |
-| Contract, NDA, MSA, or agreement attached | `revisar-contrato` | Flags non-standard terms and produces a redline |
+| Conta, fatura, extrato de fornecedor, comprovante acima do limite do dono | `processar-contas-a-pagar` | Extrai os itens, classifica, prepara o lançamento e propõe um lote de pagamento para aprovação separada |
+| Aviso de formulário do site, consulta recebida, "vocês fazem…" de um desconhecido | `responder-contatos-rapido` | Qualifica, escreve a resposta imediata com horários reais de reunião, aponta os quentes para uma pessoa |
+| Pedido de reunião, vai e vem de calendário, pauta de algo já marcado | fica nesta habilidade, sem encaminhamento | A resposta de agendamento é redigida aqui, conforme `redigir-respostas.md`, com qualquer conflito de calendário citado |
+| Cliente respondendo sobre uma fatura vencida | `cobrar-faturas` | Cuida da conversa de cobrança e do acordo de pagamento |
+| Contrato, acordo de confidencialidade, contrato-quadro ou acordo anexado | `revisar-contrato` | Aponta termos fora do padrão e produz uma versão com marcações |
 
-Anything that does not match stays here and gets triaged normally.
+Tudo que não corresponder fica aqui e passa pela triagem normal.
 
-**A handed-off inquiry is still draft-only.** `responder-contatos-rapido` never sends on its own either; a reply that starts life in this inbox waits for the owner's yes like every other draft here. The handoff moves the qualifying work, not the send permission.
+**Uma consulta encaminhada ainda é só rascunho.** `responder-contatos-rapido` também nunca envia sozinha; uma resposta que nasce nesta caixa espera o sim do dono como todo outro rascunho daqui. O encaminhamento move o trabalho de qualificar, não a permissão de envio.
 
-**Nor does a scheduling thread ever leave the owner's hands.** This skill drafts the reply; it never books, accepts, or declines anything. Say the reply is drafted and waiting.
-
----
-
-## How to spot each one
-
-**A bill, not a receipt.** A bill asks for money that has not moved yet: an invoice number, a due date, an amount owed, payment instructions. A receipt confirms money that already moved. Receipts are handled and filed; bills go to `processar-contas-a-pagar`. Getting this backwards means a bill sits in the archive until it goes past due.
-
-**A real inquiry, not a sales pitch.** An inquiry describes their own problem and asks whether the owner can help. A pitch describes the sender's product. Pitches are handled and never surfaced. When it is genuinely ambiguous, treat it as an inquiry — the cost of one wasted qualification is far below the cost of one missed customer.
-
-**A scheduling thread, not a mention of a date.** "Can we do Thursday at 2" is scheduling. "We finished Thursday" is not.
+**Uma conversa de agendamento também nunca sai das mãos do dono.** Esta habilidade redige a resposta; nunca marca, aceita ou recusa nada. Diga que a resposta está redigida e esperando.
 
 ---
 
-## What to pass along
+## Como reconhecer cada um
 
-Hand over the whole thread, not a summary. The receiving skill needs the attachment, the sender's address, the full history, and the timestamps. A summary loses the invoice PDF, which is the only part `processar-contas-a-pagar` actually needs.
+**Uma conta, não um comprovante.** Uma conta pede dinheiro que ainda não se moveu: um número de fatura, um vencimento, um valor devido, instruções de pagamento. Um comprovante confirma dinheiro que já se moveu. Comprovantes são resolvidos e guardados; contas vão para `processar-contas-a-pagar`. Inverter isso significa que uma conta fica no arquivo até vencer.
 
-**In pasted mode, hand over the full pasted text exactly as the owner gave it**, and say plainly that the attachment is not there:
+**Uma consulta real, não uma proposta de vendas.** Uma consulta descreve o próprio problema e pergunta se o dono pode ajudar. Uma proposta de vendas descreve o produto do remetente. Propostas de vendas são resolvidas e nunca mostradas. Quando for mesmo ambíguo, trate como consulta: o custo de uma qualificação perdida é muito menor do que o de um cliente perdido.
 
-```
-Ferguson bill → processar-contas-a-pagar. I only have the pasted text, not the PDF, so
-the line items will have to come from what's below or from the file itself.
-```
-
-Also pass what you already know, so the work is not repeated:
-
-- Which bucket you had put it in
-- Any deadline or amount you extracted
-- Whether anyone at the business already replied
+**Uma conversa de agendamento, não a menção de uma data.** "Dá para ser quinta às 14 h" é agendamento. "Terminamos na quinta" não é.
 
 ---
 
-## When the receiving skill is not installed
+## O que passar adiante
 
-Say so by name and keep the item. Do not drop it and do not pretend it was handled.
+Entregue a conversa inteira, não um resumo. A habilidade que recebe precisa do anexo, do endereço do remetente, do histórico completo e dos horários. Um resumo perde o PDF da fatura, que é a única parte de que `processar-contas-a-pagar` precisa de fato.
+
+**No modo colado, entregue o texto colado completo exatamente como o dono o deu** e diga com clareza que o anexo não está lá:
 
 ```
-2 vendor bills came in (Ferguson USD 1,847, Sid Harvey USD 612). processar-contas-a-pagar isn't
-installed, so I've left them in "needs you" with the due dates pulled out.
+Conta da Ferguson → processar-contas-a-pagar. Só tenho o texto colado, não o PDF, então
+os itens terão de vir do que está abaixo ou do próprio arquivo.
 ```
 
-The owner can then decide whether to install it or handle the bills by hand. Either way nothing is lost, which is the promise this skill is making.
+Passe também o que você já sabe, para que o trabalho não se repita:
+
+- Em que grupo você o tinha posto
+- Qualquer prazo ou valor que extraiu
+- Se alguém do negócio já respondeu
 
 ---
 
-## Worked example — Okonkwo Mechanical
+## Quando a habilidade que recebe não está instalada
 
-Ray's Tuesday triage produced three handoffs:
+Diga isso pelo nome e fique com o item. Não o descarte nem finja que foi resolvido.
 
-- **Ferguson Enterprises invoice #88214, USD 1,847, net 30, due Aug 12** → `processar-contas-a-pagar`. Full PDF attached, coded nothing yet.
-- **Sid Harvey statement, USD 612** → `processar-contas-a-pagar`. Statement, not an invoice, so flagged for Ray to confirm it matches the two bills already paid.
-- **Web form — Alamo Heights homeowner, "AC not cooling upstairs"** → `responder-contatos-rapido`. Arrived 11:40 pm, unanswered, so it is the oldest thing in the queue by response-time.
+```
+Chegaram 2 contas de fornecedores (Ferguson USD 1,847, Sid Harvey USD 612). processar-contas-a-pagar não está
+instalada, então deixei as duas em "precisa de você" com os vencimentos já extraídos.
+```
 
-All three appeared in the digest under "handed off," with one line each. Ray knows where they went.
+O dono então decide se instala ou se trata as contas à mão. De qualquer forma nada se perde, e essa é a promessa que esta habilidade faz.
+
+---
+
+## Exemplo resolvido — Okonkwo Mechanical
+
+A triagem de terça de Ray gerou três encaminhamentos:
+
+- **Fatura #88214 da Ferguson Enterprises, USD 1,847, net 30, vence em 12 de ago** → `processar-contas-a-pagar`. PDF completo anexado, nada classificado ainda.
+- **Extrato da Sid Harvey, USD 612** → `processar-contas-a-pagar`. Extrato, não fatura, então ficou sinalizado para Ray confirmar que corresponde às duas contas já pagas.
+- **Formulário do site — morador de Alamo Heights, "o ar não gela no andar de cima"** → `responder-contatos-rapido`. Chegou às 11:40 pm, sem resposta, então é o item mais antigo da fila em tempo de resposta.
+
+Os três apareceram no boletim em "encaminhados", com uma linha cada. Ray sabe para onde foram.

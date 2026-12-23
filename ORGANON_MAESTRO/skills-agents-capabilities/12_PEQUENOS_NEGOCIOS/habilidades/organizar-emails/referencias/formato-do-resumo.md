@@ -1,110 +1,110 @@
-# Digest format
+# Formato do boletim
 
-The digest is the product. Everything else this skill does is upstream of it.
+O boletim é o produto. Tudo mais que esta habilidade faz vem antes dele.
 
-**Target: ninety seconds to read.** The owner is holding coffee. If it takes longer than that, the triage was too loose, not the format too tight.
-
----
-
-## Shape
-
-1. **One-line headline** — how much came in, how much needs them.
-2. **Needs you** — ranked by consequence, each with the ask in one line and what happens if it waits.
-3. **Drafted and waiting** — sender, one-line summary of the reply, grouped where similar.
-4. **Handed off** — one line each, naming the receiving skill *and what happens next*: where the item now sits and what the owner says to pick it up (e.g. "→ processar-contas-a-pagar — bill staged there; say 'process my bills' to review"). A handoff line the owner can't act on is a dead end.
-5. **Covered by someone else** — threads a colleague already answered. One line each, no draft written.
-6. **Handled** — a single count with categories, ending with a fixed suffix so the owner knows what "handled" means: "filed and archived — nothing needs you; ask to see any category."
-7. **The approval prompt** — one question.
-
-The draft bodies come after the digest, not inside it. In the artifact
-rendering, each draft body is a copy block (the style guide's copy-button
-component) so a single reply can be copied and sent by hand without
-approving the batch. The digest stays skimmable; the full text of every draft follows underneath it, in the same order as the drafted list, so the owner can read any one before approving.
-
-Needs-you always goes first. Chronological order buries the item that matters.
+**Meta: noventa segundos de leitura.** O dono está com o café na mão. Se levar mais que isso, foi a triagem que ficou frouxa, não o formato que ficou apertado.
 
 ---
 
-## Worked example — Okonkwo Mechanical
+## Forma
+
+1. **Manchete de uma linha** — quanto chegou, quanto precisa do dono.
+2. **Precisa de você** — em ordem de consequência, cada item com o pedido em uma linha e o que acontece se esperar.
+3. **Redigido e esperando** — remetente, resumo da resposta em uma linha, agrupados quando parecidos.
+4. **Encaminhado** — uma linha cada, citando a habilidade que recebe *e o que acontece em seguida*: onde o item está agora e o que o dono diz para retomá-lo (ex.: "→ processar-contas-a-pagar — conta preparada lá; diga 'processe minhas contas' para revisar"). Uma linha de encaminhamento com que o dono não pode fazer nada é um beco sem saída.
+5. **Coberto por outra pessoa** — conversas que um colega já respondeu. Uma linha cada, sem rascunho escrito.
+6. **Resolvido** — uma única contagem com categorias, terminando com um sufixo fixo para que o dono saiba o que "resolvido" significa: "guardado e arquivado — nada precisa de você; peça para ver qualquer categoria."
+7. **A pergunta de aprovação** — uma pergunta.
+
+Os textos dos rascunhos vêm depois do boletim, não dentro dele. Na versão
+em artefato, o texto de cada rascunho é um bloco para copiar (o componente de botão
+de cópia do guia de estilo), para que uma única resposta possa ser copiada e enviada à mão sem
+aprovar o lote. O boletim continua fácil de percorrer; o texto completo de cada rascunho vem abaixo dele, na mesma ordem da lista de redigidos, para que o dono possa ler qualquer um antes de aprovar.
+
+"Precisa de você" vem sempre primeiro. A ordem cronológica enterra o item que importa.
+
+---
+
+## Exemplo resolvido — Okonkwo Mechanical
 
 ```
-63 emails since yesterday. 4 need you.
+63 e-mails desde ontem. 4 precisam de você.
 
-NEEDS YOU
-1. Bexar County — mechanical license renewal, USD 340, expires Friday.
-   Needs your signature. Missing it stops three active jobs.
-2. Delgado Properties — change order, USD 4,200, two extra rooftop units at
-   Rosewood. Ellen needs yes or no before Thursday's board meeting.
-3. Marisol Reyes — second email, unit still cycling after last week's
-   service. First one was Thursday, unanswered. I've drafted an
-   acknowledgement but this needs a call.
-4. Fitzgerald & Co — you told Tom you'd have a price Wednesday. It's
-   Wednesday.
+PRECISA DE VOCÊ
+1. Bexar County — renovação da licença de mecânica, USD 340, vence na sexta.
+   Precisa da sua assinatura. Perder o prazo para três trabalhos em andamento.
+2. Delgado Properties — aditivo, USD 4,200, duas unidades de cobertura extras na
+   Rosewood. A Ellen precisa de um sim ou não antes da reunião do conselho na quinta.
+3. Marisol Reyes — segundo e-mail, o equipamento continua ligando e desligando depois do
+   serviço da semana passada. O primeiro foi na quinta, sem resposta. Redigi um
+   reconhecimento, mas isto pede uma ligação.
+4. Fitzgerald & Co — você disse ao Tom que teria um preço na quarta. É
+   quarta.
 
-DRAFTED — 11 ready to send
-   3 scheduling replies (Dana Whitfield, Corley, Nguyen)
-   2 supplier confirmations (Ferguson, Johnstone)
-   4 routine service questions
-   2 referral thank-yous
+REDIGIDOS — 11 prontos para enviar
+   3 respostas de agendamento (Dana Whitfield, Corley, Nguyen)
+   2 confirmações a fornecedores (Ferguson, Johnstone)
+   4 dúvidas rotineiras de serviço
+   2 agradecimentos por indicação
 
-HANDED OFF — 3
-   Ferguson invoice #88214, USD 1,847 → processar-contas-a-pagar — staged with your other
-      bills; say "process my bills" to review
-   Sid Harvey statement, USD 612 → processar-contas-a-pagar — same payment run as above
-   Web inquiry, Alamo Heights homeowner, 11:40pm → responder-contatos-rapido — first
-      reply drafted there, waiting on your approval
+ENCAMINHADOS — 3
+   Fatura #88214 da Ferguson, USD 1,847 → processar-contas-a-pagar — preparada com as suas
+      outras contas; diga "processe minhas contas" para revisar
+   Extrato da Sid Harvey, USD 612 → processar-contas-a-pagar — mesmo lote de pagamento acima
+   Consulta do site, morador de Alamo Heights, 11:40pm → responder-contatos-rapido — primeira
+      resposta redigida lá, esperando sua aprovação
 
-COVERED BY SOMEONE ELSE — 2
-   Nguyen warranty question — Teresa answered it 9:15am
-   Corley reschedule — Teresa confirmed Friday
+COBERTOS POR OUTRA PESSOA — 2
+   Dúvida de garantia do Nguyen — a Teresa respondeu às 9:15am
+   Reagendamento do Corley — a Teresa confirmou sexta
 
-HANDLED — 48
-   26 receipts · 11 newsletters · 7 shipping · 4 platform notices
-   Filed and archived — nothing needs you. Ask to see any category.
+RESOLVIDOS — 48
+   26 comprovantes · 11 boletins · 7 envios · 4 avisos de plataforma
+   Guardados e arquivados — nada precisa de você. Peça para ver qualquer categoria.
 
-Send all 11 drafts, or review them one at a time?
+Envio os 11 rascunhos ou você revisa um por vez?
 
---- DRAFTS ---
-1. To Dana Whitfield — re: Thursday walkthrough
-   Hi Dana,
-   Thursday at 9 works. I'll bring the plan for all six buildings.
-   Thanks, Ray
+--- RASCUNHOS ---
+1. Para Dana Whitfield — re: visita de quinta
+   Oi, Dana,
+   Quinta às 9 está ótimo. Levo o plano dos seis prédios.
+   Obrigado, Ray
 
-(…the other ten, same shape…)
+(…os outros dez, no mesmo formato…)
 ```
 
 ---
 
-## The approval prompt
+## A pergunta de aprovação
 
-One question, two ways to answer. Not three.
+Uma pergunta, duas formas de responder. Não três.
 
 ```
-Send all 11 drafts, or review them one at a time?
+Envio os 11 rascunhos ou você revisa um por vez?
 ```
 
-**Never send before the answer.** Drafting is automatic because it saves the hour. Sending is not, because every reply carries the owner's name and becomes a commitment they will be held to.
+**Nunca envie antes da resposta.** Redigir é automático porque economiza a hora. Enviar não é, porque toda resposta leva o nome do dono e vira um compromisso que vão cobrar dele.
 
-If the owner says "send all," send all and report what went out. If they say review, show one at a time with the original above the draft, so they can see what is being answered.
+Se o dono disser "envie todos", envie todos e relate o que saiu. Se disser para revisar, mostre um por vez, com o original acima do rascunho, para que ele veja o que está sendo respondido.
 
 ---
 
-## When there is no connector
+## Quando não há conector
 
-Same digest, different last line. The drafts are the deliverable:
+O mesmo boletim, com outra última linha. Os rascunhos são o entregável:
 
 ```
-Here are the 11 drafts, ready to copy into your mail client. Want them as
-one file or one at a time?
+Aqui estão os 11 rascunhos, prontos para copiar no seu e-mail. Quer em
+um arquivo só ou um por vez?
 ```
 
-That is a complete outcome, not a degraded one. The owner still skipped the hour of triage and the hour of writing.
+É um resultado completo, não um reduzido. O dono ainda pulou a hora de triagem e a hora de escrita.
 
 ---
 
-## What to leave out
+## O que deixar de fora
 
-- **Subject lines in bulk.** A list of 63 subjects is the problem restated.
-- **Explanations of how the sorting worked.** The owner cares that it is right, not how.
-- **Anything in the handled bucket, itemized.** A count and categories. They can ask.
-- **Confidence hedging on every item.** If you were unsure about one, say so on that one.
+- **Assuntos em massa.** Uma lista de 63 assuntos é o problema repetido.
+- **Explicações de como a classificação funcionou.** O dono quer que esteja certa, não saber como.
+- **Qualquer coisa do grupo resolvido, item a item.** Uma contagem e categorias. Ele pode pedir.
+- **Ressalvas de confiança em todo item.** Se ficou em dúvida sobre um, diga isso naquele.
