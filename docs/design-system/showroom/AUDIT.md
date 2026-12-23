@@ -30,7 +30,7 @@ Nenhum token ou tema mudou. Quatro correções de acessibilidade mudaram compone
 | Tipografia descrita com regra antiga | `packages/design-system/foundations/typography.md` | Corrigido |
 | AppShell descrito com medidas antigas | `packages/ui/docs/AppShell.md` | Corrigido |
 | `CLAUDE.md` dizia que `apps/web` era um starter | `CLAUDE.md` | Corrigido |
-| `README.md` da raiz é o do Turborepo | `README.md` | Proposta P6 |
+| `README.md` da raiz era o do Turborepo | `README.md` | Corrigido |
 | Página antiga mostra níveis de token errados | `DesignSystemPage.tsx:30` marca `--color-bg` como observado; a fonte diz aprovado | Proposta P5 |
 | 5 componentes sem uso em rota | `Marquee`, `MasterDetail`, `Measure`, `MobileShell`, `MobileNavItem` | Manter; reavaliar na próxima auditoria |
 
@@ -64,7 +64,6 @@ Todos existiam antes. **Corrigidos em 2026-12-23**, com aprovação do dono. A l
 | P3 | Criar `LinkCard` e `Progress` em `@organon/ui` | Usados em mais de uma área | Baixo |
 | P4 | Promover os templates estáveis para `@organon/ui` | Rotas novas importam em vez de copiar | Médio; vira API |
 | P5 | Aposentar `/design-system` e `/abap/showcase`, ou apontar para o showroom | Três catálogos divergem | Médio; depende de hospedar o showroom |
-| P6 | Reescrever o `README.md` | Descreve outro projeto | Nenhum |
 
 ## Como as referências foram incorporadas
 
