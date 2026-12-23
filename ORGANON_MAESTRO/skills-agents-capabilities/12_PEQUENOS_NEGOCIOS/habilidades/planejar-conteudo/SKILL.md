@@ -146,6 +146,6 @@ See [`referencias/exemplos/`](referencias/exemplos/) for worked examples (SaaS, 
 
 The 30-day brief is approved and ready to act on. The natural next step is "make the content" — `produzir-conteudo-social` turns the brief into the standing calendar and the posts. Also nearby: "run this brief" (`criar-pecas-no-canva`) for a one-shot campaign build from this exact brief, and "is my marketing working" (`ver-pulso-do-crescimento`) to check whether last month's push paid off. Offer at most three, and skip any offer the owner already declined this session.
 
-## Using a tool that isn't listed
+## Usar uma ferramenta que não está na lista
 
-The connectors named in this skill are the tested paths, not a wall. If the owner wants this flow to use a tool that isn't connected or listed, offer `criar-conector` — it checks the connector directory first and connects through Zapier otherwise, never hand-building against a raw API. Once the connection exists, the tool joins this skill like any other optional connector, under the same approval gates.
+Os conectores citados nesta habilidade são os caminhos testados, não uma barreira. Se o dono quiser que este fluxo use uma ferramenta não conectada ou não listada, ofereça `criar-conector`: ela verifica primeiro o diretório de conectores e, se não houver, conecta pelo Zapier, nunca programando à mão sobre uma API bruta. Quando a conexão existe, a ferramenta entra nesta habilidade como qualquer outro conector opcional, com os mesmos pontos de aprovação.

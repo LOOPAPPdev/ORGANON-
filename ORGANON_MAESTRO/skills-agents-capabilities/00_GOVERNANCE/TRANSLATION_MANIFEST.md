@@ -5,10 +5,10 @@
 | `small-business` → `pequenos-negocios` | Total |
 |---|---|
 | Arquivos com identificadores migrados | 214 de 214 |
-| Arquivos traduzidos por completo | 19 |
-| Skills com descrição traduzida e corpo pendente | 43 |
+| Arquivos traduzidos por completo | 30 |
+| Skills com descrição traduzida e corpo pendente | 32 |
 | Arquivos com todo o texto pendente | 151 |
-| Palavras traduzidas | 25116 de 214238 (11.7%) |
+| Palavras traduzidas | 38688 de 214238 (18.1%) |
 
 ## Regra de nomes
 
@@ -100,7 +100,7 @@
 | `skills/review-reputation/reference/sources.md` | `habilidades/acompanhar-reputacao/referencias/fontes.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/review-reputation/reference/response-patterns.md` | `habilidades/acompanhar-reputacao/referencias/padroes-de-resposta.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/review-reputation/reference/churn-signals.md` | `habilidades/acompanhar-reputacao/referencias/sinais-de-perda-de-clientes.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/grow-pipeline/SKILL.md` | `habilidades/ampliar-funil-de-vendas/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
+| `skills/grow-pipeline/SKILL.md` | `habilidades/ampliar-funil-de-vendas/SKILL.md` | Traduzido | — | paridade estrutural |
 | `skills/invoice-chase/SKILL.md` | `habilidades/cobrar-faturas/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
 | `skills/invoice-chase/reference/tone-matching.md` | `habilidades/cobrar-faturas/referencias/ajuste-de-tom.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/invoice-chase/reference/gotchas.md` | `habilidades/cobrar-faturas/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
@@ -163,7 +163,7 @@
 | `skills/lead-finder/reference/icp_method.md` | `habilidades/encontrar-clientes/referencias/metodo-do-cliente-ideal.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/lead-finder/reference/output_template.md` | `habilidades/encontrar-clientes/referencias/modelo-de-saida.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/lead-finder/reference/scoring.md` | `habilidades/encontrar-clientes/referencias/pontuacao.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/report-pack/SKILL.md` | `habilidades/entregar-relatorios/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
+| `skills/report-pack/SKILL.md` | `habilidades/entregar-relatorios/SKILL.md` | Traduzido | — | paridade estrutural |
 | `skills/outreach-composer/SKILL.md` | `habilidades/escrever-abordagem/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
 | `skills/outreach-composer/reference/gotchas.md` | `habilidades/escrever-abordagem/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/outreach-composer/reference/output_template.md` | `habilidades/escrever-abordagem/referencias/modelo-de-saida.md` | Pendente | só identificadores e caminhos migrados | links |
@@ -175,7 +175,7 @@
 | `skills/grant-rfp-writer/reference/opportunity_sources.md` | `habilidades/escrever-propostas-para-editais/referencias/fontes-de-oportunidades.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/grant-rfp-writer/reference/org_profile.md` | `habilidades/escrever-propostas-para-editais/referencias/perfil-da-organizacao.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/grant-rfp-writer/reference/drafting.md` | `habilidades/escrever-propostas-para-editais/referencias/redacao.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/close-month/SKILL.md` | `habilidades/fechar-o-mes/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
+| `skills/close-month/SKILL.md` | `habilidades/fechar-o-mes/SKILL.md` | Traduzido | — | paridade estrutural |
 | `skills/ad-manager/SKILL.md` | `habilidades/gerenciar-anuncios/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
 | `skills/ad-manager/reference/gotchas.md` | `habilidades/gerenciar-anuncios/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/ad-manager/reference/diagnostics.md` | `habilidades/gerenciar-anuncios/referencias/diagnosticos.md` | Pendente | só identificadores e caminhos migrados | links |
@@ -198,7 +198,7 @@
 | `skills/seo-ai-visibility/reference/audit_checklist.md` | `habilidades/melhorar-visibilidade-online/referencias/lista-de-auditoria.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/seo-ai-visibility/reference/content_rewrite.md` | `habilidades/melhorar-visibilidade-online/referencias/reescrever-conteudo.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/seo-ai-visibility/reference/ai_visibility.md` | `habilidades/melhorar-visibilidade-online/referencias/visibilidade-em-ia.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/call-list/SKILL.md` | `habilidades/montar-lista-de-ligacoes/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
+| `skills/call-list/SKILL.md` | `habilidades/montar-lista-de-ligacoes/SKILL.md` | Traduzido | — | paridade estrutural |
 | `skills/tax-season-organizer/SKILL.md` | `habilidades/organizar-documentos-fiscais/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
 | `skills/tax-season-organizer/reference/gotchas.md` | `habilidades/organizar-documentos-fiscais/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/tax-season-organizer/reference/connector-queries.md` | `habilidades/organizar-documentos-fiscais/referencias/consultas-aos-conectores.md` | Pendente | só identificadores e caminhos migrados | links |
@@ -212,7 +212,7 @@
 | `skills/inbox-manager/reference/digest_format.md` | `habilidades/organizar-emails/referencias/formato-do-resumo.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/inbox-manager/reference/reply_drafting.md` | `habilidades/organizar-emails/referencias/redigir-respostas.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/inbox-manager/reference/triage_rules.md` | `habilidades/organizar-emails/referencias/regras-de-triagem.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/pay-the-bills/SKILL.md` | `habilidades/pagar-contas/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
+| `skills/pay-the-bills/SKILL.md` | `habilidades/pagar-contas/SKILL.md` | Traduzido | — | paridade estrutural |
 | `skills/content-strategy/SKILL.md` | `habilidades/planejar-conteudo/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
 | `skills/content-strategy/reference/gotchas.md` | `habilidades/planejar-conteudo/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/content-strategy/reference/examples/retail-boutique-example.md` | `habilidades/planejar-conteudo/referencias/exemplos/exemplo-boutique.md` | Pendente | só identificadores e caminhos migrados | links |
@@ -223,14 +223,14 @@
 | `skills/inventory-planner/reference/po_drafting.md` | `habilidades/planejar-estoque/referencias/redigir-pedido-de-compra.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/inventory-planner/reference/seasonality.md` | `habilidades/planejar-estoque/referencias/sazonalidade.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/inventory-planner/reference/velocity_and_reorder.md` | `habilidades/planejar-estoque/referencias/velocidade-e-reposicao.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/plan-payroll/SKILL.md` | `habilidades/planejar-folha/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
+| `skills/plan-payroll/SKILL.md` | `habilidades/planejar-folha/SKILL.md` | Traduzido | — | paridade estrutural |
 | `skills/payroll-prep/SKILL.md` | `habilidades/preparar-folha/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
 | `skills/payroll-prep/reference/gotchas.md` | `habilidades/preparar-folha/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/payroll-prep/reference/timesheet_intake.md` | `habilidades/preparar-folha/referencias/entrada-de-horas.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/payroll-prep/reference/run_sheet_format.md` | `habilidades/preparar-folha/referencias/formato-da-folha-de-conferencia.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/payroll-prep/reference/anomaly_rules.md` | `habilidades/preparar-folha/referencias/regras-de-anomalia.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/payroll-prep/reference/books_sync.md` | `habilidades/preparar-folha/referencias/sincronizar-contabilidade.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/tax-prep/SKILL.md` | `habilidades/preparar-impostos/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
+| `skills/tax-prep/SKILL.md` | `habilidades/preparar-impostos/SKILL.md` | Traduzido | — | paridade estrutural |
 | `skills/cash-flow-snapshot/SKILL.md` | `habilidades/prever-fluxo-de-caixa/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
 | `skills/cash-flow-snapshot/reference/gotchas.md` | `habilidades/prever-fluxo-de-caixa/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/cash-flow-snapshot/reference/examples/worked-example.md` | `habilidades/prever-fluxo-de-caixa/referencias/exemplos/exemplo-resolvido.md` | Pendente | só identificadores e caminhos migrados | links |
@@ -252,8 +252,8 @@
 | `skills/social-content-engine/reference/examples/okonkwo-campaign.md` | `habilidades/produzir-conteudo-social/referencias/exemplos/campanha-okonkwo.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/social-content-engine/reference/shopify-assets.md` | `habilidades/produzir-conteudo-social/referencias/materiais-do-shopify.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/social-content-engine/reference/publishing.md` | `habilidades/produzir-conteudo-social/referencias/publicacao.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/reactivate/SKILL.md` | `habilidades/reativar-clientes/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
-| `skills/restock/SKILL.md` | `habilidades/repor-estoque/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
+| `skills/reactivate/SKILL.md` | `habilidades/reativar-clientes/SKILL.md` | Traduzido | — | paridade estrutural |
+| `skills/restock/SKILL.md` | `habilidades/repor-estoque/SKILL.md` | Traduzido | — | paridade estrutural |
 | `skills/ticket-deflector/SKILL.md` | `habilidades/responder-chamados/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
 | `skills/ticket-deflector/reference/gotchas.md` | `habilidades/responder-chamados/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/ticket-deflector/reference/examples/deny-refund-request.md` | `habilidades/responder-chamados/referencias/exemplos/negar-reembolso.md` | Pendente | só identificadores e caminhos migrados | links |
@@ -263,8 +263,8 @@
 | `skills/speed-to-lead/reference/gotchas.md` | `habilidades/responder-contatos-rapido/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/speed-to-lead/reference/response_patterns.md` | `habilidades/responder-contatos-rapido/referencias/padroes-de-resposta.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/speed-to-lead/reference/qualification.md` | `habilidades/responder-contatos-rapido/referencias/qualificacao.md` | Pendente | só identificadores e caminhos migrados | links |
-| `skills/monday-brief/SKILL.md` | `habilidades/resumir-a-semana/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
-| `skills/marketing-monday/SKILL.md` | `habilidades/resumir-marketing-da-semana/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
+| `skills/monday-brief/SKILL.md` | `habilidades/resumir-a-semana/SKILL.md` | Traduzido | — | paridade estrutural |
+| `skills/marketing-monday/SKILL.md` | `habilidades/resumir-marketing-da-semana/SKILL.md` | Traduzido | — | paridade estrutural |
 | `skills/contract-review/SKILL.md` | `habilidades/revisar-contrato/SKILL.md` | Parcial | descrição de ativação traduzida; corpo em inglês | descoberta |
 | `skills/contract-review/reference/gotchas.md` | `habilidades/revisar-contrato/referencias/armadilhas.md` | Pendente | só identificadores e caminhos migrados | links |
 | `skills/contract-review/reference/docusign-fetch.md` | `habilidades/revisar-contrato/referencias/buscar-no-docusign.md` | Pendente | só identificadores e caminhos migrados | links |

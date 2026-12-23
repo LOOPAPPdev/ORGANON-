@@ -156,6 +156,6 @@ The response is drafted or submitted and every deadline is on the calendar. For 
 - `referencias/redacao.md` — the compliance matrix, then writing from real material and handling gaps
 - `referencias/armadilhas.md` — the failure modes that waste an evening or put the organization at legal risk
 
-## Using a tool that isn't listed
+## Usar uma ferramenta que não está na lista
 
-The connectors named in this skill are the tested paths, not a wall. If the owner wants this flow to use a tool that isn't connected or listed, offer `criar-conector` — it checks the connector directory first and connects through Zapier otherwise, never hand-building against a raw API. Once the connection exists, the tool joins this skill like any other optional connector, under the same approval gates.
+Os conectores citados nesta habilidade são os caminhos testados, não uma barreira. Se o dono quiser que este fluxo use uma ferramenta não conectada ou não listada, ofereça `criar-conector`: ela verifica primeiro o diretório de conectores e, se não houver, conecta pelo Zapier, nunca programando à mão sobre uma API bruta. Quando a conexão existe, a ferramenta entra nesta habilidade como qualquer outro conector opcional, com os mesmos pontos de aprovação.

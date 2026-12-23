@@ -13,85 +13,85 @@ description: >
   um pedido de compra para meu fornecedor" ou "quanto dinheiro está parado no depósito".
 ---
 
-# Restock
+# Repor estoque
 
-Chain two skills so reordering ends in the books rather than in a forgotten email: `planejar-estoque` decides what to buy, `processar-contas-a-pagar` stages what it will cost.
+Encadeie duas habilidades para que a reposição termine na contabilidade, e não em um e-mail esquecido: `planejar-estoque` decide o que comprar, `processar-contas-a-pagar` prepara quanto vai custar.
 
-The gap this closes is small and expensive. The reorder gets figured out, the PO gets drafted, the email gets sent — and then nothing is recorded anywhere, so when the bill lands six weeks later nobody can tell whether the price or the quantity was right.
+A lacuna que isto fecha é pequena e cara. A reposição é calculada, o pedido de compra é redigido, o e-mail é enviado, e depois nada fica registrado em lugar nenhum. Quando a conta chega seis semanas depois, ninguém sabe dizer se o preço ou a quantidade estavam certos.
 
-## Step 1 — Work out what to buy (planejar-estoque)
+## Etapa 1 — Definir o que comprar (planejar-estoque)
 
-Invoke `planejar-estoque`.
+Acione `planejar-estoque`.
 
-- **Goes in:** sales history and stock on hand from Shopify, Square, or NetSuite, or an uploaded CSV of both.
-- **Comes out:** 7-day and 28-day velocity per item, conservative stockout dates, a sized 60-day reorder with dollar costs, and a separate slow-mover list.
+- **Entra:** histórico de vendas e estoque disponível do Shopify, do Square ou do NetSuite, ou um CSV enviado com os dois.
+- **Sai:** velocidade de 7 e de 28 dias por item, datas conservadoras de falta, uma reposição de 60 dias dimensionada com custos em dinheiro e uma lista separada de itens parados.
 
-`planejar-estoque` owns all of the math — the two velocity windows, the distortion handling, the lead-time comparison, the seasonality rule. Do not redo any of it here.
+`planejar-estoque` é dona de todo o cálculo: as duas janelas de velocidade, o tratamento de distorções, a comparação com o prazo de entrega, a regra de sazonalidade. Não refaça nada disso aqui.
 
-Two of its rules matter enough to name in the chain:
+Duas regras dela importam o bastante para serem citadas na cadeia:
 
-- **Zero-velocity items are never reorder candidates.** They come through as slow movers with the cash tied up in them. No sales means stop buying, not buy more.
-- **An out-of-stock period is not zero demand.** It is suppressed demand, and treating it as zero under-orders the item forever.
+- **Itens com velocidade zero nunca são candidatos à reposição.** Eles aparecem como itens parados, com o dinheiro preso neles. Sem vendas significa parar de comprar, não comprar mais.
+- **Um período sem estoque não é demanda zero.** É demanda reprimida, e tratá-la como zero faz comprar o item a menos para sempre.
 
-**Gate — the buy list.** Show the total dollars and the count of items about to stock out before anything is drafted. The owner approves the list, trims it, or changes quantities. Every line carries its velocity, days of cover, lead time, quantity, and cost, so the decision takes a minute instead of a rebuild.
+**Aprovação — a lista de compra.** Mostre o valor total e a quantidade de itens prestes a faltar antes de redigir qualquer coisa. O dono aprova a lista, corta ou muda quantidades. Toda linha traz velocidade, dias de cobertura, prazo de entrega, quantidade e custo, para que a decisão leve um minuto em vez de refazer a conta.
 
-## Step 2 — Draft the PO and the vendor email (planejar-estoque)
+## Etapa 2 — Redigir o pedido de compra e o e-mail ao fornecedor (planejar-estoque)
 
-For the approved lines, `planejar-estoque` drafts a purchase order per vendor and the email to go with it, written in the owner's voice.
+Para as linhas aprovadas, `planejar-estoque` redige um pedido de compra por fornecedor e o e-mail que o acompanha, na voz do dono.
 
-**Gate — both wait for an explicit yes, separately from Step 1.** Approving the buy list is agreeing on what to order. Sending the PO is committing the money and spending the vendor relationship. State the vendor, the line items, and the total before asking.
+**Aprovação — os dois esperam um sim explícito, separado da Etapa 1.** Aprovar a lista de compra é concordar com o que pedir. Enviar o pedido é comprometer o dinheiro e usar a relação com o fornecedor. Diga o fornecedor, os itens e o total antes de perguntar.
 
-Without a mail connector (Gmail or Microsoft 365) connected, the PO and the email are files the owner sends by hand. That is a complete outcome.
+Sem um conector de e-mail (Gmail ou Microsoft 365) conectado, o pedido e o e-mail são arquivos que o dono envia à mão. É um resultado completo.
 
-## Step 3 — Leave a record the future bill can match against
+## Etapa 3 — Deixar um registro para conferir a futura conta
 
-Two different things happen here, and it matters which skill owns which.
+Duas coisas diferentes acontecem aqui, e importa qual habilidade é dona de qual.
 
-**`planejar-estoque` keeps the purchase order itself.** The approved PO is its document — vendor, line items, quantities, prices, expected date. It is saved and handed to the owner in Step 2, and that is the record of what was ordered.
+**`planejar-estoque` guarda o próprio pedido de compra.** O pedido aprovado é documento dela: fornecedor, itens, quantidades, preços, data prevista. Ele é salvo e entregue ao dono na Etapa 2, e é o registro do que foi pedido.
 
-**`processar-contas-a-pagar` takes the coded memo, not the PO.** Hand it the vendor, the PO number, the total, the expected date, and the account, class, and job the spend belongs to. `processar-contas-a-pagar` does not create purchase orders in the ledger — it reads them when a bill arrives, to run the three-way match of bill against PO against receiving ticket. What it needs from this step is a coded record sitting where that match will look for it.
+**`processar-contas-a-pagar` recebe o memorando classificado, não o pedido.** Passe a ela o fornecedor, o número do pedido, o total, a data prevista e a conta, a classe e o serviço a que o gasto pertence. `processar-contas-a-pagar` não cria pedidos de compra no sistema contábil; ela os lê quando uma conta chega, para fazer a conferência em três vias entre conta, pedido e comprovante de recebimento. O que ela precisa desta etapa é um registro classificado no lugar onde essa conferência vai procurar.
 
-- **Goes in:** vendor, PO number, total, expected date, and the coding.
-- **Comes out:** a coded memo filed against the vendor, so when the bill lands in six weeks the price and the quantity can be checked against what was actually approved.
+- **Entra:** fornecedor, número do pedido, total, data prevista e a classificação.
+- **Sai:** um memorando classificado, arquivado no fornecedor, para que, quando a conta chegar em seis semanas, o preço e a quantidade possam ser conferidos com o que foi realmente aprovado.
 
-**Gate — the coding approval.** This is `processar-contas-a-pagar`'s own gate and it holds here. Nothing is written to the ledger until the owner says yes, and nothing lands as a bill and never as a payment. **No money moves in this command at all** — paying for what arrives is `/pagar-contas`.
+**Aprovação — a classificação.** Esta é a aprovação da própria `processar-contas-a-pagar` e vale aqui. Nada é gravado no sistema contábil até o dono dizer sim, e nada entra como conta e nunca como pagamento. **Nenhum dinheiro se move neste comando**: pagar pelo que chega é `/pagar-contas`.
 
-If a code is uncertain on a new vendor, `processar-contas-a-pagar` asks rather than guessing. One question now beats a miscoded year.
+Se a classificação de um fornecedor novo for incerta, `processar-contas-a-pagar` pergunta em vez de adivinhar. Uma pergunta agora vale mais que um ano mal classificado.
 
-Without a ledger connector, the coded memo comes out as an import file and a summary alongside the PO. The three-way match still happens later, by hand, against a record that exists.
+Sem um conector contábil, o memorando classificado sai como arquivo de importação e resumo, junto do pedido. A conferência em três vias ainda acontece depois, à mão, com um registro que existe.
 
-## Step 4 — Make it a rhythm
+## Etapa 4 — Criar um ritmo
 
-Ray Okonkwo runs Okonkwo Mechanical off a parts shelf he checks when something is missing, which is always too late. With Google Calendar connected, offer once — after a restock the owner found useful — to put a recurring block on the calendar for the reorder decision.
+Ray Okonkwo toca a Okonkwo Mechanical com uma prateleira de peças que ele confere quando algo falta, o que é sempre tarde demais. Com o Google Calendar conectado, ofereça uma vez, depois de uma reposição que o dono achou útil, colocar um bloco recorrente no calendário para a decisão de reposição.
 
-This works far better as a rhythm than as a fire drill. Offer it once. On a no or on silence, drop it.
+Isto funciona muito melhor como ritmo do que como emergência. Ofereça uma vez. Com um não ou com silêncio, deixe de lado.
 
-## Fallback path
+## Caminho alternativo
 
-A sales CSV plus a stock count is a fully supported input. Many businesses count on a clipboard, and that is legitimate data. Velocity, stockout dates, reorder sizing, the PO, and the vendor email all come out the same. The books entry becomes an import file.
+Um CSV de vendas mais uma contagem de estoque é uma entrada plenamente aceita. Muitos negócios contam em uma prancheta, e esses dados são legítimos. Velocidade, datas de falta, tamanho da reposição, pedido de compra e e-mail ao fornecedor saem do mesmo jeito. O lançamento contábil vira um arquivo de importação.
 
-## What not to do
+## O que não fazer
 
-- **Do not send a PO or a vendor email without approval.** One spends money, the other spends goodwill.
-- **Do not treat the buy-list approval as approval to send.** Two gates, two decisions.
-- **Do not reorder a zero-velocity item.**
-- **Do not size a reorder without subtracting what is already inbound.** Double-ordering a slow item buries cash for years.
-- **Do not invent a velocity, a lead time, or a stockout date.** Too little history is reported by SKU.
-- **Do not pay anything here.** POs are staged, not paid. Payment is `/pagar-contas`.
-- **Do not report units without dollars.** The owner is deciding about cash, not pieces.
+- **Não envie um pedido de compra nem um e-mail a fornecedor sem aprovação.** Um gasta dinheiro, o outro gasta boa vontade.
+- **Não trate a aprovação da lista de compra como aprovação de envio.** Duas aprovações, duas decisões.
+- **Não reponha um item com velocidade zero.**
+- **Não dimensione uma reposição sem descontar o que já está a caminho.** Pedir em dobro um item lento enterra dinheiro por anos.
+- **Não invente uma velocidade, um prazo de entrega ou uma data de falta.** Histórico insuficiente é relatado por SKU.
+- **Não pague nada aqui.** Pedidos são preparados, não pagos. Pagamento é `/pagar-contas`.
+- **Não relate unidades sem valores em dinheiro.** O dono está decidindo sobre caixa, não sobre peças.
 
-## Output
+## Saída
 
-**Deliver the reorder plan per the owner's stored output preference — never default to a markdown file.** Check the `## Business context` block's `Output preference` (shared style guide rule, `../../compartilhado/estilo-do-artefato.md`):
+**Entregue o plano de reposição conforme a preferência de saída salva do dono; nunca use um arquivo markdown como padrão.** Verifique o `Output preference` do bloco `## Business context` (regra do guia de estilo compartilhado, `../../compartilhado/estilo-do-artefato.md`):
 
-- **Visual artifact (the default):** render the plan as an HTML page in the house style — total committed as the lead stat tile in dollars, each SKU a row with velocity, stockout date, and reorder size in tabular-nums, and a pill on anything already inbound. The PO documents and any import file ride along as working files, not second deliverables.
-- **docx / md / notion / canva preference:** deliver the same content in that form — a DOCX or markdown file, a Notion page created via the connector (named destination, never overwriting), or a Canva Doc created via the Canva connector (a new design each run, named with the date; tables become lists); fall back to the visual artifact if Notion or Canva is not connected — and say that is why.
-- **Best for skill:** use the visual artifact — this output is a buy decision, not prose.
+- **Artefato visual (o padrão):** apresente o plano como página HTML no estilo da casa: total comprometido como bloco de número principal, em dinheiro, cada SKU em uma linha com velocidade, data de falta e tamanho da reposição em tabular-nums, e uma etiqueta em tudo que já está a caminho. Os documentos do pedido e qualquer arquivo de importação acompanham como arquivos de trabalho, não como segundas entregas.
+- **Preferência docx / md / notion / canva:** entregue o mesmo conteúdo nessa forma: um arquivo DOCX ou markdown, uma página do Notion criada pelo conector (destino indicado, sem nunca sobrescrever) ou um Canva Doc criado pelo conector do Canva (um design novo a cada execução, com a data no nome; tabelas viram listas); se o Notion ou o Canva não estiver conectado, use o artefato visual e diga que o motivo é esse.
+- **O melhor para a habilidade:** use o artefato visual; este resultado é uma decisão de compra, não um texto corrido.
 
-## After the run
+## Depois da execução
 
-The POs are out and a coded record is waiting for the bills to match against. When those bills land, the natural next step is "pay the bills" — `/pagar-contas` runs the match, the cash check, and the payment gate. Also nearby: "cash forecast" (`prever-fluxo-de-caixa`) to see what the committed orders do to the next 60 days, and "close the month" (`/fechar-o-mes`) when the period ends. Offer at most three, and skip any offer the owner already declined this session.
+Os pedidos saíram e um registro classificado espera as contas para a conferência. Quando elas chegarem, o próximo passo natural é "pague as contas": `/pagar-contas` roda a conferência, a verificação do caixa e a aprovação do pagamento. Também por perto: "previsão de caixa" (`prever-fluxo-de-caixa`), para ver o que os pedidos comprometidos fazem com os próximos 60 dias, e "feche o mês" (`/fechar-o-mes`), quando o período terminar. Ofereça no máximo três e pule qualquer oferta que o dono já recusou nesta sessão.
 
-## Using a tool that isn't listed
+## Usar uma ferramenta que não está na lista
 
-The connectors named in this skill are the tested paths, not a wall. If the owner wants this flow to use a tool that isn't connected or listed, offer `criar-conector` — it checks the connector directory first and connects through Zapier otherwise, never hand-building against a raw API. Once the connection exists, the tool joins this skill like any other optional connector, under the same approval gates.
+Os conectores citados nesta habilidade são os caminhos testados, não uma barreira. Se o dono quiser que este fluxo use uma ferramenta não conectada ou não listada, ofereça `criar-conector`: ela verifica primeiro o diretório de conectores e, se não houver, conecta pelo Zapier, nunca programando à mão sobre uma API bruta. Quando a conexão existe, a ferramenta entra nesta habilidade como qualquer outro conector opcional, com os mesmos pontos de aprovação.

@@ -13,89 +13,89 @@ description: >
   novos em geral, e não só uma lista ou um único e-mail.
 ---
 
-Run the pipeline-building chain: a web-native market read for context, then `encontrar-clientes` for the list, `escrever-abordagem` for the copy, and `manter-crm` for the record. Each skill keeps its own gates, and this command does not loosen any of them.
+Rode a cadeia de criação de funil: uma leitura do mercado pela web para dar contexto, depois `encontrar-clientes` para a lista, `escrever-abordagem` para o texto e `manter-crm` para o registro. Cada habilidade mantém seus próprios pontos de aprovação, e este comando não afrouxa nenhum deles.
 
-Connectors: Apollo (or Clay) plus HubSpot is the full path. Mail (Gmail or Microsoft 365) adds sending. Zoom adds recorded discovery and sales calls to Step 4's logging — read-only, only meetings the owner hosted or attended, and its recordings list covers a one-month window per call, so a sweep asks month by month rather than for a range it cannot return. With none of them, web research plus an uploaded customer CSV goes in, a ranked list and drafted outreach come out for the owner to send by hand, and the log lives in a spreadsheet. That is a real run.
+Conectores: Apollo (ou Clay) mais HubSpot é o caminho completo. O e-mail (Gmail ou Microsoft 365) acrescenta o envio. O Zoom acrescenta ao registro da Etapa 4 as ligações gravadas de descoberta e de venda: só leitura, só reuniões que o dono organizou ou de que participou, e a lista de gravações cobre uma janela de um mês por chamada, então uma varredura pede mês a mês em vez de um intervalo que ela não consegue retornar. Sem nenhum deles, entram pesquisa na web e um CSV de clientes enviado, saem uma lista em ordem e abordagens redigidas para o dono enviar à mão, e o registro fica em uma planilha. É uma execução de verdade.
 
-## Step 1 — Market context first (web research)
+## Etapa 1 — Primeiro o contexto do mercado (pesquisa na web)
 
-Run this leg inline and keep it scoped to what informs targeting — not a full weekly brief. Scan public sources on the owner's competitors and their market: sites and pricing, ad and social activity, job postings, and press.
+Rode esta parte aqui mesmo e limite-a ao que ajuda a escolher o público; não é um resumo semanal completo. Percorra fontes públicas sobre os concorrentes do dono e o mercado: sites e preços, anúncios e redes sociais, vagas de emprego e notícias.
 
-**In:** the competitor watchlist if one exists, plus public sources. Win-loss data from HubSpot when connected, which is the sharpest signal available and is not public.
+**Entra:** a lista de concorrentes acompanhados, se existir, mais fontes públicas. Dados de negociações ganhas e perdidas do HubSpot, quando conectado, que são o sinal mais preciso disponível e não são públicos.
 
-**Out:** what changed in the market, which competitors show up in lost deals, and where demand is moving. Observed facts and inferences labeled separately, always.
+**Sai:** o que mudou no mercado, quais concorrentes aparecem nas negociações perdidas e para onde a demanda se move. Fatos observados e inferências rotulados em separado, sempre.
 
-**Gate:** show the owner the read and ask whether it changes who to target. One question. If nothing material changed, say so in three lines and move on — a quiet market is a valid answer and does not stall the chain.
+**Aprovação:** mostre a leitura ao dono e pergunte se ela muda quem procurar. Uma pergunta. Se nada relevante mudou, diga isso em três linhas e siga: um mercado parado é uma resposta válida e não trava a cadeia.
 
-## Step 2 — Build the list (encontrar-clientes)
+## Etapa 2 — Montar a lista (encontrar-clientes)
 
-Trigger the `encontrar-clientes` skill workflow, carrying Step 1's context in as targeting input.
+Acione o fluxo da habilidade `encontrar-clientes`, levando o contexto da Etapa 1 como entrada para a escolha do público.
 
-**In:** the owner's real customer base from QuickBooks, HubSpot, or an uploaded CSV, plus the market read. The ideal customer profile is derived from who actually pays, never asked for in the abstract.
+**Entra:** a base real de clientes do dono vinda do QuickBooks, do HubSpot ou de um CSV enviado, mais a leitura do mercado. O perfil de cliente ideal é deduzido de quem realmente paga, nunca pedido em abstrato.
 
-**Out:** 40 to 60 ranked companies with a named person, a reason to call, and a fit-signal-reachability score on each. Inferred contacts marked as inferred.
+**Sai:** 40 a 60 empresas em ordem, com uma pessoa nomeada, um motivo para ligar e uma pontuação de adequação, sinal e facilidade de contato em cada uma. Contatos inferidos marcados como inferidos.
 
-**Gate:** the owner gets one correction pass on the profile before the list is built — "yes, but not the ones under 10 employees" is worth more than any enrichment. Then they approve the list before any copy is written.
+**Aprovação:** o dono tem uma rodada de correção do perfil antes de a lista ser montada: "sim, mas não as que têm menos de 10 funcionários" vale mais que qualquer enriquecimento. Depois ele aprova a lista antes que qualquer texto seja escrito.
 
-**Gate:** writing the list into HubSpot needs its own yes, with the count of contacts and companies stated. Declining is fine; the XLSX is the deliverable.
+**Aprovação:** gravar a lista no HubSpot precisa de um sim próprio, com a quantidade de contatos e empresas declarada. Recusar é aceitável; o XLSX é a entrega.
 
-## Step 3 — Write the outreach (escrever-abordagem)
+## Etapa 3 — Escrever a abordagem (escrever-abordagem)
 
-Trigger the `escrever-abordagem` skill workflow against the approved list.
+Acione o fluxo da habilidade `escrever-abordagem` com a lista aprovada.
 
-**In:** the ranked prospects with their reasons, plus the shared voice profile. If no profile exists, it gets built from 15 to 30 of the owner's own sent messages before a word is written.
+**Entra:** os possíveis clientes em ordem, com seus motivos, mais o perfil de voz compartilhado. Se não houver perfil, ele é criado com 15 a 30 mensagens enviadas pelo próprio dono antes de se escrever uma palavra.
 
-**Out:** a grounded sequence per prospect — first message under 120 words, every touch carrying a fresh reason to exist, run against the slop test before the owner sees it.
+**Sai:** uma sequência fundamentada por possível cliente: primeira mensagem com menos de 120 palavras, todo contato com um motivo novo para existir, verificada no teste de texto genérico antes que o dono a veja.
 
-**Gate:** the owner reads message one in full and skims the shape of the rest, then edits. Expect edits. Every correction folds back into the voice profile so it does not have to be made twice.
+**Aprovação:** o dono lê a mensagem um inteira, passa os olhos no formato do resto e depois edita. Espere edições. Toda correção volta para o perfil de voz, para não precisar ser feita duas vezes.
 
-**Gate:** sending needs an explicit yes for that specific batch, stating how many messages, to whom, on what schedule, from which account. Approval for message one is not approval for the follow-ups — confirm those separately or leave them as drafts.
+**Aprovação:** o envio precisa de um sim explícito para aquele lote específico, dizendo quantas mensagens, para quem, em que cronograma, de qual conta. Aprovar a mensagem um não é aprovar as seguintes: confirme-as em separado ou deixe-as como rascunho.
 
-**Gate:** prospects whose email address was inferred rather than verified are flagged and approved as their own group. Bounces at volume damage the owner's sending domain for months, and that damage reaches their real customer mail.
+**Aprovação:** possíveis clientes cujo e-mail foi inferido, e não verificado, são apontados e aprovados como grupo próprio. Devoluções em volume prejudicam o domínio de envio do dono por meses, e esse dano atinge os e-mails aos clientes reais.
 
-Without a mail connector the whole thing runs draft-only, formatted to paste anywhere.
+Sem um conector de e-mail, tudo roda só com rascunhos, formatados para colar em qualquer lugar.
 
-## Step 4 — Log it (manter-crm)
+## Etapa 4 — Registrar (manter-crm)
 
-Trigger the `manter-crm` skill workflow in log mode.
+Acione o fluxo da habilidade `manter-crm` no modo de registro.
 
-**In:** every touch that was sent or drafted, with who, when, and where it sits in the sequence.
+**Entra:** todo contato enviado ou redigido, com quem, quando e em que ponto da sequência está.
 
-**Out:** activity logged against the right contact and deal, a next step with a date on every open row, and the quiet ones surfaced for the next pass.
+**Sai:** atividade registrada no contato e na negociação certos, um próximo passo com data em toda linha aberta e os silenciosos destacados para a próxima rodada.
 
-**Gate:** CRM writes are approved. Contact creation is announced before it happens. Deal stage and amount are proposed, never written. Nothing is ever deleted.
+**Aprovação:** gravações no CRM são aprovadas. A criação de contato é anunciada antes de acontecer. Fase e valor da negociação são propostos, nunca gravados. Nada é excluído, nunca.
 
-Without a CRM, the log goes to the lightweight spreadsheet so the next run knows who was already contacted. Contacting someone twice with the same opener is a visible, avoidable mistake.
+Sem um CRM, o registro vai para a planilha simples, para que a próxima execução saiba quem já foi contatado. Procurar alguém duas vezes com a mesma abertura é um erro visível e evitável.
 
-## Approval gates (must hold)
+## Pontos de aprovação (obrigatórios)
 
-- No outreach sends without an explicit batch approval — drafts until then.
-- Inferred contacts are flagged and approved separately from verified ones.
-- No CRM write without a yes, and no deal created unprompted.
-- No fabricated email address, phone number, or competitor fact enters the chain at any step.
-- If a connector fails — Apollo, HubSpot, the mail connector — name it, and ask whether to retry, fall back to files, or stop.
+- Nenhuma abordagem é enviada sem aprovação explícita do lote; rascunhos até lá.
+- Contatos inferidos são apontados e aprovados em separado dos verificados.
+- Nenhuma gravação no CRM sem um sim, e nenhuma negociação criada sem pedido.
+- Nenhum e-mail, telefone ou fato sobre concorrente fabricado entra na cadeia em etapa alguma.
+- Se um conector falhar (Apollo, HubSpot, o conector de e-mail), cite-o e pergunte se deve tentar de novo, usar arquivos ou parar.
 
-## What not to do
+## O que não fazer
 
-- **Do not skip the market step to get to the list faster.** It is what makes the reasons on each row specific instead of generic.
-- **Do not pad the list.** Forty researched rows Ray Okonkwo will actually call beat five hundred scraped ones he bounces off.
-- **Do not merge a company name into a template and call it personalized.** If the message could go to anyone with two words changed, it is not ready.
-- **Do not treat one approval as approval for the chain.** The list, the copy, the send, and the CRM write are four separate decisions.
-- **Do not send to inferred addresses in the same batch as verified ones.**
-- **Do not treat missing Apollo as a blocker.** Web research plus a customer export is a designed path.
+- **Não pule a etapa do mercado para chegar mais rápido à lista.** É ela que torna específicos, e não genéricos, os motivos de cada linha.
+- **Não encha a lista.** Quarenta linhas pesquisadas para as quais Ray Okonkwo vai mesmo ligar valem mais que quinhentas coletadas em massa que não levam a nada.
+- **Não encaixe um nome de empresa em um modelo e chame isso de personalizado.** Se a mensagem poderia ir para qualquer um trocando duas palavras, não está pronta.
+- **Não trate uma aprovação como aprovação da cadeia.** A lista, o texto, o envio e a gravação no CRM são quatro decisões separadas.
+- **Não envie para endereços inferidos no mesmo lote dos verificados.**
+- **Não trate a falta do Apollo como bloqueio.** Pesquisa na web mais uma exportação de clientes é um caminho previsto.
 
-## Output
+## Saída
 
-**Deliver the pipeline package per the owner's stored output preference — never default to a markdown file.** Check the `## Business context` block's `Output preference` (shared style guide rule, `../../compartilhado/estilo-do-artefato.md`):
+**Entregue o pacote do funil conforme a preferência de saída salva do dono; nunca use um arquivo markdown como padrão.** Verifique o `Output preference` do bloco `## Business context` (regra do guia de estilo compartilhado, `../../compartilhado/estilo-do-artefato.md`):
 
-- **Visual artifact (the default):** render the run as an HTML page in the house style — prospects found, drafted, and sent as stat tiles, the list as rows with each row's reason, and an inferred-contact pill where one applies. **Each drafted message is a copy block** so the owner can copy it and send it by hand.
-- **docx / md / notion / canva preference:** deliver the same content in that form — a DOCX or markdown file, a Notion page created via the connector (named destination, never overwriting), or a Canva Doc created via the Canva connector (a new design each run, named with the date; tables become lists); fall back to the visual artifact if Notion or Canva is not connected — and say that is why.
-- **Best for skill:** use the visual artifact — this output is a list the owner works from, not prose.
+- **Artefato visual (o padrão):** apresente a execução como página HTML no estilo da casa: possíveis clientes achados, redigidos e enviados como blocos de número, a lista em linhas com o motivo de cada uma e uma etiqueta de contato inferido quando houver. **Cada mensagem redigida é um bloco para copiar**, para que o dono possa copiá-la e enviá-la à mão.
+- **Preferência docx / md / notion / canva:** entregue o mesmo conteúdo nessa forma: um arquivo DOCX ou markdown, uma página do Notion criada pelo conector (destino indicado, sem nunca sobrescrever) ou um Canva Doc criado pelo conector do Canva (um design novo a cada execução, com a data no nome; tabelas viram listas); se o Notion ou o Canva não estiver conectado, use o artefato visual e diga que o motivo é esse.
+- **O melhor para a habilidade:** use o artefato visual; este resultado é uma lista de trabalho do dono, não um texto corrido.
 
-End with a one-paragraph recap: what the market read said, how many prospects made the list and how it was built, how many messages were drafted versus sent and to whom, what was written to the CRM, and what still needs the owner.
+Termine com um resumo de um parágrafo: o que a leitura do mercado disse, quantos possíveis clientes entraram na lista e como ela foi montada, quantas mensagens foram redigidas e quantas enviadas e a quem, o que foi gravado no CRM e o que ainda depende do dono.
 
-Then one short close: the funnel is filled and every touch is logged. The natural next step is "leads are going cold" — `responder-contatos-rapido` catches the replies and new inbound this outreach generates before they cool. Also nearby: "win back quiet customers" (`/reativar-clientes`) for the customers already lost, and "is my marketing working" (`ver-pulso-do-crescimento`) to see whether the pipeline push shows up in the numbers. Offer at most three, and skip any offer the owner already declined this session.
+Depois, um fecho curto: o funil está cheio e todo contato está registrado. O próximo passo natural é "os contatos estão esfriando": `responder-contatos-rapido` pega as respostas e as novas consultas que esta abordagem gera antes que esfriem. Também por perto: "reconquiste clientes que sumiram" (`/reativar-clientes`), para os clientes já perdidos, e "meu marketing está funcionando?" (`ver-pulso-do-crescimento`), para ver se o esforço aparece nos números. Ofereça no máximo três e pule qualquer oferta que o dono já recusou nesta sessão.
 
-## Using a tool that isn't listed
+## Usar uma ferramenta que não está na lista
 
-The connectors named in this skill are the tested paths, not a wall. If the owner wants this flow to use a tool that isn't connected or listed, offer `criar-conector` — it checks the connector directory first and connects through Zapier otherwise, never hand-building against a raw API. Once the connection exists, the tool joins this skill like any other optional connector, under the same approval gates.
+Os conectores citados nesta habilidade são os caminhos testados, não uma barreira. Se o dono quiser que este fluxo use uma ferramenta não conectada ou não listada, ofereça `criar-conector`: ela verifica primeiro o diretório de conectores e, se não houver, conecta pelo Zapier, nunca programando à mão sobre uma API bruta. Quando a conexão existe, a ferramenta entra nesta habilidade como qualquer outro conector opcional, com os mesmos pontos de aprovação.

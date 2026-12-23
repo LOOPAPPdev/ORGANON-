@@ -16,82 +16,82 @@ description: >
   organizar-documentos-fiscais.
 ---
 
-Run the tax chain. Books first, then tax materials. The dependency is not optional — an estimate calculated on unreconciled books is a number the owner will send to the IRS.
+Rode a cadeia de impostos. Primeiro a contabilidade, depois os materiais de impostos. A dependência não é opcional: uma estimativa calculada sobre contabilidade não conciliada é um número que o dono vai enviar ao IRS.
 
-Parse arguments:
-- `--mode` (default: infer from the date — Oct through Jan defaults to `both`, otherwise `quarterly`) — `quarterly`, `1099`, or `both`
-- `--year` (default: current year)
+Interprete os argumentos:
+- `--mode` (padrão: deduzir pela data — de outubro a janeiro, `both`; nos demais meses, `quarterly`) — `quarterly`, `1099` ou `both`
+- `--year` (padrão: ano atual)
 
-**Framing:** open every deliverable with "Prepared for review by your accountant — not tax advice."
+**Enquadramento:** abra toda entrega com "Preparado para revisão do seu contador. Não é consultoria tributária."
 
-**A ledger is required** — MYOB, NetSuite, QuickBooks, Xero, or Zoho Books, whichever is connected (`../../compartilhado/neutralidade-de-conectores.md`). Without one, ask for a P&L export and a payee-level payment export before starting.
+**Um sistema contábil é obrigatório** — MYOB, NetSuite, QuickBooks, Xero ou Zoho Books, o que estiver conectado (`../../compartilhado/neutralidade-de-conectores.md`). Sem um, peça antes de começar uma exportação do resultado e uma exportação de pagamentos por beneficiário.
 
-**Check the country before Step 1.** Read `Country` from the `## Business context` block (`../../compartilhado/moeda-e-pais.md`). The tax math in Step 2 is US federal. If the business is not in the US, say so in one line, run Step 1 so the books are closed, and hand the owner the closed-books packet for their accountant in place of a US estimate or 1099 list. Do not run the US calculation.
+**Verifique o país antes da Etapa 1.** Leia `Country` no bloco `## Business context` (`../../compartilhado/moeda-e-pais.md`). O cálculo de imposto da Etapa 2 é federal dos EUA. Se o negócio não fica nos EUA, diga isso em uma linha, rode a Etapa 1 para fechar a contabilidade e entregue ao dono o pacote da contabilidade fechada para o contador, no lugar de uma estimativa dos EUA ou de uma lista de 1099. Não rode o cálculo dos EUA.
 
-**Expensify, when connected, is read-only and adds one thing worth having:** the expenses with
-no receipt attached. Surface that total and count alongside the estimate — an unsubstantiated
-deduction is the item the accountant will ask about first, and it is cheaper to find now than
-in April.
+**O Expensify, quando conectado, é só de leitura e acrescenta uma coisa que vale a pena:** as despesas
+sem comprovante anexado. Mostre esse total e a quantidade junto da estimativa: uma
+dedução sem comprovação é o primeiro item sobre o qual o contador vai perguntar, e é mais barato achá-la agora do que
+em abril.
 
-## Step 0 — Confirm the mode
+## Etapa 0 — Confirme o modo
 
-If `--mode` was not given, state the inferred mode in one line and let the owner redirect: "It's late January, so I'll prepare both the Q4 estimate and your 1099 list. Want something different?" Do not run a discovery interview — the owner typed /preparar-impostos.
+Se `--mode` não foi informado, diga em uma linha o modo deduzido e deixe o dono redirecionar: "Estamos no fim de janeiro, então vou preparar a estimativa do Q4 e sua lista de 1099. Quer algo diferente?" Não faça uma entrevista de descoberta: o dono digitou /preparar-impostos.
 
-## Step 1 — Books first (conciliar-o-mes)
+## Etapa 1 — Primeiro a contabilidade (conciliar-o-mes)
 
-Run `conciliar-o-mes` over the periods the tax work depends on: year-to-date through the last completed quarter for `quarterly`, the full tax year for `1099`.
+Rode `conciliar-o-mes` nos períodos de que o trabalho de impostos depende: do início do ano até o último trimestre completo para `quarterly`, o ano fiscal inteiro para `1099`.
 
-**Verify before you re-close.** Check whether each month in scope is already closed — reconciled, no open flagged items, packet produced.
+**Verifique antes de fechar de novo.** Confira se cada mês do período já está fechado: conciliado, sem itens abertos, com pacote produzido.
 
-- **Already closed** → verify only. Confirm the reconciliation stands, confirm nothing was posted after the close, and say so in one line: "March through June are already closed and still reconcile. Moving to the estimate." Do not re-run the full close on a month the owner finished last week.
-- **Not closed** → run the close for the open periods. `conciliar-o-mes`'s own Step 6 sign-off gate holds.
-- **Partially closed** → close only the open months and verify the rest.
+- **Já fechado** → só verifique. Confirme que a conciliação continua valendo, confirme que nada foi lançado depois do fechamento e diga isso em uma linha: "De março a junho já está fechado e continua conciliado. Seguindo para a estimativa." Não rode de novo o fechamento completo em um mês que o dono terminou na semana passada.
+- **Não fechado** → rode o fechamento dos períodos abertos. Vale a aprovação da Etapa 6 do próprio `conciliar-o-mes`.
+- **Fechado em parte** → feche só os meses abertos e verifique o resto.
 
-**In:** the periods in scope. **Out:** reconciled YTD net income, reconciled vendor and contractor payment detail, and a list of anything still unresolved.
+**Entra:** os períodos do trabalho. **Sai:** lucro líquido conciliado no ano até agora, detalhe conciliado de pagamentos a fornecedores e prestadores, e uma lista do que ainda não foi resolvido.
 
-### The gate before Step 2
+### O bloqueio antes da Etapa 2
 
-Do not calculate anything until the books in scope are settled. If items are still open, say what they are and what they do to the tax number:
+Não calcule nada até a contabilidade do período estar resolvida. Se ainda houver itens abertos, diga quais são e o que fazem com o valor do imposto:
 
-> "Eleven transactions are still uncategorized, totalling USD 6,800. Until those are coded, your estimate could be off by roughly USD 1,500 either way. Categorize them, or tell me to proceed and I'll state it as an assumption."
+> "Onze transações ainda estão sem categoria, somando USD 6,800. Até serem classificadas, sua estimativa pode errar cerca de USD 1,500 para mais ou para menos. Classifique-as, ou me diga para seguir e eu registro como premissa."
 
-If the owner proceeds anyway, that becomes a stated assumption in the deliverable — not a footnote.
+Se o dono seguir mesmo assim, isso vira uma premissa declarada na entrega, não uma nota de rodapé.
 
-## Step 2 — Tax materials (organizar-documentos-fiscais)
+## Etapa 2 — Materiais de impostos (organizar-documentos-fiscais)
 
-Run `organizar-documentos-fiscais` in the chosen mode, using only Step 1's reconciled figures.
+Rode `organizar-documentos-fiscais` no modo escolhido, usando só os números conciliados da Etapa 1.
 
-- **In:** closed-books YTD net income (quarterly path) or reconciled payee-level payment detail (1099 path).
-- **Out:** the estimated-payment breakdown with due date and full assumptions table, or the 1099-NEC candidate list with W-9 status and the missing-W-9 action list — or both.
-- **Gate:** none for producing the packet. Nothing is filed, ever.
+- **Entra:** lucro líquido do ano até agora com a contabilidade fechada (caminho trimestral) ou detalhe conciliado de pagamentos por beneficiário (caminho do 1099).
+- **Sai:** o detalhamento do pagamento estimado, com vencimento e tabela completa de premissas, ou a lista de candidatos ao 1099-NEC, com a situação do W-9 e a lista de ações para W-9 faltante, ou os dois.
+- **Aprovação:** nenhuma para produzir o pacote. Nada é declarado, nunca.
 
-When both modes run, do 1099 prep first — it generates the action items with the earliest deadline — then the quarterly estimate.
+Quando os dois modos rodarem, faça primeiro a preparação do 1099, que gera os itens de ação com o prazo mais próximo, e depois a estimativa trimestral.
 
-Say where the number came from: "This estimate is built on closed books through June 30, not the raw register." That sentence is what makes the chain worth running.
+Diga de onde veio o número: "Esta estimativa usa a contabilidade fechada até 30 de junho, não o registro bruto." Essa frase é o que faz a cadeia valer a pena.
 
-Example, Okonkwo Mechanical: "Q3 estimate: USD 7,240, due September 15. Built on USD 92,000 YTD net through the June close. Assumes a 22% bracket and sole proprietorship — confirm both with your accountant."
+Exemplo, Okonkwo Mechanical: "Estimativa do Q3: USD 7,240, vence em 15 de setembro. Feita com USD 92,000 de lucro líquido no ano até o fechamento de junho. Supõe faixa de 22% e empresário individual; confirme os dois com seu contador."
 
-## What not to do
+## O que não fazer
 
-- **Do not calculate a tax number off unreconciled books.** That is the entire reason this is a chain.
-- **Do not re-close a month that is already closed.** Verify it and move on.
-- **Do not give tax advice.** Every output is prep material for a CPA and says so in its header.
-- **Do not hide an assumption.** Bracket, business type, excluded state taxes, deductions not applied — list them all so the accountant has the levers.
-- **Do not merge payees automatically.** "John Smith" and "John A. Smith" get flagged for a human.
-- **Do not file anything, ever.**
+- **Não calcule um imposto com contabilidade não conciliada.** Essa é toda a razão de isto ser uma cadeia.
+- **Não feche de novo um mês já fechado.** Verifique e siga.
+- **Não dê consultoria tributária.** Todo resultado é material preparatório para um contador e diz isso no cabeçalho.
+- **Não esconda uma premissa.** Faixa, tipo de empresa, impostos estaduais excluídos, deduções não aplicadas: liste todas para o contador poder ajustar.
+- **Não una beneficiários automaticamente.** "John Smith" e "John A. Smith" são apontados para uma pessoa decidir.
+- **Não declare nada, nunca.**
 
-## Output
+## Saída
 
-**Deliver the accountant packet per the owner's stored output preference — never default to a markdown file.** Check the `## Business context` block's `Output preference` (shared style guide rule, `../../compartilhado/estilo-do-artefato.md`):
+**Entregue o pacote do contador conforme a preferência de saída salva do dono; nunca use um arquivo markdown como padrão.** Verifique o `Output preference` do bloco `## Business context` (regra do guia de estilo compartilhado, `../../compartilhado/estilo-do-artefato.md`):
 
-- **Visual artifact (the default):** render the packet cover as an HTML page in the house style — the estimate as the lead stat tile with its due date, the assumptions table, and the accountant checklist as rows. Open with the not-tax-advice line. The packet documents themselves keep their formats.
-- **docx / md / notion / canva preference:** deliver the same content in that form — a DOCX or markdown file, a Notion page created via the connector (named destination, never overwriting), or a Canva Doc created via the Canva connector (a new design each run, named with the date; tables become lists); fall back to the visual artifact if Notion or Canva is not connected — and say that is why.
-- **Best for skill:** use the visual artifact — this output is a review page for the owner before it goes to the accountant.
+- **Artefato visual (o padrão):** apresente a capa do pacote como página HTML no estilo da casa: a estimativa como bloco de número principal, com o vencimento, a tabela de premissas e a lista de verificação do contador em linhas. Abra com a frase de que não é consultoria tributária. Os documentos do pacote mantêm seus formatos.
+- **Preferência docx / md / notion / canva:** entregue o mesmo conteúdo nessa forma: um arquivo DOCX ou markdown, uma página do Notion criada pelo conector (destino indicado, sem nunca sobrescrever) ou um Canva Doc criado pelo conector do Canva (um design novo a cada execução, com a data no nome; tabelas viram listas); se o Notion ou o Canva não estiver conectado, use o artefato visual e diga que o motivo é esse.
+- **O melhor para a habilidade:** use o artefato visual; este resultado é uma página de revisão para o dono antes de ir ao contador.
 
-End with a next-steps checklist for the accountant: missing W-9s to collect, assumptions to verify, open book items that could move the number, and the deadlines to hit.
+Termine com uma lista de próximos passos para o contador: W-9 faltantes a coletar, premissas a verificar, itens contábeis abertos que podem mudar o número e os prazos a cumprir.
 
-Then one short close: the packet is ready for the accountant, built on closed books. The natural next step is "cash forecast" — `prever-fluxo-de-caixa` shows whether the estimated payment clears on its due date. Also nearby: "close the month" (`/fechar-o-mes`) to keep the next quarter's estimate on reconciled numbers, and "build me a report" (`criar-relatorio`) to track the tax set-aside over time. Offer at most three, and skip any offer the owner already declined this session.
+Depois, um fecho curto: o pacote está pronto para o contador, feito com a contabilidade fechada. O próximo passo natural é "previsão de caixa": `prever-fluxo-de-caixa` mostra se o pagamento estimado cabe no caixa no vencimento. Também por perto: "feche o mês" (`/fechar-o-mes`), para manter a estimativa do próximo trimestre com números conciliados, e "monte um relatório" (`criar-relatorio`), para acompanhar a reserva de impostos ao longo do tempo. Ofereça no máximo três e pule qualquer oferta que o dono já recusou nesta sessão.
 
-## Using a tool that isn't listed
+## Usar uma ferramenta que não está na lista
 
-The connectors named in this skill are the tested paths, not a wall. If the owner wants this flow to use a tool that isn't connected or listed, offer `criar-conector` — it checks the connector directory first and connects through Zapier otherwise, never hand-building against a raw API. Once the connection exists, the tool joins this skill like any other optional connector, under the same approval gates.
+Os conectores citados nesta habilidade são os caminhos testados, não uma barreira. Se o dono quiser que este fluxo use uma ferramenta não conectada ou não listada, ofereça `criar-conector`: ela verifica primeiro o diretório de conectores e, se não houver, conecta pelo Zapier, nunca programando à mão sobre uma API bruta. Quando a conexão existe, a ferramenta entra nesta habilidade como qualquer outro conector opcional, com os mesmos pontos de aprovação.

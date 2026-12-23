@@ -10,79 +10,79 @@ description: >
   quantidade e data.
 ---
 
-Run the lead prioritization. Scan the pipeline, rank by urgency and opportunity, pull relevant email context, and get the owner ready to make calls.
+Rode a priorização de contatos. Percorra o funil, ordene por urgência e oportunidade, puxe o contexto de e-mail relevante e deixe o dono pronto para ligar.
 
-Parse arguments:
-- `--n` (default: `5`) — number of leads to surface (1–10)
-- `--date` (default: today) — date to build the call list for (`YYYY-MM-DD`)
+Interprete os argumentos:
+- `--n` (padrão: `5`) — número de contatos a mostrar (1–10)
+- `--date` (padrão: hoje) — data para a qual montar a lista de ligações (`YYYY-MM-DD`)
 
-## Step 1 — Pipeline scan (priorizar-contatos)
+## Etapa 1 — Leitura do funil (priorizar-contatos)
 
-Run the `priorizar-contatos` skill workflow for the pull and the scoring — it owns the HubSpot field list, the four-dimension model, the note-body urgency fetch, the flat-score guard, and the enrichment leg (with Apollo or Clay connected, company fit for leads that have no company on file — metered, so priorizar-contatos asks once about the credit cost; pass that question through to the owner rather than answering it). Do not rebuild any of that here. Then pull email threads from Mail for each surviving lead (last 3 emails per contact) for the talking points.
+Rode o fluxo da habilidade `priorizar-contatos` para a busca e a pontuação. Ela é dona da lista de campos do HubSpot, do modelo de quatro dimensões, da busca de urgência no corpo das notas, da proteção contra pontuações iguais e da etapa de enriquecimento (com Apollo ou Clay conectado, a adequação da empresa para contatos sem empresa registrada; é cobrado por uso, então priorizar-contatos pergunta uma vez sobre o custo em créditos; repasse essa pergunta ao dono em vez de respondê-la). Não refaça nada disso aqui. Depois puxe as conversas de e-mail do Mail de cada contato que restou (últimos 3 e-mails por contato) para os pontos de conversa.
 
-## Step 2 — Rank and select top N
+## Etapa 2 — Ordenar e escolher os N primeiros
 
-Take priorizar-contatos's ranking and select the top `--n` — always exactly `--n` when that many leads exist, regardless of pipeline size. For ties, prefer leads with unanswered inbound signals. If priorizar-contatos reports flat scores, present its CRM-fact ladder order instead and say so.
+Use a ordem de priorizar-contatos e escolha os `--n` primeiros: sempre exatamente `--n` quando houver essa quantidade de contatos, seja qual for o tamanho do funil. Em empates, prefira contatos com sinais recebidos sem resposta. Se priorizar-contatos informar pontuações iguais, apresente no lugar a ordem por fatos do CRM dela e diga isso.
 
-For each selected lead, produce a call card:
+Para cada contato escolhido, produza um cartão de ligação:
 
 ```
-{Rank}. {Contact Name} — {Company}
-Deal: {currency code} {amount} | Stage: {stage} | Last contact: {X days ago}
-Signal: {most recent activity}
+{Posição}. {Nome do contato} — {Empresa}
+Negociação: {código da moeda} {valor} | Fase: {fase} | Último contato: {há X dias}
+Sinal: {atividade mais recente}
 
-TALKING POINTS
-• {point from email/deal context}
-• {point from email/deal context}
-• {open question to ask}
+PONTOS DE CONVERSA
+• {ponto do contexto de e-mail/negociação}
+• {ponto do contexto de e-mail/negociação}
+• {pergunta aberta a fazer}
 
-GOAL FOR THIS CALL: {one sentence — advance to next stage / re-engage / close}
+OBJETIVO DESTA LIGAÇÃO: {uma frase — avançar para a próxima fase / retomar / fechar}
 ```
 
-## Step 3 — Calendar block
+## Etapa 3 — Reserva no calendário
 
-For each lead on the list, offer to block 20 minutes on the owner's calendar for the target date.
+Para cada contato da lista, ofereça reservar 20 minutos no calendário do dono na data desejada.
 
-Show the proposed calendar entries:
+Mostre as reservas propostas:
 ```
-{time slot} — Call: {Contact Name} ({Company})
-```
-
-Wait for owner to confirm which calls to block before creating calendar events.
-
-## Step 4 — Draft follow-ups
-
-For any lead that has an unanswered email older than 3 days, draft a brief follow-up:
-```
-Subject: Re: {thread subject}
-
-Hi {first name},
-
-{One sentence referencing prior conversation}. {One sentence with a clear next step or question}.
-
-{Sign-off}
+{horário} — Ligar: {Nome do contato} ({Empresa})
 ```
 
-## Connector failures
+Espere o dono confirmar quais ligações reservar antes de criar eventos no calendário.
 
-If HubSpot is unreachable, stop and tell the owner — lead scoring requires CRM data. If Mail is unreachable, skip the email-context pull in Step 1 and the follow-up drafts in Step 4, and note "Mail not connected — email context and follow-up drafts skipped" in output; calendar blocking in Step 3 still runs. If Google Calendar is unreachable, skip calendar blocking and note it. If the lead-data connector is unreachable or the owner declines the enrichment spend, company fit stays flat for leads with no company on file — say so in the output rather than presenting the order as fit-ranked.
+## Etapa 4 — Redigir acompanhamentos
 
-## Approval gates
+Para todo contato com um e-mail sem resposta há mais de 3 dias, redija um acompanhamento breve:
+```
+Assunto: Re: {assunto da conversa}
 
-- **Never send emails automatically.** Present drafts for owner approval only.
-- **Never create calendar blocks without owner confirmation** — show the proposed list first.
-- **Never update HubSpot deal stages automatically.**
+Oi, {primeiro nome},
 
-## Output
+{Uma frase que cita a conversa anterior}. {Uma frase com um próximo passo claro ou uma pergunta}.
 
-Present the ranked call list with talk tracks. Then show proposed calendar blocks and ask for confirmation. Then show follow-up drafts and ask which to send.
+{Despedida}
+```
 
-Alongside the chat summary — never replacing it — render the list as a CALL SHEET artifact using the house style (`../../compartilhado/estilo-do-artefato.md`): something the owner prints and works from while dialing. Print-friendly rows, one per lead, each with the call goal and two or three short talking points, plus a blank outcome line to scribble on. This is a work sheet, not a dashboard — no stat tiles, no charts.
+## Falhas de conector
 
-## Closing offer
+Se o HubSpot estiver inacessível, pare e avise o dono: a pontuação de contatos exige dados do CRM. Se o Mail estiver inacessível, pule a busca de contexto de e-mail na Etapa 1 e os acompanhamentos da Etapa 4 e registre no resultado "E-mail não conectado: contexto de e-mail e acompanhamentos pulados"; a reserva no calendário da Etapa 3 ainda roda. Se o Google Calendar estiver inacessível, pule a reserva e registre isso. Se o conector de dados de contatos estiver inacessível ou o dono recusar o gasto do enriquecimento, a adequação da empresa fica igual para contatos sem empresa registrada; diga isso no resultado em vez de apresentar a ordem como baseada em adequação.
 
-Close with one line on what got built, then the single most relevant next step with its trigger phrase — usually "write this outreach" (`escrever-abordagem`) for the leads that need email instead of a call. Up to two others: "fill my funnel" (`/ampliar-funil-de-vendas`) or "update the CRM" (`manter-crm`). Max three, and skip anything the owner declined earlier this session.
+## Pontos de aprovação
 
-## Using a tool that isn't listed
+- **Nunca envie e-mails automaticamente.** Apresente rascunhos só para aprovação do dono.
+- **Nunca crie reservas no calendário sem confirmação do dono**: mostre antes a lista proposta.
+- **Nunca atualize as fases das negociações no HubSpot automaticamente.**
 
-The connectors named in this skill are the tested paths, not a wall. If the owner wants this flow to use a tool that isn't connected or listed, offer `criar-conector` — it checks the connector directory first and connects through Zapier otherwise, never hand-building against a raw API. Once the connection exists, the tool joins this skill like any other optional connector, under the same approval gates.
+## Saída
+
+Apresente a lista de ligações em ordem, com os pontos de conversa. Depois mostre as reservas propostas e peça confirmação. Depois mostre os acompanhamentos redigidos e pergunte quais enviar.
+
+Junto com o resumo na conversa, nunca no lugar dele, apresente a lista como um artefato de FOLHA DE LIGAÇÕES no estilo da casa (`../../compartilhado/estilo-do-artefato.md`): algo que o dono imprime e usa enquanto liga. Linhas próprias para impressão, uma por contato, cada uma com o objetivo da ligação e dois ou três pontos curtos de conversa, mais uma linha em branco para anotar o resultado. É uma folha de trabalho, não um painel: sem blocos de número, sem gráficos.
+
+## Oferta de encerramento
+
+Encerre com uma linha sobre o que foi montado e, depois, o próximo passo mais relevante com a frase-gatilho, em geral "escreva esta abordagem" (`escrever-abordagem`) para os contatos que pedem e-mail em vez de ligação. Até outros dois: "encha meu funil" (`/ampliar-funil-de-vendas`) ou "atualize o CRM" (`manter-crm`). No máximo três, e pule tudo que o dono recusou antes nesta sessão.
+
+## Usar uma ferramenta que não está na lista
+
+Os conectores citados nesta habilidade são os caminhos testados, não uma barreira. Se o dono quiser que este fluxo use uma ferramenta não conectada ou não listada, ofereça `criar-conector`: ela verifica primeiro o diretório de conectores e, se não houver, conecta pelo Zapier, nunca programando à mão sobre uma API bruta. Quando a conexão existe, a ferramenta entra nesta habilidade como qualquer outro conector opcional, com os mesmos pontos de aprovação.

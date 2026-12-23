@@ -11,80 +11,80 @@ description: >
   agendamento".
 ---
 
-# Report Pack
+# Entregar relatórios
 
-Chain two skills so the owner's recurring numbers arrive on their own, with enough context to act on: `criar-relatorio` for the pack itself, `ver-pulso-do-negocio` for the surrounding picture.
+Encadeie duas habilidades para que os números recorrentes do dono cheguem sozinhos, com contexto suficiente para agir: `criar-relatorio` para o próprio pacote, `ver-pulso-do-negocio` para o quadro ao redor.
 
-Owners already have the report they want in their head. What they do not have is it showing up on Monday without them chasing it. That is the whole job here.
+Os donos já têm na cabeça o relatório que querem. O que não têm é ele aparecer na segunda sem precisar correr atrás. Esse é todo o trabalho aqui.
 
-## Step 1 — The report pack (criar-relatorio)
+## Etapa 1 — O pacote de relatórios (criar-relatorio)
 
-Invoke `criar-relatorio`. It owns the spec, the data pull, the math, and the workbook — do not rebuild any of that here.
+Acione `criar-relatorio`. Ela é dona da especificação, da busca de dados, do cálculo e da planilha; não refaça nada disso aqui.
 
-- **Goes in:** the owner's description of the pack, or the name of a saved one.
-- **Comes out:** a chat summary, an XLSX workbook, and a saved definition.
+- **Entra:** a descrição do pacote feita pelo dono, ou o nome de um pacote salvo.
+- **Sai:** um resumo na conversa, uma planilha XLSX e uma definição salva.
 
-`criar-relatorio` checks its saved definitions first. If the pack already exists, it reruns without re-interviewing the owner. If it does not, it builds the spec and confirms it once.
+`criar-relatorio` verifica primeiro as definições salvas. Se o pacote já existe, roda de novo sem entrevistar o dono outra vez. Se não existe, monta a especificação e a confirma uma vez.
 
-**Gate — spec confirmation.** A brand-new pack gets one confirmation from the owner before it runs. A pack that already has a saved definition does not. Re-asking someone to describe a report they defined last month is the fastest way to make this command feel broken.
+**Aprovação — confirmação da especificação.** Um pacote totalmente novo recebe uma confirmação do dono antes de rodar. Um pacote que já tem definição salva, não. Pedir de novo que alguém descreva um relatório definido no mês passado é o jeito mais rápido de fazer este comando parecer quebrado.
 
-## Step 2 — The context snapshot (ver-pulso-do-negocio)
+## Etapa 2 — O retrato de contexto (ver-pulso-do-negocio)
 
-After the pack runs, invoke `ver-pulso-do-negocio` for the same period.
+Depois que o pacote rodar, acione `ver-pulso-do-negocio` para o mesmo período.
 
-- **Goes in:** the period the pack covered.
-- **Comes out:** cash, sales trend, pipeline, watch list, and the one thing needing attention.
+- **Entra:** o período que o pacote cobriu.
+- **Sai:** caixa, tendência de vendas, funil, lista de atenção e a única coisa que precisa de atenção.
 
-The pulse is context, not a second report. It answers the question the pack always raises: the numbers moved, but is the business fine?
+O pulso é contexto, não um segundo relatório. Ele responde à pergunta que o pacote sempre levanta: os números mudaram, mas o negócio está bem?
 
-**No gate here.** Both steps are read-only. Nothing is sent, posted, or written to a ledger, so there is nothing for the owner to approve between them.
+**Sem aprovação aqui.** As duas etapas só leem. Nada é enviado, postado ou gravado em um sistema contábil, então não há nada para o dono aprovar entre elas.
 
-## Step 3 — Deliver as one thing
+## Etapa 3 — Entregar como uma só coisa
 
-One message, in this order: the pack summary, then the pulse in two or three lines, then the workbook.
+Uma mensagem, nesta ordem: o resumo do pacote, depois o pulso em duas ou três linhas, depois a planilha.
 
-Ray Okonkwo at Okonkwo Mechanical gets his Monday pack — revenue by crew versus last year, AR aging, labor as a percent of revenue — and under it: cash at USD 61,400, two invoices past 60 days, one van still down. He reads both in ninety seconds and knows what Monday is.
+Ray Okonkwo, da Okonkwo Mechanical, recebe seu pacote de segunda (receita por equipe contra o ano passado, contas a receber por idade, mão de obra como percentual da receita) e, abaixo dele: caixa em USD 61,400, duas faturas com mais de 60 dias, uma van ainda parada. Ele lê os dois em noventa segundos e sabe como é a segunda.
 
-Never send two separate deliverables. A pack and a pulse arriving apart is two things to read; together it is one briefing.
+Nunca envie duas entregas separadas. Um pacote e um pulso que chegam separados são duas coisas para ler; juntos, são um só resumo.
 
-Render that briefing as one HTML artifact using the house artifact style (`../../compartilhado/estilo-do-artefato.md`) — additive to the chat summary and workbook, never a replacement. The pack's headline metrics are stat tiles with their comparisons as context lines; the grouped report rows are a table with tabular-nums; the pulse context sits in its own panel below, its watch-list items carrying status pills (warn or critical); down sources named in one quiet footer line.
+Apresente esse resumo como um artefato HTML no estilo de artefato da casa (`../../compartilhado/estilo-do-artefato.md`), como complemento do resumo na conversa e da planilha, nunca como substituto. As principais métricas do pacote são blocos de número, com as comparações como linhas de contexto; as linhas agrupadas do relatório são uma tabela com tabular-nums; o contexto do pulso fica em painel próprio abaixo, com etiquetas de situação nos itens da lista de atenção (warn ou critical); as fontes fora do ar são citadas em uma linha discreta no rodapé.
 
-## Step 4 — Set the cadence, once
+## Etapa 4 — Definir a recorrência, uma vez
 
-**Offer the schedule one time, after a run the owner found useful.** Not before — a cadence offered on a pack nobody has seen yet is a subscription pitch.
+**Ofereça o agendamento uma única vez, depois de uma execução que o dono achou útil.** Não antes: uma recorrência oferecida para um pacote que ninguém viu ainda é uma venda de assinatura.
 
-Ask it plainly: "Want this every Monday morning?" On a yes, save the cadence with the report definition in `criar-relatorio` and confirm in one line: "Saved. This runs every Monday morning."
+Pergunte com clareza: "Quer isto toda segunda de manhã?" Com um sim, salve a recorrência junto da definição do relatório em `criar-relatorio` e confirme em uma linha: "Salvo. Isto roda toda segunda de manhã."
 
-Then honor it. Every scheduled run repeats Steps 1 through 3 with no questions, no re-confirmation, and no cadence offer. A scheduled report that asks the owner anything has stopped being scheduled.
+Depois cumpra. Toda execução agendada repete as Etapas 1 a 3 sem perguntas, sem nova confirmação e sem oferta de recorrência. Um relatório agendado que pergunta algo ao dono deixou de ser agendado.
 
-On a no, or on silence, drop it and never ask again.
+Com um não, ou com silêncio, deixe de lado e nunca pergunte de novo.
 
-On an interactive run only — never a scheduled one — close with one line on what was delivered, then the single most relevant next step and at most two others nearby:
+Só em uma execução interativa, nunca em uma agendada, encerre com uma linha sobre o que foi entregue e depois o próximo passo mais relevante, com no máximo outros dois próximos:
 
-- If the pack raised a cash question: "cash forecast" runs `prever-fluxo-de-caixa`.
-- If the pulse flagged overdue AR: "who owes me money" runs `cobrar-faturas`.
-- To change what the pack tracks: "build me a report" runs `criar-relatorio`.
+- Se o pacote levantou uma dúvida de caixa: "previsão de caixa" roda `prever-fluxo-de-caixa`.
+- Se o pulso apontou recebíveis vencidos: "quem me deve dinheiro" roda `cobrar-faturas`.
+- Para mudar o que o pacote acompanha: "monte um relatório" roda `criar-relatorio`.
 
-Max three offers. Never repeat an offer the owner declined this session.
+No máximo três ofertas. Nunca repita uma oferta que o dono recusou nesta sessão.
 
-## Step 5 — Handle a thin run without stopping it
+## Etapa 5 — Tratar uma execução com poucos dados sem interrompê-la
 
-A scheduled run happens whether or not every connector is healthy. If a source is down, `criar-relatorio` marks that metric "n/a" and names the source; the pack still ships.
+Uma execução agendada acontece com todos os conectores funcionando ou não. Se uma fonte está fora do ar, `criar-relatorio` marca a métrica como "n/d" e cita a fonte; o pacote sai mesmo assim.
 
-**Never skip a scheduled delivery because data was incomplete.** A pack with one gap and a note is useful. A silent Monday reads as the plugin being broken, and the owner stops expecting it.
+**Nunca pule uma entrega agendada porque os dados estavam incompletos.** Um pacote com uma lacuna e uma nota é útil. Uma segunda-feira silenciosa parece defeito do plugin, e o dono deixa de esperar.
 
-If the owner has no connectors at all, the CSV path is the pack. Ask once for the export, run the identical report from the file, and keep the cadence.
+Se o dono não tem nenhum conector, o caminho por CSV é o pacote. Peça a exportação uma vez, rode o mesmo relatório a partir do arquivo e mantenha a recorrência.
 
-## What not to do
+## O que não fazer
 
-- **Do not re-interview the owner about a saved pack.** Check the saved definition first, every run.
-- **Do not rebuild the report logic here.** `criar-relatorio` owns the spec, the math, and the workbook.
-- **Do not recompute the pulse numbers.** `ver-pulso-do-negocio` owns them, so there is one set of figures.
-- **Do not offer the cadence twice.** Once, after a useful run, then never again.
-- **Do not ask anything on a scheduled run.** Scheduled means it arrives without the owner in the loop.
-- **Do not skip a run because a connector failed.** Ship it with the gap named.
-- **Do not deliver the pack and the pulse as two messages.** One briefing, one read.
+- **Não entreviste o dono de novo sobre um pacote salvo.** Verifique primeiro a definição salva, em toda execução.
+- **Não refaça aqui a lógica do relatório.** `criar-relatorio` é dona da especificação, do cálculo e da planilha.
+- **Não recalcule os números do pulso.** `ver-pulso-do-negocio` é dona deles, para haver um só conjunto de números.
+- **Não ofereça a recorrência duas vezes.** Uma vez, depois de uma execução útil, e nunca mais.
+- **Não pergunte nada em uma execução agendada.** Agendado significa que chega sem o dono participar.
+- **Não pule uma execução porque um conector falhou.** Entregue com a lacuna citada.
+- **Não entregue o pacote e o pulso em duas mensagens.** Um resumo, uma leitura.
 
-## Using a tool that isn't listed
+## Usar uma ferramenta que não está na lista
 
-The connectors named in this skill are the tested paths, not a wall. If the owner wants this flow to use a tool that isn't connected or listed, offer `criar-conector` — it checks the connector directory first and connects through Zapier otherwise, never hand-building against a raw API. Once the connection exists, the tool joins this skill like any other optional connector, under the same approval gates.
+Os conectores citados nesta habilidade são os caminhos testados, não uma barreira. Se o dono quiser que este fluxo use uma ferramenta não conectada ou não listada, ofereça `criar-conector`: ela verifica primeiro o diretório de conectores e, se não houver, conecta pelo Zapier, nunca programando à mão sobre uma API bruta. Quando a conexão existe, a ferramenta entra nesta habilidade como qualquer outro conector opcional, com os mesmos pontos de aprovação.

@@ -157,6 +157,6 @@ The customer has an answer, any refund went through its own gate, and the intera
 - [referencias/exemplos/responder-pedido-de-reembolso.md](referencias/exemplos/responder-pedido-de-reembolso.md) — worked example: refund request with the transaction found (PayPal in the example; the shape is the same for Square and Stripe)
 - [referencias/exemplos/negar-reembolso.md](referencias/exemplos/negar-reembolso.md) — worked example: refund request outside policy, declined with an alternative offered
 
-## Using a tool that isn't listed
+## Usar uma ferramenta que não está na lista
 
-The connectors named in this skill are the tested paths, not a wall. If the owner wants this flow to use a tool that isn't connected or listed, offer `criar-conector` — it checks the connector directory first and connects through Zapier otherwise, never hand-building against a raw API. Once the connection exists, the tool joins this skill like any other optional connector, under the same approval gates.
+Os conectores citados nesta habilidade são os caminhos testados, não uma barreira. Se o dono quiser que este fluxo use uma ferramenta não conectada ou não listada, ofereça `criar-conector`: ela verifica primeiro o diretório de conectores e, se não houver, conecta pelo Zapier, nunca programando à mão sobre uma API bruta. Quando a conexão existe, a ferramenta entra nesta habilidade como qualquer outro conector opcional, com os mesmos pontos de aprovação.

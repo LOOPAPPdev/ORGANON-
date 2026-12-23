@@ -14,83 +14,83 @@ description: >
   distribuir o pacote, vai direto para conciliar-o-mes.
 ---
 
-Run the month-end chain. Close, then forecast off the closed books, then publish. The ordering is the product.
+Rode a cadeia do fechamento mensal. Feche, depois faça a previsão com a contabilidade fechada, depois publique. A ordem é o produto.
 
-Parse arguments:
-- `--month` (default: previous calendar month) — `YYYY-MM`
-- `--save-to` (default `files`) — `files` (Drive / OneDrive), `desktop`, or `both`
+Interprete os argumentos:
+- `--month` (padrão: mês-calendário anterior) — `YYYY-MM`
+- `--save-to` (padrão `files`) — `files` (Drive / OneDrive), `desktop` ou `both`
 
-**A ledger is required** — MYOB, NetSuite, QuickBooks, Xero, or Zoho Books, whichever is connected; they are peers (`../../compartilhado/neutralidade-de-conectores.md`). If none is reachable, stop and say so. Reconciliation without a ledger is not a close. Offer the CSV path from `conciliar-o-mes` rather than producing a partial packet. If two ledgers are connected, ask which holds the books being closed and name it in the packet.
+**Um sistema contábil é obrigatório** — MYOB, NetSuite, QuickBooks, Xero ou Zoho Books, o que estiver conectado; são equivalentes (`../../compartilhado/neutralidade-de-conectores.md`). Se nenhum estiver acessível, pare e diga isso. Conciliação sem sistema contábil não é fechamento. Ofereça o caminho por CSV de `conciliar-o-mes` em vez de produzir um pacote parcial. Se houver dois sistemas contábeis conectados, pergunte qual guarda a contabilidade a fechar e cite-o no pacote.
 
-## Step 1 — Close and reconcile (conciliar-o-mes)
+## Etapa 1 — Fechar e conciliar (conciliar-o-mes)
 
-Run `conciliar-o-mes` for the target month, start to finish.
+Rode `conciliar-o-mes` para o mês desejado, do começo ao fim.
 
-- **In:** the target month.
-- **Out:** the reconciliation table, the flagged items (uncategorized, suspicious duplicates, missing receipts), the P&L narrative, and the close packet XLSX plus one-page PDF.
-- **Gate:** `conciliar-o-mes`'s own Step 6 sign-off holds. The owner triages every flagged item — or explicitly skips it — before anything downstream runs.
+- **Entra:** o mês desejado.
+- **Sai:** a tabela de conciliação, os itens apontados (sem categoria, duplicidades suspeitas, comprovantes faltantes), a narrativa do resultado e o pacote de fechamento em XLSX com PDF de uma página.
+- **Aprovação:** vale a aprovação da Etapa 6 do próprio `conciliar-o-mes`. O dono trata cada item apontado, ou o pula explicitamente, antes que algo adiante rode.
 
-**This step owns the numbers.** Nothing later in the chain recategorizes a transaction or restates revenue.
+**Esta etapa é dona dos números.** Nada depois na cadeia recategoriza uma transação nem refaz a receita.
 
-### The hard gate before Step 2
+### O bloqueio antes da Etapa 2
 
-Do not start the forecast until the owner has signed off on the close. Say plainly what is waiting:
+Não comece a previsão até o dono aprovar o fechamento. Diga com clareza o que está esperando:
 
-> "Books are closed for April — USD 3,200 in variances resolved, two receipts still missing. Ready to refresh your cash forecast off these closed numbers?"
+> "A contabilidade de abril está fechada: USD 3,200 em diferenças resolvidas, dois comprovantes ainda faltando. Posso atualizar sua previsão de caixa com estes números fechados?"
 
-If flagged items are still open, name them and ask whether to forecast anyway. A forecast built on eleven uncategorized transactions is a forecast built on a guess, and the owner deserves to know which they are getting.
+Se ainda houver itens abertos, cite-os e pergunte se deve prever mesmo assim. Uma previsão feita com onze transações sem categoria é uma previsão feita com um palpite, e o dono merece saber qual das duas está recebendo.
 
-## Step 2 — Forecast off the closed books (prever-fluxo-de-caixa)
+## Etapa 2 — Prever com a contabilidade fechada (prever-fluxo-de-caixa)
 
-Run `prever-fluxo-de-caixa` using the reconciled month as its historical base.
+Rode `prever-fluxo-de-caixa` usando o mês conciliado como base histórica.
 
-- **In:** the closed-month figures from Step 1 — actual AR collection timing, actual fixed costs as coded, actual settlement lag.
-- **Out:** the 30/60/90-day forecast with confidence bands and named risks.
-- **Gate:** none. The forecast is read-only.
+- **Entra:** os números do mês fechado na Etapa 1: prazos reais de recebimento, custos fixos reais conforme classificados, atraso real dos repasses.
+- **Sai:** a previsão de 30/60/90 dias com faixas de confiança e riscos nomeados.
+- **Aprovação:** nenhuma. A previsão só lê dados.
 
-**Say why this ordering matters, in the output.** A forecast run on raw books inherits every miscoded expense and every unmatched settlement. Running it after the close means the payment-timing history is real and the fixed-cost floor is right. One line is enough:
+**Diga no resultado por que a ordem importa.** Uma previsão feita com a contabilidade bruta herda toda despesa mal classificada e todo repasse sem par. Rodar depois do fechamento significa que o histórico de prazos é real e o piso de custos fixos está certo. Uma linha basta:
 
-> "This forecast is built on April's closed books, so the collection timing and cost floor reflect reconciled numbers — not the raw register."
+> "Esta previsão usa a contabilidade fechada de abril, então os prazos de recebimento e o piso de custos refletem números conciliados, não o registro bruto."
 
-If the close surfaced something that moves the forecast — a duplicate vendor charge removed, a settlement finally matched — call out the delta against last month's forecast.
+Se o fechamento revelou algo que muda a previsão (uma cobrança duplicada de fornecedor removida, um repasse enfim conciliado), destaque a diferença em relação à previsão do mês passado.
 
-## Step 3 — Publish and distribute (criar-relatorio)
+## Etapa 3 — Publicar e distribuir (criar-relatorio)
 
-Run `criar-relatorio` to package and deliver the close.
+Rode `criar-relatorio` para montar e entregar o fechamento.
 
-- **In:** the P&L narrative and packet from Step 1, the forecast from Step 2.
-- **Out:** the merged close packet — chat summary first, then the workbook. Save the definition so next month's close publishes the same pack without being described again.
-- **Gate:** saving to the owner's own drive is automatic. **Sending to an accountant or anyone else is not** — draft the message, show it, and wait.
+- **Entra:** a narrativa do resultado e o pacote da Etapa 1, a previsão da Etapa 2.
+- **Sai:** o pacote de fechamento unificado: primeiro o resumo na conversa, depois a planilha. Salve a definição para que o fechamento do próximo mês publique o mesmo pacote sem nova descrição.
+- **Aprovação:** salvar no drive do próprio dono é automático. **Enviar ao contador ou a qualquer outra pessoa não é**: redija a mensagem, mostre e espere.
 
-Merge, do not staple. The packet reads: what the month was, what the books say, what the next 90 days look like off those books, and what is still open.
+Una, não grampeie. O pacote se lê assim: como foi o mês, o que a contabilidade diz, como ficam os próximos 90 dias a partir dela e o que ainda está aberto.
 
-Example, Okonkwo Mechanical: "April closed at USD 84,200, up 6% on March. Margin held at 38%. Two receipts outstanding. The 30-day forecast is USD 11,400 net at the midpoint — Rosewood's USD 12,400 is the swing."
+Exemplo, Okonkwo Mechanical: "Abril fechou em USD 84,200, alta de 6% sobre março. A margem ficou em 38%. Dois comprovantes pendentes. A previsão de 30 dias é de USD 11,400 líquidos no ponto médio; os USD 12,400 da Rosewood são o que decide."
 
-## What not to do
+## O que não fazer
 
-- **Do not forecast before the close is signed off.** The ordering is the entire reason this is a chain.
-- **Do not auto-fix a flagged item.** Show the gap, recommend the action, wait.
-- **Do not delete a suspected duplicate without explicit confirmation.** Show both records side by side.
-- **Do not restate a number downstream.** Step 1 owns the books; later steps cite them.
-- **Do not send the packet to an accountant without approval.**
-- **Do not proceed without a ledger.** Say what is missing, by category, and offer the CSV path.
+- **Não preveja antes de o fechamento ser aprovado.** A ordem é toda a razão de isto ser uma cadeia.
+- **Não corrija sozinho um item apontado.** Mostre a lacuna, recomende a ação, espere.
+- **Não apague uma duplicidade suspeita sem confirmação explícita.** Mostre os dois registros lado a lado.
+- **Não refaça um número adiante.** A Etapa 1 é dona da contabilidade; as etapas seguintes a citam.
+- **Não envie o pacote ao contador sem aprovação.**
+- **Não prossiga sem um sistema contábil.** Diga o que falta, por categoria, e ofereça o caminho por CSV.
 
-## Output
+## Saída
 
-End with a one-paragraph recap: revenue and margin, gaps still open, the 30-day forecast midpoint and its top risk, and the file paths. If anything was skipped rather than resolved, list it so the owner can come back to it.
+Termine com um resumo de um parágrafo: receita e margem, lacunas ainda abertas, o ponto médio da previsão de 30 dias e o maior risco dela, e os caminhos dos arquivos. Se algo foi pulado em vez de resolvido, liste para o dono poder voltar a isso.
 
-Also render the merged close as one HTML artifact using the house artifact style (`../../compartilhado/estilo-do-artefato.md`) — additive to the chat recap and the packet files, never instead of them. Revenue, margin percent, and the 30-day forecast midpoint are stat tiles with their comparison as context lines; the reconciliation and flagged items are a table with tabular-nums amounts and a status pill per row (good reconciled, warn skipped, critical unresolved); the 30/60/90 forecast gets its own panel; the open-items checklist closes the page.
+Apresente também o fechamento unificado como um artefato HTML no estilo de artefato da casa (`../../compartilhado/estilo-do-artefato.md`), como complemento do resumo na conversa e dos arquivos do pacote, nunca no lugar deles. Receita, percentual de margem e o ponto médio da previsão de 30 dias são blocos de número, com a comparação como linha de contexto; a conciliação e os itens apontados são uma tabela com valores em tabular-nums e uma etiqueta de situação por linha (good conciliado, warn pulado, critical não resolvido); a previsão de 30/60/90 ganha painel próprio; a lista de itens abertos fecha a página.
 
-## After the run
+## Depois da execução
 
-One line: the month is closed, forecast refreshed, packet published. Then the single most relevant next step, with at most two others nearby:
+Uma linha: o mês está fechado, a previsão atualizada, o pacote publicado. Depois, o próximo passo mais relevante, com no máximo outros dois próximos:
 
-- If the forecast flagged a payroll risk: "can I make payroll" runs `/planejar-folha`.
-- "Who owes me money?" runs `cobrar-faturas` on the AR the close just confirmed.
-- "The weekly pack, on schedule" runs `/entregar-relatorios` so these numbers recur.
+- Se a previsão apontou risco na folha: "consigo pagar a folha?" roda `/planejar-folha`.
+- "Quem me deve dinheiro?" roda `cobrar-faturas` nos recebíveis que o fechamento acabou de confirmar.
+- "O pacote semanal, com agendamento" roda `/entregar-relatorios` para que estes números se repitam.
 
-Max three offers. Never repeat an offer the owner declined this session.
+No máximo três ofertas. Nunca repita uma oferta que o dono recusou nesta sessão.
 
-## Using a tool that isn't listed
+## Usar uma ferramenta que não está na lista
 
-The connectors named in this skill are the tested paths, not a wall. If the owner wants this flow to use a tool that isn't connected or listed, offer `criar-conector` — it checks the connector directory first and connects through Zapier otherwise, never hand-building against a raw API. Once the connection exists, the tool joins this skill like any other optional connector, under the same approval gates.
+Os conectores citados nesta habilidade são os caminhos testados, não uma barreira. Se o dono quiser que este fluxo use uma ferramenta não conectada ou não listada, ofereça `criar-conector`: ela verifica primeiro o diretório de conectores e, se não houver, conecta pelo Zapier, nunca programando à mão sobre uma API bruta. Quando a conexão existe, a ferramenta entra nesta habilidade como qualquer outro conector opcional, com os mesmos pontos de aprovação.

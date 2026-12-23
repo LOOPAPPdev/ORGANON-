@@ -15,85 +15,85 @@ description: >
   folha.
 ---
 
-# Plan Payroll
+# Planejar a folha
 
-Three skills in order: know payroll is covered, close the gap if it is not, then run it.
+Três habilidades em ordem: saber se a folha está coberta, cobrir a falta se não estiver, e então rodá-la.
 
-Owners do not ask two separate questions here. "Can I make payroll" and "run payroll" are one worry, and splitting them across two sessions is how a run gets keyed in at 11pm without anyone checking the bank balance first.
+Os donos não fazem aqui duas perguntas separadas. "Consigo pagar a folha?" e "rode a folha" são uma só preocupação, e dividi-las em duas sessões é como uma folha acaba digitada às 23h sem ninguém conferir antes o saldo do banco.
 
-Parse arguments:
+Interprete os argumentos:
 
-- `--horizon` (default `30`) — forecast window in days: 30, 60, or 90
-- `--payroll-date` (optional) — the date payroll runs; defaults to the next scheduled pay date
+- `--horizon` (padrão `30`) — janela da previsão em dias: 30, 60 ou 90
+- `--payroll-date` (opcional) — a data em que a folha roda; o padrão é a próxima data de pagamento agendada
 
-## Step 1 — Is payroll covered? (prever-fluxo-de-caixa)
+## Etapa 1 — A folha está coberta? (prever-fluxo-de-caixa)
 
-Invoke `prever-fluxo-de-caixa`. It owns the forecast math, the confidence bands, and the CSV fallback — do not rebuild any of it here.
+Acione `prever-fluxo-de-caixa`. Ela é dona do cálculo da previsão, das faixas de confiança e do caminho por CSV; não refaça nada disso aqui.
 
-- **Goes in:** the horizon and the payroll date.
-- **Comes out:** a 30/60/90-day forecast, named risk flags, a chat summary, and an XLSX.
+- **Entra:** o horizonte e a data da folha.
+- **Sai:** uma previsão de 30/60/90 dias, alertas de risco nomeados, um resumo na conversa e um XLSX.
 
-Say the verdict in one line before anything else: covered, tight, or short by a named dollar amount on a named date.
+Diga o veredito em uma linha antes de qualquer outra coisa: coberta, apertada, ou com falta de um valor citado em uma data citada.
 
-**Gate — where the chain goes next.** If payroll is comfortably covered, ask whether to skip the collection step and go straight to the run. If there is a gap, present it and wait for an explicit "see what we can collect" before Step 2.
+**Aprovação — para onde a cadeia segue.** Se a folha está coberta com folga, pergunte se deve pular a etapa de cobrança e ir direto à folha. Se há uma falta, apresente-a e espere um "veja o que dá para cobrar" explícito antes da Etapa 2.
 
-## Step 2 — Close the gap (cobrar-faturas)
+## Etapa 2 — Cobrir a falta (cobrar-faturas)
 
-Invoke `cobrar-faturas`. It owns the ranking, the tone matching, and the send path per invoice type.
+Acione `cobrar-faturas`. Ela é dona da ordem, do ajuste de tom e do caminho de envio por tipo de fatura.
 
-- **Goes in:** the gap amount and the date it lands, from Step 1.
-- **Comes out:** ranked overdue invoices with a drafted reminder each, PayPal-issued invoices queued as PayPal sends and the rest as mail drafts.
+- **Entra:** o valor da falta e a data em que ela ocorre, da Etapa 1.
+- **Sai:** faturas vencidas em ordem, com um lembrete redigido para cada uma; as emitidas pelo PayPal ficam na fila como envios do PayPal, e as demais como rascunhos de e-mail.
 
-Tie the ranking back to Step 1: show what gets collected inside the horizon and whether that actually closes the payroll gap. A reminder that pays in 45 days does nothing for a Friday run — say so.
+Ligue a ordem de volta à Etapa 1: mostre o que é recebido dentro do horizonte e se isso realmente cobre a falta da folha. Um lembrete que é pago em 45 dias não ajuda em nada uma folha de sexta; diga isso.
 
-**Gate — nothing sends without approval.** Drafts only until the owner says send, per reminder or as a batch they name.
+**Aprovação — nada é enviado sem aprovação.** Só rascunhos até o dono dizer para enviar, um a um ou em um lote que ele indicar.
 
-## Step 3 — Stage the run (preparar-folha)
+## Etapa 3 — Preparar a folha (preparar-folha)
 
-Invoke `preparar-folha`. It owns the period setup, the hour totals, the anomaly checks, and the books sync.
+Acione `preparar-folha`. Ela é dona da configuração do período, dos totais de horas, das checagens de anomalia e da sincronização contábil.
 
-- **Goes in:** the pay period, the roster, and the cash verdict from Step 1.
-- **Comes out:** a run sheet person by person, every anomaly flagged against the person it belongs to, totals, and the cash needed on the pay date.
+- **Entra:** o período da folha, a lista de pessoas e o veredito de caixa da Etapa 1.
+- **Sai:** uma folha de conferência pessoa por pessoa, toda anomalia apontada na pessoa a que pertence, os totais e o dinheiro necessário na data de pagamento.
 
-Carry Step 1 forward instead of recomputing it. When `preparar-folha` reports whether the run clears, it uses the forecast this chain already produced, plus anything Step 2 is expected to collect.
+Leve a Etapa 1 adiante em vez de recalculá-la. Quando `preparar-folha` informa se a folha será coberta, usa a previsão que esta cadeia já produziu, mais o que se espera receber com a Etapa 2.
 
-**Gate — the flags, one at a time.** `preparar-folha` walks each anomaly separately. Do not collapse them into a single "looks good?" — each one is a person's pay.
+**Aprovação — os alertas, um de cada vez.** `preparar-folha` percorre cada anomalia separadamente. Não as junte em um único "tudo certo?": cada uma é o pagamento de uma pessoa.
 
-**Gate — the run itself.** With Gusto connected, the run is staged in Gusto (`preparar-folha` writes the approved inputs with `update_payroll`; `run_payroll` is never called). With QuickBooks Payroll connected, the connector holds the reads and no run-staging write, so the outcome is the validated run sheet the owner keys in — what the connector holds today, not a lesser path. Staging holds only when the source actually returned a roster and a schedule: preparar-folha stops the staging path when a connected source reports employees but delivers none, and the chain then ends on the run sheet, stated plainly. **The owner submits it.** With neither, the deliverable is a validated run sheet for manual entry, and that is a complete outcome, not a degraded one. This includes when Gusto reports blockers — the run sheet inherits the blocker list from `preparar-folha`.
+**Aprovação — a própria folha.** Com o Gusto conectado, a folha é preparada no Gusto (`preparar-folha` grava os dados aprovados com `update_payroll`; `run_payroll` nunca é chamado). Com o QuickBooks Payroll conectado, o conector tem as leituras, mas nenhuma gravação para preparar a folha, então o resultado é a folha de conferência validada que o dono digita: é o que o conector guarda hoje, não um caminho inferior. A preparação só vale quando a fonte realmente retornou uma lista de pessoas e um calendário: preparar-folha interrompe a preparação quando uma fonte conectada informa funcionários mas não entrega nenhum, e a cadeia então termina na folha de conferência, com isso dito claramente. **Quem envia é o dono.** Sem nenhum dos dois, a entrega é uma folha de conferência validada para digitação manual, e esse é um resultado completo, não reduzido. Isso inclui o caso em que o Gusto informa bloqueios: a folha de conferência herda a lista de bloqueios de `preparar-folha`.
 
-## Step 4 — Close the loop
+## Etapa 4 — Fechar o ciclo
 
-One recap, in this order: the cash verdict, what was sent and to whom, the projected position if the reminders convert, and the staged run — headcount, total hours, total gross, cash leaving the account, pay date, and any flags left open.
+Um resumo, nesta ordem: o veredito de caixa, o que foi enviado e a quem, a posição projetada se os lembretes derem resultado, e a folha preparada: número de pessoas, total de horas, total bruto, dinheiro que sai da conta, data de pagamento e alertas deixados abertos.
 
-Ray Okonkwo sees it in four lines: cash short USD 4,200 on the 15th, three reminders sent covering USD 6,800, two likely inside the window, run staged for 9 people at USD 18,340 with one missing punch still open on Marcus.
+Ray Okonkwo vê isso em quatro linhas: falta de caixa de USD 4,200 no dia 15, três lembretes enviados cobrindo USD 6,800, dois prováveis dentro do prazo, folha preparada para 9 pessoas em USD 18,340, com uma batida faltante ainda aberta no Marcus.
 
-## Output
+## Saída
 
-**Deliver the Step 4 recap per the owner's stored output preference — never default to a markdown file.** Check the `## Business context` block's `Output preference` (shared style guide rule, `../../compartilhado/estilo-do-artefato.md`):
+**Entregue o resumo da Etapa 4 conforme a preferência de saída salva do dono; nunca use um arquivo markdown como padrão.** Verifique o `Output preference` do bloco `## Business context` (regra do guia de estilo compartilhado, `../../compartilhado/estilo-do-artefato.md`):
 
-- **Visual artifact (the default):** render the recap as an HTML page in the house style — the cash verdict as the lead stat tile, the reminders sent and their projected collections in tabular-nums, and the staged run's totals with a pill on any flag left open. Projected cash is labeled projected.
-- **docx / md / notion / canva preference:** deliver the same content in that form — a DOCX or markdown file, a Notion page created via the connector (named destination, never overwriting), or a Canva Doc created via the Canva connector (a new design each run, named with the date; tables become lists); fall back to the visual artifact if Notion or Canva is not connected — and say that is why.
-- **Best for skill:** use the visual artifact — this output is one screen that answers "can I make payroll".
+- **Artefato visual (o padrão):** apresente o resumo como página HTML no estilo da casa: o veredito de caixa como bloco de número principal, os lembretes enviados e os recebimentos projetados em tabular-nums, e os totais da folha preparada com uma etiqueta em cada alerta aberto. Dinheiro projetado é rotulado como projetado.
+- **Preferência docx / md / notion / canva:** entregue o mesmo conteúdo nessa forma: um arquivo DOCX ou markdown, uma página do Notion criada pelo conector (destino indicado, sem nunca sobrescrever) ou um Canva Doc criado pelo conector do Canva (um design novo a cada execução, com a data no nome; tabelas viram listas); se o Notion ou o Canva não estiver conectado, use o artefato visual e diga que o motivo é esse.
+- **O melhor para a habilidade:** use o artefato visual; este resultado é uma só tela que responde a "consigo pagar a folha?".
 
-## Connector failures
+## Falhas de conector
 
-If no ledger is reachable (MYOB, NetSuite, QuickBooks, Xero, or Zoho Books — whichever the owner uses), stop and say so by category — the forecast is the foundation of the chain. If a payment connector or the mail connector (Gmail or M365) fails, name it and continue with the rest. If the payroll system fails, fall to the run sheet path rather than aborting; the owner still gets a payroll they can run. When the run cannot be staged or synced into the books — blockers, missing write access — say so in the Step 4 recap and deliver the run sheet plus the journal-entry summary for the bookkeeper to key in; `preparar-folha`'s blocker check decides which path applies.
+Se nenhum sistema contábil estiver acessível (MYOB, NetSuite, QuickBooks, Xero ou Zoho Books, o que o dono usar), pare e diga isso por categoria: a previsão é a base da cadeia. Se um conector de pagamentos ou o de e-mail (Gmail ou M365) falhar, cite-o e continue com o resto. Se o sistema de folha falhar, passe para a folha de conferência em vez de abortar; o dono ainda recebe uma folha que pode rodar. Quando a folha não puder ser preparada ou sincronizada com a contabilidade (bloqueios, falta de permissão de gravação), diga isso no resumo da Etapa 4 e entregue a folha de conferência com o resumo dos lançamentos para o contador digitar; a checagem de bloqueios de `preparar-folha` decide qual caminho se aplica.
 
-## What not to do
+## O que não fazer
 
-- **Do not submit payroll.** The chain stages; the owner submits. This holds even when the owner asks it to go ahead.
-- **Do not send a reminder without approval.** Drafts until told otherwise.
-- **Do not skip Step 1 because the owner asked to "just run payroll."** The cash check is thirty seconds and it is the reason this chain exists.
-- **Do not recompute the forecast inside Step 3.** One set of cash numbers, from one place.
-- **Do not batch the anomaly review.** One decision per person per issue.
-- **Do not treat a missing payroll connector as a blocker.** The run sheet is a designed path. Check for QuickBooks Payroll before concluding there is no payroll source; a business on QuickBooks often has it without having Gusto.
-- **Do not promise collected cash as if it landed.** Projected is projected; label it.
-- **Do not reproduce anyone's SSN, date of birth, home address, or bank number** anywhere in the chain's outputs (`../../compartilhado/dados-pessoais.md`).
+- **Não envie a folha.** A cadeia prepara; o dono envia. Isso vale mesmo quando o dono pede para ir em frente.
+- **Não envie um lembrete sem aprovação.** Rascunhos até segunda ordem.
+- **Não pule a Etapa 1 porque o dono pediu para "só rodar a folha".** A conferência do caixa leva trinta segundos e é a razão desta cadeia.
+- **Não recalcule a previsão dentro da Etapa 3.** Um só conjunto de números de caixa, de um só lugar.
+- **Não agrupe a revisão das anomalias.** Uma decisão por pessoa, por problema.
+- **Não trate a falta de um conector de folha como bloqueio.** A folha de conferência é um caminho previsto. Verifique o QuickBooks Payroll antes de concluir que não há fonte de folha; um negócio no QuickBooks muitas vezes o tem sem ter o Gusto.
+- **Não prometa dinheiro a receber como se já tivesse entrado.** Projetado é projetado; rotule.
+- **Não reproduza o SSN, a data de nascimento, o endereço residencial ou o número bancário de ninguém** em nenhuma saída da cadeia (`../../compartilhado/dados-pessoais.md`).
 
-## After the chain
+## Depois da cadeia
 
-Payroll is covered, the reminders are out, and the run is staged for the owner to submit. The natural next step is "pay the bills" — `/pagar-contas` handles the vendor side with the same cash picture on screen. Also nearby: "cash forecast" (`prever-fluxo-de-caixa`) to watch the position as the reminders convert, and "close the month" (`/fechar-o-mes`) when the period wraps. Offer at most three, and skip any offer the owner already declined this session.
+A folha está coberta, os lembretes saíram e a folha está preparada para o dono enviar. O próximo passo natural é "pague as contas": `/pagar-contas` cuida do lado dos fornecedores com a mesma posição de caixa na tela. Também por perto: "previsão de caixa" (`prever-fluxo-de-caixa`), para acompanhar a posição conforme os lembretes derem resultado, e "feche o mês" (`/fechar-o-mes`), quando o período terminar. Ofereça no máximo três e pule qualquer oferta que o dono já recusou nesta sessão.
 
-## Using a tool that isn't listed
+## Usar uma ferramenta que não está na lista
 
-The connectors named in this skill are the tested paths, not a wall. If the owner wants this flow to use a tool that isn't connected or listed, offer `criar-conector` — it checks the connector directory first and connects through Zapier otherwise, never hand-building against a raw API. Once the connection exists, the tool joins this skill like any other optional connector, under the same approval gates.
+Os conectores citados nesta habilidade são os caminhos testados, não uma barreira. Se o dono quiser que este fluxo use uma ferramenta não conectada ou não listada, ofereça `criar-conector`: ela verifica primeiro o diretório de conectores e, se não houver, conecta pelo Zapier, nunca programando à mão sobre uma API bruta. Quando a conexão existe, a ferramenta entra nesta habilidade como qualquer outro conector opcional, com os mesmos pontos de aprovação.
