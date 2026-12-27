@@ -8,6 +8,7 @@
  * system is the only one applied (ADR-007).
  */
 import { z } from "zod";
+import { designSchema } from "../process/schema";
 
 // ---------- Template (questionnaire definition) ----------
 export const FIELD_TYPES = ["text", "url", "textarea", "number", "boolean"] as const;
@@ -81,6 +82,8 @@ export const diagnosticSessionSchema = z
     questionnaire: z.object({ current_stage: z.string().default("A"), answers: z.record(z.string(), answerSchema) }).loose(),
     research: z.object({ state: z.string(), suggestions: z.array(z.unknown()) }).loose().optional(),
     process: processSchema.optional(),
+    /** AS-IS in edition, infrastructure and TO-BE (ADR-0013). Once it has steps, it is the process of the session. */
+    design: designSchema.optional(),
     sources: z.array(z.object({ type: z.string(), ref: z.string() }).loose()).default([]),
   })
   .loose();

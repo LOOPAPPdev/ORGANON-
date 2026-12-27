@@ -9,7 +9,7 @@
 
 ```mermaid
 flowchart LR
-  A["F3.1 STS5<br/>entregue, aguarda conferência"] --> B["F3.2 Diagnóstico"] --> C["F3.3 Desk-OS"] --> D["F3.4 Second Brain"]
+  A["F3.1 STS5<br/>aprovada em 2026-12-27"] --> B["F3.2 Diagnóstico<br/>entregue, aguarda conferência"] --> C["F3.3 Desk-OS"] --> D["F3.4 Second Brain"]
   D --> E["F3.5 Infographics"] --> F["F3.6 Client Studio"] --> G["F3.7 Classroom"] --> H["F3.8 Maestro"]
 ```
 
@@ -69,3 +69,58 @@ Decisões e limites: [ADR-0012](../decisions/ADR-0012-sts5-study.md).
 
 ### Como voltar
 Hoje, reverter o commit basta: nada foi publicado. Depois da publicação, IF houver estudos gravados, THEN o código anterior falha ao abrir os modelos desses projetos, porque não conhece o tipo `system`. Nesse caso, a volta MUST manter a leitura desse tipo ou guardar os estudos antes.
+
+## F3.2 — Diagnóstico AS-IS e TO-BE
+
+```mermaid
+flowchart LR
+  Q["Perguntas<br/>/models/DIAG-NN"] -->|trazer| A["AS-IS<br/>/diagnostico/DIAG-NN/as-is"]
+  A --> B["TO-BE<br/>calculado"]
+  B --> R["Resultado<br/>hoje × depois"]
+  R --> X["Arquivo BPMN 2.0"]
+  R -->|pessoa aprova| E["E3 e E4"]
+  X -.->|P08 aberto| F["Flowable"]
+```
+
+Decisões e limites: [ADR-0013](../decisions/ADR-0013-process-design.md).
+
+| TASK_ID | OWNER | TARGET_PATH | OUTPUT | ACCEPTANCE_CRITERIA → EVIDENCE |
+|---|---|---|---|---|
+| F3.2.1 | services | `packages/abap-core/src/domain/process/` | Etapas, mudanças, cálculo do TO-BE, números, BPMN | Nenhuma ligação solta → `tests/unit/process.test.ts` |
+| F3.2.2 | services | `packages/abap-core/src/server/models.ts`, `api/runs-routes.ts` | Gravação sem perda; 3 rotas em `/api/v1` | Respostas e etapas simultâneas → `tests/integration/process.test.ts` |
+| F3.2.3 | services | `packages/abap-core/src/server/runs/registry.ts` | Workflows `as-is-package` e `to-be-package` | Só gravam depois da aprovação → `process.test.ts` |
+| F3.2.4 | abap-screens | `apps/web/app/routes/projects/` | Lista, visão geral, AS-IS, TO-BE e resultado | Das respostas ao E4 pela tela → `diagnostico.spec.ts` |
+| F3.2.5 | showroom | `apps/showroom/` | 7 telas com dados fictícios | `showroom:check`, `showroom:test` |
+
+**INPUT:** handoff A03 e o questionário que já existia. **SOURCE_PATH:** nenhum código veio de `legacy/**` nem de outro repositório. **DEPENDENCIES:** nenhuma externa nova. Nenhuma migração nova.
+
+### Verificações
+
+| TEST_COMMAND | TEST_RESULT |
+|---|---|
+| `pnpm guard`, `ds:gate`, `showroom:check`, `test:infra` | Passaram |
+| `pnpm check-types`, build do app e do Showroom | Passaram |
+| `pnpm test` | 698 passaram, 1 pulado (já era pulado) |
+| `pnpm e2e` (1440, 1024 e 390; inclui axe) | 447 passaram, 0 falharam, 45 pulados (35 já eram; 10 são os testes novos, que rodam em um só viewport) |
+| `pnpm showroom:test` | 380 passaram |
+| Ler os dois arquivos BPMN com `bpmn-moddle` 9 (fora do repositório) | 0 avisos |
+
+**Corrigido ao olhar e testar as telas:**
+- O caminho do "não" passava por trás de outras caixas.
+- O nome longo de uma etapa era cortado no diagrama e falhava na acessibilidade.
+- A visão BPMN avisava, sem motivo, que o início e o fim estavam fora do desenho.
+- Dois testes de execuções supunham um só entregável no projeto. Agora eles olham a linha do E5.
+
+**Não executado:** produção, D1 remoto, abrir o arquivo no Flowable Modeler, regressão visual, aparelho real e carga.
+
+### BLOCKERS e pendências
+
+| Item | Situação | Quem |
+|---|---|---|
+| P08 Flowable: versão, endereço e credencial | Bloqueia publicar e acompanhar o processo. O arquivo BPMN já sai | Dono |
+| Documentos → RAG → etapas | F3.4 | — |
+| Infográficos do processo | F3.5 | — |
+| Repetição de laços na conta de tempo | Não entra; a tela avisa | Conferência do dono |
+
+### Como voltar
+Reverter o commit basta: nada foi publicado. O código anterior ignora a seção `design` e mostra o diagrama antigo.

@@ -2,6 +2,7 @@
  * "Diagnóstico de processos" template logic (pure): answers → AS-IS process → Mermaid, gaps, adaptive plan.
  * Re-implemented from the bundle's data contract (template.json + session schema), not from its code.
  */
+import { toProcess } from "../process/convert";
 import type { Answer, DiagnosticSession, Process, Template, TemplateField } from "./schemas";
 
 export const allFields = (t: Template): (TemplateField & { stage: string })[] =>
@@ -84,8 +85,19 @@ export function buildProcess(session: DiagnosticSession): Process {
   return { id: `proc-${session.session_id}`, name: str(a.process_name) || "Processo AS-IS", version: 1, status: a.confirmation?.value === true ? "confirmed" : "review_required", nodes, edges, risks };
 }
 
-/** Process shown for a session: the stored (imported/regenerated) one, else derived live from the answers. */
-export const processOf = (session: DiagnosticSession): Process => (session.process && session.process.nodes.length > 0 ? session.process : buildProcess(session));
+/** Process shown for a session: the one in edition, else the stored (imported/regenerated) one, else derived live from the answers. */
+export function processOf(session: DiagnosticSession): Process {
+  const d = session.design;
+  if (d?.steps.length) return toProcess(d.steps, `proc-${session.session_id}`, processName(session), d.problems.map((g) => g.text));
+  return session.process && session.process.nodes.length > 0 ? session.process : buildProcess(session);
+}
+export const processName = (session: DiagnosticSession) => str(session.questionnaire.answers.process_name) || "Processo sem nome";
+/** Runs per month, from the questionnaire. */
+export function perMonthOf(session: DiagnosticSession): number | null {
+  const v = Number(session.questionnaire.answers.frequency_month?.value);
+  return Number.isFinite(v) && v > 0 ? v : null;
+}
+export const systemsOf = (session: DiagnosticSession) => lines(session.questionnaire.answers.systems).flatMap((l) => l.split(/[;,]/)).map((s) => s.trim()).filter(Boolean);
 
 const mmd = (s: string) => s.replace(/"/g, "'").replace(/[\r\n]+/g, " ").slice(0, 120);
 

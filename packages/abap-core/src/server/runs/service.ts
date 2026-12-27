@@ -7,6 +7,9 @@ import { MAX_CONTENT_CHARS } from "../../domain/deliverables";
 import { ClientService } from "../clients";
 import { DeliverableService } from "../deliverables";
 import { GovernanceService, type Clock } from "../governance-service";
+import { perMonthOf, processName } from "../../domain/models";
+import { newDesign } from "../../domain/process";
+import { ModelService } from "../models";
 import { StudyService } from "../studies";
 import { REGISTRY, SkillRefusal, type Registry, type RunState, type StepDef, type ToolId, type Tools } from "./registry";
 
@@ -364,6 +367,11 @@ export class RunService {
     return {
       "governance.read": () => new GovernanceService(this.db, this.clock, row.projectId).listEvaluated(),
       "study.read": async () => (await new StudyService(this.d1, this.clock, row.projectId).get())?.study ?? null,
+      "diagnostic.read": async (id) => {
+        const m = await new ModelService(this.d1, this.clock, row.projectId).get(id);
+        if (m?.kind !== "diagnostic") return null;
+        return { id: m.id, name: processName(m.data), organization: m.data.organization.name, perMonth: perMonthOf(m.data), design: m.data.design ?? newDesign() };
+      },
       "deliverable.publish": async (input) => {
         const [ok] = await this.db.select().from(runApprovals).where(and(eq(runApprovals.runId, row.id), eq(runApprovals.status, "approved"))).orderBy(desc(runApprovals.decidedAt)).limit(1);
         if (!ok?.decidedBy) throw new StepFailure("approval_missing");

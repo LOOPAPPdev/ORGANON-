@@ -20,11 +20,30 @@ const TYPE_LABEL: Record<DiagramNode['type'], string> = {
 
 export const typeLabel = (t: DiagramNode['type']) => TYPE_LABEL[t] ?? t;
 
+const ARC = 28;
+/** Na mesma linha, uma volta ou um salto precisa sair do caminho reto. */
+function detour(a: Box, b: Box): 'below' | 'above' | null {
+  if (a.y !== b.y || a.h !== b.h) return null;
+  if (b.x < a.x) return 'below';
+  return b.x - a.x > 2 * a.w ? 'above' : null;
+}
+
+const backAcross = (a: Box, b: Box) => b.x < a.x && (b.y + b.h < a.y || b.y > a.y + a.h);
+
 /** Caminho entre duas caixas (horizontal ou vertical, pela posição relativa). Mesma regra do domínio de diagramas. */
 export function edgePath(a: Box, b: Box): string {
+  const side = detour(a, b);
+  if (side) {
+    // Volta por baixo; salto por cima. Assim a linha não passa por dentro das outras caixas.
+    const [ax, bx] = [a.x + a.w / 2, b.x + b.w / 2];
+    const y = side === 'below' ? a.y + a.h : a.y;
+    const out = side === 'below' ? y + ARC : y - ARC;
+    return `M${ax},${y} C${ax},${out} ${bx},${out} ${bx},${y}`;
+  }
   const ac = { x: a.x + a.w / 2, y: a.y + a.h / 2 };
   const bc = { x: b.x + b.w / 2, y: b.y + b.h / 2 };
-  if (Math.abs(bc.x - ac.x) >= Math.abs(bc.y - ac.y)) {
+  // Volta para outra raia: passa pelo vão entre as raias.
+  if (!backAcross(a, b) && Math.abs(bc.x - ac.x) >= Math.abs(bc.y - ac.y)) {
     const right = bc.x >= ac.x;
     const sx = right ? a.x + a.w : a.x;
     const tx = right ? b.x : b.x + b.w;
@@ -38,6 +57,16 @@ export function edgePath(a: Box, b: Box): string {
   return `M${ac.x},${sy} C${ac.x},${my} ${bc.x},${my} ${bc.x},${ty}`;
 }
 
+/** Condição de uma decisão, perto da chegada: as duas saídas partem do mesmo ponto. */
+function labelAt(a: Box, b: Box) {
+  const side = detour(a, b);
+  if (side) return { x: (a.x + a.w / 2 + b.x + b.w / 2) / 2, y: side === 'below' ? a.y + a.h + ARC - 2 : a.y - ARC + 14 };
+  if (backAcross(a, b)) return { x: (a.x + a.w / 2 + b.x + b.w / 2) / 2, y: (b.y < a.y ? b.y + b.h + a.y : a.y + a.h + b.y) / 2 + 4 };
+  const [dx, dy] = [b.x + b.w / 2 - a.x - a.w / 2, b.y + b.h / 2 - a.y - a.h / 2];
+  if (Math.abs(dx) >= Math.abs(dy)) return { x: dx >= 0 ? b.x - 24 : b.x + b.w + 24, y: b.y + b.h / 2 - 8 };
+  return { x: b.x + b.w / 2 + 20, y: dy >= 0 ? b.y - 12 : b.y + b.h + 20 };
+}
+
 const EDGE_CLASS: Record<EdgeKind, string> = {
   flow: 'stroke-[var(--viz-ink)]',
   dependency: 'stroke-[var(--viz-ink)]',
@@ -47,6 +76,14 @@ const EDGE_CLASS: Record<EdgeKind, string> = {
 const ARROW: Record<EdgeKind, boolean> = { flow: true, dependency: true, hierarchy: false, association: false };
 
 const clip = (t: string, n: number) => (t.length > n ? `${t.slice(0, n - 1)}…` : t);
+
+/** Quebra o nome entre palavras, em até duas linhas. O que sobra é cortado com "…". */
+function twoLines(t: string): string[] {
+  const words = t.trim().split(/\s+/);
+  let first = clip(words.shift() ?? '', 24);
+  while (words.length && first.length + 1 + words[0]!.length <= 24) first += ` ${words.shift()}`;
+  return words.length ? [first, clip(words.join(' '), 24)] : [first];
+}
 
 export function DiagramCanvas({ graph, projection: p, selectedId, onSelect }: {
   graph: Graph;
@@ -119,7 +156,7 @@ export function DiagramCanvas({ graph, projection: p, selectedId, onSelect }: {
         const b = p.placements[e.to];
         if (!a || !b) return null;
         const hl = touches(e);
-        return (
+        const line = (
           <path
             key={e.id}
             d={edgePath(a, b)}
@@ -128,18 +165,30 @@ export function DiagramCanvas({ graph, projection: p, selectedId, onSelect }: {
             markerEnd={ARROW[e.kind] ? `url(#${hl ? arrowHl : arrow})` : undefined}
           />
         );
+        if (!e.label) return line;
+        const at = labelAt(a, b);
+        return (
+          <g key={e.id}>
+            {line}
+            <text x={at.x} y={at.y} textAnchor="middle" className="fill-[var(--color-text)] stroke-[var(--color-surface)] stroke-[4] text-label font-[var(--weight-title)] [paint-order:stroke]">{e.label}</text>
+          </g>
+        );
       })}
 
       {nodes.map((n) => {
         const b = p.placements[n.id]!;
         const selected = n.id === selectedId;
+        const lines = twoLines(n.label);
+        const subtitle = n.subtitle && clip(n.subtitle, 26);
+        // O nome acessível começa pelo texto visível. Se algo foi cortado, o texto inteiro vem depois.
+        const cut = lines.join(' ') !== n.label.trim().replace(/\s+/g, ' ') || subtitle !== n.subtitle;
         return (
           <g
             key={n.id}
             role="button"
             tabIndex={0}
             aria-pressed={selected}
-            aria-label={[`${typeLabel(n.type)} · ${n.id}`, n.label, n.subtitle, n.unvalidated && '(não validado)'].filter(Boolean).join(' ')}
+            aria-label={[`${typeLabel(n.type)} · ${n.id}`, ...lines, subtitle, cut && `${n.label} ${n.subtitle ?? ''}`, n.unvalidated && '(não validado)'].filter(Boolean).join(' ')}
             data-node-id={n.id}
             onClick={() => onSelect(n.id)}
             onKeyDown={(ev) => {
@@ -166,12 +215,14 @@ export function DiagramCanvas({ graph, projection: p, selectedId, onSelect }: {
               {typeLabel(n.type)} · {clip(n.id, 14)}
             </text>
             {/* Espaços entre os textos: o conteúdo lido coincide com o nome acessível (WCAG 2.5.3). */ ' '}
-            <text x={b.x + 12} y={b.y + 42} className="fill-[var(--color-text)] text-label font-[var(--weight-title)]">
-              {clip(n.label, 24)}
-            </text>{' '}
-            {n.subtitle && (
-              <text x={b.x + 12} y={b.y + 60} className="fill-[var(--color-text-muted)] text-label">
-                {clip(n.subtitle, 26)}
+            {lines.map((l, i) => (
+              <text key={i} x={b.x + 12} y={b.y + 40 + (lines.length === 1 ? 2 : i * 15)} className="fill-[var(--color-text)] text-label font-[var(--weight-title)]">
+                {l}{' '}
+              </text>
+            ))}
+            {subtitle && (
+              <text x={b.x + 12} y={b.y + (lines.length === 1 ? 60 : 71)} className="fill-[var(--color-text-muted)] text-label">
+                {subtitle}
               </text>
             )}
           </g>

@@ -14,12 +14,12 @@ export const Claim = ({ basis, source }: { basis: Basis; source: string }) => (
   </span>
 );
 
-function Control({ f, study, value }: { f: FieldDef; study: Study; value?: unknown }) {
+export function Control<S>({ f, study, value }: { f: FieldDef<S>; study: S; value?: unknown }) {
   const text = Array.isArray(value) ? value.join('\n') : value === undefined || value === null ? '' : String(value);
   if (f.kind === 'check')
     return (
       <label className="flex min-h-[var(--hit-min)] items-center gap-3 text-body">
-        <input type="checkbox" name={f.name} className="size-5" /> {f.label}
+        <input type="checkbox" name={f.name} defaultChecked={value === true} className="size-5" /> {f.label}
       </label>
     );
   if (f.kind === 'select')
@@ -36,7 +36,7 @@ function Control({ f, study, value }: { f: FieldDef; study: Study; value?: unkno
         <Textarea name={f.name} rows={f.kind === 'long' ? 3 : 4} maxLength={f.max} defaultValue={text} />
       </Field>
     );
-  return <Input label={f.optional ? `${f.label} (opcional)` : f.label} name={f.name} hint={f.hint} type={f.kind === 'date' ? 'date' : 'text'} inputMode={f.kind === 'number' ? 'decimal' : undefined} maxLength={f.max} required={!f.optional} autoComplete="off" />;
+  return <Input label={f.optional ? `${f.label} (opcional)` : f.label} name={f.name} hint={f.hint} type={f.kind === 'date' ? 'date' : 'text'} inputMode={f.kind === 'number' ? 'decimal' : undefined} maxLength={f.max} required={!f.optional} defaultValue={f.kind === 'number' ? text.replace('.', ',') : text} autoComplete="off" />;
 }
 
 /** Parte do estudo salva inteira. O formulário volta ao texto gravado só quando esta parte muda. */

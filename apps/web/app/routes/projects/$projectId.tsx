@@ -18,6 +18,7 @@ const SECTIONS = [
   { to: 'evidence', label: 'Evidências', staffOnly: true },
   { to: 'sheets', label: 'Planilha', staffOnly: true },
   { to: 'docs', label: 'Docs', staffOnly: true },
+  { to: 'diagnostico', label: 'Diagnóstico', staffOnly: true },
   { to: 'models', label: 'Modelos', staffOnly: true },
   { to: 'runs', label: 'Execuções', staffOnly: true },
   { to: 'studio', label: 'Studio', staffOnly: false },

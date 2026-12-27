@@ -73,6 +73,7 @@ export const RUN_ERROR_LABEL: Record<string, string> = {
   skill_input_invalid: 'A etapa recebeu dados fora do formato. Confira se os dados que ela lê estão preenchidos.',
   skill_output_invalid: 'A etapa devolveu dados fora do formato. Nada foi gravado.',
   study_incomplete: 'O estudo STS5 ainda não tem mapa, laços e intervenções. Conclua essas partes e retome.',
+  process_incomplete: 'O processo ainda não está completo. Abra o Diagnóstico, resolva o que falta e gere de novo.',
   approval_missing: 'Faltou a aprovação de uma pessoa. Nada foi gravado.',
   workflow_version_missing: 'A versão deste workflow não existe mais.',
 };

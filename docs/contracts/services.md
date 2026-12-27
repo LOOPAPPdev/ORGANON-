@@ -151,6 +151,9 @@ Todas em `/api/v1`. Cada rota confere papel e projeto no servidor. Sem o portão
 | `POST /runs/:runId/cancel`, `/resume` | `run.write` | `resume` responde 409 `busy` se já há executor |
 | `GET /projects/:id/study` | `model.read` | Estudo STS5, atividades e laços (ADR-0012) |
 | `POST /projects/:id/study/commands` | `model.write` | Um comando: `set`, `add` ou `remove`. 409 se outra pessoa mudou a mesma parte |
+| `GET /projects/:id/diagnostics/:modelId` | `model.read` | AS-IS, TO-BE calculado e números (ADR-0013) |
+| `POST /projects/:id/diagnostics/:modelId/commands` | `model.write` | Um comando: `bring`, `add`, `edit`, `remove` ou `move`. 409 se outra pessoa mudou o item |
+| `GET /projects/:id/diagnostics/:modelId/bpmn?side=as-is\|to-be` | `model.read` | Arquivo BPMN 2.0. 409 se o fluxo está incompleto |
 | `GET /projects/:id/deliverables`, `/:deliverableId?version=` | `deliverable.read` | |
 | `POST /projects/:id/deliverables` | `deliverable.write` | Nasce rascunho. Exige `Idempotency-Key` e fonte |
 | `GET`/`PUT /projects/:id/client` | `client.read` / `client.manage` | 409 `client_locked` depois do primeiro uso |

@@ -16,7 +16,7 @@ const createBody = z.union([
   z.object({ template: z.string().max(60) }),
   z.object({ import: z.unknown(), source: z.string().max(200).default("api"), replace: z.boolean().default(false) }),
 ]);
-const STATUS: Record<ModelError["code"], 400 | 404 | 409> = { invalid_model: 400, unknown_template: 400, wrong_kind: 400, model_exists: 409, not_found: 404 };
+const STATUS: Record<ModelError["code"], 400 | 404 | 409> = { invalid_model: 400, unknown_template: 400, wrong_kind: 400, model_exists: 409, in_design: 409, busy: 409, not_found: 404 };
 
 /**
  * Project models (ADR-008):

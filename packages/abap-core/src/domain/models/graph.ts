@@ -4,7 +4,7 @@
  */
 import type { DiagramEdge, DiagramNode, Graph } from "../diagram/model";
 import { processOf } from "./diagnostic";
-import type { DiagnosticSession, FlowModel, OrgModel } from "./schemas";
+import type { DiagnosticSession, FlowModel, OrgModel, Process } from "./schemas";
 
 const NOT_VALIDATED = /n[ãa]o validad|rascunho|draft|por confirmar|inferid|validar/i;
 
@@ -92,8 +92,14 @@ export function fromOrgModel(m: OrgModel, graphId = m.id): Graph {
 /** Diagnostic session: its AS-IS process (stored or derived from the answers). */
 export function fromDiagnostic(s: DiagnosticSession, graphId: string, title: string): Graph {
   const p = processOf(s);
+  return { ...fromProcess(p, graphId, title), notes: [`Diagnóstico ${s.organization.name} · ${p.status}`, ...p.risks.map((r) => `Risco: ${r}`)] };
+}
+
+/** Any process: lanes are the actors, order is the order of the list. */
+export function fromProcess(p: Process, graphId: string, title: string): Graph {
   const actors = [...new Set(p.nodes.map((n) => n.actor ?? "").filter(Boolean))];
-  const lanes = actors.length > 0 ? [...actors, "—"] : [];
+  const orphan = p.nodes.some((n) => (n.type === "task" || n.type === "decision") && !n.actor);
+  const lanes = actors.length > 0 ? [...actors, ...(orphan ? ["—"] : [])] : [];
   let order = 0;
   const nodes: DiagramNode[] = p.nodes.map((n) => ({
     id: n.id,
@@ -106,7 +112,7 @@ export function fromDiagnostic(s: DiagnosticSession, graphId: string, title: str
     data: { actor: n.actor ?? "", verification: n.verification ?? "unverified", origin: n.origin ?? "", source: n.source_ref ?? "" },
   }));
   const ids = new Set(nodes.map((n) => n.id));
-  const edges: DiagramEdge[] = p.edges.filter((e) => ids.has(e.source) && ids.has(e.target)).map((e) => ({ id: e.id, from: e.source, to: e.target, kind: "flow" }));
+  const edges: DiagramEdge[] = p.edges.filter((e) => ids.has(e.source) && ids.has(e.target)).map((e) => ({ id: e.id, from: e.source, to: e.target, kind: "flow", ...(e.label ? { label: e.label } : {}) }));
   return {
     id: graphId,
     title,
@@ -115,6 +121,6 @@ export function fromDiagnostic(s: DiagnosticSession, graphId: string, title: str
     edges,
     lanes,
     groups: [],
-    notes: [`Diagnóstico ${s.organization.name} · ${p.status}`, ...p.risks.map((r) => `Risco: ${r}`)],
+    notes: [],
   };
 }

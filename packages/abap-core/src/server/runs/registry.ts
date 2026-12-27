@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { deliverableTypeName, sourceSchema, type NewDeliverable } from "../../domain/deliverables";
+import { compileProcess, designSchema, missingFor, processPackageSchema, SIDES } from "../../domain/process";
 import { compilePackage, missingForPackage, packageSchema, STUDY_ID, studySchema, type Study } from "../../domain/sts5";
 import type { ActivityRecord } from "../governance-service";
 
@@ -8,11 +9,16 @@ import type { ActivityRecord } from "../governance-service";
  * declared in `polis.workflow.yaml` are a demonstration and join this catalog only when they get a skill that runs.
  */
 
+/** Diagnostic as the packages read it. */
+export const diagnosticSnapshot = z.object({ id: z.string(), name: z.string(), organization: z.string(), perMonth: z.number().nullable(), design: designSchema });
+
 /** Operations a skill may ask for. The runtime records each call as `tool.requested` before running it. */
 export interface Tools {
   "governance.read": () => Promise<ActivityRecord[]>;
   /** The STS5 study of the run's own project. `null` when there is none. */
   "study.read": () => Promise<Study | null>;
+  /** One diagnostic of the run's own project: its process design and what the package needs to say about it. */
+  "diagnostic.read": (id: string) => Promise<z.output<typeof diagnosticSnapshot> | null>;
   /** Refused by the server unless a person approved the run (the approval is read from the database). */
   "deliverable.publish": (input: NewDeliverable) => Promise<{ id: string; version: number }>;
 }
@@ -27,7 +33,7 @@ export interface SkillContext {
 
 /** A skill that cannot work with what it read. The code is recorded in the run and explained on the screen. */
 export class SkillRefusal extends Error {
-  constructor(readonly code: "study_incomplete") {
+  constructor(readonly code: "study_incomplete" | "process_incomplete") {
     super(code);
   }
 }
@@ -71,6 +77,8 @@ export interface WorkflowDef {
   title: string;
   description: string;
   input: z.ZodType<Record<string, unknown>>;
+  /** Section of the project where the person chooses the input. Without it, the workflow starts with no input. */
+  startsIn?: string;
   steps: readonly StepDef[];
 }
 
@@ -213,6 +221,77 @@ const publishStudy = defineSkill({
   run: (pack, { tools }) => tools["deliverable.publish"]({ id: "sts5-package", type: "E8", title: pack.title, content: pack, sources: [{ kind: "model", ref: `${STUDY_ID}@${pack.study.revision}` }] }),
 });
 
+// ---------- AS-IS (E3) and TO-BE (E4). Fixed rules, no AI. ----------
+
+const processInput = z.object({ side: z.enum(SIDES), diagnostic: diagnosticSnapshot });
+const readDiagnostic = defineSkill({
+  id: "process.snapshot",
+  version: 1,
+  title: "Ler o processo do diagnóstico",
+  tools: ["diagnostic.read"],
+  input: z.object({ modelId: z.string() }),
+  output: diagnosticSnapshot,
+  run: async ({ modelId }, { tools, say }) => {
+    const d = await tools["diagnostic.read"](modelId);
+    if (!d) throw new SkillRefusal("process_incomplete");
+    await say(`${d.id} na revisão ${d.design.revision}`);
+    return d;
+  },
+});
+
+const compileSide = defineSkill({
+  id: "process.compile",
+  version: 1,
+  title: "Montar o documento do processo",
+  tools: [],
+  input: processInput,
+  output: processPackageSchema,
+  run: async ({ side, diagnostic: { design, ...about } }, { say }) => {
+    if (missingFor(design, side).length) throw new SkillRefusal("process_incomplete");
+    const pack = compileProcess(design, side, about);
+    await say(`${(pack.target ?? design.steps).length} etapas; ${pack.gaps.length} lacunas`);
+    return pack;
+  },
+});
+
+const publishSide = defineSkill({
+  id: "process.publish",
+  version: 1,
+  title: "Gravar a versão aprovada",
+  tools: ["deliverable.publish"],
+  input: processPackageSchema,
+  output: publication,
+  run: (pack, { tools }) =>
+    tools["deliverable.publish"]({ id: `${pack.side}-${pack.diagnostic.id.toLowerCase()}`, type: pack.side === "to-be" ? "E4" : "E3", title: pack.title, content: pack, sources: [{ kind: "model", ref: `${pack.diagnostic.id}@${pack.diagnostic.revision}` }] }),
+});
+
+/** Same steps for both sides; only the deliverable changes. */
+const processWorkflow = (side: (typeof SIDES)[number], title: string, description: string): WorkflowDef => ({
+  id: `${side}-package`,
+  version: 1,
+  title,
+  description,
+  startsIn: "diagnostico",
+  input: z.object({ modelId: z.string().regex(/^DIAG-\d{2}$/) }).strict(),
+  steps: [
+    { id: "ler", title: "Ler o processo", kind: "skill", agent: "process-analyst", skill: "process.snapshot", input: (_s, i) => ({ modelId: i.modelId }) },
+    { id: "montar", title: "Montar o documento", kind: "skill", agent: "process-analyst", skill: "process.compile", input: (s) => ({ side, diagnostic: s.outputs.ler }) },
+    {
+      id: "revisar",
+      title: "Aprovar o documento",
+      kind: "approval",
+      preview: "montar",
+      summary: (s) => {
+        const p = processPackageSchema.parse(s.outputs.montar);
+        return side === "to-be"
+          ? `Gravar o TO-BE. Etapas: ${p.before.steps} hoje, ${p.after!.steps} depois. Mudanças: ${p.design.changes.length}. Lacunas: ${p.gaps.length}.`
+          : `Gravar o AS-IS. Etapas: ${p.before.steps}. Sistemas: ${p.design.systems.length}. Problemas: ${p.design.problems.length}. Lacunas: ${p.gaps.length}.`;
+      },
+    },
+    { id: "gravar", title: "Gravar a versão", kind: "skill", agent: "process-analyst", skill: "process.publish", input: (s) => s.outputs.montar },
+  ],
+});
+
 export const REGISTRY = defineRegistry({
   agents: [
     {
@@ -229,8 +308,15 @@ export const REGISTRY = defineRegistry({
       skills: ["study.snapshot", "sts5.compile", "sts5.publish"],
       tools: ["study.read", "deliverable.publish"],
     },
+    {
+      id: "process-analyst",
+      name: "Analista de processos",
+      kind: "rules",
+      skills: ["process.snapshot", "process.compile", "process.publish"],
+      tools: ["diagnostic.read", "deliverable.publish"],
+    },
   ],
-  skills: [readGovernance, compileRoadmap, publishRoadmap, readStudy, compileStudy, publishStudy],
+  skills: [readDiagnostic, compileSide, publishSide, readGovernance, compileRoadmap, publishRoadmap, readStudy, compileStudy, publishStudy],
   workflows: [
     {
       id: "roadmap-from-governance",
@@ -276,5 +362,7 @@ export const REGISTRY = defineRegistry({
         { id: "gravar", title: "Gravar a versão", kind: "skill", agent: "sts5-packager", skill: "sts5.publish", input: (s) => s.outputs.montar },
       ],
     },
+    processWorkflow("as-is", "E3 · AS-IS e infraestrutura", "Lê o processo de hoje, monta o documento, espera a sua aprovação e grava a versão."),
+    processWorkflow("to-be", "E4 · TO-BE", "Aplica as mudanças ao AS-IS, compara os dois lados, espera a sua aprovação e grava a versão."),
   ],
 });

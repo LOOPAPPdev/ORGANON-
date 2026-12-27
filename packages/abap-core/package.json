@@ -14,7 +14,8 @@
     "./projects": "./src/domain/projects/index.ts",
     "./studio": "./src/domain/studio/index.ts",
     "./deliverables": "./src/domain/deliverables/index.ts",
-    "./sts5": "./src/domain/sts5/index.ts"
+    "./sts5": "./src/domain/sts5/index.ts",
+    "./process": "./src/domain/process/index.ts"
   },
   "scripts": {
     "test": "vitest run",

@@ -1,9 +1,8 @@
 import { FormDraft } from '../../lib/drafts';
-import { useId, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { data, Form, Link, redirect, useActionData, useLoaderData, useSearchParams, type ActionFunctionArgs, type LoaderFunctionArgs } from 'react-router';
-import { Button, Card, Field, Heading, Input, PageHeader, SegmentedControl, Table, TabPanel, Tabs, Textarea, type TableColumn } from '@organon/ui';
+import { Button, Card, Field, Heading, Input, PageHeader, Table, Tabs, Textarea, type TableColumn } from '@organon/ui';
 import { actorFrom, ModelError, modelsFrom, type StoredModel } from '@organon/abap-core/server';
-import { project as projectView, VIEW_LABELS, type Graph, type ViewId } from '@organon/abap-core/diagram';
 import {
   adaptivePlan,
   DIAGNOSTIC_TEMPLATE,
@@ -20,7 +19,7 @@ import {
   type FlowModel,
   type TemplateField,
 } from '@organon/abap-core/models';
-import { DiagramCanvas, Inspector, typeLabel } from './components/DiagramCanvas';
+import { ModelCanvas } from './components/ModelCanvas';
 import { Notice, ProjectRouteError } from './components/feedback';
 import { mayDo, requireCan, requireProject } from './lib/access.server';
 import { GAP_LABEL, isoMinute, MODEL_KIND_LABEL, projectPath } from './lib/labels';
@@ -62,49 +61,6 @@ export async function action({ context, params, request }: ActionFunctionArgs) {
     throw e;
   }
   return data({ error: 'Ação desconhecida.' }, { status: 400 });
-}
-
-/** Visões espaciais do domínio (a "tutorial" é sequencial: coberta pela lista Estrutura). */
-const SPATIAL: ViewId[] = ['bpmn', 'orgchart', 'infographic', 'complex'];
-
-/** Canvas de leitura + Estrutura (alternativa por teclado/leitor de tela) + Inspector. */
-export function ModelCanvas({ graph, initialView }: { graph: Graph; initialView: ViewId }) {
-  const [view, setView] = useState<ViewId>(initialView);
-  const views = useId();
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const projection = useMemo(() => projectView(graph, view), [graph, view]);
-  return (
-    <div className="flex flex-col gap-4">
-      <SegmentedControl idBase={views} label="Visão do diagrama" items={SPATIAL.map((v) => ({ id: v, label: VIEW_LABELS[v] }))} value={view} onChange={setView} />
-      <TabPanel idBase={views} id={view} className="flex flex-col gap-4">
-      {projection.warnings.length > 0 && <Notice tone="error">{projection.warnings.join(' ')}</Notice>}
-      <div className="grid gap-[var(--grid-gutter)] xl:grid-cols-[minmax(0,1fr)_minmax(0,20rem)]">
-        <div className="max-h-[36rem] overflow-auto rounded-media border border-line bg-gradient-panel p-4">
-          <DiagramCanvas graph={graph} projection={projection} selectedId={selectedId} onSelect={setSelectedId} />
-        </div>
-        <Card className="flex flex-col gap-4 p-5">
-          <Heading level={3} size="h4">Inspector</Heading>
-          <Inspector graph={graph} projection={projection} selectedId={selectedId} onSelect={setSelectedId} viewLabel={VIEW_LABELS[view]} />
-        </Card>
-      </div>
-      </TabPanel>
-      <details className="rounded-panel border border-line p-4">
-        <summary className="min-h-[var(--hit-min)] cursor-pointer text-cta font-[var(--weight-title)]">Estrutura ({graph.nodes.length} elementos)</summary>
-        <ul className="mt-2 flex flex-col divide-y divide-line" data-testid="model-structure">
-          {graph.nodes.map((n) => (
-            <li key={n.id}>
-              <button type="button" onClick={() => setSelectedId(n.id)} aria-pressed={n.id === selectedId} className="flex min-h-[var(--hit-min)] w-full items-center gap-3 px-2 text-left text-body hover:bg-field aria-pressed:bg-action-soft">
-                <span className="font-mono text-label text-muted">{n.id}</span>
-                <span className="flex-1">{n.label}</span>
-                <span className="text-label text-muted">{typeLabel(n.type)}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      </details>
-      <p className="text-label text-muted">Borda tracejada = não validado. Mesmo grafo em todas as visões: trocar a visão não altera IDs nem relações.</p>
-    </div>
-  );
 }
 
 function QuestionField({ f, value }: { f: TemplateField; value: string | number | boolean | undefined }) {
@@ -149,6 +105,7 @@ function DiagnosticView({ model, busy, canWrite }: { model: Diagnostic; busy: bo
   const answers = model.data.questionnaire.answers;
   const progress = progressOf(template, model.data);
   const process = processOf(model.data);
+  const editing = Boolean(model.data.design?.steps.length);
   const graph = useMemo(() => fromDiagnostic(model.data, model.id, model.title), [model]);
   const gaps = gapsOf(template, model.data);
   const plan = adaptivePlan(template, model.data);
@@ -239,14 +196,15 @@ function DiagnosticView({ model, busy, canWrite }: { model: Diagnostic; busy: bo
                   ) : (
                     <ModelCanvas graph={graph} initialView={graph.lanes.length > 0 ? 'bpmn' : 'complex'} />
                   )}
-                  {canWrite && (
+                  <Link to={projectPath(model.projectId, `diagnostico/${model.id}`)} className="inline-flex min-h-[var(--hit-min)] items-center text-body text-action underline">Editar o AS-IS e desenhar o TO-BE</Link>
+                  {!editing && canWrite && (
                     <Form method="post">
                       <input type="hidden" name="intent" value="regenerate" />
                       <Button type="submit" variant="secondary" size="sm" loading={busy} disabled={busy}>Gerar diagrama a partir das respostas</Button>
                     </Form>
                   )}
                   <p className="text-label text-muted">
-                    Substitui o diagrama guardado ({model.data.process ? `${model.data.process.nodes.length} nós, ${model.source}` : 'nenhum'}) pelo derivado das respostas.
+                    {editing ? 'Este diagrama vem da área Diagnóstico.' : <>Substitui o diagrama guardado ({model.data.process ? `${model.data.process.nodes.length} nós, ${model.source}` : 'nenhum'}) pelo derivado das respostas.</>}
                   </p>
                 </div>
               ),

@@ -1,4 +1,5 @@
 /** FICTITIOUS data for the storyboard. Same shapes as the loaders of apps/web (and their tests). No client data. */
+import { applyDesign, compileProcess, newDesign, type DesignCommand } from '@organon/abap-core/process';
 import { applyCommand, compilePackage, newStudy, type StudyCommand } from '@organon/abap-core/sts5';
 export const PROJECT = { id: 'prj-02-acme', code: 'PRJ-02', name: 'Acme' };
 export const ACCOUNT = { label: 'pessoa@exemplo.test', canLogout: true };
@@ -212,4 +213,30 @@ export const STUDY_EMPTY = { project: PROJECT, study: newStudy(PROJECT.name), sa
 export const RUN_PACKAGE = {
   ...RUN_DETAIL, title: 'E8 · Pacote STS5', roadmap: null, pack: compilePackage(STUDY),
   approval: { ...RUN_DETAIL.approval, summary: 'Gravar o pacote STS5. Atores: 3. Laços: 2. Intervenções: 1. Lacunas: 2.' },
+};
+
+// Diagnóstico AS-IS / TO-BE: empresa fictícia, montada pelos mesmos comandos do produto.
+const DESIGN_STEPS: DesignCommand[] = [
+  { op: 'add', list: 'steps', item: { name: 'Receber pedido por e-mail', actor: 'Vendas', minutes: 10, basis: 'fato', source: 'Entrevista fictícia' } },
+  { op: 'add', list: 'steps', item: { name: 'Digitar pedido na planilha', actor: 'Vendas', minutes: 20, ...h } },
+  { op: 'add', list: 'steps', item: { name: 'Pedido está completo?', kind: 'decisao', actor: 'Operação', minutes: 5, no: 'P1', ...h } },
+  { op: 'add', list: 'steps', item: { name: 'Conferir de novo', actor: 'Financeiro', minutes: 15, ...h } },
+  { op: 'add', list: 'steps', item: { name: 'Separar e entregar', actor: 'Operação', minutes: 30, ...h } },
+  { op: 'add', list: 'systems', item: { name: 'Planilha de pedidos', use: 'Registro dos pedidos', link: 'manual', ...h } },
+  { op: 'add', list: 'problems', item: { text: 'O mesmo pedido é digitado duas vezes', step: 'P2', ...h } },
+  { op: 'add', list: 'problems', item: { text: 'A conferência se repete', step: 'P4', ...h } },
+  { op: 'add', list: 'changes', item: { kind: 'automatizar', step: 'P2', system: 'T6', minutes: 1, solves: 'G7', effect: 'Menos digitação', assumption: 'O pedido chega em formulário', criterion: 'Minutos por pedido' } },
+  { op: 'add', list: 'changes', item: { kind: 'remover', step: 'P4', solves: 'G8', effect: 'Uma conferência só', assumption: 'A primeira conferência basta', criterion: 'Erros por mês' } },
+  { op: 'add', list: 'changes', item: { kind: 'incluir', step: 'P5', name: 'Avisar o cliente', actor: 'Vendas', minutes: 2, effect: 'Cliente informado', assumption: 'O contato está atualizado', criterion: 'Reclamações por mês' } },
+];
+const DESIGN = DESIGN_STEPS.reduce((d, c) => applyDesign(d, c, newDesign), newDesign());
+export const DIAGNOSTIC = {
+  project: PROJECT, id: 'DIAG-01', part: '', name: 'Pedidos', organization: 'Empresa fictícia', perMonth: 120, design: DESIGN, known: 0, progress: { answered: 14, total: 18 },
+  levers: [], saved: { at: '2026-12-04T10:00:00Z', by: 'pessoa@exemplo.test' }, hasClient: true, canWrite: true, canRun: true, key: 'k',
+};
+export const DIAGNOSTIC_EMPTY = { ...DIAGNOSTIC, design: newDesign(), known: 4 };
+export const DIAGNOSTICS = { project: PROJECT, canWrite: true, items: [{ id: 'DIAG-01', name: 'Pedidos', organization: 'Empresa fictícia', steps: 5, changes: 3, updatedAt: '2026-12-04T10:00:00Z', updatedBy: 'pessoa@exemplo.test' }] };
+export const RUN_PROCESS = {
+  ...RUN_DETAIL, title: 'E4 · TO-BE', roadmap: null, process: compileProcess(DESIGN, 'to-be', { id: 'DIAG-01', name: 'Pedidos', organization: 'Empresa fictícia', perMonth: 120 }),
+  approval: { ...RUN_DETAIL.approval, summary: 'Gravar o TO-BE. Etapas: 5 hoje, 5 depois. Mudanças: 3. Lacunas: 0.' },
 };

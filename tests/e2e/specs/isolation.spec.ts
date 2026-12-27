@@ -55,7 +55,7 @@ test.describe('isolamento por projeto (API /api/v1)', () => {
 
   test('convidado: /hub e /sts5 voltam ao próprio studio, sem conteúdo da equipe', async ({ page, baseURL }) => {
     await asGuest(page, baseURL!);
-    for (const path of ['/hub', '/sts5', `/sts5/mapping?projeto=${creds.own}`]) {
+    for (const path of ['/hub', '/sts5', `/sts5/mapping?projeto=${creds.own}`, `/projects/${creds.own}/diagnostico`]) {
       await page.goto(path);
       expect(new URL(page.url()).pathname, path).toBe(`/projects/${creds.own}/studio`);
       await expect(page.getByRole('navigation', { name: 'Principal' }).getByRole('link', { name: 'STS5' })).toHaveCount(0);

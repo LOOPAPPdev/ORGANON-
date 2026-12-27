@@ -23,7 +23,7 @@ export async function loader({ context, params }: LoaderFunctionArgs) {
     clients: !client && canLink ? await clients.list() : [],
     canLink,
     canRun: mayDo(context, 'run.write', project.id),
-    workflows: REGISTRY.workflows.map((w) => ({ id: w.id, version: w.version, title: w.title, description: w.description })),
+    workflows: REGISTRY.workflows.map((w) => ({ id: w.id, version: w.version, title: w.title, description: w.description, startsIn: w.startsIn ?? null })),
     runs: runs.map((r) => ({ id: r.id, workflowId: r.workflowId, version: r.workflowVersion, status: r.status, createdBy: r.createdBy, createdAt: r.createdAt })),
     deliverables: deliverables.map((d) => ({ id: d.id, type: d.type, title: d.title, version: d.version, status: d.status, runId: d.runId, createdAt: d.createdAt, reviewedBy: d.reviewedBy })),
     /** Uma chave por tela aberta: clicar duas vezes não cria duas execuções. */
@@ -120,12 +120,12 @@ export default function Runs() {
           <Card key={w.id} pad="density" className="flex flex-col gap-3">
             <Heading level={2} size="h3">{w.title}</Heading>
             <p className="text-body text-muted">{w.description}</p>
-            <Form method="post">
+            {w.startsIn ? <div><Button href={projectPath(d.project.id, w.startsIn)} variant="secondary" aria-label={`Escolher o diagnóstico para ${w.title}`}>Escolher o diagnóstico</Button></div> : <Form method="post">
               <input type="hidden" name="intent" value="start" />
               <input type="hidden" name="workflow" value={w.id} />
               <input type="hidden" name="key" value={d.key} />
               <Button type="submit" loading={busy} disabled={busy} aria-label={`Executar ${w.title}`}>Executar</Button>
-            </Form>
+            </Form>}
           </Card>
         ))
       )}

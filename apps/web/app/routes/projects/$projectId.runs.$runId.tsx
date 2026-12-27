@@ -5,7 +5,9 @@ import type { RunEvent } from '@organon/workflows/run';
 import { actorFrom, roadmapSchema, RunError, runsFrom } from '@organon/abap-core/server';
 import { ActionNotice, ProjectRouteError } from './components/feedback';
 import { packageSchema } from '@organon/abap-core/sts5';
+import { processPackageSchema } from '@organon/abap-core/process';
 import { PackagePreview } from './components/PackagePreview';
+import { ProcessPreview } from './components/process/ProcessPreview';
 import { RoadmapPreview } from './components/RoadmapPreview';
 import { mayDo, requireCan, requireProject } from './lib/access.server';
 import { isoMinute, projectPath, RUN_ERROR_LABEL, RUN_EVENT_LABEL, runStatus } from './lib/labels';
@@ -35,6 +37,7 @@ export async function loader(args: LoaderFunctionArgs) {
   const { svc, detail } = await ownRun(args, project.id);
   const roadmap = roadmapSchema.safeParse(detail.preview);
   const pack = packageSchema.safeParse(detail.preview);
+  const process = processPackageSchema.safeParse(detail.preview);
   const { run } = detail;
   return {
     projectId: project.id,
@@ -47,6 +50,7 @@ export async function loader(args: LoaderFunctionArgs) {
     approval: detail.approvals.find((a) => a.status === 'pending') ?? null,
     roadmap: roadmap.success ? roadmap.data : null,
     pack: pack.success ? pack.data : null,
+    process: process.success ? process.data : null,
     events: await svc.events(run.id, 0, 500),
     canRun: mayDo(context, 'run.write', project.id),
     canApprove: mayDo(context, 'run.approve', project.id),
@@ -182,6 +186,7 @@ export default function RunDetail() {
 
       {d.roadmap && <RoadmapPreview roadmap={d.roadmap} />}
       {d.pack && <PackagePreview pack={d.pack} />}
+      {d.process && <ProcessPreview pack={d.process} />}
     </div>
   );
 }

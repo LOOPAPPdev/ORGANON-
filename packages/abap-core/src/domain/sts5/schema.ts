@@ -20,8 +20,8 @@ const amount = z.number({ error: "informe um número" }).min(-1e12).max(1e12);
 const positive = amount.min(0, "use zero ou mais");
 
 const claim = { basis: z.enum(BASES), source: z.string().trim().max(300).default("") };
-const sourced = <T extends { basis: Basis; source: string }>(v: T) => v.basis !== "fato" || v.source.length > 0;
-const NEEDS_SOURCE = { message: "um fato precisa de fonte", path: ["source"] };
+export const sourced = <T extends { basis: Basis; source: string }>(v: T) => v.basis !== "fato" || v.source.length > 0;
+export const NEEDS_SOURCE = { message: "um fato precisa de fonte", path: ["source"] };
 
 export const problemSchema = z.object({ statement: text, affected: text });
 export const boundarySchema = z.object({ inside: lines, outside: lines });

@@ -22,15 +22,15 @@ export class StudyError extends Error {
 }
 
 /** Messages for the rules that have no text of their own in the schema. */
-const plain: z.core.$ZodErrorMap = (i) =>
+export const plainMessage: z.core.$ZodErrorMap = (i) =>
   i.code === "too_small" ? (i.origin === "string" ? "preencha os campos obrigatórios" : `o menor valor é ${i.minimum}`)
   : i.code === "too_big" ? (i.origin === "string" ? `use até ${i.maximum} letras` : `o maior valor é ${i.maximum}`)
   : i.code === "invalid_type" ? "preencha os campos obrigatórios"
   : "escolha uma opção da lista";
-const sentence = (t: string) => `${t.charAt(0).toUpperCase()}${t.slice(1)}.`;
+export const sentence = (t: string) => `${t.charAt(0).toUpperCase()}${t.slice(1)}.`;
 
 const parse = <S extends z.ZodType>(schema: S, v: unknown): z.output<S> => {
-  const r = schema.safeParse(v, { error: plain });
+  const r = schema.safeParse(v, { error: plainMessage });
   if (!r.success) throw new StudyError("invalid_study", sentence([...new Set(r.error.issues.map((i) => i.message))].slice(0, 3).join("; ")));
   return r.data;
 };

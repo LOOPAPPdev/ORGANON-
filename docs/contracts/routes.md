@@ -16,7 +16,7 @@ Cada área exporta `export default [...] satisfies RouteConfigEntry[]` com camin
 |---|---|---|---|
 | `_auth` | `/login`, `/logout` | abap-screens #1 | A-R02 |
 | `admin` | `/admin` | abap-screens #1 | A-R18 (`/admin/settings`) |
-| `projects` | `/projects`, `/projects/:projectId/*` | abap-screens #2 | A-R04…A-R11, A-R15 e `runs`, `runs/:runId` (ADR-0011) |
+| `projects` | `/projects`, `/projects/:projectId/*` | abap-screens #2 | A-R04…A-R11, A-R15 e `runs`, `runs/:runId` (ADR-0011), `diagnostico`, `diagnostico/:modelId/:parte?` (ADR-0013; partes `as-is`, `to-be`, `resultado`) |
 | `abap` | `/abap` | abap-screens #3 | A-R01, A-R03, A-R12…A-R14, A-R16, A-R17 |
 | `polis` | `/polis`, `/polis/dashboard` (alias `/polis/app`), `/polis/design-system` | polis-integrator | SOT |
 | `organon` | `/organon` (protegido até resolver as pendências do [ADR-0006](../decisions/ADR-0006-organon-landing.md); fora do `app-layout`, com header e footer próprios, sobre as peças e os tokens de `/polis`) | shell | briefing 2026-12-22 |

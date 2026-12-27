@@ -54,6 +54,8 @@ export interface DiagramEdge {
   kind: EdgeKind;
   /** Inferred from free text rather than stated in the source. */
   inferred?: boolean;
+  /** Condition of a decision, e.g. "Não". */
+  label?: string;
 }
 
 export interface DiagramGroup {

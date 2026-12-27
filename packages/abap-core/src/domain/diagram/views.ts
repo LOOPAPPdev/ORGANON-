@@ -53,8 +53,10 @@ function finish(
   kinds: EdgeKind[],
   rest: Partial<Projection> = {},
 ): Projection {
-  const hiddenIds = g.nodes.filter((n) => !(n.id in placements) && !(rest.sequence ?? []).includes(n.id)).map((n) => n.id);
-  const shown = new Set(g.nodes.map((n) => n.id).filter((id) => !hiddenIds.includes(id)));
+  const shown = new Set(g.nodes.map((n) => n.id).filter((id) => id in placements || (rest.sequence ?? []).includes(id)));
+  // The BPMN view draws start and end as events: they are not placed as nodes, and they are not hidden either.
+  const drawn = (n: DiagramNode) => shown.has(n.id) || (view === "bpmn" && (n.type === "start" || n.type === "end"));
+  const hiddenIds = g.nodes.filter((n) => !drawn(n)).map((n) => n.id);
   const edgeIds = g.edges.filter((e) => kinds.includes(e.kind) && shown.has(e.from) && shown.has(e.to)).map((e) => e.id);
   const boxes = [...Object.values(placements), ...(rest.decorations ?? [])];
   const width = Math.max(0, ...boxes.map((b) => b.x + b.w)) + PAD;
@@ -129,11 +131,15 @@ function bpmn(g: Graph): Projection {
   for (const d of decorations) if (d.kind === "lane") d.w = lastX + NODE_W * 0.6 - PAD;
   const stepIds = new Set(steps.map((s) => s.id));
   const seq = g.edges.filter((e) => (e.kind === "flow" || e.kind === "dependency") && stepIds.has(e.from) && stepIds.has(e.to));
-  const entries = steps.filter((s) => !seq.some((e) => e.to === s.id));
-  const exits = steps.filter((s) => !seq.some((e) => e.from === s.id));
+  // With start and end nodes in the data, only what they connect; otherwise the steps with nothing before or after.
+  const byType = (t: "start" | "end") => new Set(g.nodes.filter((n) => n.type === t).map((n) => n.id));
+  const [starts, ends] = [byType("start"), byType("end")];
+  const entries = steps.filter((s) => (starts.size ? g.edges.some((e) => starts.has(e.from) && e.to === s.id) : !seq.some((e) => e.to === s.id)));
+  const exits = steps.filter((s) => (ends.size ? g.edges.some((e) => e.from === s.id && ends.has(e.to)) : !seq.some((e) => e.from === s.id)));
   const ev = NODE_H * 0.6;
-  const first = placements[entries[0]!.id]!;
-  const last = placements[exits[exits.length - 1]!.id]!;
+  // A closed loop has no entry or exit: the events stay beside the first and the last step.
+  const first = placements[(entries[0] ?? steps[0]!).id]!;
+  const last = placements[(exits.at(-1) ?? steps.at(-1)!).id]!;
   decorations.push({ id: "event:start", kind: "start", label: "Início", x: PAD + LANE_LABEL, y: first.y + (NODE_H - ev) / 2, w: ev, h: ev });
   decorations.push({ id: "event:end", kind: "end", label: "Fim", x: lastX, y: last.y + (NODE_H - ev) / 2, w: ev, h: ev });
   const eventLinks = [

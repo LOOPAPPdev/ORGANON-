@@ -93,13 +93,13 @@ test('a tela cai, outra pessoa aprova, a execução termina e a tela volta sem p
   expect(net.cursors.length).toBeGreaterThan(1);
   net.close();
   await page.goto(RUNS);
-  await expect(page.getByRole('table', { name: 'Entregáveis do projeto' }).getByText('Aprovado', { exact: true })).toBeVisible();
+  await expect(page.getByRole('table', { name: 'Entregáveis do projeto' }).getByRole('row', { name: /E5/ }).getByText('Aprovado', { exact: true })).toBeVisible();
 });
 
 test('rejeitar não grava versão nova', async ({ page }) => {
   const version = async () => {
     await page.goto(RUNS, { waitUntil: 'networkidle' });
-    const cell = page.getByRole('table', { name: 'Entregáveis do projeto' }).getByText(/^v\d+$/);
+    const cell = page.getByRole('table', { name: 'Entregáveis do projeto' }).getByRole('row', { name: /E5/ }).getByText(/^v\d+$/);
     return (await cell.count()) ? cell.innerText() : null;
   };
   const before = await version();

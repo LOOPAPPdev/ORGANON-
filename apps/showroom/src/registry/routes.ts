@@ -34,6 +34,8 @@ export const ROUTES: Record<string, RouteNote> = {
   '/projects/:projectId/docs': { template: 'form', patterns: ['formularios', 'feedback', 'vazio'], screen: 'docs' },
   '/projects/:projectId/models': { template: 'list', patterns: ['formularios', 'vazio'], screen: 'models' },
   '/projects/:projectId/models/:modelId': { template: 'detail', patterns: ['navegacao', 'formularios'], screen: 'model' },
+  '/projects/:projectId/diagnostico': { template: 'list', patterns: ['navegacao', 'vazio'], screen: 'diagnosticos' },
+  '/projects/:projectId/diagnostico/:modelId/:parte?': { template: 'detail', patterns: ['formularios', 'tabelas', 'feedback'], screen: 'diagnostico-as-is' },
   '/projects/:projectId/runs': { template: 'list', patterns: ['tabelas', 'formularios', 'vazio'], screen: 'runs' },
   '/projects/:projectId/runs/:runId': { template: 'detail', patterns: ['agentes', 'formularios', 'feedback', 'erros'], screen: 'run' },
   '/projects/:projectId/studio': { template: 'detail', patterns: ['formularios', 'agentes'], screen: 'studio' },

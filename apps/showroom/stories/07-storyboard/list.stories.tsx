@@ -14,6 +14,7 @@ export const ProjetosVazio: Story = screen('projects-vazio');
 export const Atividades: Story = screen('activities');
 export const AtividadesVazio: Story = screen('activities-vazio');
 export const Evidencias: Story = screen('evidence');
+export const Diagnosticos: Story = screen('diagnosticos');
 export const Modelos: Story = screen('models');
 export const StudioAbap: Story = screen('abap-studio');
 export const Execucoes: Story = screen('runs');

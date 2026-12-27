@@ -18,6 +18,8 @@ export default [
     route('docs', `${dir}/$projectId.docs.tsx`),
     route('models', `${dir}/$projectId.models.tsx`),
     route('models/:modelId', `${dir}/$projectId.models.$modelId.tsx`),
+    route('diagnostico', `${dir}/$projectId.diagnostico.tsx`),
+    route('diagnostico/:modelId/:parte?', `${dir}/$projectId.diagnostico.$modelId.tsx`),
     route('runs', `${dir}/$projectId.runs.tsx`),
     route('runs/:runId', `${dir}/$projectId.runs.$runId.tsx`),
     route('studio', `${dir}/$projectId.studio.tsx`),

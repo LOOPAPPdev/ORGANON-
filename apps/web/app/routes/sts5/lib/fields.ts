@@ -4,15 +4,18 @@ export const BASIS_LABEL: Record<Basis, string> = { fato: 'Fato', hipotese: 'Hip
 export const RATE_LABEL: Record<(typeof RATE_KINDS)[number], string> = { constante: 'Quantidade fixa', proporcional: 'Parte de um estoque', meta: 'Corrige até uma meta' };
 
 type Options = readonly (readonly [value: string, label: string])[];
-export interface FieldDef {
+/** `S` = documento de onde saem as opções. */
+export interface FieldDef<S = Study> {
   name: string;
   label: string;
   kind?: 'text' | 'number' | 'date' | 'check' | 'lines' | 'long' | 'select';
   hint?: string;
   optional?: boolean;
   max?: number;
-  options?: (s: Study) => Options;
+  options?: (s: S) => Options;
   initial?: string;
+  /** Só aparece quando o campo `kind` tem um destes valores. */
+  only?: readonly string[];
 }
 
 const named = (l: 'actors' | 'factors' | 'stocks' | 'flows') => (s: Study): Options => s[l].map((x) => [x.id, x.name]);
@@ -25,7 +28,7 @@ export const linkLabel = (s: Study, id: string) => {
 
 const NAME: FieldDef = { name: 'name', label: 'Nome', max: 40 };
 const UNIT: FieldDef = { name: 'unit', label: 'Unidade', max: 30, optional: true };
-const BASIS: readonly FieldDef[] = [
+export const BASIS: readonly FieldDef<unknown>[] = [
   { name: 'basis', label: 'O que é', kind: 'select', options: () => BASES.map((b) => [b, BASIS_LABEL[b]]), initial: 'hipotese' },
   { name: 'source', label: 'Fonte', max: 300, optional: true, hint: 'Um fato precisa de fonte.' },
 ];
@@ -93,7 +96,7 @@ export function toNumber(raw: string): number | null {
   if (!t) return null;
   return Number(t.includes(',') || THOUSANDS.test(t) ? t.replace(/\./g, '').replace(',', '.') : t);
 }
-const valueOf = (f: FieldDef, form: FormData): unknown => {
+const valueOf = (f: FieldDef<never>, form: FormData): unknown => {
   const raw = String(form.get(f.name) ?? '');
   if (f.kind === 'check') return raw === 'on';
   if (f.kind === 'number' || NUMERIC_SELECT.has(f.name)) return toNumber(raw);
@@ -101,7 +104,9 @@ const valueOf = (f: FieldDef, form: FormData): unknown => {
   if (f.kind === 'date' || (f.kind === 'select' && raw === '')) return raw || null;
   return raw;
 };
-const collect = (fields: readonly FieldDef[], form: FormData) => Object.fromEntries(fields.map((f) => [f.name, valueOf(f, form)]));
+/** Campos que valem para o tipo escolhido. */
+export const visible = <S,>(fields: readonly FieldDef<S>[], kind: string) => fields.filter((f) => !f.only || f.only.includes(kind));
+export const collect = (fields: readonly FieldDef<never>[], form: FormData) => Object.fromEntries(visible(fields, String(form.get('kind') ?? '')).map((f) => [f.name, valueOf(f, form)]));
 
 /** Formulário → comando do estudo (`null` = intenção desconhecida). */
 export function commandFrom(form: FormData) {
@@ -115,5 +120,6 @@ export function commandFrom(form: FormData) {
 }
 
 /** O texto da pessoa em uma parte recusada por conflito, para ela não perder o que escreveu. */
-export const typedIn = (section: Section, form: FormData) =>
-  SECTION_FIELDS[section].map((f) => ({ label: f.label, text: String(form.get(f.name) ?? '') })).filter((t) => t.text.trim());
+export const typedIn = (section: Section, form: FormData) => typedFields(SECTION_FIELDS[section], form);
+export const typedFields = (fields: readonly FieldDef<never>[], form: FormData) =>
+  visible(fields, String(form.get('kind') ?? '')).map((f) => ({ label: f.label, text: String(form.get(f.name) ?? '') })).filter((t) => t.text.trim());

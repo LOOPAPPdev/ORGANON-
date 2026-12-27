@@ -3,9 +3,9 @@
  "totals": {
   "components": 78,
   "storyFiles": 100,
-  "stories": 238,
-  "routes": 36,
-  "screens": 46,
+  "stories": 245,
+  "routes": 38,
+  "screens": 53,
   "templates": 12,
   "patterns": 12
  },
@@ -246,7 +246,10 @@
    ],
    "routes": [
     "/abap/dashboard",
-    "/abap/showcase"
+    "/abap/showcase",
+    "/projects/:projectId/diagnostico",
+    "/projects/:projectId/diagnostico/:modelId/:parte?",
+    "/projects/:projectId/runs/:runId"
    ],
    "shell": false,
    "stories": [
@@ -406,6 +409,8 @@
     "/projects",
     "/projects/:projectId/activities",
     "/projects/:projectId/activities/:activityId",
+    "/projects/:projectId/diagnostico",
+    "/projects/:projectId/diagnostico/:modelId/:parte?",
     "/projects/:projectId/docs",
     "/projects/:projectId/evidence",
     "/projects/:projectId/models",
@@ -465,6 +470,8 @@
     "/projects/:projectId/*",
     "/projects/:projectId/activities",
     "/projects/:projectId/activities/:activityId",
+    "/projects/:projectId/diagnostico",
+    "/projects/:projectId/diagnostico/:modelId/:parte?",
     "/projects/:projectId/docs",
     "/projects/:projectId/evidence",
     "/projects/:projectId/models",
@@ -766,6 +773,7 @@
     "/projects",
     "/projects/:projectId/activities",
     "/projects/:projectId/activities/:activityId",
+    "/projects/:projectId/diagnostico",
     "/projects/:projectId/docs",
     "/projects/:projectId/evidence",
     "/projects/:projectId/models",
@@ -825,6 +833,8 @@
     "/projects/:projectId/*",
     "/projects/:projectId/activities",
     "/projects/:projectId/activities/:activityId",
+    "/projects/:projectId/diagnostico",
+    "/projects/:projectId/diagnostico/:modelId/:parte?",
     "/projects/:projectId/docs",
     "/projects/:projectId/evidence",
     "/projects/:projectId/models",
@@ -873,6 +883,7 @@
     "/abap/showcase",
     "/polis/app",
     "/polis/dashboard",
+    "/projects/:projectId/diagnostico/:modelId/:parte?",
     "/projects/:projectId/runs/:runId",
     "/sts5",
     "/sts5/:domain"
@@ -908,6 +919,7 @@
     "/organon",
     "/projects/:projectId/activities",
     "/projects/:projectId/activities/:activityId",
+    "/projects/:projectId/diagnostico/:modelId/:parte?",
     "/projects/:projectId/docs",
     "/projects/:projectId/models",
     "/projects/:projectId/models/:modelId",
@@ -1126,6 +1138,8 @@
     "/projects",
     "/projects/:projectId",
     "/projects/:projectId/activities/:activityId",
+    "/projects/:projectId/diagnostico",
+    "/projects/:projectId/diagnostico/:modelId/:parte?",
     "/projects/:projectId/docs",
     "/projects/:projectId/models",
     "/projects/:projectId/models/:modelId",
@@ -1324,6 +1338,7 @@
     "/organon",
     "/projects",
     "/projects/:projectId/activities/:activityId",
+    "/projects/:projectId/diagnostico/:modelId/:parte?",
     "/projects/:projectId/docs",
     "/projects/:projectId/models/:modelId",
     "/projects/:projectId/runs",
@@ -1738,6 +1753,8 @@
     "/projects/:projectId",
     "/projects/:projectId/activities",
     "/projects/:projectId/activities/:activityId",
+    "/projects/:projectId/diagnostico",
+    "/projects/:projectId/diagnostico/:modelId/:parte?",
     "/projects/:projectId/docs",
     "/projects/:projectId/evidence",
     "/projects/:projectId/models",
@@ -2115,7 +2132,10 @@
    "routes": [
     "/abap/canvas",
     "/organon",
+    "/projects/:projectId/diagnostico",
+    "/projects/:projectId/diagnostico/:modelId/:parte?",
     "/projects/:projectId/models/:modelId",
+    "/projects/:projectId/runs/:runId",
     "/projects/:projectId/sheets"
    ],
    "shell": false,
@@ -2152,6 +2172,7 @@
     "/admin/settings",
     "/projects/:projectId/activities",
     "/projects/:projectId/activities/:activityId",
+    "/projects/:projectId/diagnostico/:modelId/:parte?",
     "/projects/:projectId/runs",
     "/projects/:projectId/runs/:runId",
     "/projects/:projectId/studio",
@@ -2225,6 +2246,8 @@
     "/projects/:projectId/*",
     "/projects/:projectId/activities",
     "/projects/:projectId/activities/:activityId",
+    "/projects/:projectId/diagnostico",
+    "/projects/:projectId/diagnostico/:modelId/:parte?",
     "/projects/:projectId/docs",
     "/projects/:projectId/evidence",
     "/projects/:projectId/models",
@@ -2307,6 +2330,8 @@
     "/polis",
     "/projects/:projectId/activities",
     "/projects/:projectId/activities/:activityId",
+    "/projects/:projectId/diagnostico",
+    "/projects/:projectId/diagnostico/:modelId/:parte?",
     "/projects/:projectId/runs",
     "/projects/:projectId/runs/:runId",
     "/sts5",
@@ -2400,6 +2425,8 @@
     "/projects",
     "/projects/:projectId/activities",
     "/projects/:projectId/activities/:activityId",
+    "/projects/:projectId/diagnostico",
+    "/projects/:projectId/diagnostico/:modelId/:parte?",
     "/projects/:projectId/docs",
     "/projects/:projectId/evidence",
     "/projects/:projectId/models/:modelId",
@@ -2446,7 +2473,10 @@
     "--radius-panel"
    ],
    "routes": [
-    "/projects/:projectId/models/:modelId"
+    "/projects/:projectId/diagnostico",
+    "/projects/:projectId/diagnostico/:modelId/:parte?",
+    "/projects/:projectId/models/:modelId",
+    "/projects/:projectId/runs/:runId"
    ],
    "shell": false,
    "stories": [
@@ -2568,6 +2598,7 @@
    "routes": [
     "/abap/showcase",
     "/organon",
+    "/projects/:projectId/diagnostico/:modelId/:parte?",
     "/projects/:projectId/docs",
     "/projects/:projectId/models",
     "/projects/:projectId/models/:modelId",
@@ -3370,6 +3401,65 @@
    }
   },
   {
+   "path": "/projects/:projectId/diagnostico",
+   "file": "routes/projects/$projectId.diagnostico.tsx",
+   "template": "list",
+   "patterns": [
+    "navegacao",
+    "vazio"
+   ],
+   "components": [
+    "BarsViz",
+    "Button",
+    "Card",
+    "EmptyState",
+    "ErrorState",
+    "Heading",
+    "PageHeader",
+    "SegmentedControl",
+    "Skeleton",
+    "StatusPill",
+    "Table",
+    "TabPanel"
+   ],
+   "story": {
+    "title": "07 Page Storyboard/Listagem",
+    "id": "07-page-storyboard-listagem--diagnosticos"
+   }
+  },
+  {
+   "path": "/projects/:projectId/diagnostico/:modelId/:parte?",
+   "file": "routes/projects/$projectId.diagnostico.$modelId.tsx",
+   "template": "detail",
+   "patterns": [
+    "formularios",
+    "tabelas",
+    "feedback"
+   ],
+   "components": [
+    "BarsViz",
+    "Button",
+    "Card",
+    "ErrorState",
+    "EvidenceTag",
+    "Field",
+    "Heading",
+    "Input",
+    "PageHeader",
+    "SegmentedControl",
+    "Select",
+    "Skeleton",
+    "StatusPill",
+    "Table",
+    "TabPanel",
+    "Textarea"
+   ],
+   "story": {
+    "title": "07 Page Storyboard/Detalhamento",
+    "id": "07-page-storyboard-detalhamento--diagnosticoasis"
+   }
+  },
+  {
    "path": "/projects/:projectId/docs",
    "file": "routes/projects/$projectId.docs.tsx",
    "template": "form",
@@ -3517,6 +3607,7 @@
    ],
    "components": [
     "Banner",
+    "BarsViz",
     "Button",
     "Card",
     "ErrorState",
@@ -3527,10 +3618,12 @@
     "LinesViz",
     "NetworkViz",
     "PageHeader",
+    "SegmentedControl",
     "Select",
     "Skeleton",
     "StatusPill",
     "Table",
+    "TabPanel",
     "Textarea"
    ],
    "story": {

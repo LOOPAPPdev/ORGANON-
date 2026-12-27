@@ -6,6 +6,9 @@ import { assertCan, type Action } from "@organon/permissions";
 import { approvalDecisionSchema, idempotencyKeySchema, startRunSchema } from "@organon/workflows/run";
 import { DELIVERABLE_CATALOG, newDeliverableSchema } from "../../domain/deliverables";
 import { projectIdSchema } from "../../domain/projects";
+import { modelIdSchema, perMonthOf, processName } from "../../domain/models";
+import { DesignError, designCommandSchema, metricsOf, newDesign, SIDES, targetSteps } from "../../domain/process";
+import { bpmnFile, DESIGN_STATUS, ModelError, ModelService, type Diagnostic } from "../models";
 import { activitiesOf, findLoops, StudyError, studyCommandSchema, type Study } from "../../domain/sts5";
 import { ClientError, clientMemberSchema, ClientService, newClientSchema } from "../clients";
 import { DeliverableError, DeliverableService } from "../deliverables";
@@ -37,7 +40,7 @@ const STATUS: Record<RunErrorCode | ClientError["code"] | DeliverableError["code
 /** Answers with an error body from inside a helper. */
 class Stop extends Error {
   constructor(
-    readonly status: 400 | 404,
+    readonly status: 400 | 404 | 409,
     readonly body: Record<string, unknown>,
   ) {
     super();
@@ -63,6 +66,7 @@ function background(c: C, work: Promise<void>) {
  *  GET|PUT /projects/:id/client · GET|POST /clients · GET /clients/:clientId/projects
  *  GET|POST /clients/:clientId/members · DELETE /clients/:clientId/members/:email
  *  GET /projects/:id/study · POST /projects/:id/study/commands (STS5, ADR-0012)
+ *  GET /projects/:id/diagnostics/:modelId · POST …/commands · GET …/bpmn?side= (AS-IS/TO-BE, ADR-0013)
  *  GET /agents · GET /skills · GET /workflows · GET /deliverable-types
  */
 export function registerRunRoutes(api: Hono<Env, BlankSchema, "/api/v1">, clock: Clock, o: { runs?: RunOptions; stream?: StreamOptions } = {}) {
@@ -102,6 +106,8 @@ export function registerRunRoutes(api: Hono<Env, BlankSchema, "/api/v1">, clock:
     } catch (e) {
       if (e instanceof Stop) return c.json({ ok: false, ...e.body }, e.status);
       if (e instanceof RunError || e instanceof ClientError || e instanceof DeliverableError) return c.json({ ok: false, error: e.code, message: e.message }, STATUS[e.code]);
+      if (e instanceof DesignError) return c.json({ ok: false, error: e.code, message: e.message }, DESIGN_STATUS[e.code]);
+      if (e instanceof ModelError) return c.json({ ok: false, error: e.code, message: e.message }, e.code === "not_found" ? 404 : 409);
       if (e instanceof StudyError) return c.json({ ok: false, error: e.code, message: e.message }, STUDY_STATUS[e.code]);
       throw e;
     }
@@ -119,6 +125,36 @@ export function registerRunRoutes(api: Hono<Env, BlankSchema, "/api/v1">, clock:
     const p = await project(c, "model.write");
     const command = await body(c, studyCommandSchema);
     return c.json(studyView(await new StudyService(c.env.DB, clock, p.id).apply(p.name, command, actorOf(c))));
+  }));
+
+  // Process design of one diagnostic (AS-IS / TO-BE)
+  const diagnostic = async (c: C, action: Action) => {
+    const p = await project(c, action);
+    const id = modelIdSchema.safeParse(c.req.param("modelId"));
+    const svc = new ModelService(c.env.DB, clock, p.id);
+    const m = id.success ? await svc.get(id.data) : null;
+    if (m?.kind !== "diagnostic") throw new Stop(404, { error: "not_found" });
+    return { svc, m };
+  };
+  const designView = (m: Diagnostic) => {
+    const design = m.data.design ?? newDesign();
+    const target = targetSteps(design);
+    const perMonth = perMonthOf(m.data);
+    return { ok: true, id: m.id, name: processName(m.data), design, target, before: metricsOf(design.steps, perMonth), after: metricsOf(target, perMonth) };
+  };
+  api.get("/projects/:id/diagnostics/:modelId", h(async (c) => c.json(designView((await diagnostic(c, "model.read")).m))));
+  api.post("/projects/:id/diagnostics/:modelId/commands", h(async (c) => {
+    const { svc, m } = await diagnostic(c, "model.write");
+    const { model, lost } = await svc.design(m.id, await body(c, designCommandSchema), actorOf(c));
+    return c.json({ ...designView(model), lost });
+  }));
+  api.get("/projects/:id/diagnostics/:modelId/bpmn", h(async (c) => {
+    const side = z.enum(SIDES).safeParse(c.req.query("side") ?? "to-be");
+    if (!side.success) throw new Stop(400, { error: "invalid_side" });
+    const { m } = await diagnostic(c, "model.read");
+    const file = bpmnFile(m, side.data);
+    if (!file) throw new Stop(409, { error: "process_incomplete" });
+    return new Response(file.xml, { headers: { "content-type": "application/xml; charset=utf-8", "content-disposition": `attachment; filename="${file.name}"`, "x-content-type-options": "nosniff", "cache-control": "no-store" } });
   }));
 
   // Catalog
