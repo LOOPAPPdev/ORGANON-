@@ -54,6 +54,9 @@ importers:
 
   apps/showroom:
     dependencies:
+      '@organon/abap-core':
+        specifier: workspace:*
+        version: link:../../packages/abap-core
       '@organon/design-system':
         specifier: workspace:*
         version: link:../../packages/design-system

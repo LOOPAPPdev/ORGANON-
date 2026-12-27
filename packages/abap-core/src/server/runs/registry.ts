@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { deliverableTypeName, sourceSchema, type NewDeliverable } from "../../domain/deliverables";
+import { compilePackage, missingForPackage, packageSchema, STUDY_ID, studySchema, type Study } from "../../domain/sts5";
 import type { ActivityRecord } from "../governance-service";
 
 /**
@@ -10,6 +11,8 @@ import type { ActivityRecord } from "../governance-service";
 /** Operations a skill may ask for. The runtime records each call as `tool.requested` before running it. */
 export interface Tools {
   "governance.read": () => Promise<ActivityRecord[]>;
+  /** The STS5 study of the run's own project. `null` when there is none. */
+  "study.read": () => Promise<Study | null>;
   /** Refused by the server unless a person approved the run (the approval is read from the database). */
   "deliverable.publish": (input: NewDeliverable) => Promise<{ id: string; version: number }>;
 }
@@ -20,6 +23,13 @@ export interface SkillContext {
   /** Records a progress message (`message.delta`). */
   say: (text: string) => Promise<void>;
   signal: AbortSignal;
+}
+
+/** A skill that cannot work with what it read. The code is recorded in the run and explained on the screen. */
+export class SkillRefusal extends Error {
+  constructor(readonly code: "study_incomplete") {
+    super(code);
+  }
 }
 
 /** Contract of a skill: validated input and output, declared tools. The runtime does not know who computes it. */
@@ -161,6 +171,48 @@ const publishRoadmap = defineSkill({
     }),
 });
 
+// ---------- STS5 Package (E8): system map, causal diagram and 12 leverage points. Fixed rules, no AI. ----------
+
+const readStudy = defineSkill({
+  id: "study.snapshot",
+  version: 1,
+  title: "Ler o estudo sistêmico do projeto",
+  tools: ["study.read"],
+  input: z.object({}),
+  output: z.object({ study: studySchema }),
+  run: async (_input, { tools, say }) => {
+    const study = await tools["study.read"]();
+    if (!study) throw new SkillRefusal("study_incomplete");
+    await say(`Estudo na revisão ${study.revision}`);
+    return { study };
+  },
+});
+
+const compileStudy = defineSkill({
+  id: "sts5.compile",
+  version: 1,
+  title: "Montar o pacote STS5",
+  tools: [],
+  input: z.object({ study: studySchema }),
+  output: packageSchema,
+  run: async ({ study }, { say }) => {
+    if (missingForPackage(study).length) throw new SkillRefusal("study_incomplete");
+    const pack = compilePackage(study);
+    await say(`${pack.loops.length} laços; ${pack.gaps.length} lacunas`);
+    return pack;
+  },
+});
+
+const publishStudy = defineSkill({
+  id: "sts5.publish",
+  version: 1,
+  title: "Gravar a versão aprovada",
+  tools: ["deliverable.publish"],
+  input: packageSchema,
+  output: publication,
+  run: (pack, { tools }) => tools["deliverable.publish"]({ id: "sts5-package", type: "E8", title: pack.title, content: pack, sources: [{ kind: "model", ref: `${STUDY_ID}@${pack.study.revision}` }] }),
+});
+
 export const REGISTRY = defineRegistry({
   agents: [
     {
@@ -170,8 +222,15 @@ export const REGISTRY = defineRegistry({
       skills: ["governance.snapshot", "roadmap.compile", "roadmap.publish"],
       tools: ["governance.read", "deliverable.publish"],
     },
+    {
+      id: "sts5-packager",
+      name: "Montador do pacote STS5",
+      kind: "rules",
+      skills: ["study.snapshot", "sts5.compile", "sts5.publish"],
+      tools: ["study.read", "deliverable.publish"],
+    },
   ],
-  skills: [readGovernance, compileRoadmap, publishRoadmap],
+  skills: [readGovernance, compileRoadmap, publishRoadmap, readStudy, compileStudy, publishStudy],
   workflows: [
     {
       id: "roadmap-from-governance",
@@ -193,6 +252,28 @@ export const REGISTRY = defineRegistry({
           },
         },
         { id: "gravar", title: "Gravar a versão", kind: "skill", agent: "roadmap-builder", skill: "roadmap.publish", input: (s) => s.outputs.montar },
+      ],
+    },
+    {
+      id: "sts5-package",
+      version: 1,
+      title: "E8 · Pacote STS5",
+      description: "Lê o estudo sistêmico, monta mapa, laços e 12 alavancas, espera a sua aprovação e grava a versão.",
+      input: z.object({}).strict(),
+      steps: [
+        { id: "ler", title: "Ler o estudo", kind: "skill", agent: "sts5-packager", skill: "study.snapshot", input: () => ({}) },
+        { id: "montar", title: "Montar o pacote", kind: "skill", agent: "sts5-packager", skill: "sts5.compile", input: (s) => s.outputs.ler },
+        {
+          id: "revisar",
+          title: "Aprovar o pacote",
+          kind: "approval",
+          preview: "montar",
+          summary: (s) => {
+            const p = packageSchema.parse(s.outputs.montar);
+            return `Gravar o pacote STS5. Atores: ${p.content.actors.length}. Laços: ${p.loops.length}. Intervenções: ${p.content.interventions.length}. Lacunas: ${p.gaps.length}.`;
+          },
+        },
+        { id: "gravar", title: "Gravar a versão", kind: "skill", agent: "sts5-packager", skill: "sts5.publish", input: (s) => s.outputs.montar },
       ],
     },
   ],

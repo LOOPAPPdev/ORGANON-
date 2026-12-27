@@ -124,7 +124,7 @@ export default function Runs() {
               <input type="hidden" name="intent" value="start" />
               <input type="hidden" name="workflow" value={w.id} />
               <input type="hidden" name="key" value={d.key} />
-              <Button type="submit" loading={busy} disabled={busy}>Executar</Button>
+              <Button type="submit" loading={busy} disabled={busy} aria-label={`Executar ${w.title}`}>Executar</Button>
             </Form>
           </Card>
         ))

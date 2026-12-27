@@ -1,6 +1,6 @@
 import { FormDraft } from '../../lib/drafts';
 import { useId, useMemo, useState } from 'react';
-import { data, Form, Link, useActionData, useLoaderData, useSearchParams, type ActionFunctionArgs, type LoaderFunctionArgs } from 'react-router';
+import { data, Form, Link, redirect, useActionData, useLoaderData, useSearchParams, type ActionFunctionArgs, type LoaderFunctionArgs } from 'react-router';
 import { Button, Card, Field, Heading, Input, PageHeader, SegmentedControl, Table, TabPanel, Tabs, Textarea, type TableColumn } from '@organon/ui';
 import { actorFrom, ModelError, modelsFrom, type StoredModel } from '@organon/abap-core/server';
 import { project as projectView, VIEW_LABELS, type Graph, type ViewId } from '@organon/abap-core/diagram';
@@ -37,6 +37,7 @@ export async function loader({ context, params }: LoaderFunctionArgs) {
   if (!id.success) throw data('Modelo não encontrado', { status: 404 });
   const model = await modelsFrom(context, project).get(id.data);
   if (!model) throw data('Modelo não encontrado neste projeto', { status: 404 });
+  if (model.kind === 'system') throw redirect(`/sts5?projeto=${encodeURIComponent(project.id)}`);
   return { project: { id: project.id, code: project.code, name: project.name }, model, canWrite: mayDo(context, 'model.write', project.id) };
 }
 

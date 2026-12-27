@@ -10,6 +10,7 @@ import type { AppUser } from "@organon/types";
 import { projectIdSchema } from "../domain/projects";
 import { GovernanceService, systemClock } from "./governance-service";
 import { ModelService } from "./models";
+import { StudyService } from "./studies";
 import { ProjectService, type Project } from "./projects";
 import { ClientService } from "./clients";
 import { DeliverableService } from "./deliverables";
@@ -70,6 +71,8 @@ export function syncFrom(context: Pick<ServiceContext, "cloudflare" | "cfg">, pr
 export function modelsFrom(context: Pick<ServiceContext, "cloudflare">, project: Pick<Project, "id">) {
   return new ModelService(context.cloudflare.env.DB, systemClock, project.id);
 }
+
+export const studiesFrom = (context: Pick<ServiceContext, "cloudflare">, project: Pick<Project, "id">) => new StudyService(context.cloudflare.env.DB, systemClock, project.id);
 
 export const clientsFrom = (context: Pick<ServiceContext, "cloudflare">) => new ClientService(context.cloudflare.env.DB, systemClock);
 export const runsFrom = (context: Pick<ServiceContext, "cloudflare">) => new RunService(context.cloudflare.env.DB, systemClock);

@@ -40,11 +40,13 @@ const navFor = (account: ShellAccount | null) => navAreasFor(account?.role ?? 'a
 
 interface CurrentProject { id: string; code: string | null; name: string }
 
-/** Projeto corrente: só o da rota (`:projectId`) que o loader já autorizou. Nunca cookie nem armazenamento local. */
+/** Projeto corrente: só o da URL (`:projectId` ou `?projeto=`) que o loader já autorizou. Nunca cookie nem armazenamento local. */
 function useCurrentProject(): CurrentProject | null {
+  const asked = new URLSearchParams(useLocation().search).get('projeto');
   for (const m of useMatches()) {
-    const project = (m.loaderData as { project?: CurrentProject } | null | undefined)?.project;
-    if (project && project.id === m.params.projectId) return project;
+    const d = m.loaderData as { project?: CurrentProject; open?: { project?: CurrentProject } | null } | null | undefined;
+    const project = d?.project ?? d?.open?.project;
+    if (project && project.id === (m.params.projectId ?? asked)) return project;
   }
   return null;
 }

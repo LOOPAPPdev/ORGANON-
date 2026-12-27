@@ -76,3 +76,5 @@ export const deliverablesFrom: Mock = vi.fn(() => ({ list: async () => [] }));
 export const REGISTRY = { workflows: [{ id: 'roadmap-from-governance', version: 1, title: 'Roadmap do projeto', description: 'Monta o roadmap.' }] };
 export const newClientSchema = { safeParse: (v: { id: string; name: string }) => (v.id.length > 1 ? { success: true, data: v } : { success: false }) };
 export const roadmapSchema = { safeParse: (v: unknown) => (v ? { success: true, data: v } : { success: false }) };
+export const studyService: Record<'get' | 'apply', Mock> = { get: vi.fn(async () => null), apply: vi.fn() };
+export const studiesFrom: Mock = vi.fn(() => studyService);

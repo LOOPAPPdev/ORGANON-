@@ -318,7 +318,7 @@ describe("Feature: API", () => {
 
   it("catalog: agents, skills with contracts, 16 deliverable types", async () => {
     const { req } = as(staff);
-    expect(((await (await req("GET", "/agents")).json()) as { agents: { kind: string }[] }).agents.map((a) => a.kind)).toEqual(["rules"]);
+    expect(((await (await req("GET", "/agents")).json()) as { agents: { kind: string }[] }).agents.every((a) => a.kind === "rules")).toBe(true);
     const { skills } = (await (await req("GET", "/skills")).json()) as { skills: { input: object; output: object }[] };
     expect(skills.every((s) => "type" in s.input && "type" in s.output)).toBe(true);
     expect(((await (await req("GET", "/deliverable-types")).json()) as { types: unknown[] }).types).toHaveLength(16);

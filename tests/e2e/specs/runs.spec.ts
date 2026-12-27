@@ -55,7 +55,7 @@ async function startRun(page: Page) {
     await page.getByLabel(/^Nome/).fill('Cliente E2E (fictício)');
     await page.getByRole('button', { name: 'Vincular cliente' }).click();
   }
-  await page.getByRole('button', { name: 'Executar' }).click();
+  await page.getByRole('button', { name: 'Executar E5 · Roadmap' }).click();
   await expect(page).toHaveURL(/\/runs\/[0-9a-f-]{36}$/);
   await status(page, 'WAITING_APPROVAL');
 }

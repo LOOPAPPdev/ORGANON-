@@ -7,7 +7,7 @@
 | Data | 2026-12-27 |
 | Branch | `claude/sts5-route-integration-20261227` |
 | Publicado em produção | Não. A migração `0008` também não foi aplicada no banco remoto |
-| Estado | Entregue. Aguarda a conferência do dono para abrir a Fase 3 |
+| Estado | Aprovada pelo dono em 2026-12-27 |
 
 ## 1. O que mudou
 

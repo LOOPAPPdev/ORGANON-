@@ -72,7 +72,7 @@ export default function Models() {
       <PageHeader
         eyebrow={`${d.project.code ?? 'Plataforma'} · Modelos do projeto`}
         title={`Modelos · ${d.project.name}`}
-        subtitle="Diagnósticos (DIAG), organogramas (ORG) e fluxos (FLW) deste projeto. Cores de material importado são descartadas: tudo segue o design system."
+        subtitle="Diagnósticos (DIAG), organogramas (ORG), fluxos (FLW) e o estudo STS5 (SYS) deste projeto. Cores de material importado são descartadas: tudo segue o design system."
       />
       {actionData && 'error' in actionData && <Notice tone="error">{actionData.error}</Notice>}
 
@@ -125,7 +125,7 @@ export default function Models() {
               <label className="flex min-h-[var(--hit-min)] items-center gap-3 text-body">
                 <input type="checkbox" name="replace" className="size-5" /> Substituir se já existir (fica registrado no histórico)
               </label>
-              <p className="text-label text-muted">Aceita: sessão do Diagnóstico de processos, organograma ORG-NN, fluxo FLW-NN. Máx. 512 KB.</p>
+              <p className="text-label text-muted">Aceita: sessão do Diagnóstico de processos, organograma ORG-NN, fluxo FLW-NN, estudo SYS-01. Máx. 512 KB.</p>
               <div>
                 <Button type="submit" variant="secondary" loading={busy} disabled={busy}>Importar</Button>
               </div>

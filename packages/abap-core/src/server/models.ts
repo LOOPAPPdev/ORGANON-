@@ -14,6 +14,7 @@ import {
   type ModelKind,
   type OrgModel,
 } from "../domain/models";
+import { SECTIONS, studySchema, type Study } from "../domain/sts5";
 import { getDb } from "@organon/database";
 import { projectEvents, projectModels } from "@organon/database";
 import type { Clock } from "./governance-service";
@@ -32,10 +33,11 @@ export type ModelSummary = Omit<Row, "dataJson">;
 export type StoredModel =
   | (ModelSummary & { kind: "diagnostic"; data: DiagnosticSession })
   | (ModelSummary & { kind: "org"; data: OrgModel })
-  | (ModelSummary & { kind: "flow"; data: FlowModel });
+  | (ModelSummary & { kind: "flow"; data: FlowModel })
+  | (ModelSummary & { kind: "system"; data: Study });
 
-const parseByKind = (kind: ModelKind, raw: unknown) =>
-  kind === "diagnostic" ? diagnosticSessionSchema.safeParse(raw) : kind === "org" ? orgModelSchema.safeParse(raw) : flowModelSchema.safeParse(raw);
+const SCHEMAS = { diagnostic: diagnosticSessionSchema, org: orgModelSchema, flow: flowModelSchema, system: studySchema } as const;
+const parseByKind = (kind: ModelKind, raw: unknown) => SCHEMAS[kind].safeParse(raw);
 
 function hydrate(r: Row): StoredModel {
   const { dataJson, ...rest } = r;
@@ -114,10 +116,10 @@ export class ModelService {
   /** Imports a JSON document (bundle session, ORG-xx, FLW-xx). `replace` overwrites an existing model with the same id. */
   async importModel(raw: unknown, source: string, actor: string, replace = false): Promise<StoredModel> {
     const kind = detectModelKind(raw);
-    if (!kind) throw new ModelError("invalid_model", "formato não reconhecido: esperado sessão de diagnóstico, organograma (ORG-xx) ou fluxo (FLW-xx)");
+    if (!kind) throw new ModelError("invalid_model", "formato não reconhecido: esperado sessão de diagnóstico, organograma (ORG-xx), fluxo (FLW-xx) ou estudo STS5 (SYS-01)");
     const parsed = parseByKind(kind, raw);
     if (!parsed.success) throw new ModelError("invalid_model", parsed.error.issues.slice(0, 3).map((i) => `${i.path.join(".")}: ${i.message}`).join("; "));
-    const data = parsed.data;
+    let data = parsed.data;
     let id: string;
     let title: string;
     let status: string;
@@ -126,6 +128,9 @@ export class ModelService {
       id = replace && typeof (raw as { model_id?: unknown }).model_id === "string" ? String((raw as { model_id: string }).model_id) : await this.nextDiagnosticId();
       title = `Diagnóstico de processos · ${s.organization.name}`;
       status = s.process?.status ?? "rascunho";
+    } else if (kind === "system") {
+      ({ id, title } = data as Study);
+      status = "rascunho";
     } else {
       const m = data as OrgModel | FlowModel;
       id = m.id;
@@ -135,6 +140,11 @@ export class ModelService {
     const exists = await this.get(id);
     if (exists && !replace) throw new ModelError("model_exists", `${id} já existe neste projeto`);
     if (exists && exists.kind !== kind) throw new ModelError("wrong_kind", `${id} já existe com outro tipo`);
+    if (kind === "system") {
+      // The number only goes up, so a screen opened before the import cannot overwrite it.
+      const revision = Math.max((data as Study).revision, exists?.kind === "system" ? exists.data.revision : 0) + 1;
+      data = { ...(data as Study), revision, touched: Object.fromEntries(Object.keys(SECTIONS).map((k) => [k, revision])) };
+    }
     await this.write(
       { projectId: this.projectId, id, kind, templateId: kind === "diagnostic" ? DIAGNOSTIC_TEMPLATE : null, title, status, dataJson: JSON.stringify(data), source: source.slice(0, 200) },
       actor,

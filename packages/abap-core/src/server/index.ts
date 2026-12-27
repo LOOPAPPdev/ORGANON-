@@ -3,6 +3,7 @@ export * from "./service";
 export * from "./governance-service";
 export * from "./projects";
 export * from "./models";
+export * from "./studies";
 export * from "./studio";
 export * from "./client-agents";
 export * from "./clients";

@@ -3,9 +3,9 @@
  "totals": {
   "components": 78,
   "storyFiles": 100,
-  "stories": 231,
-  "routes": 35,
-  "screens": 39,
+  "stories": 238,
+  "routes": 36,
+  "screens": 46,
   "templates": 12,
   "patterns": 12
  },
@@ -414,7 +414,8 @@
     "/projects/:projectId/runs/:runId",
     "/projects/:projectId/sheets",
     "/projects/:projectId/studio",
-    "/sts5"
+    "/sts5",
+    "/sts5/:domain"
    ],
    "shell": true,
    "stories": [
@@ -472,7 +473,8 @@
     "/projects/:projectId/runs/:runId",
     "/projects/:projectId/sheets",
     "/projects/:projectId/studio",
-    "/sts5"
+    "/sts5",
+    "/sts5/:domain"
    ],
    "shell": false,
    "stories": [
@@ -768,7 +770,8 @@
     "/projects/:projectId/evidence",
     "/projects/:projectId/models",
     "/projects/:projectId/runs",
-    "/projects/:projectId/studio"
+    "/projects/:projectId/studio",
+    "/sts5"
    ],
    "shell": false,
    "stories": [
@@ -830,7 +833,8 @@
     "/projects/:projectId/runs/:runId",
     "/projects/:projectId/sheets",
     "/projects/:projectId/studio",
-    "/sts5"
+    "/sts5",
+    "/sts5/:domain"
    ],
    "shell": false,
    "stories": [
@@ -869,7 +873,9 @@
     "/abap/showcase",
     "/polis/app",
     "/polis/dashboard",
-    "/projects/:projectId/runs/:runId"
+    "/projects/:projectId/runs/:runId",
+    "/sts5",
+    "/sts5/:domain"
    ],
    "shell": false,
    "stories": [
@@ -906,7 +912,10 @@
     "/projects/:projectId/models",
     "/projects/:projectId/models/:modelId",
     "/projects/:projectId/runs",
-    "/projects/:projectId/studio"
+    "/projects/:projectId/runs/:runId",
+    "/projects/:projectId/studio",
+    "/sts5",
+    "/sts5/:domain"
    ],
    "shell": false,
    "stories": [
@@ -1123,7 +1132,9 @@
     "/projects/:projectId/runs",
     "/projects/:projectId/runs/:runId",
     "/projects/:projectId/sheets",
-    "/projects/:projectId/studio"
+    "/projects/:projectId/studio",
+    "/sts5",
+    "/sts5/:domain"
    ],
    "shell": false,
    "stories": [
@@ -1197,7 +1208,8 @@
     "--weight-title"
    ],
    "routes": [
-    "/design-system"
+    "/design-system",
+    "/sts5/:domain"
    ],
    "shell": false,
    "stories": [
@@ -1316,7 +1328,9 @@
     "/projects/:projectId/models/:modelId",
     "/projects/:projectId/runs",
     "/projects/:projectId/runs/:runId",
-    "/projects/:projectId/studio"
+    "/projects/:projectId/studio",
+    "/sts5",
+    "/sts5/:domain"
    ],
    "shell": true,
    "stories": [
@@ -1353,7 +1367,10 @@
     "--radius-pill",
     "--viz-4"
    ],
-   "routes": [],
+   "routes": [
+    "/projects/:projectId/runs/:runId",
+    "/sts5/:domain"
+   ],
    "shell": false,
    "stories": [
     {
@@ -1655,7 +1672,10 @@
     "--viz-3",
     "--viz-ink"
    ],
-   "routes": [],
+   "routes": [
+    "/projects/:projectId/runs/:runId",
+    "/sts5/:domain"
+   ],
    "shell": false,
    "stories": [
     {
@@ -1726,7 +1746,8 @@
     "/projects/:projectId/runs/:runId",
     "/projects/:projectId/sheets",
     "/projects/:projectId/studio",
-    "/sts5"
+    "/sts5",
+    "/sts5/:domain"
    ],
    "shell": false,
    "stories": [
@@ -2132,7 +2153,10 @@
     "/projects/:projectId/activities",
     "/projects/:projectId/activities/:activityId",
     "/projects/:projectId/runs",
-    "/projects/:projectId/studio"
+    "/projects/:projectId/runs/:runId",
+    "/projects/:projectId/studio",
+    "/sts5",
+    "/sts5/:domain"
    ],
    "shell": false,
    "stories": [
@@ -2208,7 +2232,9 @@
     "/projects/:projectId/runs",
     "/projects/:projectId/runs/:runId",
     "/projects/:projectId/sheets",
-    "/projects/:projectId/studio"
+    "/projects/:projectId/studio",
+    "/sts5",
+    "/sts5/:domain"
    ],
    "shell": true,
    "stories": [
@@ -2283,7 +2309,8 @@
     "/projects/:projectId/activities/:activityId",
     "/projects/:projectId/runs",
     "/projects/:projectId/runs/:runId",
-    "/sts5"
+    "/sts5",
+    "/sts5/:domain"
    ],
    "shell": false,
    "stories": [
@@ -2377,8 +2404,11 @@
     "/projects/:projectId/evidence",
     "/projects/:projectId/models/:modelId",
     "/projects/:projectId/runs",
+    "/projects/:projectId/runs/:runId",
     "/projects/:projectId/sheets",
-    "/projects/:projectId/studio"
+    "/projects/:projectId/studio",
+    "/sts5",
+    "/sts5/:domain"
    ],
    "shell": false,
    "stories": [
@@ -2540,7 +2570,10 @@
     "/organon",
     "/projects/:projectId/docs",
     "/projects/:projectId/models",
-    "/projects/:projectId/models/:modelId"
+    "/projects/:projectId/models/:modelId",
+    "/projects/:projectId/runs/:runId",
+    "/sts5",
+    "/sts5/:domain"
    ],
    "shell": false,
    "stories": [
@@ -3488,11 +3521,17 @@
     "Card",
     "ErrorState",
     "EvidenceTag",
+    "Field",
     "Heading",
     "Input",
+    "LinesViz",
+    "NetworkViz",
     "PageHeader",
+    "Select",
     "Skeleton",
-    "StatusPill"
+    "StatusPill",
+    "Table",
+    "Textarea"
    ],
    "story": {
     "title": "07 Page Storyboard/Detalhamento",
@@ -3572,15 +3611,56 @@
     "Button",
     "Card",
     "Col",
+    "EmptyState",
     "ErrorState",
+    "EvidenceTag",
+    "Field",
     "Grid",
+    "Heading",
+    "Input",
     "PageHeader",
+    "Select",
     "SemanticIcon",
-    "StatusPill"
+    "Skeleton",
+    "StatusPill",
+    "Table",
+    "Textarea"
    ],
    "story": {
     "title": "07 Page Storyboard/Home",
     "id": "07-page-storyboard-home--sts5"
+   }
+  },
+  {
+   "path": "/sts5/:domain",
+   "file": "routes/sts5/$domain.tsx",
+   "template": "detail",
+   "patterns": [
+    "formularios",
+    "tabelas",
+    "feedback"
+   ],
+   "components": [
+    "Button",
+    "Card",
+    "ErrorState",
+    "EvidenceTag",
+    "Field",
+    "Heading",
+    "Iceberg",
+    "Input",
+    "LinesViz",
+    "NetworkViz",
+    "PageHeader",
+    "Select",
+    "Skeleton",
+    "StatusPill",
+    "Table",
+    "Textarea"
+   ],
+   "story": {
+    "title": "07 Page Storyboard/Detalhamento",
+    "id": "07-page-storyboard-detalhamento--sts5modelagem"
    }
   }
  ]

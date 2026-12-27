@@ -6,6 +6,7 @@ import { assertCan, type Action } from "@organon/permissions";
 import { approvalDecisionSchema, idempotencyKeySchema, startRunSchema } from "@organon/workflows/run";
 import { DELIVERABLE_CATALOG, newDeliverableSchema } from "../../domain/deliverables";
 import { projectIdSchema } from "../../domain/projects";
+import { activitiesOf, findLoops, StudyError, studyCommandSchema, type Study } from "../../domain/sts5";
 import { ClientError, clientMemberSchema, ClientService, newClientSchema } from "../clients";
 import { DeliverableError, DeliverableService } from "../deliverables";
 import type { Clock } from "../governance-service";
@@ -13,6 +14,7 @@ import { ProjectService } from "../projects";
 import { REGISTRY } from "../runs/registry";
 import { RunError, RunService, type RunErrorCode, type RunOptions } from "../runs/service";
 import { runEventStream, type StreamOptions } from "../runs/stream";
+import { STATUS as STUDY_STATUS, StudyService } from "../studies";
 import { actorOf } from "./actor";
 
 type Env = { Bindings: { DB: D1Database }; Variables: Partial<AuthVariables> };
@@ -60,6 +62,7 @@ function background(c: C, work: Promise<void>) {
  *  GET /projects/:id/runs · GET|POST /projects/:id/deliverables · GET /projects/:id/deliverables/:deliverableId
  *  GET|PUT /projects/:id/client · GET|POST /clients · GET /clients/:clientId/projects
  *  GET|POST /clients/:clientId/members · DELETE /clients/:clientId/members/:email
+ *  GET /projects/:id/study · POST /projects/:id/study/commands (STS5, ADR-0012)
  *  GET /agents · GET /skills · GET /workflows · GET /deliverable-types
  */
 export function registerRunRoutes(api: Hono<Env, BlankSchema, "/api/v1">, clock: Clock, o: { runs?: RunOptions; stream?: StreamOptions } = {}) {
@@ -99,9 +102,24 @@ export function registerRunRoutes(api: Hono<Env, BlankSchema, "/api/v1">, clock:
     } catch (e) {
       if (e instanceof Stop) return c.json({ ok: false, ...e.body }, e.status);
       if (e instanceof RunError || e instanceof ClientError || e instanceof DeliverableError) return c.json({ ok: false, error: e.code, message: e.message }, STATUS[e.code]);
+      if (e instanceof StudyError) return c.json({ ok: false, error: e.code, message: e.message }, STUDY_STATUS[e.code]);
       throw e;
     }
   };
+
+  // STS5 study
+  const studyView = (study: Study) => ({ ok: true, study, activities: activitiesOf(study), ...findLoops(study) });
+  api.get("/projects/:id/study", h(async (c) => {
+    const p = await project(c, "model.read");
+    const found = await new StudyService(c.env.DB, clock, p.id).get();
+    if (!found) throw new Stop(404, { error: "not_found" });
+    return c.json(studyView(found.study));
+  }));
+  api.post("/projects/:id/study/commands", h(async (c) => {
+    const p = await project(c, "model.write");
+    const command = await body(c, studyCommandSchema);
+    return c.json(studyView(await new StudyService(c.env.DB, clock, p.id).apply(p.name, command, actorOf(c))));
+  }));
 
   // Catalog
   api.get("/agents", h(async (c) => (allow(c, "run.read"), c.json({ ok: true, agents: REGISTRY.agents }))));

@@ -13,7 +13,8 @@
     "./agents": "./src/domain/agents/index.ts",
     "./projects": "./src/domain/projects/index.ts",
     "./studio": "./src/domain/studio/index.ts",
-    "./deliverables": "./src/domain/deliverables/index.ts"
+    "./deliverables": "./src/domain/deliverables/index.ts",
+    "./sts5": "./src/domain/sts5/index.ts"
   },
   "scripts": {
     "test": "vitest run",

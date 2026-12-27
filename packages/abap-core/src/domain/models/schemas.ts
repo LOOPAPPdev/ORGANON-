@@ -1,8 +1,9 @@
 /**
- * Project model formats (pure, Zod). Three kinds, all stored per project:
+ * Project model formats (pure, Zod). Four kinds, all stored per project:
  *  - diagnostic: a session of the "Diagnóstico de processos" template (questionnaire answers + AS-IS process)
  *  - org: organisation chart (ORG-xx)
  *  - flow: operational flow (FLW-xx)
+ *  - system: STS5 study (SYS-01, one per project). Its format lives in ../sts5
  * Visual attributes from imported material (e.g. department colours) are DISCARDED: the ABAP design
  * system is the only one applied (ADR-007).
  */
@@ -156,17 +157,18 @@ export const flowModelSchema = z
   .loose();
 export type FlowModel = z.infer<typeof flowModelSchema>;
 
-export const MODEL_KINDS = ["diagnostic", "org", "flow"] as const;
+export const MODEL_KINDS = ["diagnostic", "org", "flow", "system"] as const;
 export type ModelKind = (typeof MODEL_KINDS)[number];
 
 /** Detects the kind of an imported JSON document. */
 export function detectModelKind(raw: unknown): ModelKind | null {
   if (!raw || typeof raw !== "object") return null;
   const o = raw as Record<string, unknown>;
+  if (o.schema === "sts5-study") return "system";
   if ("questionnaire" in o && "session_id" in o) return "diagnostic";
   if ("departments" in o || "governance" in o) return "org";
   if ("steps" in o && "phases" in o) return "flow";
   return null;
 }
 
-export const modelIdSchema = z.string().regex(/^(DIAG|ORG|FLW)-\d{2}$/, "use DIAG-NN, ORG-NN ou FLW-NN");
+export const modelIdSchema = z.string().regex(/^((DIAG|ORG|FLW)-\d{2}|SYS-01)$/, "use DIAG-NN, ORG-NN, FLW-NN ou SYS-01");

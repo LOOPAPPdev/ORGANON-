@@ -30,7 +30,13 @@ const deny: Node['fail'] = { status: 403, message: 'Sem acesso ao projeto prj-09
 /** One entry per screen of the storyboard. Keys are referenced by src/registry/routes.ts. */
 export const SCREENS = {
   hub: page('/hub', 'hub/index.tsx', { role: 'staff' }),
-  sts5: page('/sts5', 'sts5/index.tsx'),
+  sts5: page('/sts5', 'sts5/index.tsx', { open: null, projects: [{ id: PID, label: `${f.PROJECT.code} · ${f.PROJECT.name}` }] }),
+  'sts5-estudo': page(`/sts5?projeto=${PID}`, 'sts5/index.tsx', { projects: [], open: { ...f.STUDY_VIEW, canRun: true, client: 'Cliente fictício', key: 'k' } }, '/sts5'),
+  'sts5-vazio': page(`/sts5/dynamics?projeto=${PID}`, 'sts5/$domain.tsx', { ...f.STUDY_EMPTY, slug: 'dynamics' }, '/sts5/:domain'),
+  'sts5-pensamento': page(`/sts5/system-thinking?projeto=${PID}`, 'sts5/$domain.tsx', { ...f.STUDY_VIEW, slug: 'system-thinking' }, '/sts5/:domain'),
+  'sts5-modelagem': page(`/sts5/modeling?projeto=${PID}`, 'sts5/$domain.tsx', { ...f.STUDY_VIEW, slug: 'modeling' }, '/sts5/:domain'),
+  'sts5-dinamica': page(`/sts5/dynamics?projeto=${PID}`, 'sts5/$domain.tsx', { ...f.STUDY_VIEW, slug: 'dynamics' }, '/sts5/:domain'),
+  'sts5-pratica': page(`/sts5/practice?projeto=${PID}`, 'sts5/$domain.tsx', { ...f.STUDY_VIEW, slug: 'practice' }, '/sts5/:domain'),
   'sts5-sem-acesso': { url: '/sts5', shell: true, chain: [{ file: 'routes/sts5/index.tsx', path: '/sts5', fail: { status: 403, message: 'Sem permissão para esta ação.' } }] },
   login: page('/login', '_auth/login.tsx', f.LOGIN),
   'login-erro': page('/login', '_auth/login.tsx', { ...f.LOGIN, error: 'Usuário ou senha incorretos. Verifique e tente novamente.' }),
@@ -62,6 +68,7 @@ export const SCREENS = {
   runs: project('runs', '$projectId.runs.tsx', f.RUNS),
   'runs-sem-cliente': project('runs', '$projectId.runs.tsx', f.RUNS_SEM_CLIENTE),
   run: project(`runs/${f.RUN_DETAIL.run.id}`, '$projectId.runs.$runId.tsx', f.RUN_DETAIL, 'runs/:runId'),
+  'run-pacote': project(`runs/${f.RUN_DETAIL.run.id}`, '$projectId.runs.$runId.tsx', f.RUN_PACKAGE, 'runs/:runId'),
   'run-falhou': project(`runs/${f.RUN_DETAIL.run.id}`, '$projectId.runs.$runId.tsx', f.RUN_FAILED, 'runs/:runId'),
   studio: project('studio', '$projectId.studio.tsx', f.STUDIO),
   'abap-home': page('/abap', 'abap/home.tsx', { staff: true }),

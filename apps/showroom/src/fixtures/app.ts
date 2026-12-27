@@ -1,4 +1,5 @@
 /** FICTITIOUS data for the storyboard. Same shapes as the loaders of apps/web (and their tests). No client data. */
+import { applyCommand, compilePackage, newStudy, type StudyCommand } from '@organon/abap-core/sts5';
 export const PROJECT = { id: 'prj-02-acme', code: 'PRJ-02', name: 'Acme' };
 export const ACCOUNT = { label: 'pessoa@exemplo.test', canLogout: true };
 
@@ -179,4 +180,36 @@ export const RUN_FAILED = {
   run: { ...RUN_DETAIL.run, status: 'FAILED', errorCode: 'step_timeout', resumable: true },
   steps: RUN_DETAIL.steps.map((s, i) => ({ ...s, state: i === 0 ? 'done' : i === 1 ? 'current' : 'pending' })),
   events: [...RUN_DETAIL.events.slice(0, 6), { ...RUN_DETAIL.events[6]!, type: 'run.failed', payload: { code: 'step_timeout' } }],
+};
+
+// Estudo STS5: empresa fictícia, montada pelos mesmos comandos do produto.
+const h = { basis: 'hipotese' };
+const STUDY_STEPS: StudyCommand[] = [
+  { op: 'set', section: 'problem', value: { statement: 'O prazo de entrega cresce todo mês.', affected: 'Clientes e equipe de operação.' }, revision: 0 },
+  { op: 'set', section: 'boundary', value: { inside: ['Vendas', 'Operação', 'Compras'], outside: ['Transporte de terceiros'] }, revision: 0 },
+  { op: 'set', section: 'iceberg', value: { events: ['Pedido entregue com atraso'], patterns: ['Atraso cresce no fim do mês'], structures: ['Meta de venda sem limite de capacidade'], mental: ['Todo pedido é urgente'] }, revision: 0 },
+  ...['Operação', 'Vendas', 'Cliente'].map((name): StudyCommand => ({ op: 'add', list: 'actors', item: { name } })),
+  { op: 'add', list: 'ties', item: { from: 'A3', to: 'A2', label: 'cobra prazo', ...h } },
+  { op: 'add', list: 'ties', item: { from: 'A2', to: 'A1', label: 'pede urgência', basis: 'fato', source: 'Entrevista fictícia' } },
+  ...['Pedidos em atraso', 'Horas extras', 'Cansaço', 'Erros', 'Retrabalho'].map((name): StudyCommand => ({ op: 'add', list: 'factors', item: { name, ...h } })),
+  { op: 'add', list: 'links', item: { from: 'V6', to: 'V7', polarity: '+', ...h } },
+  { op: 'add', list: 'links', item: { from: 'V7', to: 'V6', polarity: '-', ...h } },
+  { op: 'add', list: 'links', item: { from: 'V7', to: 'V8', polarity: '+', delay: true, ...h } },
+  { op: 'add', list: 'links', item: { from: 'V8', to: 'V9', polarity: '+', ...h } },
+  { op: 'add', list: 'links', item: { from: 'V9', to: 'V10', polarity: '+', ...h } },
+  { op: 'add', list: 'links', item: { from: 'V10', to: 'V6', polarity: '+', ...h } },
+  { op: 'set', section: 'hypothesis', value: { statement: 'A hora extra alivia hoje, cansa a equipe e devolve o atraso depois.' }, revision: 0 },
+  { op: 'add', list: 'stocks', item: { name: 'Pedidos na fila', unit: 'pedidos', initial: 120, ...h } },
+  { op: 'add', list: 'flows', item: { name: 'Pedidos novos', from: null, to: 'S17', rate: 'constante', value: 40, ...h } },
+  { op: 'add', list: 'flows', item: { name: 'Entregas', from: 'S17', to: null, rate: 'proporcional', of: 'S17', value: 0.25, ...h } },
+  { op: 'add', list: 'scenarios', item: { name: 'Entregar mais', flow: 'F19', percent: 40, assumption: 'Uma pessoa a mais na operação' } },
+  { op: 'add', list: 'scenarios', item: { name: 'Vender menos', flow: 'F18', percent: -20, assumption: 'Limite de pedidos por semana' } },
+  { op: 'add', list: 'interventions', item: { problem: 'Atraso no fim do mês', mechanism: 'L13', point: 9, action: 'Limitar horas extras', effect: 'Menos cansaço em 60 dias', assumption: 'A demanda não sobe', criterion: 'Erros por semana', source: 'Entrevista fictícia' } },
+];
+const STUDY = STUDY_STEPS.reduce(applyCommand, newStudy(PROJECT.name));
+export const STUDY_VIEW = { project: PROJECT, study: STUDY, saved: { at: '2026-12-04T10:00:00Z', by: 'pessoa@exemplo.test' }, canWrite: true };
+export const STUDY_EMPTY = { project: PROJECT, study: newStudy(PROJECT.name), saved: null, canWrite: true };
+export const RUN_PACKAGE = {
+  ...RUN_DETAIL, title: 'E8 · Pacote STS5', roadmap: null, pack: compilePackage(STUDY),
+  approval: { ...RUN_DETAIL.approval, summary: 'Gravar o pacote STS5. Atores: 3. Laços: 2. Intervenções: 1. Lacunas: 2.' },
 };

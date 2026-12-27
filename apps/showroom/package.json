@@ -11,6 +11,7 @@
     "check-types": "tsc --noEmit"
   },
   "dependencies": {
+    "@organon/abap-core": "workspace:*",
     "@organon/design-system": "workspace:*",
     "@organon/ui": "workspace:*",
     "lucide-react": "^1.94.0",

@@ -82,10 +82,10 @@ describe('/projects/:projectId/runs', () => {
     const base = { project: { id: P, code: 'PRJ-02', name: 'Acme' }, client: null, clients: [], canLink: true, canRun: true, workflows: [{ id: 'w', version: 1, title: 'Roadmap', description: 'x' }], runs: [], deliverables: [], key: 'k' };
     renderRoute('/projects/:projectId/runs', `/projects/${P}/runs`, list, () => base);
     expect(await screen.findByRole('button', { name: 'Vincular cliente' })).toBeTruthy();
-    expect(screen.queryByRole('button', { name: 'Executar' })).toBeNull();
+    expect(screen.queryByRole('button', { name: /^Executar/ })).toBeNull();
     cleanup();
     renderRoute('/projects/:projectId/runs', `/projects/${P}/runs`, list, () => ({ ...base, client: { id: 'acme', name: 'Acme' } }));
-    expect(await screen.findByRole('button', { name: 'Executar' })).toBeTruthy();
+    expect(await screen.findByRole('button', { name: /^Executar/ })).toBeTruthy();
   });
 });
 

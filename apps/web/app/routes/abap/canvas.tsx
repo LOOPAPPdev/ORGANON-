@@ -31,8 +31,9 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
   ]);
   const graphs: Graph[] = [
     fromGovernance(activities, current.code ? `${current.code} · ${current.name}` : current.name),
-    ...models.map((m) =>
-      m.kind === 'flow' ? fromFlowModel(m.data, m.id) : m.kind === 'org' ? fromOrgModel(m.data, m.id) : fromDiagnostic(m.data, m.id, `${m.id} · ${m.title}`),
+    // O estudo STS5 tem telas próprias em /sts5.
+    ...models.flatMap((m) =>
+      m.kind === 'system' ? [] : m.kind === 'flow' ? fromFlowModel(m.data, m.id) : m.kind === 'org' ? fromOrgModel(m.data, m.id) : fromDiagnostic(m.data, m.id, `${m.id} · ${m.title}`),
     ),
   ];
   return { graphs, project: refOf(current), projects };

@@ -22,7 +22,7 @@ Cada área exporta `export default [...] satisfies RouteConfigEntry[]` com camin
 | `organon` | `/organon` (protegido até resolver as pendências do [ADR-0006](../decisions/ADR-0006-organon-landing.md); fora do `app-layout`, com header e footer próprios, sobre as peças e os tokens de `/polis`) | shell | briefing 2026-12-22 |
 | `apresentacao` | `/apresentacao/`, `/apresentacao/guiada`, `/apresentacao/roteiro`, `/apresentacao/app` (assets estáticos, clone do clema, ADR-0003) | `packages/cleansea-presentation` | CLEMA |
 | `hub` | `/hub` (protegido; convidado → próprio studio) | shell | decisão do dono 2026-12-21 |
-| `sts5` | `/sts5` (protegido; ação `model.read`). O workspace continua em `/polis/dashboard` | shell | ORGANON-STS5-UNIFIED-APP-001, Fase 1 |
+| `sts5` | `/sts5`, `/sts5/:domain` (protegido; ação `model.read`; seis domínios, outro valor responde 404). O projeto vem em `?projeto=`. `/polis/dashboard` continua como demonstração | shell | ORGANON-STS5-UNIFIED-APP-001, F3.1 (ADR-0012) |
 | raiz | `/` (redireciona: logado → `/hub`; senão → `/polis`), `/health` | shell | — |
 
 ## Contexto dos loaders (igual ao ABAP)
@@ -31,7 +31,9 @@ Cada área exporta `export default [...] satisfies RouteConfigEntry[]` com camin
 ## Projeto corrente
 Rotas de projeto usam o parâmetro `:projectId` (não cookie). Loaders chamam `projectFrom(context, params.projectId)` de `@organon/abap-core/server`, que valida acesso (403).
 
-O topo mostra o projeto só quando o loader de `:projectId` já o autorizou (`useCurrentProject` em `app-layout.tsx`).
+No STS5, o projeto vem em `?projeto=`, e `studyProject` confere o acesso da mesma forma.
+
+O topo mostra o projeto só quando o loader já o autorizou (`useCurrentProject` em `app-layout.tsx`).
 
 ## Estilo
 `app/app.css`: `@import 'tailwindcss'; @import '@organon/design-system/tokens.css'; @import '@organon/design-system/theme.css'; @source '../../../packages/ui/src';`

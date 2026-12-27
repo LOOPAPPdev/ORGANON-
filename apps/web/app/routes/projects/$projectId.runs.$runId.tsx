@@ -4,6 +4,8 @@ import { Banner, Button, Card, Heading, Input, PageHeader, StatusPill } from '@o
 import type { RunEvent } from '@organon/workflows/run';
 import { actorFrom, roadmapSchema, RunError, runsFrom } from '@organon/abap-core/server';
 import { ActionNotice, ProjectRouteError } from './components/feedback';
+import { packageSchema } from '@organon/abap-core/sts5';
+import { PackagePreview } from './components/PackagePreview';
 import { RoadmapPreview } from './components/RoadmapPreview';
 import { mayDo, requireCan, requireProject } from './lib/access.server';
 import { isoMinute, projectPath, RUN_ERROR_LABEL, RUN_EVENT_LABEL, runStatus } from './lib/labels';
@@ -32,10 +34,11 @@ export async function loader(args: LoaderFunctionArgs) {
   requireCan(context, 'run.read', project.id);
   const { svc, detail } = await ownRun(args, project.id);
   const roadmap = roadmapSchema.safeParse(detail.preview);
+  const pack = packageSchema.safeParse(detail.preview);
   const { run } = detail;
   return {
     projectId: project.id,
-    run: { id: run.id, status: run.status, version: run.workflowVersion, errorCode: run.errorCode, 
+    run: { id: run.id, status: run.status, version: run.workflowVersion, errorCode: run.errorCode,
       // Sem executor há mais de 10 s: a tela oferece retomar.
       resumable: run.resumable && (run.status === 'FAILED' || Date.now() - Date.parse(run.updatedAt) > 10_000),
       createdBy: run.createdBy, createdAt: run.createdAt },
@@ -43,6 +46,7 @@ export async function loader(args: LoaderFunctionArgs) {
     steps: detail.steps,
     approval: detail.approvals.find((a) => a.status === 'pending') ?? null,
     roadmap: roadmap.success ? roadmap.data : null,
+    pack: pack.success ? pack.data : null,
     events: await svc.events(run.id, 0, 500),
     canRun: mayDo(context, 'run.write', project.id),
     canApprove: mayDo(context, 'run.approve', project.id),
@@ -177,6 +181,7 @@ export default function RunDetail() {
       </div>
 
       {d.roadmap && <RoadmapPreview roadmap={d.roadmap} />}
+      {d.pack && <PackagePreview pack={d.pack} />}
     </div>
   );
 }

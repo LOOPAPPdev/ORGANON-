@@ -22,6 +22,7 @@ export const MODEL_KIND_LABEL: Record<string, string> = {
   diagnostic: 'Diagnóstico de processos',
   org: 'Organograma',
   flow: 'Fluxo operacional',
+  system: 'Estudo STS5',
 };
 
 export const SYNC_FIELD_LABEL: Record<string, string> = { status: 'Status', priority: 'Prioridade', owner: 'Responsável', due: 'Prazo', notes: 'Notas' };
@@ -69,8 +70,9 @@ export const RUN_EVENT_LABEL: Record<string, string> = {
 
 export const RUN_ERROR_LABEL: Record<string, string> = {
   step_timeout: 'A etapa passou do tempo limite.',
-  skill_input_invalid: 'A etapa recebeu dados fora do formato. Confira se o projeto tem atividades.',
+  skill_input_invalid: 'A etapa recebeu dados fora do formato. Confira se os dados que ela lê estão preenchidos.',
   skill_output_invalid: 'A etapa devolveu dados fora do formato. Nada foi gravado.',
+  study_incomplete: 'O estudo STS5 ainda não tem mapa, laços e intervenções. Conclua essas partes e retome.',
   approval_missing: 'Faltou a aprovação de uma pessoa. Nada foi gravado.',
   workflow_version_missing: 'A versão deste workflow não existe mais.',
 };

@@ -45,7 +45,7 @@ test.describe('isolamento por projeto (API /api/v1)', () => {
   });
 
   test('execuções e clientes: sem sessão → 401; convidado → 403, inclusive no próprio projeto', async ({ page, request, baseURL }) => {
-    const paths = [creds.own, creds.other].flatMap((id) => ['runs', 'deliverables', 'client'].map((r) => `/api/v1/projects/${id}/${r}`)).concat('/api/v1/clients', '/api/v1/runs/qualquer', '/api/v1/runs/qualquer/events');
+    const paths = [creds.own, creds.other].flatMap((id) => ['runs', 'deliverables', 'client', 'study'].map((r) => `/api/v1/projects/${id}/${r}`)).concat('/api/v1/clients', '/api/v1/runs/qualquer', '/api/v1/runs/qualquer/events');
     for (const path of paths) expect((await request.get(path, { maxRedirects: 0 })).status(), path).toBe(401);
     await asGuest(page, baseURL!);
     for (const path of paths) expect(await apiStatus(page, path), path).toBe(403);
@@ -55,7 +55,7 @@ test.describe('isolamento por projeto (API /api/v1)', () => {
 
   test('convidado: /hub e /sts5 voltam ao próprio studio, sem conteúdo da equipe', async ({ page, baseURL }) => {
     await asGuest(page, baseURL!);
-    for (const path of ['/hub', '/sts5']) {
+    for (const path of ['/hub', '/sts5', `/sts5/mapping?projeto=${creds.own}`]) {
       await page.goto(path);
       expect(new URL(page.url()).pathname, path).toBe(`/projects/${creds.own}/studio`);
       await expect(page.getByRole('navigation', { name: 'Principal' }).getByRole('link', { name: 'STS5' })).toHaveCount(0);

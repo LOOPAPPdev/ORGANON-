@@ -7,7 +7,8 @@ import { MAX_CONTENT_CHARS } from "../../domain/deliverables";
 import { ClientService } from "../clients";
 import { DeliverableService } from "../deliverables";
 import { GovernanceService, type Clock } from "../governance-service";
-import { REGISTRY, type Registry, type RunState, type StepDef, type ToolId, type Tools } from "./registry";
+import { StudyService } from "../studies";
+import { REGISTRY, SkillRefusal, type Registry, type RunState, type StepDef, type ToolId, type Tools } from "./registry";
 
 type RunRow = typeof runs.$inferSelect;
 /** What leaves the server: no lease, no request hash. */
@@ -350,6 +351,7 @@ export class RunService {
       return skill.output.parse(raw);
     } catch (e) {
       if (e instanceof ZodError) throw new StepFailure("skill_output_invalid");
+      if (e instanceof SkillRefusal) throw new StepFailure(e.code);
       throw e;
     } finally {
       clearTimeout(timer);
@@ -361,6 +363,7 @@ export class RunService {
   private tools(row: RunRow, stepId: string): Tools {
     return {
       "governance.read": () => new GovernanceService(this.db, this.clock, row.projectId).listEvaluated(),
+      "study.read": async () => (await new StudyService(this.d1, this.clock, row.projectId).get())?.study ?? null,
       "deliverable.publish": async (input) => {
         const [ok] = await this.db.select().from(runApprovals).where(and(eq(runApprovals.runId, row.id), eq(runApprovals.status, "approved"))).orderBy(desc(runApprovals.decidedAt)).limit(1);
         if (!ok?.decidedBy) throw new StepFailure("approval_missing");
