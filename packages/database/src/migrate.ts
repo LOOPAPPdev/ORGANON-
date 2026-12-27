@@ -1,4 +1,4 @@
-/** Ordered list of the D1 migration files (same names and order as the ABAP: wrangler applies them in this order). */
+/** Ordered list of the D1 migration files (0000–0007 come from the ABAP with the same names and order; wrangler applies them in this order). */
 export const MIGRATIONS = [
   "0000_init.sql",
   "0001_sheets_auth.sql",
@@ -8,6 +8,7 @@ export const MIGRATIONS = [
   "0005_client_plugins.sql",
   "0006_deleted_projects.sql",
   "0007_studio.sql",
+  "0008_runs.sql",
 ] as const;
 
 /** Drizzle-kit separator between statements inside one migration file. */

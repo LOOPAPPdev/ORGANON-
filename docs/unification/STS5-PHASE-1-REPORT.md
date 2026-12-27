@@ -7,7 +7,7 @@
 | Data | 2026-12-27 |
 | Branch | `claude/sts5-route-integration-20261227` |
 | Publicado em produção | Não. Preview e publicação são da Fase 5 |
-| Estado | Entregue. Aguarda a conferência do dono para abrir a Fase 2 |
+| Estado | Aprovada pelo dono em 2026-12-27. Segue na [Fase 2](STS5-PHASE-2-REPORT.md) |
 
 ## 1. O que mudou
 

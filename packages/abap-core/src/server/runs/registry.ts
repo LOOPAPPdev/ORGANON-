@@ -1,0 +1,199 @@
+import { z } from "zod";
+import { deliverableTypeName, sourceSchema, type NewDeliverable } from "../../domain/deliverables";
+import type { ActivityRecord } from "../governance-service";
+
+/**
+ * Agents, skills, tools and workflows that really run (ADR-0011). Nothing simulated enters here: the 12 agents
+ * declared in `polis.workflow.yaml` are a demonstration and join this catalog only when they get a skill that runs.
+ */
+
+/** Operations a skill may ask for. The runtime records each call as `tool.requested` before running it. */
+export interface Tools {
+  "governance.read": () => Promise<ActivityRecord[]>;
+  /** Refused by the server unless a person approved the run (the approval is read from the database). */
+  "deliverable.publish": (input: NewDeliverable) => Promise<{ id: string; version: number }>;
+}
+export type ToolId = keyof Tools;
+
+export interface SkillContext {
+  tools: Pick<Tools, ToolId>;
+  /** Records a progress message (`message.delta`). */
+  say: (text: string) => Promise<void>;
+  signal: AbortSignal;
+}
+
+/** Contract of a skill: validated input and output, declared tools. The runtime does not know who computes it. */
+export interface SkillDef {
+  id: string;
+  version: number;
+  title: string;
+  tools: readonly ToolId[];
+  input: z.ZodType;
+  output: z.ZodType;
+  run: (input: never, ctx: SkillContext) => Promise<unknown>;
+}
+
+const defineSkill = <I extends z.ZodType, O extends z.ZodType>(s: Omit<SkillDef, "input" | "output" | "run"> & { input: I; output: O; run: (input: z.output<I>, ctx: SkillContext) => Promise<z.input<O>> }): SkillDef => s as unknown as SkillDef;
+
+export interface AgentDef {
+  id: string;
+  name: string;
+  /** `rules`: fixed code, no AI model. */
+  kind: "rules" | "ai";
+  skills: readonly string[];
+  /** Explicit grants: a skill that needs a tool outside this list cannot be used by the agent. */
+  tools: readonly ToolId[];
+}
+
+export interface RunState {
+  /** Index of the next step to run. */
+  next: number;
+  outputs: Record<string, unknown>;
+}
+
+export type StepDef =
+  | { id: string; title: string; kind: "skill"; agent: string; skill: string; input: (s: RunState, runInput: Record<string, unknown>) => unknown }
+  | { id: string; title: string; kind: "approval"; summary: (s: RunState) => string; preview: string };
+
+export interface WorkflowDef {
+  id: string;
+  version: number;
+  title: string;
+  description: string;
+  input: z.ZodType<Record<string, unknown>>;
+  steps: readonly StepDef[];
+}
+
+export interface Registry {
+  agents: readonly AgentDef[];
+  skills: readonly SkillDef[];
+  workflows: readonly WorkflowDef[];
+}
+
+/** Fails at boot when a step uses an unknown agent or skill, or a tool the agent was not granted. */
+export function defineRegistry(r: Registry): Registry {
+  for (const w of r.workflows) {
+    if (new Set(w.steps.map((s) => s.id)).size !== w.steps.length) throw new Error(`${w.id}: etapa repetida`);
+    for (const s of w.steps) {
+      if (s.kind === "approval") continue;
+      const agent = r.agents.find((a) => a.id === s.agent);
+      const skill = r.skills.find((k) => k.id === s.skill);
+      if (!agent || !skill) throw new Error(`${w.id}/${s.id}: agente ou skill desconhecido`);
+      if (!agent.skills.includes(skill.id)) throw new Error(`${w.id}/${s.id}: ${agent.id} não declara ${skill.id}`);
+      const missing = skill.tools.filter((t) => !agent.tools.includes(t));
+      if (missing.length) throw new Error(`${w.id}/${s.id}: ${agent.id} sem permissão para ${missing.join(", ")}`);
+    }
+  }
+  return r;
+}
+
+// ---------- First real workflow: roadmap (E5) from the project's governance data. Fixed rules, no AI. ----------
+
+const activity = z.object({
+  id: z.string(),
+  phase: z.string(),
+  title: z.string(),
+  owner: z.string(),
+  status: z.string(),
+  due: z.string().nullable(),
+  dependsOn: z.string().nullable(),
+  deliverable: z.string(),
+  evidence: z.number().int().nonnegative(),
+});
+const snapshot = z.object({ activities: z.array(activity).min(1, "projeto sem atividades") });
+
+export const roadmapSchema = z.object({
+  title: z.string(),
+  phases: z.array(z.object({ name: z.string(), items: z.array(activity) })).min(1),
+  /** Facts missing in the source. Shown as gaps, never filled in. */
+  gaps: z.object({ withoutDue: z.array(z.string()), withoutOwner: z.array(z.string()) }),
+});
+export type Roadmap = z.infer<typeof roadmapSchema>;
+const publication = z.object({ id: z.string(), version: z.number().int().positive() });
+
+const readGovernance = defineSkill({
+  id: "governance.snapshot",
+  version: 1,
+  title: "Ler as atividades do projeto",
+  tools: ["governance.read"],
+  input: z.object({}),
+  output: snapshot,
+  run: async (_input, { tools, say }) => {
+    const rows = await tools["governance.read"]();
+    await say(`${rows.length} atividades lidas`);
+    return {
+      activities: rows.map((a) => ({ id: a.id, phase: a.phase, title: a.title, owner: a.owner ?? "", status: a.status, due: a.due, dependsOn: a.dependencyId, deliverable: a.deliverable, evidence: a.evidenceCount })),
+    };
+  },
+});
+
+const compileRoadmap = defineSkill({
+  id: "roadmap.compile",
+  version: 1,
+  title: "Montar o roadmap por fase",
+  tools: [],
+  input: snapshot.extend({ title: z.string() }),
+  output: roadmapSchema,
+  run: async ({ activities, title }, { say }) => {
+    const names = [...new Set(activities.map((a) => a.phase))];
+    const phases = names.map((name) => ({ name, items: activities.filter((a) => a.phase === name) }));
+    const withoutDue = activities.filter((a) => !a.due).map((a) => a.id);
+    const withoutOwner = activities.filter((a) => !a.owner.trim()).map((a) => a.id);
+    await say(`${phases.length} fases; ${withoutDue.length} atividades sem prazo`);
+    return { title, phases, gaps: { withoutDue, withoutOwner } };
+  },
+});
+
+const publishRoadmap = defineSkill({
+  id: "roadmap.publish",
+  version: 1,
+  title: "Gravar a versão aprovada",
+  tools: ["deliverable.publish"],
+  input: roadmapSchema,
+  output: publication,
+  run: (roadmap, { tools }) =>
+    tools["deliverable.publish"]({
+      id: "roadmap",
+      type: "E5",
+      title: roadmap.title,
+      content: roadmap,
+      sources: roadmap.phases.flatMap((p) => p.items.map((i) => ({ kind: "activity" as const, ref: i.id }))) satisfies z.input<typeof sourceSchema>[],
+    }),
+});
+
+export const REGISTRY = defineRegistry({
+  agents: [
+    {
+      id: "roadmap-builder",
+      name: "Montador de roadmap",
+      kind: "rules",
+      skills: ["governance.snapshot", "roadmap.compile", "roadmap.publish"],
+      tools: ["governance.read", "deliverable.publish"],
+    },
+  ],
+  skills: [readGovernance, compileRoadmap, publishRoadmap],
+  workflows: [
+    {
+      id: "roadmap-from-governance",
+      version: 1,
+      title: `E5 · ${deliverableTypeName("E5")}`,
+      description: "Lê as atividades do projeto, monta o roadmap por fase, espera a sua aprovação e grava a versão.",
+      input: z.object({ title: z.string().trim().min(2).max(120).default("Roadmap do projeto") }).strict(),
+      steps: [
+        { id: "ler", title: "Ler as atividades", kind: "skill", agent: "roadmap-builder", skill: "governance.snapshot", input: () => ({}) },
+        { id: "montar", title: "Montar o roadmap", kind: "skill", agent: "roadmap-builder", skill: "roadmap.compile", input: (s, i) => ({ ...(s.outputs.ler as object), title: i.title }) },
+        {
+          id: "revisar",
+          title: "Aprovar o roadmap",
+          kind: "approval",
+          preview: "montar",
+          summary: (s) => {
+            const r = roadmapSchema.parse(s.outputs.montar);
+            return `Gravar o roadmap com ${r.phases.length} fases e ${r.phases.reduce((n, p) => n + p.items.length, 0)} atividades (${r.gaps.withoutDue.length} sem prazo).`;
+          },
+        },
+        { id: "gravar", title: "Gravar a versão", kind: "skill", agent: "roadmap-builder", skill: "roadmap.publish", input: (s) => s.outputs.montar },
+      ],
+    },
+  ],
+});

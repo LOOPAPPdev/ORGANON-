@@ -1,4 +1,4 @@
-import { index, integer, primaryKey, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { foreignKey, index, integer, primaryKey, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 
 export const projects = sqliteTable("projects", {
   id: text("id").primaryKey(), // slug, e.g. "prj-01-cleansea" (same as clients/<slug> in the monorepo)
@@ -254,4 +254,162 @@ export const studioFiles = sqliteTable(
     sha256: text("sha256").notNull(),
   },
   (t) => [primaryKey({ columns: [t.projectId, t.slug, t.path] })],
+);
+
+// ---------- Runs, deliverables and clients (ORGANON ADR-0011) ----------
+
+/** A client (tenant). Groups projects; never deleted by the app. */
+export const clients = sqliteTable("clients", {
+  id: text("id").primaryKey(), // slug
+  name: text("name").notNull(),
+  createdBy: text("created_by").notNull(),
+  createdAt: text("created_at").notNull(),
+});
+
+/**
+ * Client of each project (at most one). A separate table, not a column of `projects`, so the ABAP tables stay as they
+ * are and opening a project never depends on it. The project list and deletion count these rows: migrate before deploy.
+ */
+export const clientProjects = sqliteTable(
+  "client_projects",
+  {
+    projectId: text("project_id").primaryKey().references(() => projects.id),
+    clientId: text("client_id").notNull().references(() => clients.id),
+    linkedBy: text("linked_by").notNull(),
+    linkedAt: text("linked_at").notNull(),
+  },
+  (t) => [index("client_projects_client_idx").on(t.clientId)],
+);
+
+/** Members of a client. Registration only: access to projects still comes from staff login or studio_members. Never deleted. */
+export const clientMembers = sqliteTable(
+  "client_members",
+  {
+    clientId: text("client_id").notNull().references(() => clients.id),
+    email: text("email").notNull(), // lower case
+    role: text("role").notNull(), // owner | participant | consultant
+    status: text("status").notNull().default("active"), // active | revoked
+    addedBy: text("added_by").notNull(),
+    addedAt: text("added_at").notNull(),
+    revokedBy: text("revoked_by"),
+    revokedAt: text("revoked_at"),
+  },
+  (t) => [primaryKey({ columns: [t.clientId, t.email] })],
+);
+
+/**
+ * One execution of a versioned workflow in one project. `client_id` is copied at the start, so the history keeps
+ * its tenant. `lease_*` lets a single executor drive the run; `last_sequence` is the number of the last event.
+ */
+export const runs = sqliteTable(
+  "runs",
+  {
+    id: text("id").primaryKey(),
+    projectId: text("project_id").notNull().references(() => projects.id),
+    clientId: text("client_id").notNull().references(() => clients.id),
+    threadId: text("thread_id").notNull(),
+    workflowId: text("workflow_id").notNull(),
+    workflowVersion: integer("workflow_version").notNull(),
+    status: text("status").notNull(), // QUEUED | RUNNING | WAITING_APPROVAL | COMPLETED | FAILED | CANCELLED
+    currentStep: text("current_step"),
+    inputJson: text("input_json").notNull(),
+    lastSequence: integer("last_sequence").notNull(),
+    leaseToken: text("lease_token"),
+    leaseUntil: text("lease_until"),
+    idempotencyKey: text("idempotency_key").notNull(),
+    requestHash: text("request_hash").notNull(),
+    errorCode: text("error_code"),
+    createdBy: text("created_by").notNull(),
+    createdAt: text("created_at").notNull(),
+    updatedAt: text("updated_at").notNull(),
+    finishedAt: text("finished_at"),
+  },
+  (t) => [uniqueIndex("runs_idempotency_idx").on(t.projectId, t.idempotencyKey), index("runs_project_idx").on(t.projectId, t.createdAt)],
+);
+
+/** Append-only event log. The primary key makes `sequence` unique per run: two writers can never record the same number. */
+export const runEvents = sqliteTable(
+  "run_events",
+  {
+    runId: text("run_id").notNull().references(() => runs.id),
+    sequence: integer("sequence").notNull(),
+    eventId: text("event_id").notNull().unique(),
+    projectId: text("project_id").notNull(),
+    clientId: text("client_id").notNull(),
+    type: text("type").notNull(),
+    stepId: text("step_id"),
+    actorId: text("actor_id"),
+    payloadJson: text("payload_json").notNull(),
+    occurredAt: text("occurred_at").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.runId, t.sequence] }), index("run_events_project_idx").on(t.projectId)],
+);
+
+/** State after each finished step. The latest one is where the run resumes. */
+export const runCheckpoints = sqliteTable(
+  "run_checkpoints",
+  {
+    runId: text("run_id").notNull().references(() => runs.id),
+    sequence: integer("sequence").notNull(), // event that produced the checkpoint
+    projectId: text("project_id").notNull(),
+    stateJson: text("state_json").notNull(),
+    createdAt: text("created_at").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.runId, t.sequence] }), index("run_checkpoints_project_idx").on(t.projectId)],
+);
+
+/** Human decisions of a run: one per approval step. */
+export const runApprovals = sqliteTable(
+  "run_approvals",
+  {
+    id: text("id").primaryKey(),
+    runId: text("run_id").notNull().references(() => runs.id),
+    projectId: text("project_id").notNull(),
+    stepId: text("step_id").notNull(),
+    summary: text("summary").notNull(),
+    status: text("status").notNull(), // pending | approved | rejected | cancelled
+    requestedAt: text("requested_at").notNull(),
+    decidedBy: text("decided_by"),
+    decidedAt: text("decided_at"),
+    note: text("note"),
+  },
+  (t) => [uniqueIndex("run_approvals_step_idx").on(t.runId, t.stepId), index("run_approvals_project_idx").on(t.projectId)],
+);
+
+/** A deliverable of a project. `type` is an entry of the versioned catalog (E1…); a project may have several of one type. */
+export const deliverables = sqliteTable(
+  "deliverables",
+  {
+    projectId: text("project_id").notNull().references(() => projects.id),
+    id: text("id").notNull(),
+    type: text("type").notNull(),
+    title: text("title").notNull(),
+    createdBy: text("created_by").notNull(),
+    createdAt: text("created_at").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.projectId, t.id] })],
+);
+
+/** Immutable versions of a deliverable, with sources. `source_key` makes a repeated write return the same version. */
+export const deliverableVersions = sqliteTable(
+  "deliverable_versions",
+  {
+    projectId: text("project_id").notNull(),
+    deliverableId: text("deliverable_id").notNull(),
+    version: integer("version").notNull(),
+    status: text("status").notNull(), // draft | approved
+    contentJson: text("content_json").notNull(),
+    sourcesJson: text("sources_json").notNull(),
+    sourceKey: text("source_key").notNull(),
+    runId: text("run_id"),
+    createdBy: text("created_by").notNull(),
+    createdAt: text("created_at").notNull(),
+    reviewedBy: text("reviewed_by"),
+    reviewedAt: text("reviewed_at"),
+  },
+  (t) => [
+    primaryKey({ columns: [t.projectId, t.deliverableId, t.version] }),
+    uniqueIndex("deliverable_versions_source_idx").on(t.projectId, t.sourceKey),
+    foreignKey({ columns: [t.projectId, t.deliverableId], foreignColumns: [deliverables.projectId, deliverables.id] }),
+  ],
 );

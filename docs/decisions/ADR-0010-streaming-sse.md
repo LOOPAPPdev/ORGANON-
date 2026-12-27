@@ -1,6 +1,6 @@
 # ADR-0010 — Streaming: SSE sobre eventos gravados
 
-- **Estado:** aceito (a implementação é da Fase 2)
+- **Estado:** aceito, implementado na Fase 2 ([ADR-0011](ADR-0011-recorded-runs.md))
 - **Data:** 2026-12-27
 - **Quem decidiu:** o dono do produto, ao aprovar a Fase 1 do ORGANON-STS5-UNIFIED-APP-001. O agente só registra.
 - **Resolve:** P12 do [relatório de paridade](../unification/STS5-PARITY-REPORT.md).

@@ -9,6 +9,7 @@
     "./engine": "./src/engine.ts",
     "./machine": "./src/machine.ts",
     "./load": "./src/load.ts",
+    "./run": "./src/run/index.ts",
     "./harness": "./src/harness/index.ts",
     "./polis.workflow.yaml": "./src/polis.workflow.yaml"
   },

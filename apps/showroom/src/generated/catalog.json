@@ -3,9 +3,9 @@
  "totals": {
   "components": 78,
   "storyFiles": 100,
-  "stories": 227,
-  "routes": 33,
-  "screens": 35,
+  "stories": 231,
+  "routes": 35,
+  "screens": 39,
   "templates": 12,
   "patterns": 12
  },
@@ -201,7 +201,8 @@
     "--space-4"
    ],
    "routes": [
-    "/design-system"
+    "/design-system",
+    "/projects/:projectId/runs/:runId"
    ],
    "shell": false,
    "stories": [
@@ -409,6 +410,8 @@
     "/projects/:projectId/evidence",
     "/projects/:projectId/models",
     "/projects/:projectId/models/:modelId",
+    "/projects/:projectId/runs",
+    "/projects/:projectId/runs/:runId",
     "/projects/:projectId/sheets",
     "/projects/:projectId/studio",
     "/sts5"
@@ -465,6 +468,8 @@
     "/projects/:projectId/evidence",
     "/projects/:projectId/models",
     "/projects/:projectId/models/:modelId",
+    "/projects/:projectId/runs",
+    "/projects/:projectId/runs/:runId",
     "/projects/:projectId/sheets",
     "/projects/:projectId/studio",
     "/sts5"
@@ -762,6 +767,7 @@
     "/projects/:projectId/docs",
     "/projects/:projectId/evidence",
     "/projects/:projectId/models",
+    "/projects/:projectId/runs",
     "/projects/:projectId/studio"
    ],
    "shell": false,
@@ -820,6 +826,8 @@
     "/projects/:projectId/evidence",
     "/projects/:projectId/models",
     "/projects/:projectId/models/:modelId",
+    "/projects/:projectId/runs",
+    "/projects/:projectId/runs/:runId",
     "/projects/:projectId/sheets",
     "/projects/:projectId/studio",
     "/sts5"
@@ -860,7 +868,8 @@
    "routes": [
     "/abap/showcase",
     "/polis/app",
-    "/polis/dashboard"
+    "/polis/dashboard",
+    "/projects/:projectId/runs/:runId"
    ],
    "shell": false,
    "stories": [
@@ -896,6 +905,7 @@
     "/projects/:projectId/docs",
     "/projects/:projectId/models",
     "/projects/:projectId/models/:modelId",
+    "/projects/:projectId/runs",
     "/projects/:projectId/studio"
    ],
    "shell": false,
@@ -1110,6 +1120,8 @@
     "/projects/:projectId/docs",
     "/projects/:projectId/models",
     "/projects/:projectId/models/:modelId",
+    "/projects/:projectId/runs",
+    "/projects/:projectId/runs/:runId",
     "/projects/:projectId/sheets",
     "/projects/:projectId/studio"
    ],
@@ -1302,6 +1314,8 @@
     "/projects/:projectId/activities/:activityId",
     "/projects/:projectId/docs",
     "/projects/:projectId/models/:modelId",
+    "/projects/:projectId/runs",
+    "/projects/:projectId/runs/:runId",
     "/projects/:projectId/studio"
    ],
    "shell": true,
@@ -1708,6 +1722,8 @@
     "/projects/:projectId/evidence",
     "/projects/:projectId/models",
     "/projects/:projectId/models/:modelId",
+    "/projects/:projectId/runs",
+    "/projects/:projectId/runs/:runId",
     "/projects/:projectId/sheets",
     "/projects/:projectId/studio",
     "/sts5"
@@ -2115,6 +2131,7 @@
     "/admin/settings",
     "/projects/:projectId/activities",
     "/projects/:projectId/activities/:activityId",
+    "/projects/:projectId/runs",
     "/projects/:projectId/studio"
    ],
    "shell": false,
@@ -2188,6 +2205,8 @@
     "/projects/:projectId/evidence",
     "/projects/:projectId/models",
     "/projects/:projectId/models/:modelId",
+    "/projects/:projectId/runs",
+    "/projects/:projectId/runs/:runId",
     "/projects/:projectId/sheets",
     "/projects/:projectId/studio"
    ],
@@ -2262,6 +2281,8 @@
     "/polis",
     "/projects/:projectId/activities",
     "/projects/:projectId/activities/:activityId",
+    "/projects/:projectId/runs",
+    "/projects/:projectId/runs/:runId",
     "/sts5"
    ],
    "shell": false,
@@ -2355,6 +2376,7 @@
     "/projects/:projectId/docs",
     "/projects/:projectId/evidence",
     "/projects/:projectId/models/:modelId",
+    "/projects/:projectId/runs",
     "/projects/:projectId/sheets",
     "/projects/:projectId/studio"
    ],
@@ -3420,6 +3442,61 @@
    "story": {
     "title": "07 Page Storyboard/Detalhamento",
     "id": "07-page-storyboard-detalhamento--modelo"
+   }
+  },
+  {
+   "path": "/projects/:projectId/runs",
+   "file": "routes/projects/$projectId.runs.tsx",
+   "template": "list",
+   "patterns": [
+    "tabelas",
+    "formularios",
+    "vazio"
+   ],
+   "components": [
+    "Button",
+    "Card",
+    "EmptyState",
+    "ErrorState",
+    "Field",
+    "Heading",
+    "Input",
+    "PageHeader",
+    "Select",
+    "Skeleton",
+    "StatusPill",
+    "Table"
+   ],
+   "story": {
+    "title": "07 Page Storyboard/Listagem",
+    "id": "07-page-storyboard-listagem--execucoes"
+   }
+  },
+  {
+   "path": "/projects/:projectId/runs/:runId",
+   "file": "routes/projects/$projectId.runs.$runId.tsx",
+   "template": "detail",
+   "patterns": [
+    "agentes",
+    "formularios",
+    "feedback",
+    "erros"
+   ],
+   "components": [
+    "Banner",
+    "Button",
+    "Card",
+    "ErrorState",
+    "EvidenceTag",
+    "Heading",
+    "Input",
+    "PageHeader",
+    "Skeleton",
+    "StatusPill"
+   ],
+   "story": {
+    "title": "07 Page Storyboard/Detalhamento",
+    "id": "07-page-storyboard-detalhamento--execucao"
    }
   },
   {

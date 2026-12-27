@@ -17,3 +17,5 @@ export const PlanilhaDesconectada: Story = screen('sheets-desconectada');
 export const Modelo: Story = screen('model');
 export const Studio: Story = screen('studio');
 export const AgenteAbap: Story = screen('abap-agent');
+export const Execucao: Story = screen('run');
+export const ExecucaoFalhou: Story = screen('run-falhou');

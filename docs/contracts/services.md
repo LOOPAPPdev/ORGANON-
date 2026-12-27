@@ -5,7 +5,7 @@ Dono: `organon-services-engineer`. Origem: `legacy/abap/apps/abap/src/{server,do
 ## Pacotes
 | Pacote | Exporta |
 |---|---|
-| `@organon/database` | `schema` (Drizzle, 16 tabelas), `getDb(d1)`, `migrations/` (mesmos arquivos `0000…0007`) |
+| `@organon/database` | `schema` (Drizzle, 25 tabelas: 16 do ABAP + 9 do ADR-0011), `getDb(d1)`, `migrations/` (`0000…0007` do ABAP e `0008_runs`) |
 | `@organon/auth` | `authGate()`, `createAuthRoutes()`, `resolveUser`, `TokenService`, tipos `AppUser`, `AppConfig`, `AuthVariables`, `parseConfig` |
 | `@organon/permissions` | `can(user, action, resource)`, `assertProjectAccess(user, projectId)` → lança `ForbiddenError` (403); matriz de papéis |
 | `@organon/abap-core` | domínio (`governance`, `models`, `diagram`, `agents`, `projects`, `studio`) e `@organon/abap-core/server`: `actorFrom`, `projectsFrom`, `projectFrom(context, projectId)`, `serviceFrom`, `syncFrom`, `modelsFrom` (mesmos nomes do `app/lib/service.server.ts` do ABAP), `createApi()`, `createMcpRoute()`, `createStudioRawRoute()` |
@@ -23,7 +23,7 @@ Grafo sem ciclos: `types` ← `database` ← `permissions`(types) ← `auth` ←
 | Pacote | Entrada | Observações |
 |---|---|---|
 | `@organon/types` | `.` | `AppUser`, `Access`, `TokenRole`/`TOKEN_ROLES`, `Clock`, vocabulário de governança (`STATUSES`… fonte única; o domínio reexporta), DTOs (`ProjectDTO`, `ActivityDTO`, `EvidenceDTO`, `ModelSummaryDTO`, `ApiErrorDTO`) |
-| `@organon/database` | `.`, `./schema`, `./migrations/*` | `schema` (16 tabelas, nomes iguais), `getDb`, `Db`, `MIGRATIONS` (0000…0007 + `meta/`), `applyMigrations` |
+| `@organon/database` | `.`, `./schema`, `./migrations/*` | `schema` (25 tabelas; as 16 do ABAP com nomes iguais), `getDb`, `Db`, `MIGRATIONS` (0000…0008 + `meta/`), `applyMigrations` |
 | `@organon/permissions` | `.` | `can`, `assertCan`, `assertProjectAccess` → `ForbiddenError` (`status 403`, `code forbidden_project`/`forbidden_action`), `roleOf`, `ROLE_MATRIX`, `guestMayAccess`, `homeFor` |
 | `@organon/auth` | `.` | `authGate`, `createAuthRoutes`, `resolveUser`, `TokenService`, `parseConfig`, `AppConfig`, `AuthVariables`, crypto, google, session, `googleAccess`, `storeSheetsCredential` |
 | `@organon/abap-core` | `.` (domínio por namespace), `./server`, `./governance`, `./models`, `./diagram`, `./agents`, `./projects`, `./studio` | `./server`: fábricas + `ServiceContext`, `createApi` (basePath `/api/v1`), `createMcpRoute`, `createStudioRawRoute`, serviços |
@@ -139,6 +139,26 @@ Decisão do dono, registrada em `docs/decisions/ADR-0002-done-verified-requires-
   - `abap-core/tests/integration/api.test.ts`: o cenário do D-004 foi reescrito para a ADR-0002, e há um caso novo para os dados antigos.
   - `abap-core/tests/integration/sheets-auth.test.ts` ("ADR-0002: a DONE from the sheet…").
 
+## Execuções, entregáveis e clientes (ADR-0011)
+Todas em `/api/v1`. Cada rota confere papel e projeto no servidor. Sem o portão do Worker, elas negam.
+
+| Rota | Ação | Observação |
+|---|---|---|
+| `POST /runs` | `run.write` | Exige `Idempotency-Key`. 201 criou, 200 já existia |
+| `GET /runs/:runId`, `GET /projects/:id/runs` | `run.read` | O projeto vem da execução gravada |
+| `GET /runs/:runId/events` | `run.read` | `Accept: text/event-stream` → SSE. Sem ele, JSON com `?after=` |
+| `POST /runs/:runId/approvals/:approvalId` | `run.approve` | Só pessoa da equipe |
+| `POST /runs/:runId/cancel`, `/resume` | `run.write` | `resume` responde 409 `busy` se já há executor |
+| `GET /projects/:id/deliverables`, `/:deliverableId?version=` | `deliverable.read` | |
+| `POST /projects/:id/deliverables` | `deliverable.write` | Nasce rascunho. Exige `Idempotency-Key` e fonte |
+| `GET`/`PUT /projects/:id/client` | `client.read` / `client.manage` | 409 `client_locked` depois do primeiro uso |
+| `GET`/`POST /clients`, `GET /clients/:clientId/projects` | `client.read` / `client.manage` | |
+| `GET`/`POST`/`DELETE /clients/:clientId/members` | `client.manage` | Tem e-mail: só para quem administra |
+| `GET /agents`, `/skills`, `/workflows`, `/deliverable-types` | `run.read` / `deliverable.read` | Só o que executa de verdade |
+
+- O portão continua barrando token pessoal nestas rotas (403 `forbidden_for_token`).
+- Skill nova: `packages/abap-core/src/server/runs/registry.ts`. Mudou etapa ou contrato: suba a versão e mantenha a anterior enquanto houver execução dela.
+
 ## Deploy (Workers Builds)
 | Item | Valor |
 |---|---|
@@ -146,7 +166,7 @@ Decisão do dono, registrada em `docs/decisions/ADR-0002-done-verified-requires-
 | Build | `pnpm run build` com a variável de build `CLOUDFLARE_ENV=production` (não secreta) |
 | Deploy | `pnpm run deploy` → `pnpm --filter web run deploy` → `wrangler deploy` em `apps/web` |
 | Config | `env.production` em `apps/web/wrangler.jsonc`: `ENVIRONMENT=production`, D1 `organon` sem `database_id` (provisionado e ligado pelo Wrangler; nenhum ID no Git) |
-| Migrações | Aplicadas no D1 remoto em 2026-12-21 (0000…0007), registradas em `d1_migrations` no formato do Wrangler |
+| Migrações | Aplicadas no D1 remoto em 2026-12-21 (0000…0007), registradas em `d1_migrations` no formato do Wrangler. **`0008_runs` ainda não foi aplicada** |
 
 - O D1 de produção é **novo**. Nenhum dado do ABAP foi copiado. Em 2026-12-21 recebeu só o projeto de plataforma `default` e as 14 atividades-modelo (`pnpm --filter web db:seed-sql`, `INSERT OR IGNORE`), sem dado de cliente.
 - Segredos do Worker (só nomes; valores fora do Git): `ABAP_ACCESS_USER`, `ABAP_ACCESS_PASSWORD`, `ALLOW_WEAK_PASSWORD` (temporário, risco aceito pelo dono), `SESSION_SECRET` (aleatório, 64 caracteres). Reaproveitar os D1 antigos continua sendo a decisão P-1, da pessoa dona.

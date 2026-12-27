@@ -37,6 +37,7 @@ const DEFAULT_ROUTES: RouteCase[] = [
   { path: '/projects', access: 'protected', area: 'projects' },
   { path: '/projects/default', access: 'protected', area: 'projects' },
   { path: '/projects/default/activities', access: 'protected', area: 'projects' },
+  { path: '/projects/default/runs', access: 'protected', area: 'projects' },
   { path: '/abap', access: 'protected', area: 'abap' },
   { path: '/abap/dashboard', access: 'protected', area: 'abap' },
   { path: '/abap/agent', access: 'protected', area: 'abap' },

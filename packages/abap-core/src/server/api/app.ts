@@ -12,6 +12,9 @@ import { registerDriveRoutes } from "./drive-routes";
 import { registerModelRoutes } from "./models-routes";
 import { registerProjectRoutes } from "./projects-routes";
 import { registerSheetsRoutes } from "./sheets-routes";
+import { registerRunRoutes } from "./runs-routes";
+import type { RunOptions } from "../runs/service";
+import type { StreamOptions } from "../runs/stream";
 import { registerStudioRoutes } from "./studio-routes";
 import { actorOf } from "./actor";
 import { activityIdSchema, evidenceInputSchema, statusChangeSchema } from "./schemas";
@@ -23,7 +26,7 @@ const issues = (e: z.ZodError) => e.issues.map((i) => ({ path: i.path.join("."),
  * Versioned HTTP API. Authentication happens in the Worker gate (src/server/auth/middleware.ts);
  * mutations record the signed-in e-mail as actor (X-Actor only in the local development bypass).
  */
-export function createApi(clock: Clock = systemClock, deps: { fetch?: Fetch } = {}) {
+export function createApi(clock: Clock = systemClock, deps: { fetch?: Fetch; runs?: RunOptions; stream?: StreamOptions } = {}) {
   const api = new Hono<{ Bindings: Bindings; Variables: Partial<AuthVariables> }>().basePath("/api/v1");
   // Every governance endpoint works on one project: ?project=<id>, else the current-project cookie, else "default".
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -80,6 +83,7 @@ export function createApi(clock: Clock = systemClock, deps: { fetch?: Fetch } = 
   registerModelRoutes(api, clock);
   registerSheetsRoutes(api, clock, deps.fetch);
   registerStudioRoutes(api, clock);
+  registerRunRoutes(api, clock, deps);
 
   api.notFound((c) => c.json({ ok: false, error: "not_found" }, 404));
 

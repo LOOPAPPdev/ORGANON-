@@ -12,7 +12,8 @@
     "./diagram": "./src/domain/diagram/index.ts",
     "./agents": "./src/domain/agents/index.ts",
     "./projects": "./src/domain/projects/index.ts",
-    "./studio": "./src/domain/studio/index.ts"
+    "./studio": "./src/domain/studio/index.ts",
+    "./deliverables": "./src/domain/deliverables/index.ts"
   },
   "scripts": {
     "test": "vitest run",
@@ -26,6 +27,7 @@
     "@organon/database": "workspace:*",
     "@organon/permissions": "workspace:*",
     "@organon/types": "workspace:*",
+    "@organon/workflows": "workspace:*",
     "drizzle-orm": "^0.45.4",
     "hono": "^4.13.27",
     "zod": "^4.6.7"

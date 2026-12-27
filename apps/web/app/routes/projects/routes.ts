@@ -18,6 +18,8 @@ export default [
     route('docs', `${dir}/$projectId.docs.tsx`),
     route('models', `${dir}/$projectId.models.tsx`),
     route('models/:modelId', `${dir}/$projectId.models.$modelId.tsx`),
+    route('runs', `${dir}/$projectId.runs.tsx`),
+    route('runs/:runId', `${dir}/$projectId.runs.$runId.tsx`),
     route('studio', `${dir}/$projectId.studio.tsx`),
     // Seção desconhecida de um projeto: 404 dentro do layout (acesso validado antes).
     route('*', `${dir}/$projectId.$.tsx`),

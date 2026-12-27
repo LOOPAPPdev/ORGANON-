@@ -81,6 +81,7 @@ export const HUB_GROUPS: readonly HubGroup[] = [
       { href: p('/sheets'), title: 'Planilha', desc: 'Sincronização com o Google Sheets.', access: 'login' },
       { href: p('/docs'), title: 'Documentos', desc: 'Documentos do Drive do projeto.', access: 'login' },
       { href: p('/models'), title: 'Modelos', desc: 'Diagnóstico, organogramas e fluxos.', access: 'login' },
+      { href: p('/runs'), title: 'Execuções', desc: 'Execuções gravadas, aprovações e entregáveis.', access: 'login', requires: 'run.read' },
       { href: p('/studio'), title: 'Studio do projeto', desc: 'Área compartilhada com convidados.', access: 'login' },
     ],
   },

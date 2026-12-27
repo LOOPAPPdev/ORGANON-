@@ -61,3 +61,18 @@ export const statusChangeSchema = {
 };
 export const evidenceInputSchema = { safeParse: (v: unknown) => ({ success: true, data: v }) };
 export const newDocumentSchema = { safeParse: (v: unknown) => ({ success: true, data: v }) };
+
+export class RunError extends Error {
+  constructor(readonly code: string, message: string) {
+    super(message);
+  }
+}
+export class ClientError extends RunError {}
+export const runService: Record<'start' | 'drive' | 'list' | 'detail' | 'events' | 'decide' | 'cancel' | 'resume', Mock> = { start: vi.fn(), drive: vi.fn(async () => undefined), list: vi.fn(async () => []), detail: vi.fn(), events: vi.fn(async () => []), decide: vi.fn(), cancel: vi.fn(), resume: vi.fn() };
+export const clientService: Record<'ofProject' | 'list' | 'create' | 'linkProject', Mock> = { ofProject: vi.fn(async () => null), list: vi.fn(async () => []), create: vi.fn(), linkProject: vi.fn() };
+export const runsFrom: Mock = vi.fn(() => runService);
+export const clientsFrom: Mock = vi.fn(() => clientService);
+export const deliverablesFrom: Mock = vi.fn(() => ({ list: async () => [] }));
+export const REGISTRY = { workflows: [{ id: 'roadmap-from-governance', version: 1, title: 'Roadmap do projeto', description: 'Monta o roadmap.' }] };
+export const newClientSchema = { safeParse: (v: { id: string; name: string }) => (v.id.length > 1 ? { success: true, data: v } : { success: false }) };
+export const roadmapSchema = { safeParse: (v: unknown) => (v ? { success: true, data: v } : { success: false }) };

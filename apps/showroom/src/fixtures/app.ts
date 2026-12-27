@@ -132,3 +132,51 @@ export const SETTINGS = {
   project: { id: 'default', code: null, name: 'Plataforma' }, range: 'DATA_Activities!A1:R200', connection: null, mode: 'preview', tokens: [], mcpUrl: 'https://organon.example/mcp',
 };
 export const LOGIN = { auth: 'password', missing: [], error: null, loggedOut: false, returnTo: '/hub', askUser: true };
+
+// ---------- Execuções gravadas (dados fictícios) ----------
+const RUN_ID = '00000000-0000-4000-8000-000000000001';
+const WORKFLOW = { id: 'roadmap-from-governance', version: 1, title: 'E5 · Roadmap', description: 'Lê as atividades do projeto, monta o roadmap por fase, espera a sua aprovação e grava a versão.' };
+const runRow = (n: number, status: string) => ({ id: `${RUN_ID.slice(0, -1)}${n}`, workflowId: WORKFLOW.id, version: 1, status, createdBy: 'pessoa@exemplo.test', createdAt: `2026-12-0${n}T10:00:00Z` });
+export const RUNS = {
+  project: PROJECT, client: { id: 'acme', name: 'Acme' }, clients: [], canLink: true, canRun: true, workflows: [WORKFLOW], key: 'exemplo-0001',
+  runs: [runRow(4, 'WAITING_APPROVAL'), runRow(3, 'COMPLETED'), runRow(2, 'FAILED'), runRow(1, 'CANCELLED')],
+  deliverables: [{ id: 'roadmap', type: 'E5', title: 'Roadmap do projeto', version: 2, status: 'approved', runId: runRow(3, '').id, createdAt: '2026-12-03T10:02:00Z', reviewedBy: 'pessoa@exemplo.test' }],
+};
+export const RUNS_SEM_CLIENTE = { ...RUNS, client: null, clients: [{ id: 'exemplo', name: 'Cliente de exemplo' }], runs: [], deliverables: [] };
+
+const roadmapItem = (a: (typeof ACTIVITIES)[number], i: number) => ({ id: a.id, phase: i < 5 ? 'Fase 1' : 'Fase 2', title: a.title, owner: 'Ana', status: a.status, due: i % 3 === 0 ? '2027-01-15' : null, dependsOn: i > 0 ? `ACT-${String(i).padStart(2, '0')}` : null, deliverable: 'Documento', evidence: 0 });
+const ROADMAP_ITEMS = ACTIVITIES.map(roadmapItem);
+const EVENTS: readonly [string, Record<string, unknown>, string?][] = [
+  ['run.started', { title: WORKFLOW.title }, 'pessoa@exemplo.test'],
+  ['step.started', { title: 'Ler as atividades' }],
+  ['tool.requested', { tool: 'governance.read' }],
+  ['message.delta', { text: '10 atividades lidas' }],
+  ['step.completed', { title: 'Ler as atividades' }],
+  ['step.started', { title: 'Montar o roadmap' }],
+  ['step.completed', { title: 'Montar o roadmap' }],
+  ['step.started', { title: 'Aprovar o roadmap' }],
+  ['approval.required', { summary: 'Gravar o roadmap com 2 fases e 10 atividades (6 sem prazo).' }],
+];
+export const RUN_DETAIL = {
+  projectId: PROJECT.id, title: WORKFLOW.title, canRun: true, canApprove: true,
+  run: { id: RUN_ID, status: 'WAITING_APPROVAL', version: 1, errorCode: null, resumable: false, createdBy: 'pessoa@exemplo.test', createdAt: '2026-12-04T10:00:00Z' },
+  steps: [
+    { id: 'ler', title: 'Ler as atividades', kind: 'skill', agent: 'Montador de roadmap', state: 'done' },
+    { id: 'montar', title: 'Montar o roadmap', kind: 'skill', agent: 'Montador de roadmap', state: 'done' },
+    { id: 'revisar', title: 'Aprovar o roadmap', kind: 'approval', agent: null, state: 'current' },
+    { id: 'gravar', title: 'Gravar a versão', kind: 'skill', agent: 'Montador de roadmap', state: 'pending' },
+  ],
+  approval: { id: 'apr-1', summary: 'Gravar o roadmap com 2 fases e 10 atividades (6 sem prazo).' },
+  roadmap: {
+    title: 'Roadmap do projeto',
+    phases: ['Fase 1', 'Fase 2'].map((name) => ({ name, items: ROADMAP_ITEMS.filter((i) => i.phase === name) })),
+    gaps: { withoutDue: ROADMAP_ITEMS.filter((i) => !i.due).map((i) => i.id), withoutOwner: [] },
+  },
+  events: EVENTS.map(([type, payload, actorId], i) => ({ eventId: `e${i + 1}`, runId: RUN_ID, tenantId: 'acme', projectId: PROJECT.id, sequence: i + 1, type, occurredAt: '2026-12-04T10:00:00Z', payload, ...(actorId ? { actorId } : {}) })),
+};
+export const RUN_FAILED = {
+  ...RUN_DETAIL, approval: null, roadmap: null,
+  run: { ...RUN_DETAIL.run, status: 'FAILED', errorCode: 'step_timeout', resumable: true },
+  steps: RUN_DETAIL.steps.map((s, i) => ({ ...s, state: i === 0 ? 'done' : i === 1 ? 'current' : 'pending' })),
+  events: [...RUN_DETAIL.events.slice(0, 6), { ...RUN_DETAIL.events[6]!, type: 'run.failed', payload: { code: 'step_timeout' } }],
+};

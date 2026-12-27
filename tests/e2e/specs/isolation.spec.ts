@@ -44,6 +44,15 @@ test.describe('isolamento por projeto (API /api/v1)', () => {
     expect(await apiStatus(page, `/api/v1/activities?project=${creds.other}`)).toBe(403);
   });
 
+  test('execuções e clientes: sem sessão → 401; convidado → 403, inclusive no próprio projeto', async ({ page, request, baseURL }) => {
+    const paths = [creds.own, creds.other].flatMap((id) => ['runs', 'deliverables', 'client'].map((r) => `/api/v1/projects/${id}/${r}`)).concat('/api/v1/clients', '/api/v1/runs/qualquer', '/api/v1/runs/qualquer/events');
+    for (const path of paths) expect((await request.get(path, { maxRedirects: 0 })).status(), path).toBe(401);
+    await asGuest(page, baseURL!);
+    for (const path of paths) expect(await apiStatus(page, path), path).toBe(403);
+    await page.goto(`/projects/${creds.own}/runs`);
+    expect(new URL(page.url()).pathname).toBe(`/projects/${creds.own}/studio`);
+  });
+
   test('convidado: /hub e /sts5 voltam ao próprio studio, sem conteúdo da equipe', async ({ page, baseURL }) => {
     await asGuest(page, baseURL!);
     for (const path of ['/hub', '/sts5']) {

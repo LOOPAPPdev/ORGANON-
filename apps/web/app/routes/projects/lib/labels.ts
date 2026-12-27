@@ -42,3 +42,40 @@ export const projectPath = (projectId: string, sub = '') => `/projects/${encodeU
 
 /** Chave de conflito da sincronização (mesma regra de `conflictKey` do serviço; local para não levar código de servidor ao cliente). */
 export const conflictKey = (c: { activityId: string; field: string }) => `${c.activityId}:${c.field}`;
+
+/** Estado de uma execução gravada → estado visual + texto. */
+export const RUN_STATUS: Record<string, { state: StatusState; label: string }> = {
+  QUEUED: { state: 'pendente', label: 'Na fila' },
+  RUNNING: { state: 'executando', label: 'Em andamento' },
+  WAITING_APPROVAL: { state: 'pronta', label: 'Aguarda aprovação' },
+  COMPLETED: { state: 'concluida', label: 'Concluída' },
+  FAILED: { state: 'erro', label: 'Falhou' },
+  CANCELLED: { state: 'bloqueada', label: 'Cancelada' },
+};
+export const runStatus = (s: string) => RUN_STATUS[s] ?? { state: 'pendente' as const, label: s };
+
+export const RUN_EVENT_LABEL: Record<string, string> = {
+  'run.started': 'Execução criada',
+  'step.started': 'Etapa iniciada',
+  'message.delta': 'Mensagem',
+  'tool.requested': 'Ferramenta acionada',
+  'approval.required': 'Aprovação pedida',
+  'approval.resolved': 'Aprovação decidida',
+  'step.completed': 'Etapa concluída',
+  'run.completed': 'Execução concluída',
+  'run.failed': 'Execução falhou',
+  'run.cancelled': 'Execução cancelada',
+};
+
+export const RUN_ERROR_LABEL: Record<string, string> = {
+  step_timeout: 'A etapa passou do tempo limite.',
+  skill_input_invalid: 'A etapa recebeu dados fora do formato. Confira se o projeto tem atividades.',
+  skill_output_invalid: 'A etapa devolveu dados fora do formato. Nada foi gravado.',
+  approval_missing: 'Faltou a aprovação de uma pessoa. Nada foi gravado.',
+  workflow_version_missing: 'A versão deste workflow não existe mais.',
+};
+
+export const DELIVERABLE_STATUS: Record<string, { state: StatusState; label: string }> = {
+  draft: { state: 'pendente', label: 'Rascunho' },
+  approved: { state: 'concluida', label: 'Aprovado' },
+};

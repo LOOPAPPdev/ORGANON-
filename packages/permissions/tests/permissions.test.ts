@@ -23,8 +23,8 @@ describe("Feature: roles come from the ABAP user model (no new roles)", () => {
     expect(Object.keys(ROLE_MATRIX).sort()).toEqual([...ROLES].sort());
   });
 
-  it("only staff deletes projects, completes activities (DONE/VERIFIED), manages tokens and settings", () => {
-    for (const a of ["project.delete", "activity.complete", "tokens.manage", "settings.manage"] as const) {
+  it("only staff deletes projects, completes activities (DONE/VERIFIED), approves runs, manages clients, tokens and settings", () => {
+    for (const a of ["project.delete", "activity.complete", "run.approve", "client.manage", "tokens.manage", "settings.manage"] as const) {
       expect(can(staff, a)).toBe(true);
       for (const u of [tokenWrite, tokenRead, machine, guestY, null]) expect(can(u, a)).toBe(false);
     }

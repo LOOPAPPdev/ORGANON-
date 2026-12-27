@@ -2,7 +2,7 @@
 
 > GERADO por `apps/showroom/scripts/catalog.mjs` a partir do código. Não edite: rode `pnpm showroom:catalog`.
 
-78 componentes · 227 stories · 6 ainda sem uso em rota: `Marquee` `MasterDetail` `Measure` `MobileNavItem` `MobileShell` `ToastProvider`
+78 componentes · 231 stories · 6 ainda sem uso em rota: `Marquee` `MasterDetail` `Measure` `MobileNavItem` `MobileShell` `ToastProvider`
 
 ## Mapa de dependências (grupos)
 
@@ -38,7 +38,7 @@ flowchart LR
 
 | Componente | Depende de | Usado por | Rotas | Tokens | Story |
 |---|---|---|---|---|---|
-| `Button` | `Spinner` | `BulkActionBar` `ConfirmDialog` `ErrorState` `FileDrop` `FilterBar` `Region` `WorkspaceFooter` | shell global + 22 | 19 | 04 Components/Ações/Button |
+| `Button` | `Spinner` | `BulkActionBar` `ConfirmDialog` `ErrorState` `FileDrop` `FilterBar` `Region` `WorkspaceFooter` | shell global + 24 | 19 | 04 Components/Ações/Button |
 | `ScrollHint` | — | — | 2 | 9 | 04 Components/Ações/ScrollHint |
 | `Spinner` | — | `Button` `SaveStatus` `StatusPill` | — | 1 | 04 Components/Ações/Button |
 
@@ -49,10 +49,10 @@ flowchart LR
 | `Accordion` | — | — | 3 | 11 | 04 Components/Conteúdo/Accordion |
 | `Avatar` | — | `AvatarStack` | 4 | 14 | 04 Components/Conteúdo/Avatar |
 | `AvatarStack` | `Avatar` | — | 1 | 1 | 04 Components/Conteúdo/Avatar |
-| `Card` | — | — | 24 | 10 | 04 Components/Conteúdo/Card |
+| `Card` | — | — | 26 | 10 | 04 Components/Conteúdo/Card |
 | `Chip` | — | `TechniqueHeader` | shell global + 13 | 9 | 04 Components/Conteúdo/Chip |
 | `GradientBorderCard` | — | — | 1 | 3 | 04 Components/Conteúdo/GradientBorderCard |
-| `Heading` | — | `SectionHeader` | 18 | 7 | 04 Components/Conteúdo/Heading |
+| `Heading` | — | `SectionHeader` | 20 | 7 | 04 Components/Conteúdo/Heading |
 | `InlineGlyph` | — | — | 2 | 6 | 04 Components/Conteúdo/InlineGlyph |
 | `ListRow` | `IconTile` | — | 3 | 8 | 04 Components/Conteúdo/ListRow |
 | `Marquee` | — | — | — | 0 | 04 Components/Conteúdo/Marquee |
@@ -67,23 +67,23 @@ flowchart LR
 | `Diagram` | — | — | 1 | 15 | 04 Components/Dados/Diagram |
 | `FilterBar` | `Button` | — | 3 | 9 | 04 Components/Dados/FilterBar |
 | `ReorderList` | — | — | 3 | 12 | 04 Components/Dados/ReorderList |
-| `Table` | `Skeleton` | — | 11 | 22 | 04 Components/Dados/Table |
+| `Table` | `Skeleton` | — | 12 | 22 | 04 Components/Dados/Table |
 
 ## Feedback
 
 | Componente | Depende de | Usado por | Rotas | Tokens | Story |
 |---|---|---|---|---|---|
-| `Banner` | — | — | 1 | 12 | 04 Components/Feedback/Banner |
-| `EmptyState` | — | — | 15 | 10 | 04 Components/Feedback/EmptyState |
-| `ErrorState` | `Button` | — | 20 | 12 | 04 Components/Feedback/ErrorState |
-| `EvidenceTag` | — | `ListViz` `Region` | 3 | 10 | 04 Components/Feedback/EvidenceTag |
+| `Banner` | — | — | 2 | 12 | 04 Components/Feedback/Banner |
+| `EmptyState` | — | — | 16 | 10 | 04 Components/Feedback/EmptyState |
+| `ErrorState` | `Button` | — | 22 | 12 | 04 Components/Feedback/ErrorState |
+| `EvidenceTag` | — | `ListViz` `Region` | 4 | 10 | 04 Components/Feedback/EvidenceTag |
 | `GettingStarted` | — | — | 2 | 20 | 04 Components/Feedback/GettingStarted |
 | `HelpTip` | — | — | 3 | 11 | 04 Components/Feedback/HelpTip |
 | `LockedAction` | — | — | 3 | 10 | 04 Components/Feedback/LockedAction |
 | `OfflineBanner` | — | — | shell global | 7 | 04 Components/Feedback/OfflineBanner |
 | `SaveStatus` | `Spinner` | — | 5 | 5 | 04 Components/Feedback/SaveStatus |
-| `Skeleton` | — | `Region` `Table` | shell global + 18 | 5 | 04 Components/Feedback/Skeleton |
-| `StatusPill` | `Spinner` | `Region` | 11 | 10 | 04 Components/Feedback/StatusPill |
+| `Skeleton` | — | `Region` `Table` | shell global + 20 | 5 | 04 Components/Feedback/Skeleton |
+| `StatusPill` | `Spinner` | `Region` | 13 | 10 | 04 Components/Feedback/StatusPill |
 | `Toast` | — | `ToastProvider` | — | 11 | 04 Components/Feedback/Toast |
 | `ToastProvider` | `Toast` | — | — | 2 | 04 Components/Feedback/Toast |
 
@@ -91,10 +91,10 @@ flowchart LR
 
 | Componente | Depende de | Usado por | Rotas | Tokens | Story |
 |---|---|---|---|---|---|
-| `Field` | — | — | 9 | 5 | 04 Components/Formulários/Field |
+| `Field` | — | — | 10 | 5 | 04 Components/Formulários/Field |
 | `FileDrop` | `Button` | — | 2 | 19 | 04 Components/Formulários/FileDrop |
-| `Input` | — | — | shell global + 10 | 15 | 04 Components/Formulários/Input |
-| `Select` | — | — | 6 | 12 | 04 Components/Formulários/Select |
+| `Input` | — | — | shell global + 12 | 15 | 04 Components/Formulários/Input |
+| `Select` | — | — | 7 | 12 | 04 Components/Formulários/Select |
 | `Switch` | — | — | 1 | 14 | 04 Components/Formulários/Switch |
 | `Textarea` | — | — | 5 | 10 | 04 Components/Formulários/Textarea |
 
@@ -124,7 +124,7 @@ flowchart LR
 | `Measure` | — | — | — | 1 | 04 Components/Layout/Grid |
 | `MobileNavItem` | — | — | — | 9 | 04 Components/Layout/MobileShell |
 | `MobileShell` | — | — | — | 22 | 04 Components/Layout/MobileShell |
-| `PageHeader` | — | — | 19 | 9 | 04 Components/Layout/PageHeader |
+| `PageHeader` | — | — | 21 | 9 | 04 Components/Layout/PageHeader |
 | `Section` | — | — | 1 | 3 | 04 Components/Layout/Section |
 | `SectionHeader` | `Heading` `Text` | — | 2 | 2 | 04 Components/Layout/Section |
 

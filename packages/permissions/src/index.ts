@@ -42,13 +42,24 @@ export const ACTIONS = [
   "studio.read",
   "studio.publish",
   "studio.members",
+  "client.read",
+  /** Creates clients, links projects and manages members: human-only, in the app. */
+  "client.manage",
+  "run.read",
+  /** Starts, resumes and cancels a run (ADR-0011). */
+  "run.write",
+  /** Human decision of an approval step: never a token, never the MCP. */
+  "run.approve",
+  "deliverable.read",
+  "deliverable.write",
   "tokens.manage",
   "settings.manage",
 ] as const;
 export type Action = (typeof ACTIONS)[number];
 
-const READS: readonly Action[] = ["project.read", "activity.read", "model.read", "drive.read", "studio.read"];
-/** What a write token can do through the MCP (the 13 write tools of the ABAP MCP). */
+const READS: readonly Action[] = ["project.read", "activity.read", "model.read", "drive.read", "studio.read", "client.read", "run.read", "deliverable.read"];
+/** What a write token can do through the MCP (the 13 write tools of the ABAP MCP). `run.write` and `deliverable.write`
+ * have no MCP tool yet: the REST gate still refuses tokens there. */
 const TOKEN_WRITES: readonly Action[] = [
   "project.create",
   "project.link",
@@ -59,6 +70,8 @@ const TOKEN_WRITES: readonly Action[] = [
   "drive.write",
   "sheets.sync",
   "studio.publish",
+  "run.write",
+  "deliverable.write",
 ];
 
 /** The role × action matrix. `true` = allowed (project isolation is checked separately). */
