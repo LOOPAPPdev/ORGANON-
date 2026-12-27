@@ -10,6 +10,9 @@ Respostas e documentos em pt-BR; código e commits em inglês (Conventional Comm
 
 Os `CLAUDE.md` de `legacy/**` são históricos. Em conflito, vale o ADR-0001.
 
+## Orquestrador
+O pipeline STS5 é governado por [`organon-orchestrator-senior`](.claude/agents/organon-orchestrator-senior.md). Em trabalho do STS5, a conversa principal lê esse arquivo primeiro e segue as fases e os gates dele. Estado atual: [`STS5-PARITY-REPORT.md`](docs/unification/STS5-PARITY-REPORT.md).
+
 ## Mapa
 | Caminho | O que é |
 |---|---|
