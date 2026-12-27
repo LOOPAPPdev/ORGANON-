@@ -19,6 +19,14 @@ test('a busca acha uma atividade e abre a página dela', async ({ page }) => {
   await expect(page).toHaveURL(/\/activities\/ACT-03$/);
 });
 
+test('topo: mostra o projeto da rota e mantém busca e avisos inteiros na tela', async ({ page }) => {
+  await page.goto(LIST, { waitUntil: 'networkidle' });
+  await expect(page.getByTestId('current-project')).toBeVisible();
+  for (const name of [/Buscar e navegar/, /^Avisos/]) await expect(page.getByRole('button', { name })).toBeInViewport({ ratio: 1 });
+  await page.goto('/hub', { waitUntil: 'networkidle' });
+  await expect(page.getByTestId('current-project')).toHaveCount(0);
+});
+
 test('avisos: painel abre com alertas e sem violação', async ({ page }) => {
   await page.goto('/hub', { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: /^Avisos/ }).click();

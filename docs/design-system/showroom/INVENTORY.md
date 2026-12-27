@@ -2,7 +2,7 @@
 
 > GERADO por `apps/showroom/scripts/catalog.mjs` a partir do código. Não edite: rode `pnpm showroom:catalog`.
 
-78 componentes · 225 stories · 6 ainda sem uso em rota: `Marquee` `MasterDetail` `Measure` `MobileNavItem` `MobileShell` `ToastProvider`
+78 componentes · 227 stories · 6 ainda sem uso em rota: `Marquee` `MasterDetail` `Measure` `MobileNavItem` `MobileShell` `ToastProvider`
 
 ## Mapa de dependências (grupos)
 
@@ -38,7 +38,7 @@ flowchart LR
 
 | Componente | Depende de | Usado por | Rotas | Tokens | Story |
 |---|---|---|---|---|---|
-| `Button` | `Spinner` | `BulkActionBar` `ConfirmDialog` `ErrorState` `FileDrop` `FilterBar` `Region` `WorkspaceFooter` | shell global + 21 | 19 | 04 Components/Ações/Button |
+| `Button` | `Spinner` | `BulkActionBar` `ConfirmDialog` `ErrorState` `FileDrop` `FilterBar` `Region` `WorkspaceFooter` | shell global + 22 | 19 | 04 Components/Ações/Button |
 | `ScrollHint` | — | — | 2 | 9 | 04 Components/Ações/ScrollHint |
 | `Spinner` | — | `Button` `SaveStatus` `StatusPill` | — | 1 | 04 Components/Ações/Button |
 
@@ -49,7 +49,7 @@ flowchart LR
 | `Accordion` | — | — | 3 | 11 | 04 Components/Conteúdo/Accordion |
 | `Avatar` | — | `AvatarStack` | 4 | 14 | 04 Components/Conteúdo/Avatar |
 | `AvatarStack` | `Avatar` | — | 1 | 1 | 04 Components/Conteúdo/Avatar |
-| `Card` | — | — | 23 | 10 | 04 Components/Conteúdo/Card |
+| `Card` | — | — | 24 | 10 | 04 Components/Conteúdo/Card |
 | `Chip` | — | `TechniqueHeader` | shell global + 13 | 9 | 04 Components/Conteúdo/Chip |
 | `GradientBorderCard` | — | — | 1 | 3 | 04 Components/Conteúdo/GradientBorderCard |
 | `Heading` | — | `SectionHeader` | 18 | 7 | 04 Components/Conteúdo/Heading |
@@ -75,7 +75,7 @@ flowchart LR
 |---|---|---|---|---|---|
 | `Banner` | — | — | 1 | 12 | 04 Components/Feedback/Banner |
 | `EmptyState` | — | — | 15 | 10 | 04 Components/Feedback/EmptyState |
-| `ErrorState` | `Button` | — | 19 | 12 | 04 Components/Feedback/ErrorState |
+| `ErrorState` | `Button` | — | 20 | 12 | 04 Components/Feedback/ErrorState |
 | `EvidenceTag` | — | `ListViz` `Region` | 3 | 10 | 04 Components/Feedback/EvidenceTag |
 | `GettingStarted` | — | — | 2 | 20 | 04 Components/Feedback/GettingStarted |
 | `HelpTip` | — | — | 3 | 11 | 04 Components/Feedback/HelpTip |
@@ -83,7 +83,7 @@ flowchart LR
 | `OfflineBanner` | — | — | shell global | 7 | 04 Components/Feedback/OfflineBanner |
 | `SaveStatus` | `Spinner` | — | 5 | 5 | 04 Components/Feedback/SaveStatus |
 | `Skeleton` | — | `Region` `Table` | shell global + 18 | 5 | 04 Components/Feedback/Skeleton |
-| `StatusPill` | `Spinner` | `Region` | 9 | 10 | 04 Components/Feedback/StatusPill |
+| `StatusPill` | `Spinner` | `Region` | 11 | 10 | 04 Components/Feedback/StatusPill |
 | `Toast` | — | `ToastProvider` | — | 11 | 04 Components/Feedback/Toast |
 | `ToastProvider` | `Toast` | — | — | 2 | 04 Components/Feedback/Toast |
 
@@ -117,14 +117,14 @@ flowchart LR
 | Componente | Depende de | Usado por | Rotas | Tokens | Story |
 |---|---|---|---|---|---|
 | `AppShell` | — | — | shell global | 36 | 04 Components/Layout/AppShell |
-| `Col` | — | — | 2 | 0 | 04 Components/Layout/Grid |
+| `Col` | — | — | 3 | 0 | 04 Components/Layout/Grid |
 | `Container` | — | — | 6 | 6 | 04 Components/Layout/Container |
-| `Grid` | — | — | 2 | 2 | 04 Components/Layout/Grid |
+| `Grid` | — | — | 3 | 2 | 04 Components/Layout/Grid |
 | `MasterDetail` | — | — | — | 2 | 04 Components/Layout/Grid |
 | `Measure` | — | — | — | 1 | 04 Components/Layout/Grid |
 | `MobileNavItem` | — | — | — | 9 | 04 Components/Layout/MobileShell |
 | `MobileShell` | — | — | — | 22 | 04 Components/Layout/MobileShell |
-| `PageHeader` | — | — | 18 | 9 | 04 Components/Layout/PageHeader |
+| `PageHeader` | — | — | 19 | 9 | 04 Components/Layout/PageHeader |
 | `Section` | — | — | 1 | 3 | 04 Components/Layout/Section |
 | `SectionHeader` | `Heading` `Text` | — | 2 | 2 | 04 Components/Layout/Section |
 
@@ -135,7 +135,7 @@ flowchart LR
 | `IconTile` | — | `ListRow` | 1 | 1 | 04 Components/Marca e ícones/IconTile |
 | `Illustration` | — | `SemanticIcon` | 1 | 5 | 04 Components/Marca e ícones/Illustration |
 | `Logo` | — | — | shell global + 5 | 5 | 04 Components/Marca e ícones/Logo |
-| `SemanticIcon` | `Illustration` | — | shell global + 1 | 0 | 04 Components/Marca e ícones/SemanticIcon |
+| `SemanticIcon` | `Illustration` | — | shell global + 3 | 0 | 04 Components/Marca e ícones/SemanticIcon |
 
 ## Navegação
 

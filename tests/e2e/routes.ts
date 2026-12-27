@@ -24,6 +24,7 @@ const DEFAULT_ROUTES: RouteCase[] = [
   { path: '/login', access: 'public', area: '_auth' },
   { path: '/', access: 'public', area: 'raiz' },
   { path: '/hub', access: 'protected', area: 'hub' },
+  { path: '/sts5', access: 'protected', area: 'sts5' },
   { path: '/organon', access: 'public', area: 'organon' },
   { path: '/polis', access: 'public', area: 'polis' },
   { path: '/polis/dashboard', access: 'protected', area: 'polis' },

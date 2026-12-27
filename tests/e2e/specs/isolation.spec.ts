@@ -44,6 +44,16 @@ test.describe('isolamento por projeto (API /api/v1)', () => {
     expect(await apiStatus(page, `/api/v1/activities?project=${creds.other}`)).toBe(403);
   });
 
+  test('convidado: /hub e /sts5 voltam ao próprio studio, sem conteúdo da equipe', async ({ page, baseURL }) => {
+    await asGuest(page, baseURL!);
+    for (const path of ['/hub', '/sts5']) {
+      await page.goto(path);
+      expect(new URL(page.url()).pathname, path).toBe(`/projects/${creds.own}/studio`);
+      await expect(page.getByRole('navigation', { name: 'Principal' }).getByRole('link', { name: 'STS5' })).toHaveCount(0);
+    }
+    await expect(page.getByTestId('current-project')).toBeVisible();
+  });
+
   test('convidado com senha errada não entra', async ({ request, baseURL }) => {
     const res = await request.post('/auth/password/login', {
       form: { email: creds.guestEmail!, password: 'senha-errada-000000000000000', returnTo: '/' },

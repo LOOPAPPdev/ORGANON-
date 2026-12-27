@@ -22,6 +22,7 @@ Cada área exporta `export default [...] satisfies RouteConfigEntry[]` com camin
 | `organon` | `/organon` (protegido até resolver as pendências do [ADR-0006](../decisions/ADR-0006-organon-landing.md); fora do `app-layout`, com header e footer próprios, sobre as peças e os tokens de `/polis`) | shell | briefing 2026-12-22 |
 | `apresentacao` | `/apresentacao/`, `/apresentacao/guiada`, `/apresentacao/roteiro`, `/apresentacao/app` (assets estáticos, clone do clema, ADR-0003) | `packages/cleansea-presentation` | CLEMA |
 | `hub` | `/hub` (protegido; convidado → próprio studio) | shell | decisão do dono 2026-12-21 |
+| `sts5` | `/sts5` (protegido; ação `model.read`). O workspace continua em `/polis/dashboard` | shell | ORGANON-STS5-UNIFIED-APP-001, Fase 1 |
 | raiz | `/` (redireciona: logado → `/hub`; senão → `/polis`), `/health` | shell | — |
 
 ## Contexto dos loaders (igual ao ABAP)
@@ -29,6 +30,8 @@ Cada área exporta `export default [...] satisfies RouteConfigEntry[]` com camin
 
 ## Projeto corrente
 Rotas de projeto usam o parâmetro `:projectId` (não cookie). Loaders chamam `projectFrom(context, params.projectId)` de `@organon/abap-core/server`, que valida acesso (403).
+
+O topo mostra o projeto só quando o loader de `:projectId` já o autorizou (`useCurrentProject` em `app-layout.tsx`).
 
 ## Estilo
 `app/app.css`: `@import 'tailwindcss'; @import '@organon/design-system/tokens.css'; @import '@organon/design-system/theme.css'; @source '../../../packages/ui/src';`
@@ -52,7 +55,8 @@ O services-engineer **substitui** o arquivo pela ordem do contrato de serviços 
 
 ## Layout global
 - `app/layouts/app-layout.tsx` envolve todas as áreas (`layout()` no `routes.ts` raiz). Header com marca, navegação por área (`NavLink` → `aria-current="page"`), "Entrar" e link "Pular para o conteúdo" (`#conteudo`, o `<main>`).
-- Itens da navegação em `app/layouts/nav.ts` (`NAV`). Filtro por papel: T3.6.
+- Áreas em `app/layouts/areas.ts` (`AREAS`): registro tipado único. Navegação, busca ⌘K e `/hub` derivam dele. Área planejada não tem endereço nem link.
+- Filtro por papel: `areasFor(role)` e `hubGroupsFor(role)`. Ele só esconde; quem nega é o loader (`requireCan`). Sem sessão, a navegação mostra tudo e o link protegido leva ao login.
 - Uma rota pede tela cheia, sem o header, com `export const handle = { chrome: 'none' } satisfies ShellHandle` (`import type { ShellHandle } from '../../layouts/nav'`; não há alias `~`).
 - Renderizado com `AppShell` de `@organon/ui` (`header` = marca + Entrar, `nav` = áreas, `navLabel="Principal"`, `mainId="conteudo"`). Com `chrome: 'none'` o `AppShell` recebe só o conteúdo (mantém skip link e `<main id="conteudo">`).
 - `ToastProvider` montado em `root.tsx`: `useToast()` funciona em qualquer rota.

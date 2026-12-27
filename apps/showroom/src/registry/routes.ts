@@ -20,6 +20,7 @@ export const ROUTES: Record<string, RouteNote> = {
   '/login': { template: 'auth', patterns: ['formularios', 'erros'], screen: 'login' },
   '/logout': { template: 'auth', patterns: ['formularios'], screen: 'logout' },
   '/hub': { template: 'home', patterns: ['navegacao', 'busca'], screen: 'hub' },
+  '/sts5': { template: 'home', patterns: ['navegacao', 'erros'], screen: 'sts5' },
   '/design-system': { template: 'docs', patterns: ['navegacao'], screen: 'design-system' },
   '/admin': { template: null, patterns: [], noScreen: 'Redireciona para /admin/settings.' },
   '/admin/settings': { template: 'settings', patterns: ['formularios', 'tabelas', 'feedback'], screen: 'settings' },

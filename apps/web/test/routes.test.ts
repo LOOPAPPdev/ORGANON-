@@ -13,7 +13,7 @@ function paths(entries: RouteConfigEntry[], base = ''): string[] {
 describe('root route map', () => {
   const all = paths(routes);
 
-  it.each(['/', '/login', '/admin', '/projects', '/projects/:projectId/*', '/abap', '/abap/*', '/polis', '/polis/dashboard', '/hub'])(
+  it.each(['/', '/login', '/admin', '/projects', '/projects/:projectId/*', '/abap', '/abap/*', '/polis', '/polis/dashboard', '/hub', '/sts5'])(
     'mounts %s',
     (p) => expect(all).toContain(p),
   );

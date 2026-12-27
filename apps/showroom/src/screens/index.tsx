@@ -29,7 +29,9 @@ const deny: Node['fail'] = { status: 403, message: 'Sem acesso ao projeto prj-09
 
 /** One entry per screen of the storyboard. Keys are referenced by src/registry/routes.ts. */
 export const SCREENS = {
-  hub: page('/hub', 'hub/index.tsx'),
+  hub: page('/hub', 'hub/index.tsx', { role: 'staff' }),
+  sts5: page('/sts5', 'sts5/index.tsx'),
+  'sts5-sem-acesso': { url: '/sts5', shell: true, chain: [{ file: 'routes/sts5/index.tsx', path: '/sts5', fail: { status: 403, message: 'Sem permissão para esta ação.' } }] },
   login: page('/login', '_auth/login.tsx', f.LOGIN),
   'login-erro': page('/login', '_auth/login.tsx', { ...f.LOGIN, error: 'Usuário ou senha incorretos. Verifique e tente novamente.' }),
   logout: page('/logout', '_auth/logout.tsx', { email: 'pessoa@exemplo.test' }),

@@ -30,6 +30,34 @@ describe('AppLayout', () => {
     expect(current.map((a) => a.textContent)).toEqual(['POLIS']);
   });
 
+  it('the current project comes from the authorized loader of the route, never from elsewhere', async () => {
+    const at = (url: string, id: string) => {
+      const Stub = createRoutesStub([{ Component: AppLayout, children: [
+        { path: '/projects/:projectId', loader: () => ({ project: { id, code: 'PRJ-02', name: 'Acme' } }), Component: () => <p>projeto</p> },
+        { path: '*', Component: () => <p>outra</p> },
+      ] }]);
+      return render(<ToastProvider><Stub initialEntries={[url]} /></ToastProvider>);
+    };
+    at('/projects/prj-02-acme', 'prj-02-acme');
+    expect((await screen.findByTestId('current-project')).textContent).toContain('PRJ-02 · Acme');
+    cleanup();
+    // Loader data of another project never labels this route.
+    at('/projects/prj-02-acme', 'prj-09-outro');
+    await screen.findByText('projeto');
+    expect(screen.queryByTestId('current-project')).toBeNull();
+    cleanup();
+    at('/hub', 'prj-02-acme');
+    await screen.findByText('outra');
+    expect(screen.queryByTestId('current-project')).toBeNull();
+  });
+
+  it('a guest sees only the public areas in the navigation', async () => {
+    const Stub = createRoutesStub([{ Component: AppLayout, loader: () => ({ account: { label: 'Cliente', canLogout: true, role: 'guest' } }), children: [{ path: '*', Component: () => <p>studio</p> }] }]);
+    render(<ToastProvider><Stub initialEntries={['/projects/prj-01-a/studio']} /></ToastProvider>);
+    const nav = await screen.findByRole('navigation', { name: 'Principal' });
+    expect([...nav.querySelectorAll('a')].map((a) => a.textContent)).toEqual(['POLIS', 'Apresentação']);
+  });
+
   it('hides the global header when a route asks for chrome: none', () => {
     renderAt('/polis', { chrome: 'none' });
     expect(screen.queryByRole('navigation', { name: 'Principal' })).toBeNull();

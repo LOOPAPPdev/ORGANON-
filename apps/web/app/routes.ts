@@ -8,6 +8,7 @@ import admin from './routes/admin/routes';
 import projects from './routes/projects/routes';
 import abap from './routes/abap/routes';
 import polis from './routes/polis/routes';
+import sts5 from './routes/sts5/routes';
 
 export default [
   index('routes/_index.tsx'),
@@ -22,5 +23,6 @@ export default [
     ...prefix('projects', projects),
     ...prefix('abap', abap),
     ...prefix('polis', polis),
+    ...prefix('sts5', sts5),
   ]),
 ] satisfies RouteConfig;

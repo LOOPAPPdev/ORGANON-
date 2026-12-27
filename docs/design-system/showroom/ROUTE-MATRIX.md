@@ -18,7 +18,7 @@ Componentes do shell global (todas as rotas com `app-layout`): `AppShell` `Botto
 | `/admin` | — | — | _Redireciona para /admin/settings._ | — |
 | `/admin/settings` | Configurações | Formulários, Tabelas, Feedback | `Button` `Card` `Container` `EmptyState` `ErrorState` `Field` `Heading` `Input` `PageHeader` `Select` `StatusPill` `Table` `Text` | `07-page-storyboard-configurações--administracao` |
 | `/design-system` | Catálogo | Navegação | `Accordion` `Avatar` `AvatarStack` `Banner` `BulkActionBar` `Button` `Card` `Chip` `Col` `ConfirmDialog` `Container` `Diagram` `FileDrop` `FilterBar` `GettingStarted` `Grid` `Heading` `HelpTip` `Iceberg` `IconTile` `Illustration` `InlineGlyph` `Input` `ListRow` `LockedAction` `Logo` `ReorderList` `SaveStatus` `ScrollHint` `SemanticIcon` `Skeleton` `StatusPill` `Table` `Tabs` `Text` | `07-page-storyboard-catálogo--designsystem` |
-| `/hub` | Home (Hub) | Navegação, Busca | `Button` `Card` `Chip` `Col` `GettingStarted` `Grid` `PageHeader` | `07-page-storyboard-home--hub` |
+| `/hub` | Home (Hub) | Navegação, Busca | `Button` `Card` `Chip` `Col` `GettingStarted` `Grid` `PageHeader` `SemanticIcon` `StatusPill` | `07-page-storyboard-home--hub` |
 | `/login` | Autenticação | Formulários, Erros | `Button` `Card` `Container` `ErrorState` `Heading` `Input` `StatusPill` `Text` | `07-page-storyboard-autenticação--entrar` |
 | `/logout` | Autenticação | Formulários | `Button` `Card` `ConfirmDialog` `Container` `Heading` `SaveStatus` `Text` | `07-page-storyboard-autenticação--sair` |
 | `/organon` | Landing Page | Navegação, Formulários, Feedback | `Accordion` `Avatar` `BottomSheet` `BrushProvider` `Button` `Card` `Chip` `Container` `Field` `GradientBorderCard` `Heading` `Input` `Logo` `RegionChips` `RegionGrid` `Reveal` `Section` `SectionHeader` `SegmentedControl` `StatusPill` `Text` `Textarea` | `07-page-storyboard-landing--organon` |
@@ -38,3 +38,4 @@ Componentes do shell global (todas as rotas com `app-layout`): `AppShell` `Botto
 | `/projects/:projectId/sheets` | Detalhamento | Tabelas, Feedback, Erros | `Button` `Card` `ErrorState` `Heading` `PageHeader` `SegmentedControl` `Skeleton` `Table` | `07-page-storyboard-detalhamento--planilha` |
 | `/projects/:projectId/studio` | Detalhamento | Formulários, Agentes e evidências | `Button` `Card` `EmptyState` `ErrorState` `Field` `Heading` `Input` `PageHeader` `Select` `Skeleton` `Table` | `07-page-storyboard-detalhamento--studio` |
 | `/shell-index` | — | Busca | _JSON da busca global._ | — |
+| `/sts5` | Home (Hub) | Navegação, Erros | `Button` `Card` `Col` `ErrorState` `Grid` `PageHeader` `SemanticIcon` `StatusPill` | `07-page-storyboard-home--sts5` |

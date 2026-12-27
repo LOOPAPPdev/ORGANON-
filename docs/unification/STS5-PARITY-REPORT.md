@@ -7,7 +7,7 @@
 | Data | 2026-12-27 |
 | Base | `claude/affectionate-darwin-uhlhmc` em `c213150` |
 | Código alterado | Nenhum (`apps/**`, `packages/**` e `legacy/**` intactos) |
-| Estado | Inventário entregue. Aguarda a conferência do dono para abrir a Fase 1 |
+| Estado | Aprovado pelo dono em 2026-12-27, com `/sts5`, XState, D1 e SSE. Execução: [Fase 1](./STS5-PHASE-1-REPORT.md) |
 
 **Fato** = lido no código, no Git ou na Cloudflare. **Hipótese** = falta confirmar. **Recomendação** = proposta.
 
@@ -205,7 +205,7 @@ Versões resolvidas: `react-router` 7.18.8, `hono` 4.13.27, `xstate` 5.33.5, `zo
 
 Não executado: e2e, regressão visual e axe (`tests/e2e`). O ambiente usou Node 22; o CI usa Node 24.
 
-## 11. Plano da Fase 1 (proposta)
+## 11. Plano da Fase 1 (aprovado em 2026-12-27)
 
 | TASK_ID | OWNER | TARGET_PATH | Critério de aceite |
 |---|---|---|---|
@@ -220,6 +220,6 @@ SE uma rota antiga mudar de comportamento, ENTÃO a fase não fecha.
 ## 12. Decisões do dono
 
 1. Endereço da tela C do Desk-OS.
-2. Concordar com `/sts5`, XState, D1 e SSE como base (N01, P09, P10, P12).
+2. ~~Concordar com `/sts5`, XState, D1 e SSE como base (N01, P09, P10, P12).~~ Aprovado em 2026-12-27: ADR-0008, 0009 e 0010.
 3. Integrar ou não o branch de marca antes das telas novas (N05).
 4. Fonte do LOOP (N08) e nome da 5ª área (N07), até a Fase 3.

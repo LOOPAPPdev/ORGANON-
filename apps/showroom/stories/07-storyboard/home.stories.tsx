@@ -10,4 +10,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Hub: Story = screen('hub');
+export const Sts5: Story = screen('sts5');
+export const Sts5SemAcesso: Story = screen('sts5-sem-acesso');
 export const AbapInicio: Story = screen('abap-home');

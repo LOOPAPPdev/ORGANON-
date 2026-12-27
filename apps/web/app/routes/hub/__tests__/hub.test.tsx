@@ -5,7 +5,8 @@ import { createRoutesStub, matchRoutes, type RouteObject } from 'react-router';
 import type { RouteConfigEntry } from '@react-router/dev/routes';
 import routes from '../../../routes';
 import Hub, { loader } from '../index';
-import { HUB_GROUPS, HUB_LINKS } from '../catalog';
+import { HUB_GROUPS, HUB_LINKS, hubGroupsFor } from '../catalog';
+import { AREAS, areasFor } from '../../../layouts/areas';
 
 afterEach(cleanup);
 
@@ -63,19 +64,58 @@ describe('/hub — catálogo central de rotas', () => {
     } catch (e) {
       expect((e as Response).headers.get('location')).toBe('/projects/prj-01-a/studio');
     }
-    expect(loader({ context: { user: { access: { kind: 'staff' } } }, request: new Request('https://o.test/hub'), params: {} } as never)).toBeNull();
+    expect(loader({ context: { user: { access: { kind: 'staff' } } }, request: new Request('https://o.test/hub'), params: {} } as never)).toEqual({ role: 'staff' });
   });
 
   it('renderiza um grupo por área, com rótulo de acesso e contadores derivados', async () => {
-    const Stub = createRoutesStub([{ path: '/hub', Component: Hub }]);
+    const Stub = createRoutesStub([{ path: '/hub', Component: Hub, loader: () => ({ role: 'staff' }) }]);
     render(<Stub initialEntries={['/hub']} />);
     expect(await screen.findByRole('heading', { level: 1, name: 'Hub central' })).toBeTruthy();
-    expect(screen.getByText(new RegExp(`^${HUB_LINKS.length} rotas em ${HUB_GROUPS.length} áreas`))).toBeTruthy();
+    expect(screen.getByText(new RegExp(`^${HUB_LINKS.length} rotas em ${HUB_GROUPS.length} grupos`))).toBeTruthy();
     for (const g of HUB_GROUPS) {
       const sec = screen.getByRole('region', { name: g.title });
       expect(within(sec).getAllByRole('link')).toHaveLength(g.links.length);
     }
     expect(screen.getByRole('link', { name: /Baixar agente/ }).getAttribute('href')).toBe('/abap/agent.zip');
     expect(screen.getByRole('link', { name: /Protótipo livre/ }).getAttribute('href')).toBe('/apresentacao/app');
+  });
+
+  it('mostra todas as áreas do registro; a planejada não é link', async () => {
+    const Stub = createRoutesStub([{ path: '/hub', Component: Hub, loader: () => ({ role: 'staff' }) }]);
+    render(<Stub initialEntries={['/hub']} />);
+    const sec = await screen.findByRole('region', { name: 'Escolha uma área' });
+    const shown = AREAS.filter((a) => a.id !== 'hub');
+    expect(within(sec).getAllByRole('listitem')).toHaveLength(shown.length);
+    expect(within(sec).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(shown.flatMap((a) => (a.state === 'disponivel' ? [a.to] : [])));
+    expect(within(sec).getAllByText('Planejada')).toHaveLength(shown.filter((a) => a.state === 'planejada').length);
+  });
+
+  it('cada papel só recebe as áreas e rotas que pode abrir', async () => {
+    const hrefs = (role: Parameters<typeof hubGroupsFor>[0]) => hubGroupsFor(role).flatMap((g) => g.links.map((l) => l.href));
+    expect(hrefs('staff')).toEqual(HUB_LINKS.map((l) => l.href));
+    expect(areasFor('staff')).toEqual(AREAS);
+    expect(hrefs('token:read')).toContain('/sts5');
+    expect(hrefs('token:read')).not.toContain('/admin/settings');
+    expect(hrefs('token:read')).not.toContain('/abap/agent');
+    expect(areasFor('token:read').map((a) => a.id)).not.toContain('admin');
+    for (const role of ['guest', 'anonymous'] as const) {
+      expect(areasFor(role).map((a) => a.id)).toEqual(['polis', 'apresentacao']);
+      expect(hubGroupsFor(role).flatMap((g) => g.links).every((l) => l.access === 'publica')).toBe(true);
+    }
+  });
+
+  it('a página filtra pelo papel recebido do loader', async () => {
+    const Stub = createRoutesStub([{ path: '/hub', Component: Hub, loader: () => ({ role: 'token:read' }) }]);
+    render(<Stub initialEntries={['/hub']} />);
+    await screen.findByRole('region', { name: 'Escolha uma área' });
+    expect(screen.queryByRole('link', { name: /Administração/ })).toBeNull();
+    expect(screen.queryByRole('link', { name: /Configurações/ })).toBeNull();
+  });
+
+  it('registro de áreas: ids e endereços únicos, e todo endereço existe', () => {
+    const to = AREAS.flatMap((a) => (a.state === 'disponivel' ? [a.to] : []));
+    expect(new Set(AREAS.map((a) => a.id)).size).toBe(AREAS.length);
+    expect(new Set(to).size).toBe(to.length);
+    for (const href of to.filter((t) => t !== '/apresentacao/')) expect(matchRoutes(TREE, href), href).not.toBeNull();
   });
 });

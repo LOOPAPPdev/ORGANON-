@@ -2,6 +2,8 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation, useMatches, useNavigate, type LoaderFunctionArgs } from 'react-router';
 import { Search } from 'lucide-react';
 import { AppShell, BottomSheet, Button, CommandPalette, Logo, OfflineBanner, SemanticIcon, cn, type Command, type SemanticIconName } from '@organon/ui';
+import { roleOf } from '@organon/permissions';
+import { navAreasFor } from './areas';
 import { NAV, type NavItem, type ShellAccount, type ShellHandle } from './nav';
 import { NavProgress, OfflineGate, SessionGuard } from './guards';
 import { NotificationCenter } from './notifications';
@@ -15,7 +17,7 @@ export function loader({ context }: LoaderFunctionArgs): { account: ShellAccount
   const u = context.user;
   if (!u) return { account: null };
   const interactive = u.mode === 'password' || u.mode === 'dev' || u.mode === 'public';
-  return { account: { label: u.name ?? (u.mode === 'password' ? u.email : 'Sessão ativa'), canLogout: interactive } };
+  return { account: { label: u.name ?? (u.mode === 'password' ? u.email : 'Sessão ativa'), canLogout: interactive, role: roleOf(u) } };
 }
 
 function Brand() {
@@ -33,23 +35,50 @@ const linkCls = (active: boolean) =>
     active ? 'bg-action-soft text-action' : 'text-muted hover:bg-field hover:text-text',
   );
 
-/** Contexto na toolbar: área atual (App Shell §1, "Título / Contexto"). */
+/** Áreas da navegação para o papel da sessão. */
+const navFor = (account: ShellAccount | null) => navAreasFor(account?.role ?? 'anonymous');
+
+interface CurrentProject { id: string; code: string | null; name: string }
+
+/** Projeto corrente: só o da rota (`:projectId`) que o loader já autorizou. Nunca cookie nem armazenamento local. */
+function useCurrentProject(): CurrentProject | null {
+  for (const m of useMatches()) {
+    const project = (m.loaderData as { project?: CurrentProject } | null | undefined)?.project;
+    if (project && project.id === m.params.projectId) return project;
+  }
+  return null;
+}
+
+/** Contexto na toolbar: área atual e projeto da rota (App Shell §1, "Título / Contexto"). */
 function AreaContext() {
   const { pathname } = useLocation();
+  const project = useCurrentProject();
   const area = NAV.find((i) => pathname === i.to.replace(/\/$/, '') || pathname.startsWith(i.to.replace(/\/$/, '') + '/'));
   if (!area) return null;
+  const label = 'truncate font-[var(--weight-title)] text-text';
+  const projectName = project && (project.code ? `${project.code} · ${project.name}` : project.name);
   return (
-    <p className="hidden min-w-0 items-center gap-[var(--space-2)] text-cta text-muted md:flex">
-      <span aria-hidden>/</span>
-      <span className="truncate font-[var(--weight-title)] text-text">{area.label}</span>
-    </p>
+    <div className="flex min-w-0 items-center gap-[var(--space-2)] text-cta text-muted">
+      <p className="hidden min-w-0 items-center gap-[var(--space-2)] md:flex">
+        <span aria-hidden>/</span>
+        <span className={label}>{area.label}</span>
+      </p>
+      {projectName && (
+        <p data-testid="current-project" title={projectName} className="flex min-w-0 items-center gap-[var(--space-2)]">
+          <span aria-hidden>/</span>
+          <span className="sr-only">Projeto atual: </span>
+          <span className={label}>{projectName}</span>
+        </p>
+      )}
+    </div>
   );
 }
 
-/** Sidebar (≥ lg fixa; md em drawer). Itens `more` ficam num grupo separado. */
-function AreaNav() {
-  const main = NAV.filter((i) => !i.more);
-  const more = NAV.filter((i) => i.more);
+/** Sidebar (≥ lg fixa; md em drawer). Itens `placement: 'more'` ficam num grupo separado. */
+function AreaNav({ account }: { account: ShellAccount | null }) {
+  const nav = navFor(account);
+  const main = nav.filter((i) => i.placement !== 'more');
+  const more = nav.filter((i) => i.placement === 'more');
   const item = (i: NavItem) => (
     <li key={i.to} className="shrink-0">
       <NavLink to={i.to} reloadDocument={i.document} className={({ isActive }) => linkCls(isActive)}>
@@ -153,7 +182,7 @@ function GlobalSearch({ account }: { account: ShellAccount | null }) {
   }, []);
   const icon = (name: SemanticIconName) => <SemanticIcon name={name} decorative className="size-5" />;
   const commands: Command[] = [
-    ...NAV.map((i): Command => ({ id: i.to, label: i.label, hint: 'Área', icon: icon(i.icon), onSelect: () => go(i.to, i.document) })),
+    ...navFor(account).map((i): Command => ({ id: i.to, label: i.label, hint: 'Área', icon: icon(i.icon), onSelect: () => go(i.to, i.document) })),
     ...index.projects.map((p): Command => ({ id: `project-${p.id}`, label: p.label, hint: 'Projeto', keywords: p.id, icon: icon('navegacao.projetos'), onSelect: () => go(`/projects/${encodeURIComponent(p.id)}`) })),
     ...THEMES.map((t): Command => ({ id: `theme-${t.id}`, label: `Tema: ${t.label}`, hint: 'Aparência', icon: icon(t.icon), onSelect: () => applyTheme(t.id) })),
     ...DENSITIES.map((d): Command => ({ id: `density-${d.id}`, label: `Densidade: ${d.label}`, hint: 'Aparência', onSelect: () => applyDensity(d.id) })),
@@ -248,8 +277,9 @@ function AccountMenu({ account }: { account: ShellAccount | null }) {
 function TabBar({ account }: { account: ShellAccount | null }) {
   const [more, setMore] = useState(false);
   const { pathname } = useLocation();
-  const main = NAV.filter((i) => !i.more);
-  const extra = NAV.filter((i) => i.more);
+  const nav = navFor(account);
+  const main = nav.filter((i) => i.placement === 'tab');
+  const extra = nav.filter((i) => i.placement !== 'tab');
   const extraActive = extra.some((i) => pathname.startsWith(i.to.replace(/\/$/, '')));
   useEffect(() => setMore(false), [pathname]);
   const tab = (active: boolean) =>
@@ -345,7 +375,7 @@ export default function AppLayout({ loaderData }: { loaderData?: { account: Shel
         <>
           <Brand />
           <AreaContext />
-          <div className="ml-auto flex items-center"><GlobalSearch account={account} />{account && <NotificationCenter />}</div>
+          <div className="ml-auto flex shrink-0 items-center"><GlobalSearch account={account} />{account && <NotificationCenter />}</div>
           <div className="hidden md:block">
             <AccountMenu account={account} />
           </div>
@@ -356,7 +386,7 @@ export default function AppLayout({ loaderData }: { loaderData?: { account: Shel
           )}
         </>
       }
-      nav={<AreaNav />}
+      nav={<AreaNav account={account} />}
       tabBar={<TabBar account={account} />}
     >
       <NavProgress />
