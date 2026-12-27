@@ -24,7 +24,7 @@ describe("Feature: roles come from the ABAP user model (no new roles)", () => {
   });
 
   it("only staff deletes projects, completes activities (DONE/VERIFIED), approves runs, manages clients, tokens and settings", () => {
-    for (const a of ["project.delete", "activity.complete", "run.approve", "client.manage", "tokens.manage", "settings.manage"] as const) {
+    for (const a of ["project.delete", "activity.complete", "run.approve", "process.run", "client.manage", "tokens.manage", "settings.manage"] as const) {
       expect(can(staff, a)).toBe(true);
       for (const u of [tokenWrite, tokenRead, machine, guestY, null]) expect(can(u, a)).toBe(false);
     }

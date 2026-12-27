@@ -413,3 +413,72 @@ export const deliverableVersions = sqliteTable(
     foreignKey({ columns: [t.projectId, t.deliverableId], foreignColumns: [deliverables.projectId, deliverables.id] }),
   ],
 );
+
+// ---------- Processes run by the Flowable (ORGANON ADR-0014) ----------
+
+/** Published version of a TO-BE. The steps are frozen here: the engine only knows ids. */
+export const processVersions = sqliteTable(
+  "process_versions",
+  {
+    id: text("id").primaryKey(),
+    projectId: text("project_id").notNull().references(() => projects.id),
+    clientId: text("client_id").notNull().references(() => clients.id),
+    modelId: text("model_id").notNull(),
+    version: integer("version").notNull(),
+    name: text("name").notNull(),
+    engineKey: text("engine_key").notNull(),
+    stepsJson: text("steps_json").notNull(),
+    xml: text("xml").notNull(),
+    status: text("status").notNull(), // pending | published | failed
+    definitionId: text("definition_id"),
+    error: text("error"),
+    attempts: integer("attempts").notNull().default(0),
+    nextTryAt: text("next_try_at"),
+    publishedBy: text("published_by").notNull(),
+    createdAt: text("created_at").notNull(),
+  },
+  (t) => [uniqueIndex("process_versions_version_idx").on(t.projectId, t.modelId, t.version), index("process_versions_status_idx").on(t.status)],
+);
+
+/** One case of a published process. ORGANON's own record: it stays readable and accepts decisions with the engine down. */
+export const processInstances = sqliteTable(
+  "process_instances",
+  {
+    id: text("id").primaryKey(), // also the business key in the engine
+    projectId: text("project_id").notNull().references(() => projects.id),
+    clientId: text("client_id").notNull().references(() => clients.id),
+    versionId: text("version_id").notNull().references(() => processVersions.id),
+    title: text("title").notNull(),
+    status: text("status").notNull(), // starting | active | cancelling | done | cancelled | failed
+    engineId: text("engine_id"),
+    error: text("error"),
+    attempts: integer("attempts").notNull().default(0),
+    nextTryAt: text("next_try_at"),
+    leaseToken: text("lease_token"),
+    leaseUntil: text("lease_until"),
+    idempotencyKey: text("idempotency_key").notNull(),
+    createdBy: text("created_by").notNull(),
+    createdAt: text("created_at").notNull(),
+    updatedAt: text("updated_at").notNull(),
+    finishedAt: text("finished_at"),
+  },
+  (t) => [uniqueIndex("process_instances_idempotency_idx").on(t.projectId, t.idempotencyKey), index("process_instances_status_idx").on(t.status)],
+);
+
+/** Tasks of a case. A step visited twice has two rows. `completing` = decided here, not yet in the engine. */
+export const processTasks = sqliteTable(
+  "process_tasks",
+  {
+    id: text("id").primaryKey(), // task id in the engine
+    instanceId: text("instance_id").notNull().references(() => processInstances.id),
+    projectId: text("project_id").notNull(),
+    stepId: text("step_id").notNull(),
+    status: text("status").notNull(), // open | completing | done | cancelled
+    answer: text("answer"), // sim | nao, only for a decision
+    note: text("note"),
+    decidedBy: text("decided_by"),
+    decidedAt: text("decided_at"),
+    createdAt: text("created_at").notNull(),
+  },
+  (t) => [index("process_tasks_instance_idx").on(t.instanceId), index("process_tasks_project_idx").on(t.projectId)],
+);

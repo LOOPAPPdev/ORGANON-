@@ -8,6 +8,8 @@ export * from "./studio";
 export * from "./client-agents";
 export * from "./clients";
 export * from "./deliverables";
+export * from "./processes";
+export { engineConfig } from "./flowable";
 export { REGISTRY, roadmapSchema, type Roadmap } from "./runs/registry";
 export { RunError, RunService, type Run } from "./runs/service";
 export * from "./seed";

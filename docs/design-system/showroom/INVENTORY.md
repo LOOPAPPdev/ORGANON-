@@ -2,7 +2,7 @@
 
 > GERADO por `apps/showroom/scripts/catalog.mjs` a partir do código. Não edite: rode `pnpm showroom:catalog`.
 
-78 componentes · 245 stories · 6 ainda sem uso em rota: `Marquee` `MasterDetail` `Measure` `MobileNavItem` `MobileShell` `ToastProvider`
+78 componentes · 247 stories · 6 ainda sem uso em rota: `Marquee` `MasterDetail` `Measure` `MobileNavItem` `MobileShell` `ToastProvider`
 
 ## Mapa de dependências (grupos)
 
@@ -73,7 +73,7 @@ flowchart LR
 
 | Componente | Depende de | Usado por | Rotas | Tokens | Story |
 |---|---|---|---|---|---|
-| `Banner` | — | — | 2 | 12 | 04 Components/Feedback/Banner |
+| `Banner` | — | — | 3 | 12 | 04 Components/Feedback/Banner |
 | `EmptyState` | — | — | 18 | 10 | 04 Components/Feedback/EmptyState |
 | `ErrorState` | `Button` | — | 25 | 12 | 04 Components/Feedback/ErrorState |
 | `EvidenceTag` | — | `ListViz` `Region` | 7 | 10 | 04 Components/Feedback/EvidenceTag |

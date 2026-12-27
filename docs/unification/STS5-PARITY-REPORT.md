@@ -172,7 +172,7 @@ Versões resolvidas: `react-router` 7.18.8, `hono` 4.13.27, `xstate` 5.33.5, `zo
 | P01, P02, P04, P06 | Repositórios de origem | Localizados e lidos | **Resolvida** |
 | P03, P07 | Paridade ABAP e CLEMA | Código igual | **Resolvida** |
 | P05 | Tela C do Desk-OS | Endereço repetido | **Depende do dono** |
-| P08 | Contrato Flowable | Falta definir versão, endereço e credencial | Aberta, Fase 2 |
+| P08 | Contrato Flowable | Mesmo motor 8.0.0 do ORGANON PME, por REST ([ADR-0014](../decisions/ADR-0014-flowable.md)) | Resolvida em 2026-12-27; falta gravar os segredos no Worker |
 | P09 | LangGraph | Recomendação: manter XState | ADR na Fase 1 |
 | P10 | Neon / PostgreSQL | Recomendação: manter D1 | ADR na Fase 1 |
 | P11 | Studio e Classroom | Studio existe em parte (`/projects/:projectId/studio`); Classroom é novo | Fase 3 |

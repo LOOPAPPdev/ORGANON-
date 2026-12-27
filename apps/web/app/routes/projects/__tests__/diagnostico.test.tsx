@@ -9,7 +9,7 @@ import { applyDesign, DesignError, designCommandSchema, newDesign, type Design, 
 import * as list from '../$projectId.diagnostico';
 import * as page from '../$projectId.diagnostico.$modelId';
 import { designCommandFrom, PROCESS_FIELDS } from '../lib/process-fields';
-import { clientService, modelsFrom, runService, studyService } from './server-mock';
+import { clientService, modelsFrom, ProcessError, processService, runService, studyService } from './server-mock';
 import { bodyOf, ctx, formRequest, renderRoute, statusOf } from './helpers';
 
 const P = 'prj-02-acme';
@@ -58,10 +58,11 @@ afterEach(cleanup);
 
 describe('acesso', () => {
   it('convidado não lê, não edita e não gera; endereço errado responde 404', async () => {
-    for (const f of [() => page.loader(args({ role: 'guest' })), () => list.loader(args({ role: 'guest' })), () => list.action(args({ role: 'guest', fields: { intent: 'new' } })), () => page.action(args({ role: 'guest', fields: { intent: 'bring' } })), () => page.action(args({ role: 'guest', fields: { intent: 'package', side: 'as-is' } }))])
+    for (const f of [() => page.loader(args({ role: 'guest' })), () => list.loader(args({ role: 'guest' })), () => list.action(args({ role: 'guest', fields: { intent: 'new' } })), () => page.action(args({ role: 'guest', fields: { intent: 'bring' } })), () => page.action(args({ role: 'guest', fields: { intent: 'package', side: 'as-is' } })), ...['publish', 'case-start', 'case-decide', 'case-cancel', 'case-retry', 'sync'].map((intent) => () => page.action(args({ role: 'guest', fields: { intent } })))])
       expect(statusOf(await caught(f))).toBe(403);
     expect(svc.design).not.toHaveBeenCalled();
     expect(runService.start).not.toHaveBeenCalled();
+    expect(processService.sync).not.toHaveBeenCalled();
     expect(statusOf(await caught(() => page.loader(args({ parte: 'outra' }))))).toBe(404);
     expect(statusOf(await caught(() => page.loader(args({ id: '../x' }))))).toBe(404);
     svc.get.mockResolvedValue({ ...model(), kind: 'org' });
@@ -162,5 +163,51 @@ describe('gravação', () => {
     expect(waitUntil).toHaveBeenCalledTimes(1);
     expect(statusOf(await page.action(args({ fields: { intent: 'package', side: 'outro' } })))).toBe(400);
     expect(perMonthOf(model().data as never)).toBe(100);
+  });
+});
+
+describe('execução no Flowable', () => {
+  const version = { id: 'v', version: 1, name: 'Pedidos', status: 'published', error: null, publishedBy: 'ana', createdAt: '2026-12-27T10:00:00Z', steps: 2 };
+  const task = { id: 't1', step: 'P1', name: 'Digitar pedido', actor: 'Vendas', decision: false, auto: true, status: 'open', answer: null, note: null, decidedBy: null, decidedAt: null };
+  const item = { id: 'c1', title: 'Pedido 42', status: 'active', error: null, version: 1, createdBy: 'ana', createdAt: '2026-12-27T10:00:00Z', finishedAt: null, waiting: false, tasks: [task] };
+  beforeEach(() => ((processService.configured = true), processService.list.mockResolvedValue({ versions: [version], instances: [item] }), processService.latest.mockResolvedValue({ name: 'x', stepsJson: '[]' })));
+
+  it('mostra versão, caso e etapa atual; etapa automática pede confirmação; o desenho mudou', async () => {
+    await show('execucao');
+    expect(screen.getByTestId('version-status').dataset.status).toBe('published');
+    expect(within(screen.getByRole('list', { name: 'Caminho percorrido' })).getByText(/P1 · Digitar pedido/)).toBeTruthy();
+    expect(screen.getByText(/automação ainda não está ligada/)).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Publicar de novo' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Concluir etapa' })).toBeTruthy();
+  });
+  it('decisão pede sim ou não; caso recusado diz o motivo', async () => {
+    processService.list.mockResolvedValue({ versions: [version], instances: [{ ...item, tasks: [{ ...task, decision: true, auto: false }] }, { ...item, id: 'c2', title: 'Outro', status: 'failed', error: 'O Flowable respondeu HTTP 404.', tasks: [] }] });
+    await show('execucao');
+    expect(screen.getByRole('button', { name: 'Sim' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Não' })).toBeTruthy();
+    expect(screen.getByText('O Flowable respondeu HTTP 404.')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Tentar de novo: Outro' })).toBeTruthy();
+  });
+  it('motor parado: avisa que nada se perdeu; sem configuração: não oferece ações', async () => {
+    processService.list.mockResolvedValue({ versions: [version], instances: [{ ...item, status: 'starting', waiting: true, error: 'O Flowable não respondeu.', tasks: [] }] });
+    await show('execucao');
+    expect(screen.getByTestId('engine').textContent).toContain('O Flowable não respondeu. Nada se perdeu');
+    cleanup();
+    processService.configured = false;
+    await show('execucao');
+    expect(screen.getByText(/não está ligado neste ambiente/)).toBeTruthy();
+    expect(screen.queryByRole('button')).toBeNull();
+  });
+  it('grava primeiro e envia ao motor depois da resposta; recusa vira aviso', async () => {
+    processService.start.mockResolvedValue({});
+    await page.action(args({ fields: { intent: 'case-start', title: 'Pedido 42', key: 'chave-123' } }));
+    expect(processService.start).toHaveBeenCalledWith(P, 'DIAG-01', 'Pedido 42', 'pessoa@exemplo.test', 'chave-123');
+    await page.action(args({ fields: { intent: 'case-decide', case: 'c1', task: 't1', answer: 'nao', note: 'ok' } }));
+    expect(processService.decide).toHaveBeenCalledWith(P, 'c1', 't1', { answer: 'nao', note: 'ok' }, 'pessoa@exemplo.test');
+    expect(processService.sync).toHaveBeenCalledTimes(2);
+    expect(waitUntil).toHaveBeenCalledTimes(2);
+    processService.decide.mockRejectedValueOnce(new ProcessError('already_decided', 'Outra pessoa já concluiu esta etapa.'));
+    expect(bodyOf(await page.action(args({ fields: { intent: 'case-decide', case: 'c1', task: 't1' } })))).toEqual({ error: 'Outra pessoa já concluiu esta etapa.' });
+    expect(statusOf(await page.action(args({ fields: { intent: 'case-start', title: '' } })))).toBe(400);
   });
 });

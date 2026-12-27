@@ -11,6 +11,8 @@ import { DesignError, designCommandSchema, metricsOf, newDesign, SIDES, targetSt
 import { bpmnFile, DESIGN_STATUS, ModelError, ModelService, type Diagnostic } from "../models";
 import { activitiesOf, findLoops, StudyError, studyCommandSchema, type Study } from "../../domain/sts5";
 import { ClientError, clientMemberSchema, ClientService, newClientSchema } from "../clients";
+import { engineConfig } from "../flowable";
+import { PROCESS_STATUS, ProcessError, ProcessService, processTitleSchema, taskDecisionSchema, type ProcessOptions } from "../processes";
 import { DeliverableError, DeliverableService } from "../deliverables";
 import type { Clock } from "../governance-service";
 import { ProjectService } from "../projects";
@@ -67,9 +69,11 @@ function background(c: C, work: Promise<void>) {
  *  GET|POST /clients/:clientId/members · DELETE /clients/:clientId/members/:email
  *  GET /projects/:id/study · POST /projects/:id/study/commands (STS5, ADR-0012)
  *  GET /projects/:id/diagnostics/:modelId · POST …/commands · GET …/bpmn?side= (AS-IS/TO-BE, ADR-0013)
+ *  GET /projects/:id/diagnostics/:modelId/flowable · POST …/versions · POST …/cases (Idempotency-Key)
+ *  POST …/cases/:caseId/tasks/:taskId · POST …/cases/:caseId/{cancel,retry} (Flowable, ADR-0014)
  *  GET /agents · GET /skills · GET /workflows · GET /deliverable-types
  */
-export function registerRunRoutes(api: Hono<Env, BlankSchema, "/api/v1">, clock: Clock, o: { runs?: RunOptions; stream?: StreamOptions } = {}) {
+export function registerRunRoutes(api: Hono<Env, BlankSchema, "/api/v1">, clock: Clock, o: { runs?: RunOptions; stream?: StreamOptions; processes?: ProcessOptions } = {}) {
   const runsOf = (c: C) => new RunService(c.env.DB, clock, o.runs);
   const clientsOf = (c: C) => new ClientService(c.env.DB, clock);
 
@@ -107,6 +111,7 @@ export function registerRunRoutes(api: Hono<Env, BlankSchema, "/api/v1">, clock:
       if (e instanceof Stop) return c.json({ ok: false, ...e.body }, e.status);
       if (e instanceof RunError || e instanceof ClientError || e instanceof DeliverableError) return c.json({ ok: false, error: e.code, message: e.message }, STATUS[e.code]);
       if (e instanceof DesignError) return c.json({ ok: false, error: e.code, message: e.message }, DESIGN_STATUS[e.code]);
+      if (e instanceof ProcessError) return c.json({ ok: false, error: e.code, message: e.message }, PROCESS_STATUS[e.code]);
       if (e instanceof ModelError) return c.json({ ok: false, error: e.code, message: e.message }, e.code === "not_found" ? 404 : 409);
       if (e instanceof StudyError) return c.json({ ok: false, error: e.code, message: e.message }, STUDY_STATUS[e.code]);
       throw e;
@@ -156,6 +161,43 @@ export function registerRunRoutes(api: Hono<Env, BlankSchema, "/api/v1">, clock:
     if (!file) throw new Stop(409, { error: "process_incomplete" });
     return new Response(file.xml, { headers: { "content-type": "application/xml; charset=utf-8", "content-disposition": `attachment; filename="${file.name}"`, "x-content-type-options": "nosniff", "cache-control": "no-store" } });
   }));
+
+  // The TO-BE running in the Flowable
+  const flow = async (c: C, action: Action) => {
+    const p = await project(c, action);
+    const { m } = await diagnostic(c, "model.read");
+    const svc = new ProcessService(c.env.DB, clock, engineConfig(c.env), o.processes);
+    /** Answers with what is recorded here; the engine follows in the background. */
+    const answer = async (status: 200 | 201 = 200, extra: Record<string, unknown> = {}) => {
+      if (action === "process.run") background(c, svc.sync({ projectId: p.id }).then(() => undefined));
+      return c.json({ ok: true, configured: svc.configured, ...extra, ...(await svc.list(p.id, m.id)) }, status);
+    };
+    return { p, m, svc, answer };
+  };
+  const base = "/projects/:id/diagnostics/:modelId/flowable";
+  api.get(base, h(async (c) => (await flow(c, "model.read")).answer()));
+  api.post(`${base}/versions`, h(async (c) => {
+    const { p, m, svc, answer } = await flow(c, "process.run");
+    const { version } = await svc.publish(p.id, m.id, actorOf(c));
+    return answer(200, { version });
+  }));
+  api.post(`${base}/cases`, h(async (c) => {
+    const { p, m, svc, answer } = await flow(c, "process.run");
+    const { title } = await body(c, z.object({ title: processTitleSchema }));
+    const { instance, created } = await svc.start(p.id, m.id, title, actorOf(c), key(c));
+    return answer(created ? 201 : 200, { id: instance.id });
+  }));
+  api.post(`${base}/cases/:caseId/tasks/:taskId`, h(async (c) => {
+    const { p, svc, answer } = await flow(c, "process.run");
+    await svc.decide(p.id, c.req.param("caseId")!, c.req.param("taskId")!, await body(c, taskDecisionSchema), actorOf(c));
+    return answer();
+  }));
+  for (const op of ["cancel", "retry"] as const)
+    api.post(`${base}/cases/:caseId/${op}`, h(async (c) => {
+      const { p, svc, answer } = await flow(c, "process.run");
+      await svc[op](p.id, c.req.param("caseId")!, actorOf(c));
+      return answer();
+    }));
 
   // Catalog
   api.get("/agents", h(async (c) => (allow(c, "run.read"), c.json({ ok: true, agents: REGISTRY.agents }))));

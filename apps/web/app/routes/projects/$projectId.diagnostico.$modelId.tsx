@@ -1,11 +1,12 @@
 // `/projects/:projectId/diagnostico/:modelId/:parte?` — AS-IS → TO-BE → resultado (ADR-0013).
 import { data, Form, Link, NavLink, redirect, useActionData, useLoaderData, type ActionFunctionArgs, type LoaderFunctionArgs, type ShouldRevalidateFunction } from 'react-router';
 import { Button, Card, cn, Heading, PageHeader, StatusPill, type StatusState } from '@organon/ui';
-import { actorFrom, clientsFrom, ModelError, modelsFrom, RunError, runsFrom, studiesFrom } from '@organon/abap-core/server';
+import { actorFrom, clientsFrom, ModelError, modelsFrom, ProcessError, processesFrom, processTitleSchema, RunError, runsFrom, studiesFrom, taskDecisionSchema } from '@organon/abap-core/server';
 import { DIAGNOSTIC_TEMPLATE, getTemplate, modelIdSchema, perMonthOf, processName, processOf, progressOf } from '@organon/abap-core/models';
 import { DesignError, designCommandSchema, flowIssues, gapsFor, metricsOf, missingFor, newDesign, SIDES, targetSteps, type Design } from '@organon/abap-core/process';
 import { Claim } from '../sts5/components/Editor';
 import { ActionNotice, ProjectRouteError } from './components/feedback';
+import { Execution } from './components/process/Execution';
 import { Items } from './components/process/Items';
 import { Changes, changeTitle, count, Numbers, ProcessDiagram, Small, time } from './components/process/Views';
 import { mayDo, requireCan, requireProject } from './lib/access.server';
@@ -13,7 +14,7 @@ import { isoMinute, projectPath } from './lib/labels';
 import { designCommandFrom, LINK_LABEL, named, typedDesign, type Doc } from './lib/process-fields';
 import { usePending } from './lib/use-pending';
 
-const PARTS = [{ slug: '', label: 'Visão geral' }, { slug: 'as-is', label: 'AS-IS' }, { slug: 'to-be', label: 'TO-BE' }, { slug: 'resultado', label: 'Resultado' }] as const;
+const PARTS = [{ slug: '', label: 'Visão geral' }, { slug: 'as-is', label: 'AS-IS' }, { slug: 'to-be', label: 'TO-BE' }, { slug: 'resultado', label: 'Resultado' }, { slug: 'execucao', label: 'Execução' }] as const;
 
 export const meta = ({ params }: { params: { modelId?: string } }) => [{ title: `${params.modelId ?? 'Diagnóstico'} · Diagnóstico · ORGANON` }];
 
@@ -25,12 +26,15 @@ export async function loader({ context, params }: LoaderFunctionArgs) {
   const [m, study, client] = await Promise.all([id.success ? modelsFrom(context, project).get(id.data) : null, studiesFrom(context, project).get(), clientsFrom(context).ofProject(project.id)]);
   if (m?.kind !== 'diagnostic' || !PARTS.some((p) => p.slug === part)) throw data('Este diagnóstico não existe neste projeto.', { status: 404 });
   const design = m.data.design ?? newDesign();
+  const name = processName(m.data);
+  const svc = processesFrom(context);
+  const [run, latest] = part === 'execucao' ? await Promise.all([svc.list(project.id, m.id), svc.latest(project.id, m.id)]) : [null, null];
   const { answered, total } = progressOf(getTemplate(m.templateId ?? DIAGNOSTIC_TEMPLATE)!, m.data);
   return {
     project: { id: project.id, code: project.code, name: project.name },
     id: m.id,
     part,
-    name: processName(m.data),
+    name,
     organization: m.data.organization.name,
     perMonth: perMonthOf(m.data),
     design,
@@ -39,6 +43,13 @@ export async function loader({ context, params }: LoaderFunctionArgs) {
     progress: { answered, total },
     levers: study?.study.interventions.map((i) => ({ id: i.id, label: i.action })) ?? [],
     saved: { at: m.updatedAt, by: m.updatedBy },
+    execution: run && {
+      ...run,
+      configured: svc.configured,
+      /** O TO-BE mudou depois da última versão publicada. */
+      changed: Boolean(latest) && (latest!.stepsJson !== JSON.stringify(targetSteps(design)) || latest!.name !== name.slice(0, 120)),
+      canRun: mayDo(context, 'process.run', project.id),
+    },
     hasClient: Boolean(client),
     canWrite: mayDo(context, 'model.write', project.id),
     canRun: mayDo(context, 'run.write', project.id),
@@ -66,6 +77,43 @@ export async function action({ context, params, request }: ActionFunctionArgs) {
       if (e instanceof RunError) return data({ error: e.message }, { status: 409 });
       throw e;
     }
+  }
+  const intent = String(form.get('intent') ?? '');
+  if (intent.startsWith('case-') || intent === 'publish' || intent === 'sync') {
+    requireCan(context, 'process.run', project.id);
+    const svc = processesFrom(context);
+    // A tela aberta espera o motor por pouco tempo e tenta de novo: uma chamada por vez.
+    if (intent === 'sync') return svc.sync({ projectId: project.id, wakeMs: 8_000 });
+    const caseId = String(form.get('case') ?? '');
+    let ok: string;
+    try {
+      if (intent === 'publish') {
+        const v = await svc.publish(project.id, id.data, actor);
+        ok = v.status === 'published' ? `A versão ${v.version} já está publicada.` : `Versão ${v.version} enviada ao Flowable.`;
+      } else if (intent === 'case-start') {
+        const title = processTitleSchema.safeParse(form.get('title'));
+        if (!title.success) return data({ error: `Nome do caso: ${title.error.issues[0]!.message}.` }, { status: 400 });
+        await svc.start(project.id, id.data, title.data, actor, String(form.get('key') || crypto.randomUUID()));
+        ok = 'Caso iniciado.';
+      } else if (intent === 'case-decide') {
+        const input = taskDecisionSchema.safeParse({ answer: form.get('answer') || null, note: form.get('note') ?? '' });
+        if (!input.success) return data({ error: 'Confira a resposta e a observação.' }, { status: 400 });
+        await svc.decide(project.id, caseId, String(form.get('task') ?? ''), input.data, actor);
+        ok = 'Etapa concluída.';
+      } else if (intent === 'case-cancel') {
+        await svc.cancel(project.id, caseId, actor);
+        ok = 'Cancelamento registrado.';
+      } else if (intent === 'case-retry') {
+        await svc.retry(project.id, caseId, actor);
+        ok = 'O caso voltou para a fila.';
+      } else return data({ error: 'Ação desconhecida.' }, { status: 400 });
+    } catch (e) {
+      if (e instanceof ProcessError) return data({ error: e.message }, { status: e.code === 'not_found' ? 404 : e.code === 'invalid_answer' ? 400 : 409 });
+      throw e;
+    }
+    // Gravado aqui primeiro. O Flowable recebe em seguida, e o relógio do Worker repete se ele não responder.
+    context.cloudflare.ctx.waitUntil(svc.sync({ projectId: project.id }).catch((e: unknown) => console.error('process', e instanceof Error ? e.message : e)));
+    return { ok };
   }
   requireCan(context, 'model.write', project.id);
   const command = designCommandSchema.safeParse(designCommandFrom(form));
@@ -115,9 +163,10 @@ function Overview({ d }: { d: View }) {
     { to: href(d, 'as-is'), title: 'AS-IS: como é hoje', detail: [count(design.steps.length, 'etapa'), count(design.systems.length, 'sistema'), count(design.problems.length, 'problema')].join(', '), ...(asIs.length ? { state: 'pronta', label: 'Aberto' } : { state: 'concluida', label: 'Completo' }) },
     { to: href(d, 'to-be'), title: 'TO-BE: como deve ser', detail: count(design.changes.length, 'mudança'), ...(asIs.length ? { state: 'bloqueada', label: 'Falta o AS-IS' } : toBe.length ? { state: 'pronta', label: 'Aberto' } : { state: 'concluida', label: 'Completo' }) },
     { to: href(d, 'resultado'), title: 'Resultado', detail: 'Comparação, documentos E3 e E4 e arquivo BPMN', ...(asIs.length ? { state: 'bloqueada', label: 'Falta o AS-IS' } : { state: 'pronta', label: 'Aberto' }) },
+    { to: href(d, 'execucao'), title: 'Execução', detail: 'O TO-BE rodando no Flowable', ...(toBe.length ? { state: 'bloqueada', label: 'Falta o TO-BE' } : { state: 'pronta', label: 'Aberto' }) },
   ];
   return (
-    <ol className="grid gap-[var(--grid-gutter)] md:grid-cols-2 xl:grid-cols-4" data-testid="trail">
+    <ol className="grid gap-[var(--grid-gutter)] md:grid-cols-2 xl:grid-cols-5" data-testid="trail">
       {steps.map((s, i) => (
         <li key={s.title}>
           <Link to={s.to} className="flex h-full flex-col items-start gap-2 rounded-panel border border-line bg-surface p-5 hover:border-action hover:bg-action-soft">
@@ -233,7 +282,7 @@ function Result({ d }: { d: View }) {
         })}
       </div>
       {!d.hasClient && <p className="text-body text-muted">Para gerar documentos, <Link to={projectPath(d.project.id, 'runs')} className="text-action underline">vincule um cliente ao projeto</Link>.</p>}
-      <p className="text-label text-muted">O arquivo BPMN abre em qualquer editor BPMN 2.0. Ele é um desenho: ainda não executa no Flowable.</p>
+      <p className="text-label text-muted">O arquivo BPMN abre em qualquer editor BPMN 2.0. Ele é o desenho. Para executar, use <Link to={href(d, 'execucao')} className="text-action underline">Execução</Link>.</p>
     </>
   );
 }
@@ -267,6 +316,7 @@ export default function Diagnostic() {
       {d.part === 'as-is' && <AsIs d={d} doc={doc} />}
       {d.part === 'to-be' && (locked ? <Locked d={d} /> : <ToBe d={d} doc={doc} />)}
       {d.part === 'resultado' && (locked ? <Locked d={d} /> : <Result d={d} />)}
+      {d.part === 'execucao' && d.execution && <Execution run={d.execution} missing={missingFor(d.design, 'to-be')} hasClient={d.hasClient} runsHref={projectPath(d.project.id, 'runs')} toBeHref={href(d, 'to-be')} formKey={d.key} />}
       <p className="text-label text-muted" data-testid="saved">Última gravação: {isoMinute(d.saved.at)} por {d.saved.by}.</p>
     </div>
   );

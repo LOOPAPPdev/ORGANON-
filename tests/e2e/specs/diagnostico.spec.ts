@@ -128,6 +128,33 @@ test('E4: para na aprovação, mostra o que será gravado e grava a versão', as
   await expect(page.getByRole('table', { name: 'Entregáveis do projeto' })).toContainText('E4');
 });
 
+test('Flowable real: publica, percorre as etapas, volta no "não" e termina', async ({ page }) => {
+  test.skip(!process.env.FLOWABLE_BASE_URL, 'sem Flowable: informe FLOWABLE_BASE_URL, _API_USERNAME e _API_PASSWORD');
+  test.setTimeout(120_000);
+  await page.goto(`${at}/execucao`, { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: 'Publicar no Flowable' }).click();
+  await expect(page.getByTestId('version-status')).toHaveAttribute('data-status', 'published', { timeout: 20_000 });
+  await page.getByLabel(/^Nome do caso/).fill('Pedido 42');
+  await page.getByRole('button', { name: 'Iniciar caso' }).click();
+  const box = page.getByTestId('case').first();
+  const now = box.locator('li[data-status=open]');
+  const step = async (text: string, button: string) => {
+    await expect(now).toContainText(text, { timeout: 20_000 });
+    await box.getByRole('button', { name: button, exact: true }).click();
+  };
+  await step('Receber pedido no site', 'Concluir etapa');
+  await expect(now).toContainText('Confirmar por mensagem', { timeout: 20_000 });
+  await check(page);
+  await step('Confirmar por mensagem', 'Concluir etapa');
+  await step('Digitar pedido', 'Concluir etapa');
+  await step('Entregar', 'Concluir etapa');
+  await step('Cliente recebeu?', 'Não');
+  await step('Entregar', 'Concluir etapa');
+  await step('Cliente recebeu?', 'Sim');
+  await expect(box).toHaveAttribute('data-status', 'done', { timeout: 20_000 });
+  await expect(box.getByRole('list', { name: 'Caminho percorrido' }).getByRole('listitem')).toHaveCount(7);
+});
+
 test('o diagnóstico não abre por outro projeto', async ({ page }) => {
   await page.goto(at.replace(creds.other!, creds.own!));
   await expect(page.getByTestId('route-error')).toHaveAttribute('data-status', '404');

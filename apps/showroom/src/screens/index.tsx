@@ -70,6 +70,8 @@ export const SCREENS = {
   'diagnostico-vazio': project('diagnostico/DIAG-01/as-is', '$projectId.diagnostico.$modelId.tsx', { ...f.DIAGNOSTIC_EMPTY, part: 'as-is' }, 'diagnostico/:modelId/:parte?'),
   'diagnostico-as-is': project('diagnostico/DIAG-01/as-is', '$projectId.diagnostico.$modelId.tsx', { ...f.DIAGNOSTIC, part: 'as-is' }, 'diagnostico/:modelId/:parte?'),
   'diagnostico-to-be': project('diagnostico/DIAG-01/to-be', '$projectId.diagnostico.$modelId.tsx', { ...f.DIAGNOSTIC, part: 'to-be' }, 'diagnostico/:modelId/:parte?'),
+  'diagnostico-execucao': project('diagnostico/DIAG-01/execucao', '$projectId.diagnostico.$modelId.tsx', f.DIAGNOSTIC_RUNNING, 'diagnostico/:modelId/:parte?'),
+  'diagnostico-espera': project('diagnostico/DIAG-01/execucao', '$projectId.diagnostico.$modelId.tsx', f.DIAGNOSTIC_WAITING, 'diagnostico/:modelId/:parte?'),
   'diagnostico-resultado': project('diagnostico/DIAG-01/resultado', '$projectId.diagnostico.$modelId.tsx', { ...f.DIAGNOSTIC, part: 'resultado' }, 'diagnostico/:modelId/:parte?'),
   'run-processo': project(`runs/${f.RUN_DETAIL.run.id}`, '$projectId.runs.$runId.tsx', f.RUN_PROCESS, 'runs/:runId'),
   runs: project('runs', '$projectId.runs.tsx', f.RUNS),

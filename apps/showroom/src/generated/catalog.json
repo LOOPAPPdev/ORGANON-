@@ -3,9 +3,9 @@
  "totals": {
   "components": 78,
   "storyFiles": 100,
-  "stories": 245,
+  "stories": 247,
   "routes": 38,
-  "screens": 53,
+  "screens": 55,
   "templates": 12,
   "patterns": 12
  },
@@ -202,6 +202,7 @@
    ],
    "routes": [
     "/design-system",
+    "/projects/:projectId/diagnostico/:modelId/:parte?",
     "/projects/:projectId/runs/:runId"
    ],
    "shell": false,
@@ -3437,6 +3438,7 @@
     "feedback"
    ],
    "components": [
+    "Banner",
     "BarsViz",
     "Button",
     "Card",

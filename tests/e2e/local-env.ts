@@ -36,6 +36,15 @@ export function ensureDevVars(): Record<string, string> {
   return parseDevVars(readFileSync(DEV_VARS, 'utf8'));
 }
 
+/** Flowable local, quando quem roda o teste informa um: acrescenta ao .dev.vars. Sem ele, os testes de execução são pulados. */
+const FLOWABLE = ['FLOWABLE_BASE_URL', 'FLOWABLE_API_USERNAME', 'FLOWABLE_API_PASSWORD'];
+export function flowableDevVars(): boolean {
+  const vars = ensureDevVars();
+  const missing = FLOWABLE.filter((k) => process.env[k] && vars[k] !== process.env[k]);
+  if (missing.length) writeFileSync(DEV_VARS, `${readFileSync(DEV_VARS, 'utf8').split('\n').filter((l) => !missing.some((k) => l.startsWith(`${k}=`))).join('\n').trimEnd()}\n${missing.map((k) => `${k}=${process.env[k]}`).join('\n')}\n`);
+  return FLOWABLE.every((k) => process.env[k] ?? vars[k]);
+}
+
 /** Comando de banco antes do servidor: idempotente; E2E_DB_RESET=1 recria o D1 local do zero. */
 export const DB_CMD = process.env.E2E_DB_RESET === '1'
   ? 'pnpm --filter web db:reset:local && pnpm --filter web db:seed:e2e'

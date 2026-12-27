@@ -38,8 +38,8 @@ flowchart LR
 - E3 e E4 saem dos workflows `as-is-package` e `to-be-package`, com regras fixas e sem IA. Uma pessoa MUST aprovar antes de gravar.
 
 **Flowable**
-- O produto exporta BPMN 2.0 com `isExecutable="false"`. Ele não publica nem executa nada no Flowable.
-- O adapter MUST esperar o contrato P08: versão, endereço e credencial. O processo já fica no D1 e não depende do Flowable.
+- O produto exporta BPMN 2.0 com `isExecutable="false"`.
+- A execução está no [ADR-0014](ADR-0014-flowable.md). O arquivo baixado continua sendo só o desenho.
 
 ## O que não fizemos
 - A conta de tempo soma cada etapa uma vez. Repetição de laço e chance de cada caminho não entram.

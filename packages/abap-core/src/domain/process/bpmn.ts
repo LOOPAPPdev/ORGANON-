@@ -1,6 +1,6 @@
 /**
  * BPMN 2.0 file (OMG) of one side of the design, with its drawing. It opens in any BPMN tool, Flowable Modeler included.
- * `isExecutable="false"`: it is a model to review. Deploying it to an engine is the job of the Flowable adapter (ADR-0013).
+ * `isExecutable="false"`: it is a model to review. What runs in the Flowable is `toExecutable` (ADR-0014).
  */
 import { NODE_W, project } from "../diagram/views";
 import { fromProcess as graphOf } from "../models/graph";

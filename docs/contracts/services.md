@@ -154,6 +154,11 @@ Todas em `/api/v1`. Cada rota confere papel e projeto no servidor. Sem o portão
 | `GET /projects/:id/diagnostics/:modelId` | `model.read` | AS-IS, TO-BE calculado e números (ADR-0013) |
 | `POST /projects/:id/diagnostics/:modelId/commands` | `model.write` | Um comando: `bring`, `add`, `edit`, `remove` ou `move`. 409 se outra pessoa mudou o item |
 | `GET /projects/:id/diagnostics/:modelId/bpmn?side=as-is\|to-be` | `model.read` | Arquivo BPMN 2.0. 409 se o fluxo está incompleto |
+| `GET /projects/:id/diagnostics/:modelId/flowable` | `model.read` | Versões publicadas e casos (ADR-0014). Lê só o D1 |
+| `POST /projects/:id/diagnostics/:modelId/flowable/versions` | `process.run` | Publica o TO-BE. O mesmo desenho devolve a mesma versão |
+| `POST /projects/:id/diagnostics/:modelId/flowable/cases` | `process.run` | Inicia um caso `{title}`. Exige `Idempotency-Key` |
+| `POST /projects/:id/diagnostics/:modelId/flowable/cases/:caseId/tasks/:taskId` | `process.run` | Conclui a etapa `{answer: "sim" \| "nao" \| null, note}`. 409 se outra pessoa já concluiu |
+| `POST /projects/:id/diagnostics/:modelId/flowable/cases/:caseId/cancel`, `/retry` | `process.run` | Cancela, ou tenta de novo um caso recusado |
 | `GET /projects/:id/deliverables`, `/:deliverableId?version=` | `deliverable.read` | |
 | `POST /projects/:id/deliverables` | `deliverable.write` | Nasce rascunho. Exige `Idempotency-Key` e fonte |
 | `GET`/`PUT /projects/:id/client` | `client.read` / `client.manage` | 409 `client_locked` depois do primeiro uso |

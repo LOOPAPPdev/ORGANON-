@@ -79,10 +79,10 @@ flowchart LR
   B --> R["Resultado<br/>hoje × depois"]
   R --> X["Arquivo BPMN 2.0"]
   R -->|pessoa aprova| E["E3 e E4"]
-  X -.->|P08 aberto| F["Flowable"]
+  B -->|publicar| F["Flowable 8.0.0<br/>/diagnostico/DIAG-NN/execucao"]
 ```
 
-Decisões e limites: [ADR-0013](../decisions/ADR-0013-process-design.md).
+Decisões e limites: [ADR-0013](../decisions/ADR-0013-process-design.md) e [ADR-0014](../decisions/ADR-0014-flowable.md).
 
 | TASK_ID | OWNER | TARGET_PATH | OUTPUT | ACCEPTANCE_CRITERIA → EVIDENCE |
 |---|---|---|---|---|
@@ -90,9 +90,11 @@ Decisões e limites: [ADR-0013](../decisions/ADR-0013-process-design.md).
 | F3.2.2 | services | `packages/abap-core/src/server/models.ts`, `api/runs-routes.ts` | Gravação sem perda; 3 rotas em `/api/v1` | Respostas e etapas simultâneas → `tests/integration/process.test.ts` |
 | F3.2.3 | services | `packages/abap-core/src/server/runs/registry.ts` | Workflows `as-is-package` e `to-be-package` | Só gravam depois da aprovação → `process.test.ts` |
 | F3.2.4 | abap-screens | `apps/web/app/routes/projects/` | Lista, visão geral, AS-IS, TO-BE e resultado | Das respostas ao E4 pela tela → `diagnostico.spec.ts` |
-| F3.2.5 | showroom | `apps/showroom/` | 7 telas com dados fictícios | `showroom:check`, `showroom:test` |
+| F3.2.6 (P0) | services | `packages/abap-core/src/server/{flowable,processes}.ts` | Adapter: publicar, iniciar, decidir, cancelar, repetir | Motor real, queda e resposta perdida → `tests/integration/flowable.test.ts` |
+| F3.2.7 (P0) | abap-screens | `apps/web/app/routes/projects/components/process/Execution.tsx`, `apps/web/workers/app.ts` | Parte **Execução** e relógio do Worker | Caso completo pela tela → `diagnostico.spec.ts` |
+| F3.2.5 | showroom | `apps/showroom/` | 9 telas com dados fictícios | `showroom:check`, `showroom:test` |
 
-**INPUT:** handoff A03 e o questionário que já existia. **SOURCE_PATH:** nenhum código veio de `legacy/**` nem de outro repositório. **DEPENDENCIES:** nenhuma externa nova. Nenhuma migração nova.
+**INPUT:** handoff A03 e o questionário que já existia. **SOURCE_PATH:** nada veio de `legacy/**`. O adapter segue o contrato do Flowable do ORGANON PME, reescrito para o D1. **DEPENDENCIES:** nenhum pacote novo. Flowable 8.0.0, que já existe. Migração nova: `0009_processes.sql`.
 
 ### Verificações
 
@@ -100,9 +102,11 @@ Decisões e limites: [ADR-0013](../decisions/ADR-0013-process-design.md).
 |---|---|
 | `pnpm guard`, `ds:gate`, `showroom:check`, `test:infra` | Passaram |
 | `pnpm check-types`, build do app e do Showroom | Passaram |
-| `pnpm test` | 698 passaram, 1 pulado (já era pulado) |
-| `pnpm e2e` (1440, 1024 e 390; inclui axe) | 447 passaram, 0 falharam, 45 pulados (35 já eram; 10 são os testes novos, que rodam em um só viewport) |
-| `pnpm showroom:test` | 380 passaram |
+| `pnpm test` | 712 passaram, 1 pulado (já era pulado) |
+| `pnpm e2e` (1440, 1024 e 390; inclui axe) | 448 passaram, 0 falharam, 47 pulados (35 já eram; 12 são os testes novos, que rodam em um só viewport) |
+| `pnpm showroom:test` | 382 passaram |
+| `flowable.test.ts` no Flowable 8.0.0 real, em contêiner local | 10 de 10. Os mesmos 10 passam no motor simulado |
+| Motor parado pela tela, depois religado sem tela aberta | O pedido ficou salvo. O relógio do Worker entregou em 9 s |
 | Ler os dois arquivos BPMN com `bpmn-moddle` 9 (fora do repositório) | 0 avisos |
 
 **Corrigido ao olhar e testar as telas:**
@@ -111,16 +115,17 @@ Decisões e limites: [ADR-0013](../decisions/ADR-0013-process-design.md).
 - A visão BPMN avisava, sem motivo, que o início e o fim estavam fora do desenho.
 - Dois testes de execuções supunham um só entregável no projeto. Agora eles olham a linha do E5.
 
-**Não executado:** produção, D1 remoto, abrir o arquivo no Flowable Modeler, regressão visual, aparelho real e carga.
+**Não executado:** produção, D1 remoto, motor de produção, regressão visual, aparelho real e carga.
 
 ### BLOCKERS e pendências
 
 | Item | Situação | Quem |
 |---|---|---|
-| P08 Flowable: versão, endereço e credencial | Bloqueia publicar e acompanhar o processo. O arquivo BPMN já sai | Dono |
+| Segredos `FLOWABLE_*` no Worker `organon` | P08 resolvida: o motor já existe. Falta copiar o acesso para este Worker | Autorização do dono |
+| Automação das etapas automáticas | Hoje uma pessoa confirma | Rota futura |
 | Documentos → RAG → etapas | F3.4 | — |
 | Infográficos do processo | F3.5 | — |
 | Repetição de laços na conta de tempo | Não entra; a tela avisa | Conferência do dono |
 
 ### Como voltar
-Reverter o commit basta: nada foi publicado. O código anterior ignora a seção `design` e mostra o diagrama antigo.
+Reverter os commits basta: nada foi publicado. O código anterior ignora a seção `design`, mostra o diagrama antigo e não usa as três tabelas novas.

@@ -19,14 +19,14 @@ afterAll(async () => {
 });
 
 describe("Feature: D1 migrations", () => {
-  it("ships the 8 migration files of the ABAP plus 0008_runs, in order, with the drizzle journal", () => {
+  it("ships the 8 migration files of the ABAP plus 0008_runs and 0009_processes, in order, with the drizzle journal", () => {
     const files = readdirSync(dir).filter((f) => f.endsWith(".sql")).sort();
     expect(files).toEqual([...MIGRATIONS]);
     const journal = JSON.parse(readFileSync(`${dir}meta/_journal.json`, "utf8")) as { entries: { tag: string }[] };
     expect(journal.entries.map((e) => `${e.tag}.sql`)).toEqual([...MIGRATIONS]);
   });
 
-  it("GIVEN an empty local D1 WHEN all migrations are applied THEN the 25 tables of the schema exist", async () => {
+  it("GIVEN an empty local D1 WHEN all migrations are applied THEN the 28 tables of the schema exist", async () => {
     await applyMigrations(proxy.env.DB, MIGRATIONS.map((f) => readFileSync(`${dir}${f}`, "utf8")));
     const rows = await proxy.env.DB.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_cf_%' AND name <> 'd1_migrations'").all<{ name: string }>();
     const tables = rows.results.map((r) => r.name).sort();
@@ -34,7 +34,7 @@ describe("Feature: D1 migrations", () => {
       .map((t) => (t as unknown as Record<symbol, string>)[Symbol.for("drizzle:Name")])
       .filter((n): n is string => typeof n === "string")
       .sort();
-    expect(declared).toHaveLength(25);
+    expect(declared).toHaveLength(28);
     expect(tables).toEqual(declared);
   });
 

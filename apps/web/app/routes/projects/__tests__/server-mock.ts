@@ -73,6 +73,11 @@ export const clientService: Record<'ofProject' | 'list' | 'create' | 'linkProjec
 export const runsFrom: Mock = vi.fn(() => runService);
 export const clientsFrom: Mock = vi.fn(() => clientService);
 export const deliverablesFrom: Mock = vi.fn(() => ({ list: async () => [] }));
+export class ProcessError extends RunError {}
+export const processService: Record<'list' | 'latest' | 'publish' | 'start' | 'decide' | 'cancel' | 'retry' | 'sync', Mock> & { configured: boolean } = { configured: true, list: vi.fn(async () => ({ versions: [], instances: [] })), latest: vi.fn(async () => null), publish: vi.fn(), start: vi.fn(), decide: vi.fn(), cancel: vi.fn(), retry: vi.fn(), sync: vi.fn(async () => ({ engine: 'up', done: 0 })) };
+export const processesFrom: Mock = vi.fn(() => processService);
+export const processTitleSchema = { safeParse: (v: string) => (v?.length > 1 ? { success: true, data: v } : { success: false, error: { issues: [{ message: 'dê um nome ao caso' }] } }) };
+export const taskDecisionSchema = { safeParse: (v: unknown) => ({ success: true, data: v }) };
 export const REGISTRY = { workflows: [{ id: 'roadmap-from-governance', version: 1, title: 'Roadmap do projeto', description: 'Monta o roadmap.' }] };
 export const newClientSchema = { safeParse: (v: { id: string; name: string }) => (v.id.length > 1 ? { success: true, data: v } : { success: false }) };
 export const roadmapSchema = { safeParse: (v: unknown) => (v ? { success: true, data: v } : { success: false }) };

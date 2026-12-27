@@ -1,7 +1,7 @@
 // ORGANON Worker (single entry). Order is the contract of docs/contracts/services.md, same as the ABAP:
 // authGate → /assets/* (KV, optional) → auth routes → /api/v1/* → /studio/raw/* → /mcp → 404 /api/* → React Router.
 import { authGate, createAuthRoutes, type AppConfig, type AppUser, type AuthVariables } from '@organon/auth';
-import { createApi, createMcpRoute, createStudioRawRoute, serveFromKv, systemClock } from '@organon/abap-core/server';
+import { createApi, createMcpRoute, createStudioRawRoute, processesFrom, serveFromKv, systemClock } from '@organon/abap-core/server';
 import { Hono } from 'hono';
 import { createRequestHandler } from 'react-router';
 
@@ -44,4 +44,10 @@ app.all('*', (c) =>
   }),
 );
 
-export default app;
+export default {
+  fetch: app.fetch,
+  /** Clock (wrangler.jsonc): sends to the Flowable what waited, e.g. during an outage. With nothing waiting, it calls nothing. */
+  async scheduled(_event, env) {
+    await processesFrom({ cloudflare: { env } }).sync({ wakeMs: 120_000, limit: 100 });
+  },
+} satisfies ExportedHandler<Env>;

@@ -8,6 +8,8 @@
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
   "send_metrics": false,
+  // Processes waiting for the Flowable (ADR-0014). Its address and password are secrets: FLOWABLE_BASE_URL, FLOWABLE_API_USERNAME, FLOWABLE_API_PASSWORD.
+  "triggers": { "crons": ["*/5 * * * *"] },
   "vars": {
     "ENVIRONMENT": "development"
   },

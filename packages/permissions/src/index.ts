@@ -50,6 +50,8 @@ export const ACTIONS = [
   "run.write",
   /** Human decision of an approval step: never a token, never the MCP. */
   "run.approve",
+  /** Publishes a process in the Flowable and runs its cases (ADR-0014): human-only, in the app. */
+  "process.run",
   "deliverable.read",
   "deliverable.write",
   "tokens.manage",

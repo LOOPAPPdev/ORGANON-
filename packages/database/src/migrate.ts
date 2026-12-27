@@ -9,6 +9,7 @@ export const MIGRATIONS = [
   "0006_deleted_projects.sql",
   "0007_studio.sql",
   "0008_runs.sql",
+  "0009_processes.sql",
 ] as const;
 
 /** Drizzle-kit separator between statements inside one migration file. */

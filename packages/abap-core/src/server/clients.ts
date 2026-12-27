@@ -1,6 +1,6 @@
 import { and, asc, eq, notExists, sql } from "drizzle-orm";
 import { z } from "zod";
-import { clientMembers, clientProjects, clients, deliverables, getDb, projectEvents, projects, runs } from "@organon/database";
+import { clientMembers, clientProjects, clients, deliverables, getDb, processVersions, projectEvents, projects, runs } from "@organon/database";
 import type { Clock } from "./governance-service";
 
 export const newClientSchema = z.object({
@@ -76,6 +76,7 @@ export class ClientService {
     const unused = and(
       notExists(this.db.select({ x: sql`1` }).from(runs).where(eq(runs.projectId, projectId))),
       notExists(this.db.select({ x: sql`1` }).from(deliverables).where(eq(deliverables.projectId, projectId))),
+      notExists(this.db.select({ x: sql`1` }).from(processVersions).where(eq(processVersions.projectId, projectId))),
     );
     const changed = await this.db
       .insert(clientProjects)
@@ -83,7 +84,7 @@ export class ClientService {
       .onConflictDoUpdate({ target: clientProjects.projectId, set: { clientId, linkedBy: actor, linkedAt: now }, setWhere: and(sql`${clientProjects.clientId} <> ${clientId}`, unused) })
       .returning();
     const current = await this.ofProject(projectId);
-    if (current?.id !== clientId) throw new ClientError("client_locked", "Este projeto já tem execuções ou entregáveis de outro cliente. O vínculo não muda.");
+    if (current?.id !== clientId) throw new ClientError("client_locked", "Este projeto já tem execuções, entregáveis ou processos de outro cliente. O vínculo não muda.");
     if (changed.length) await this.db.insert(projectEvents).values({ projectId, actor, action: "project.client", detail: clientId, at: now });
     return current;
   }

@@ -4,6 +4,8 @@
  * and `projectFrom` validates the caller's access (403) before returning it.
  */
 import type { AppConfig } from "@organon/auth";
+import { engineConfig } from "./flowable";
+import { ProcessService } from "./processes";
 import { getDb } from "@organon/database";
 import { assertProjectAccess, ForbiddenError } from "@organon/permissions";
 import type { AppUser } from "@organon/types";
@@ -77,3 +79,4 @@ export const studiesFrom = (context: Pick<ServiceContext, "cloudflare">, project
 export const clientsFrom = (context: Pick<ServiceContext, "cloudflare">) => new ClientService(context.cloudflare.env.DB, systemClock);
 export const runsFrom = (context: Pick<ServiceContext, "cloudflare">) => new RunService(context.cloudflare.env.DB, systemClock);
 export const deliverablesFrom = (context: Pick<ServiceContext, "cloudflare">, project: Pick<Project, "id">) => new DeliverableService(context.cloudflare.env.DB, systemClock, project.id);
+export const processesFrom = (context: Pick<ServiceContext, "cloudflare">) => new ProcessService(context.cloudflare.env.DB, systemClock, engineConfig(context.cloudflare.env));

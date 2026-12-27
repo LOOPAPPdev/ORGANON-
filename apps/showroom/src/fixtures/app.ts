@@ -234,6 +234,24 @@ export const DIAGNOSTIC = {
   project: PROJECT, id: 'DIAG-01', part: '', name: 'Pedidos', organization: 'Empresa fictícia', perMonth: 120, design: DESIGN, known: 0, progress: { answered: 14, total: 18 },
   levers: [], saved: { at: '2026-12-04T10:00:00Z', by: 'pessoa@exemplo.test' }, hasClient: true, canWrite: true, canRun: true, key: 'k',
 };
+const TASK = { decision: false, auto: false, answer: null, note: null, decidedBy: 'pessoa@exemplo.test', decidedAt: '2026-12-04T10:20:00Z', status: 'done' };
+const CASE = { version: 1, error: null, createdBy: 'pessoa@exemplo.test', createdAt: '2026-12-04T10:10:00Z', finishedAt: null, waiting: false };
+export const DIAGNOSTIC_RUNNING = {
+  ...DIAGNOSTIC, part: 'execucao',
+  execution: {
+    configured: true, changed: false, canRun: true,
+    versions: [{ id: 'v1', version: 1, name: 'Pedidos', status: 'published', error: null, publishedBy: 'pessoa@exemplo.test', createdAt: '2026-12-04T10:00:00Z', steps: 5 }],
+    instances: [
+      { ...CASE, id: 'c2', title: 'Pedido 42', status: 'active', tasks: [
+        { ...TASK, id: 't1', step: 'P1', name: 'Receber pedido por e-mail', actor: 'Vendas' },
+        { ...TASK, id: 't2', step: 'P2', name: 'Digitar pedido na planilha', actor: 'Vendas', auto: true },
+        { ...TASK, id: 't3', step: 'P3', name: 'Pedido está completo?', actor: 'Operação', decision: true, status: 'open', decidedBy: null, decidedAt: null },
+      ] },
+      { ...CASE, id: 'c1', title: 'Pedido 41', status: 'cancelled', finishedAt: '2026-12-04T10:30:00Z', tasks: [{ ...TASK, id: 't0', step: 'P1', name: 'Receber pedido por e-mail', actor: 'Vendas', status: 'cancelled', decidedBy: null }] },
+    ],
+  },
+};
+export const DIAGNOSTIC_WAITING = { ...DIAGNOSTIC_RUNNING, execution: { ...DIAGNOSTIC_RUNNING.execution, canRun: false, instances: [{ ...CASE, id: 'c3', title: 'Pedido 43', status: 'starting', waiting: true, error: 'O Flowable não respondeu.', tasks: [] }] } };
 export const DIAGNOSTIC_EMPTY = { ...DIAGNOSTIC, design: newDesign(), known: 4 };
 export const DIAGNOSTICS = { project: PROJECT, canWrite: true, items: [{ id: 'DIAG-01', name: 'Pedidos', organization: 'Empresa fictícia', steps: 5, changes: 3, updatedAt: '2026-12-04T10:00:00Z', updatedBy: 'pessoa@exemplo.test' }] };
 export const RUN_PROCESS = {

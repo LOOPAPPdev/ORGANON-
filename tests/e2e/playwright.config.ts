@@ -19,7 +19,7 @@ import { existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { VIEWPORTS } from './routes';
-import { ensureDevVars, DB_CMD, SEED } from './local-env';
+import { ensureDevVars, flowableDevVars, DB_CMD, SEED } from './local-env';
 
 // Caminhos relativos são resolvidos a partir deste arquivo pelo Playwright (funciona em CJS e ESM).
 const port = Number(process.env.E2E_PORT ?? 4173);
@@ -27,6 +27,7 @@ const baseURL = process.env.E2E_BASE_URL ?? `http://127.0.0.1:${port}`;
 const ownsServer = !process.env.E2E_BASE_URL;
 // Servidor próprio: .dev.vars fictício (criado se faltar) + seed antes do preview.
 if (ownsServer) {
+  flowableDevVars();
   const vars = ensureDevVars();
   if (vars.ABAP_ACCESS_PASSWORD) {
     process.env.E2E_AUTH ??= 'required';
